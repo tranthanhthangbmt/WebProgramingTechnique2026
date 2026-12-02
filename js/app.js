@@ -6,9 +6,10 @@
 
 // State Management
 const savedChapter = parseInt(localStorage.getItem('activeChapter'), 10);
+const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 19];
 const AppState = {
   currentTab: localStorage.getItem('activeTab') || 'overview',
-  currentChapter: (savedChapter && savedChapter >= 1 && savedChapter <= 6) ? savedChapter : 1,
+  currentChapter: VALID_CHAPTERS.includes(savedChapter) ? savedChapter : 1,
   currentSlide: 1,
   totalSlides: 42,
   currentQuestionIndex: 0,
@@ -26,8 +27,11 @@ const AppState = {
 // DYNAMIC MULTI-CHAPTER DATA GETTERS
 // ============================================================================
 function getCurrentQuiz() {
-  if (AppState.currentChapter === 6) {
+  if (AppState.currentChapter === 19) {
     return (typeof QUIZ_CHAPTER_04 !== 'undefined') ? QUIZ_CHAPTER_04 : [];
+  }
+  if (AppState.currentChapter === 6) {
+    return (typeof QUIZ_BUOI_06 !== 'undefined') ? QUIZ_BUOI_06 : [];
   }
   if (AppState.currentChapter === 5) {
     return (typeof QUIZ_CHAPTER_05 !== 'undefined') ? QUIZ_CHAPTER_05 : [];
@@ -45,8 +49,11 @@ function getCurrentQuiz() {
 }
 
 function getCurrentExercises() {
-  if (AppState.currentChapter === 6) {
+  if (AppState.currentChapter === 19) {
     return (typeof EXERCISES_CHAPTER_04 !== 'undefined') ? EXERCISES_CHAPTER_04 : [];
+  }
+  if (AppState.currentChapter === 6) {
+    return (typeof EXERCISES_BUOI_06 !== 'undefined') ? EXERCISES_BUOI_06 : [];
   }
   if (AppState.currentChapter === 5) {
     return (typeof EXERCISES_CHAPTER_05 !== 'undefined') ? EXERCISES_CHAPTER_05 : [];
@@ -64,8 +71,11 @@ function getCurrentExercises() {
 }
 
 function getCurrentTranscripts() {
-  if (AppState.currentChapter === 6) {
+  if (AppState.currentChapter === 19) {
     return (typeof SLIDE_TRANSCRIPTS_CHAPTER_04 !== 'undefined') ? SLIDE_TRANSCRIPTS_CHAPTER_04 : {};
+  }
+  if (AppState.currentChapter === 6) {
+    return (typeof SLIDE_TRANSCRIPTS_BUOI_06 !== 'undefined') ? SLIDE_TRANSCRIPTS_BUOI_06 : {};
   }
   if (AppState.currentChapter === 5) {
     return (typeof SLIDE_TRANSCRIPTS_CHAPTER_05 !== 'undefined') ? SLIDE_TRANSCRIPTS_CHAPTER_05 : {};
@@ -215,7 +225,7 @@ function initChapterSelector() {
   const selector = document.getElementById('chapterSelector');
   if (selector) {
     const savedChapter = parseInt(localStorage.getItem('activeChapter'), 10);
-    const initialVal = (savedChapter && savedChapter >= 1 && savedChapter <= 6)
+    const initialVal = VALID_CHAPTERS.includes(savedChapter)
       ? savedChapter
       : (parseInt(selector.value, 10) || 1);
 
@@ -298,7 +308,8 @@ function updateVideoTab(chapterNum) {
 
   const downloadScript = document.getElementById('downloadScriptBtn');
   if (downloadScript) {
-    downloadScript.href = `${meta.videoDir}/script.txt`;
+    const scriptFile = meta.scriptFile || 'script.txt';
+    downloadScript.href = `${meta.videoDir}/${scriptFile}`;
   }
 }
 
@@ -358,7 +369,7 @@ function updateChapterStaticContent(chapterNum) {
 
 function switchChapter(ch) {
   const chapterNum = parseInt(ch, 10);
-  if (chapterNum < 1 || chapterNum > 6) return;
+  if (!VALID_CHAPTERS.includes(chapterNum)) return;
 
   AppState.currentChapter = chapterNum;
   localStorage.setItem('activeChapter', chapterNum);
@@ -712,6 +723,9 @@ function renderSlide(slideNum) {
   // Render Transcript Dialogue
   const transcriptBody = document.getElementById('transcriptDialogueBody');
   if (transcriptBody) {
+    const followupHtml = transcriptData.speakerFollowup
+      ? `<div class="dialogue-item dialogue-speaker-1"><span class="speaker-label">👨‍🏫 Người 1 (Giảng viên — Giải đáp)</span><p>${transcriptData.speakerFollowup}</p></div>`
+      : '';
     transcriptBody.innerHTML = `
       <div class="dialogue-item dialogue-speaker-1">
         <span class="speaker-label">👨‍🏫 Người 1 (Giảng viên)</span>
@@ -721,6 +735,7 @@ function renderSlide(slideNum) {
         <span class="speaker-label">🧑‍🎓 Người 2 (Sinh viên IT26M)</span>
         <p>${transcriptData.speaker2}</p>
       </div>
+      ${followupHtml}
     `;
   }
 
@@ -823,6 +838,7 @@ function renderFeedMode() {
               <span class="speaker-label">🧑‍🎓 Sinh viên IT26M</span>
               <p style="margin-top: 0.35rem; font-size: 0.88rem; line-height: 1.5;">${t.speaker2}</p>
             </div>
+            ${t.speakerFollowup ? `<div class="dialogue-item dialogue-speaker-1" style="margin: 0; grid-column: 1 / -1;"><span class="speaker-label">👨‍🏫 Giảng viên — Giải đáp</span><p style="margin-top: 0.35rem; font-size: 0.88rem; line-height: 1.5;">${t.speakerFollowup}</p></div>` : ''}
           </div>
         </div>
       </article>
@@ -997,10 +1013,15 @@ function renderTheaterTranscript(slideNum) {
     speaker2: "Phản hồi của sinh viên."
   };
 
+  const scriptFile = meta.scriptFile || 'script.txt';
+  const followupTheaterHtml = data.speakerFollowup
+    ? `<div class="dialogue-item dialogue-speaker-1" style="grid-column: 1 / -1;"><span class="speaker-label">👨‍🏫 Người 1 (Giảng viên — Giải đáp)</span><p style="margin-top: 0.5rem; line-height: 1.6;">${data.speakerFollowup}</p></div>`
+    : '';
+
   bodyEl.innerHTML = `
     <div style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: var(--primary-light); border-radius: 6px; font-weight: 700; color: var(--primary-navy); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
       <span>📌 Lời thoại Slide ${slideNum}: ${data.title}</span>
-      <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">Trích xuất từ ${meta.videoDir}/script.txt</span>
+      <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">Trích xuất từ ${meta.videoDir}/${scriptFile}</span>
     </div>
     <div class="transcript-dialogue-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem;">
       <div class="dialogue-item dialogue-speaker-1" style="height: 100%;">
@@ -1011,6 +1032,7 @@ function renderTheaterTranscript(slideNum) {
         <span class="speaker-label">🧑‍🎓 Người 2 (Sinh viên IT26M)</span>
         <p style="margin-top: 0.5rem; line-height: 1.6;">${data.speaker2}</p>
       </div>
+      ${followupTheaterHtml}
     </div>
   `;
 }
@@ -1102,6 +1124,10 @@ function renderQuizDashboard() {
   if (statScore) statScore.textContent = `${correctCount} câu đúng`;
   if (statAccuracy) statAccuracy.textContent = `${scorePct}% (${total > 0 ? (correctCount * 10 / total).toFixed(1) : 0} / 10)`;
   if (progressBar) progressBar.style.width = `${progressPct}%`;
+  const quizFilterAllBtn = document.querySelector('.quiz-filter-btn[data-filter="all"]');
+  if (quizFilterAllBtn) quizFilterAllBtn.textContent = `Tất cả (${total} câu)`;
+  const quizNavFull = document.querySelector('.nav-tab-btn[data-tab="quiz"] .tab-label-full');
+  if (quizNavFull) quizNavFull.textContent = `4. Trắc nghiệm (${total} câu)`;
 }
 
 function renderQuestionPalette() {
@@ -1354,6 +1380,14 @@ function renderExerciseList(searchKeyword = '') {
 
         <!-- KHU VỰC LÀM BÀI TRỰC TIẾP TRÊN WEB CỦA SINH VIÊN -->
         ${interactiveHtml}
+        ${(solutionOrAnswer && (!config || config.mode === 'general')) ? `
+          <details style="margin-top: 0.85rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--bg-subtle); border: 1px solid var(--border-color);">
+            <summary style="cursor: pointer; font-weight: 700; color: var(--primary-navy); font-size: 0.9rem;">👁️ Xem Lời Giải / Gợi Ý Tham Khảo</summary>
+            <div style="margin-top: 0.65rem; font-size: 0.88rem; line-height: 1.55;">
+              ${formatSolutionBlock(solutionOrAnswer)}
+            </div>
+          </details>
+        ` : ''}
       </div>
     `;
   }).join('');
@@ -1389,6 +1423,18 @@ function escapeHtml(str) {
 function escapeJsString(str) {
   if (!str) return '';
   return str.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+}
+
+function formatSolutionBlock(text) {
+  if (!text) return '';
+  const fenceMatch = text.match(/```(?:\w+)?\n([\s\S]*?)```/);
+  if (fenceMatch) {
+    const code = fenceMatch[1].trim();
+    const prefix = text.slice(0, fenceMatch.index).trim();
+    const suffix = text.slice(fenceMatch.index + fenceMatch[0].length).trim();
+    return `${prefix ? `<p style="margin-bottom:0.5rem;">${escapeHtml(prefix).replace(/\n/g, '<br>')}</p>` : ''}<pre class="code-block" style="margin:0.35rem 0;"><code>${escapeHtml(code)}</code></pre>${suffix ? `<p style="margin-top:0.5rem;">${escapeHtml(suffix).replace(/\n/g, '<br>')}</p>` : ''}`;
+  }
+  return escapeHtml(text).replace(/\n/g, '<br>');
 }
 
 // ============================================================================

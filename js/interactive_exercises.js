@@ -1446,7 +1446,208 @@ PictureBox picMusic = new PictureBox() { SizeMode = PictureBoxSizeMode.StretchIm
         explanation: "Đúng (True). Common Language Runtime (CLR) là máy ảo cốt lõi thực thi mã MSIL."
       }
     ]
-  }
+  },
+  "b6-sr1": {
+    "mode": "fill-blank",
+    "title": "Self-Review 6.1: Điền vào chỗ trống Giải phẫu Hàm & Lỗi biên dịch C#",
+    "items": [
+        {
+            "id": "a",
+            "label": "a)",
+            "prefix": "Vì Main() là hàm tĩnh, mọi hàm phụ trong class Program muốn gọi trực tiếp từ Main() đều phải gắn từ khóa",
+            "suffix": "ở dòng khai báo (nếu không sẽ báo lỗi CS0120).",
+            "acceptable": [
+                "static",
+                "tu khoa static",
+                "từ khóa static"
+            ],
+            "correctAnswer": "static",
+            "explanation": "Hàm static gắn với lớp thay vì đối tượng nên Main() gọi trực tiếp được."
+        },
+        {
+            "id": "b",
+            "label": "b)",
+            "prefix": "Khi một hàm thực hiện hành động in ra màn hình và không trả về giá trị tính toán nào, kiểu trả về phải đặt là",
+            "suffix": ".",
+            "acceptable": [
+                "void",
+                "kieu void",
+                "kiểu void"
+            ],
+            "correctAnswer": "void",
+            "explanation": "void chỉ định hàm thủ tục không sinh ra giá trị trả về."
+        },
+        {
+            "id": "c",
+            "label": "c)",
+            "prefix": "Trong static int Add(int x, int y), biến x và y được gọi là",
+            "suffix": "(Parameters), còn giá trị truyền vào lúc gọi Add(5, 3) gọi là Đối số thực (Arguments).",
+            "acceptable": [
+                "tham so hinh thuc",
+                "tham số hình thức",
+                "tham so",
+                "tham số",
+                "parameter",
+                "parameters"
+            ],
+            "correctAnswer": "Tham số hình thức (Parameters)",
+            "explanation": "Tham số hình thức khai báo trong ngoặc () tại định nghĩa hàm; đối số thực truyền tại lời gọi hàm."
+        },
+        {
+            "id": "d",
+            "label": "d)",
+            "prefix": "Mã lỗi biên dịch khi một hàm khác void bị thiếu câu lệnh return ở một nhánh điều kiện if/else là",
+            "suffix": ".",
+            "acceptable": [
+                "cs0161",
+                "0161"
+            ],
+            "correctAnswer": "CS0161",
+            "explanation": "CS0161: Not all code paths return a value."
+        },
+        {
+            "id": "e",
+            "label": "e)",
+            "prefix": "Theo quy tắc đặt tên .NET Naming Convention, tên hàm C# bắt buộc viết theo kiểu",
+            "suffix": "(ví dụ: CalcArea, IsPrime).",
+            "acceptable": [
+                "pascalcase",
+                "pascal case"
+            ],
+            "correctAnswer": "PascalCase",
+            "explanation": "Mọi chữ cái đầu của từng từ trong tên hàm C# đều viết hoa."
+        },
+        {
+            "id": "f",
+            "label": "f)",
+            "prefix": "Để sinh số nguyên ngẫu nhiên từ 1 đến 6 (bao gồm cả 1 và 6) với đối tượng Random rnd, ta gọi lệnh",
+            "suffix": ".",
+            "acceptable": [
+                "rnd.next(1, 7)",
+                "rnd.next(1,7)",
+                "next(1, 7)",
+                "next(1,7)"
+            ],
+            "correctAnswer": "rnd.Next(1, 7)",
+            "explanation": "Tham số thứ hai của Next(min, maxExclusive) là cận loại trừ nên phải truyền 6 + 1 = 7."
+        }
+    ]
+},
+  "b6-sr2": {
+    "mode": "true-false",
+    "title": "Self-Review 6.2: Nhận định Đúng / Sai về Scope, Call Stack, Math & Random",
+    "items": [
+        {
+            "id": "a",
+            "label": "a)",
+            "statement": "Kết quả của biểu thức Math.Floor(-4.2) trong C# là -4.0.",
+            "correct": false,
+            "explanation": "Sai (False). Math.Floor(-4.2) làm tròn XUỐNG số nguyên nhỏ hơn hoặc bằng -4.2, cho kết quả -5.0."
+        },
+        {
+            "id": "b",
+            "label": "b)",
+            "statement": "Khi truyền đối số theo cơ chế mặc định (Pass-by-Value), thay đổi tham số bên trong hàm con không làm thay đổi biến gốc ở Main().",
+            "correct": true,
+            "explanation": "Đúng (True). Tham số nhận bản sao trên Stack Frame riêng của hàm được gọi."
+        },
+        {
+            "id": "c",
+            "label": "c)",
+            "statement": "Trong C#, hàm Calc(int x) có thể nhìn thấy và sử dụng trực tiếp biến cục bộ int secret = 5; khai báo bên trong hàm Main().",
+            "correct": false,
+            "explanation": "Sai (False). Biến cục bộ của Main() bị cô lập trong Stack Frame của Main() (Local Scope)."
+        },
+        {
+            "id": "d",
+            "label": "d)",
+            "statement": "Ngăn xếp lời gọi hàm (Method-Call Stack) hoạt động theo cơ chế LIFO: hàm gọi sau cùng sẽ trả về và giải phóng Stack Frame trước tiên.",
+            "correct": true,
+            "explanation": "Đúng (True). LIFO = Last-In, First-Out."
+        },
+        {
+            "id": "e",
+            "label": "e)",
+            "statement": "Nên viết Random rnd = new Random(); bên trong vòng lặp for chạy 100,000 lần để tăng tính ngẫu nhiên tối đa.",
+            "correct": false,
+            "explanation": "Sai (False). Tạo new Random() trong vòng lặp nhanh sẽ trùng seed đồng hồ; phải tạo một lần ở ngoài rồi truyền rnd vào hàm."
+        },
+        {
+            "id": "f",
+            "label": "f)",
+            "statement": "Trong Visual Studio, phím F11 (Step Into) bước thẳng vào bên trong thân hàm con, còn F10 (Step Over) chạy lướt qua trọn vẹn lời gọi hàm con.",
+            "correct": true,
+            "explanation": "Đúng (True). F11 dùng để soi sâu vào bên trong hàm con và xem Call Stack."
+        }
+    ]
+},
+  "b6-sr3": {
+    "mode": "concepts",
+    "title": "Self-Review 6.3: Trả lời tự luận Đề cương (CLO4 & CLO6) & Call Stack",
+    "items": [
+        {
+            "id": "q1",
+            "label": "1. Vì sao nên chia chương trình thành nhiều hàm nhỏ thay vì viết tất cả trong Main()? (Ngân hàng CLO6 #2):",
+            "placeholder": "Nêu ít nhất 3 lợi ích kỹ thuật và 1 ví dụ hàm...",
+            "keyConcepts": [
+                "tai su dung",
+                "tái sử dụng",
+                "dry",
+                "lap",
+                "lặp",
+                "chia de tri",
+                "chia để trị",
+                "kiem thu",
+                "kiểm thử",
+                "go loi",
+                "gỡ lỗi",
+                "bao tri",
+                "bảo trì",
+                "nhom",
+                "nhóm"
+            ],
+            "standardAnswer": "Giúp chia để trị giảm phức tạp, tái sử dụng mã theo nguyên lý DRY tránh copy-paste, dễ kiểm thử & gỡ lỗi từng hàm độc lập, và dễ phân công làm việc nhóm (ví dụ tách ReadPositiveInt(), IsPrime() ra khỏi Main())."
+        },
+        {
+            "id": "q2",
+            "label": "2. Phân biệt Tham số hình thức (Parameters) vs Đối số thực (Arguments)? (Ngân hàng CLO4 #3, #5):",
+            "placeholder": "Giải thích vị trí khai báo vs vị trí truyền giá trị lúc gọi hàm...",
+            "keyConcepts": [
+                "dinh nghia",
+                "định nghĩa",
+                "khai bao",
+                "khai báo",
+                "goi ham",
+                "gọi hàm",
+                "gia tri",
+                "giá trị",
+                "bien cho",
+                "biến chờ"
+            ],
+            "standardAnswer": "Tham số hình thức (Parameter) là biến khai báo trong dấu ngoặc () ở dòng định nghĩa hàm để chờ nhận dữ liệu; Đối số thực (Argument) là giá trị, biến hoặc biểu thức cụ thể được truyền vào vị trí tham số tại thời điểm gọi hàm."
+        },
+        {
+            "id": "q3",
+            "label": "3. Giải thích cơ chế Stack Frame đẩy vào (Push) và bật ra (Pop) khi Main() gọi hàm Square(10):",
+            "placeholder": "Mô tả return location, local variable và sự kiện giải phóng RAM...",
+            "keyConcepts": [
+                "push",
+                "pop",
+                "lifo",
+                "stack frame",
+                "activation record",
+                "dia chi quay ve",
+                "địa chỉ quay về",
+                "return",
+                "giai phong",
+                "giải phóng",
+                "huy",
+                "hủy"
+            ],
+            "standardAnswer": "Khi Main() gọi Square(10), CLR lưu địa chỉ quay về R2 và Push một Stack Frame (Activation Record) mới chứa tham số y=10 lên đỉnh Method-Call Stack (Main tạm dừng bên dưới). Khi Square gặp return 100, Frame của Square bị Pop khỏi đỉnh (LIFO), biến cục bộ bị hủy sạch khỏi RAM và CPU nhảy về đúng địa chỉ R2 ở Main()."
+        }
+    ]
+}
 };
 
 // ============================================================================

@@ -3049,6 +3049,432 @@ const QUIZ_CHAPTER_05 = [
   }
 ];
 
+// ============================================================================
+// BỘ CÂU HỎI TRẮC NGHIỆM BUỔI 6: HÀM & CẤU TRÚC CHƯƠNG TRÌNH (30 CÂU CHUẨN HÓA)
+// ============================================================================
+const QUIZ_BUOI_06 = [
+  {
+    "id": 1,
+    "category": "CLO 6.1 • Boss - Worker",
+    "bloom": "Understand",
+    "question": "Trong mô hình tổ chức chương trình theo hàm (Boss - Worker, Deitel Hình 7.1), vai trò chính của hàm Boss (thường là Main) là gì?",
+    "options": [
+      "Tự thực hiện trực tiếp mọi phép tính toán phức tạp rồi mới gọi hàm phụ.",
+      "Điều phối thứ tự gọi các hàm Worker chuyên biệt và nhận kết quả trả về để tổng hợp xử lý.",
+      "Thay thế hoàn toàn biến toàn cục và câu lệnh rẽ nhánh trong C#.",
+      "Tạo ra càng nhiều bản sao mã nguồn giống nhau càng tốt."
+    ],
+    "correct": 1,
+    "explanation": "Hàm Boss (Caller) đóng vai trò nhạc trưởng điều phối luồng gọi các hàm Worker (Callee) và tiếp nhận giá trị trả về, giúp chia bài toán lớn thành các phần nhỏ độc lập."
+  },
+  {
+    "id": 2,
+    "category": "CLO 6.1 • Nguyên lý DRY",
+    "bloom": "Understand",
+    "question": "Nguyên lý DRY (Don't Repeat Yourself) khi tổ chức chương trình thành các hàm mang lại lợi ích trực tiếp nào sau đây?",
+    "options": [
+      "Bắt buộc mọi hàm đều phải có kiểu trả về void.",
+      "Giảm trùng lặp mã nguồn: chỉ viết logic tại một hàm duy nhất, dễ bảo trì và tái sử dụng nhiều nơi.",
+      "Tăng tốc độ gõ phím nhưng làm kích thước tệp mã nguồn phình to gấp đôi.",
+      "Cho phép bỏ qua bước kiểm tra kiểu dữ liệu khi biên dịch."
+    ],
+    "correct": 1,
+    "explanation": "Nguyên lý DRY giúp tách logic lặp lại thành một hàm dùng chung; khi cần chỉnh sửa công thức chỉ phải sửa đúng một nơi."
+  },
+  {
+    "id": 3,
+    "category": "CLO 6.2 • Giải phẫu Hàm",
+    "bloom": "Remember",
+    "question": "Một định nghĩa hàm C# chuẩn gồm 6 thành phần chính. Thành phần nào KHÔNG nằm trong danh sách cấu tạo bắt buộc hoặc tiêu chuẩn của một hàm?",
+    "options": [
+      "Modifier (static) và Return Type (kiểu trả về / void)",
+      "Method Name (PascalCase) và Parameter List (danh sách tham số)",
+      "Method Body ({ ... }) và lệnh return (nếu khác void)",
+      "Từ khóa new luôn phải viết bên trong cặp ngoặc đơn của tham số"
+    ],
+    "correct": 3,
+    "explanation": "6 thành phần của hàm thủ tục C# gồm: modifier (static), return type (hoặc void), tên hàm PascalCase, danh sách tham số (...), thân hàm {...} và lệnh return."
+  },
+  {
+    "id": 4,
+    "category": "CLO 6.2 • Quy ước đặt tên",
+    "bloom": "Remember",
+    "question": "Theo quy ước đặt tên chuẩn công nghiệp .NET (Naming Convention), tên hàm trong C# nên đặt theo quy tắc nào?",
+    "options": [
+      "camelCase (ví dụ: calcTotalSalary)",
+      "PascalCase và thường bắt đầu bằng động từ (ví dụ: CalcTotalSalary, IsPrime)",
+      "snake_case viết thường toàn bộ (ví dụ: calc_total_salary)",
+      "UPPER_CASE toàn chữ in hoa (ví dụ: CALCTOTALSALARY)"
+    ],
+    "correct": 1,
+    "explanation": "Trong C#/.NET, tên phương thức/hàm dùng PascalCase (viết hoa chữ cái đầu mỗi từ) và thường bắt đầu bằng động từ mô tả hành động."
+  },
+  {
+    "id": 5,
+    "category": "CLO 6.2 • Void vs Return",
+    "bloom": "Understand",
+    "question": "Phát biểu nào sau đây là ĐÚNG khi làm việc với một hàm có kiểu trả về void trong C#?",
+    "options": [
+      "Hàm void có thể dùng ở vế phải câu lệnh gán: int kq = PrintHeader();",
+      "Có thể dùng lệnh return; (không kèm biểu thức) để thoát sớm khỏi hàm void.",
+      "Hàm void bắt buộc phải kết thúc bằng lệnh return 0;.",
+      "Hàm void không thể nhận bất kỳ tham số nào."
+    ],
+    "correct": 1,
+    "explanation": "Hàm void không trả về giá trị nên không thể gán vào biến hay viết return 0;, nhưng có thể dùng 'return;' để thoát sớm khỏi hàm."
+  },
+  {
+    "id": 6,
+    "category": "CLO 6.2 • Lỗi CS0161",
+    "bloom": "Analyze",
+    "question": "Đoạn code sau mắc phải lỗi biên dịch kinh điển nào?\nstatic int CheckSign(int n)\n{\n    if (n > 0) return 1;\n    else if (n < 0) return -1;\n}",
+    "options": [
+      "CS0120: Thiếu từ khóa static.",
+      "CS0161: Not all code paths return a value (trường hợp n == 0 không có lệnh return).",
+      "CS1501: Truyền sai số lượng đối số.",
+      "Không có lỗi biên dịch nào."
+    ],
+    "correct": 1,
+    "explanation": "Trình biên dịch C# kiểm tra mọi đường đi rẽ nhánh khả dĩ. Khi n == 0, cả hai điều kiện đều sai nên hàm thoát mà chưa gặp return -> lỗi CS0161."
+  },
+  {
+    "id": 7,
+    "category": "CLO 6.3 • Parameters vs Arguments",
+    "bloom": "Understand",
+    "question": "Cho khai báo hàm: static double CalcArea(double w, double h) và lời gọi tại Main(): double s = CalcArea(a + 2, 5.0);. Đâu là ĐỐI SỐ THỰC (Arguments)?",
+    "options": [
+      "double w và double h",
+      "a + 2 và 5.0",
+      "static và double",
+      "biến s và từ khóa CalcArea"
+    ],
+    "correct": 1,
+    "explanation": "w, h trong dòng khai báo hàm là Tham số hình thức (Parameters). Biểu thức a + 2 và hằng số 5.0 truyền lúc gọi hàm là Đối số thực (Arguments)."
+  },
+  {
+    "id": 8,
+    "category": "CLO 6.2 • Cú pháp tham số",
+    "bloom": "Apply",
+    "question": "Vì sao dòng khai báo hàm static int Add(int a, b) gây ra lỗi biên dịch trong C#?",
+    "options": [
+      "Thiếu từ khóa public trước static.",
+      "C# yêu cầu phải ghi rõ kiểu dữ liệu riêng cho TỪNG tham số: (int a, int b).",
+      "Tên biến a và b quá ngắn không hợp lệ.",
+      "Hàm trả về int thì không được phép có nhiều hơn 1 tham số."
+    ],
+    "correct": 1,
+    "explanation": "Khác với khai báo nhiều biến cùng dòng, trong danh sách tham số của hàm C# bắt buộc chỉ rõ kiểu dữ liệu cho từng tham số riêng biệt."
+  },
+  {
+    "id": 9,
+    "category": "CLO 6.3 • Pass-by-Value",
+    "bloom": "Apply",
+    "question": "Cho đoạn code:\nstatic void TangGapDoi(int n) { n = n * 2; }\nstatic void Main() { int x = 7; TangGapDoi(x); Console.Write(x); }\nKết quả in ra màn hình là bao nhiêu?",
+    "options": [
+      "14",
+      "7",
+      "0",
+      "Lỗi biên dịch"
+    ],
+    "correct": 1,
+    "explanation": "Theo mặc định truyền trị (Pass-by-Value), tham số n chỉ nhận bản sao của 7 trên Stack Frame riêng. Sửa n bên trong TangGapDoi không ảnh hưởng biến x trong Main()."
+  },
+  {
+    "id": 10,
+    "category": "CLO 6.3 • Từ khóa static",
+    "bloom": "Understand",
+    "question": "Vì sao hàm Main() trong ứng dụng Console C# phải gắn từ khóa static, và hệ quả đối với các hàm tiện ích khác trong class Program là gì?",
+    "options": [
+      "Để Main() chạy nhanh hơn gấp 10 lần và có thể bỏ qua kiểu trả về.",
+      "Vì CLR cần gọi trực tiếp Main() mà chưa tạo đối tượng bằng new; do đó Main() chỉ gọi trực tiếp được các hàm cùng gắn static (tránh lỗi CS0120).",
+      "Để Main() tự động lưu trữ mọi biến lên vùng nhớ đám mây.",
+      "Vì C# không cho phép khai báo hàm không có static trong bất kỳ class nào."
+    ],
+    "correct": 1,
+    "explanation": "Từ khóa static gắn hàm vào bản thân lớp thay vì một đối tượng cụ thể. Một hàm static không thể gọi trực tiếp thành viên non-static cùng lớp nếu không tạo đối tượng."
+  },
+  {
+    "id": 11,
+    "category": "CLO 6.3 • Argument Promotion",
+    "bloom": "Apply",
+    "question": "Cho hàm static double SquareRoot(double d). Khi gọi SquareRoot(25), trình biên dịch xử lý ra sao?",
+    "options": [
+      "Báo lỗi CS1503 vì 25 là kiểu int không khớp double.",
+      "Tự động thăng cấp ngầm định (Argument Promotion) số nguyên 25 thành 25.0 kiểu double an toàn.",
+      "Cắt cụt phần nguyên khiến kết quả bằng 0.",
+      "Yêu cầu phải khai báo lại hàm nhận int."
+    ],
+    "correct": 1,
+    "explanation": "Theo quy tắc thăng cấp đối số (Deitel Fig. 7.4), kiểu int tự động nâng cấp ngầm định an toàn lên long, float hoặc double mà không mất dữ liệu."
+  },
+  {
+    "id": 12,
+    "category": "CLO 6.3 • Argument Promotion",
+    "bloom": "Analyze",
+    "question": "Nếu hàm khai báo static int TinhGiaiThua(int n), điều gì xảy ra khi gọi TinhGiaiThua(5.9)?",
+    "options": [
+      "Tự động làm tròn 5.9 lên 6 và trả về 720.",
+      "Lỗi biên dịch (CS1503) vì C# cấm tự động thu hẹp kiểu double về int; phải ép kiểu tường minh (int)5.9 hoặc Convert.ToInt32(5.9).",
+      "Tự động cắt cụt còn 5 và chạy bình thường không cần ép kiểu.",
+      "Ném lỗi chia cho 0 tại thời điểm chạy."
+    ],
+    "correct": 1,
+    "explanation": "Chuyển từ miền rộng (double) về miền hẹp (int) có nguy cơ mất độ chính xác nên bị C# chặn ngầm định, bắt buộc lập trình viên tự ép kiểu tường minh."
+  },
+  {
+    "id": 13,
+    "category": "CLO 6.4 • System.Math",
+    "bloom": "Apply",
+    "question": "Giá trị trả về của biểu thức Math.Floor(-9.2) + Math.Ceiling(3.1) trong C# là bao nhiêu?",
+    "options": [
+      "-5.0",
+      "-6.0",
+      "-7.0",
+      "-4.0"
+    ],
+    "correct": 1,
+    "explanation": "Math.Floor(-9.2) làm tròn xuống số nguyên <= -9.2 tức là -10.0; Math.Ceiling(3.1) làm tròn lên >= 3.1 là 4.0. Tổng -10.0 + 4.0 = -6.0."
+  },
+  {
+    "id": 14,
+    "category": "CLO 6.4 • System.Math",
+    "bloom": "Apply",
+    "question": "So sánh giá trị của Math.Floor(-4.2) và biểu thức ép kiểu (int)(-4.2) lần lượt là:",
+    "options": [
+      "-4.0 và -4",
+      "-5.0 và -4",
+      "-5.0 và -5",
+      "-4.0 và -5"
+    ],
+    "correct": 1,
+    "explanation": "Math.Floor(-4.2) kéo xuống theo chiều âm thành -5.0, trong khi ép kiểu (int)-4.2 chỉ cắt bỏ phần thập phân nên thu được -4."
+  },
+  {
+    "id": 15,
+    "category": "CLO 6.4 • Nested Call",
+    "bloom": "Apply",
+    "question": "Cách viết nào sau đây sử dụng kỹ thuật gọi hàm lồng nhau (Nested Method Call) chuẩn xác để tìm giá trị lớn nhất trong 3 số x, y, z?",
+    "options": [
+      "return Math.Max(x, y, z);",
+      "return Math.Max(x, Math.Max(y, z));",
+      "return Math.Max(x) + Math.Max(y, z);",
+      "return Math.Abs(x, Math.Max(y, z));"
+    ],
+    "correct": 1,
+    "explanation": "Math.Max chuẩn chỉ nhận 2 đối số, do đó tìm max của 3 số gọn nhất bằng cách lồng Math.Max(x, Math.Max(y, z)) (Deitel Fig. 7.3)."
+  },
+  {
+    "id": 16,
+    "category": "CLO 6.5 • Local & Block Scope",
+    "bloom": "Analyze",
+    "question": "Cho đoạn code trong Main():\nif (true) { int k = 10; }\nConsole.WriteLine(k);\nĐiều gì sẽ xảy ra khi biên dịch?",
+    "options": [
+      "In ra số 10.",
+      "In ra số 0.",
+      "Lỗi biên dịch CS0103: tên 'k' không tồn tại ngoài khối lệnh if { }.",
+      "Tràn bộ nhớ ngăn xếp StackOverflowException."
+    ],
+    "correct": 2,
+    "explanation": "Biến k được khai báo bên trong khối lệnh { } của if nên chỉ có Block Scope từ dòng khai báo đến dấu } đóng khối if."
+  },
+  {
+    "id": 17,
+    "category": "CLO 6.5 • Variable Shadowing",
+    "bloom": "Analyze",
+    "question": "Trong lớp Program có static int x = 1;. Bên trong Main() khai báo int x = 5; rồi gọi static void UseStatic() { x *= 10; Console.Write(x); }. Kết quả hàm UseStatic() in ra là:",
+    "options": [
+      "50",
+      "10",
+      "5",
+      "Lỗi biên dịch do trùng tên biến"
+    ],
+    "correct": 1,
+    "explanation": "int x = 5 là biến cục bộ của riêng Main() (chỉ che khuất static x bên trong Main). Hàm UseStatic() không có biến cục bộ x nên truy cập trực tiếp biến static x = 1 và nhân 10 thành 10."
+  },
+  {
+    "id": 18,
+    "category": "CLO 6.5 • Trace Scope & Stack",
+    "bloom": "Analyze",
+    "question": "Cho đoạn mã (Checkpoint Slide 30):\nstatic int val = 10;\nstatic int FuncB(int x) => x + val;\nstatic int FuncA(int x) { int val = 100; return FuncB(x) + val; }\nstatic void Main() { Console.WriteLine(FuncA(5)); }\nKết quả in ra màn hình là:",
+    "options": [
+      "205",
+      "115",
+      "25",
+      "105"
+    ],
+    "correct": 1,
+    "explanation": "FuncB(5) là một Stack Frame riêng không thể nhìn thấy biến cục bộ val = 100 của FuncA; nó lấy static val = 10 nên trả 5 + 10 = 15. Sau đó FuncA cộng tiếp với local val = 100 thành 115."
+  },
+  {
+    "id": 19,
+    "category": "CLO 6.5 • Call Stack (LIFO)",
+    "bloom": "Understand",
+    "question": "Cấu trúc dữ liệu Ngăn xếp lời gọi hàm (Method-Call Stack) điều phối các Stack Frame theo nguyên tắc nào?",
+    "options": [
+      "FIFO (First-In, First-Out): Hàm nào gọi trước phải kết thúc trước.",
+      "LIFO (Last-In, First-Out): Hàm nào được gọi sau cùng nằm trên đỉnh và phải kết thúc trước.",
+      "Ngẫu nhiên tùy thuộc vào dung lượng ổ cứng SSD.",
+      "Sắp xếp theo thứ tự bảng chữ cái tên hàm."
+    ],
+    "correct": 1,
+    "explanation": "Call Stack hoạt động theo cơ chế LIFO: mỗi lần gọi hàm sẽ Push Activation Record mới lên đỉnh và chỉ Pop ra khi hàm trên đỉnh kết thúc."
+  },
+  {
+    "id": 20,
+    "category": "CLO 6.5 • Activation Record",
+    "bloom": "Understand",
+    "question": "Mỗi Bản ghi kích hoạt (Activation Record / Stack Frame) đẩy lên Call Stack khi gọi hàm lưu giữ những thành phần cốt lõi nào?",
+    "options": [
+      "Mã nguồn gốc file .cs và tệp thực thi .exe.",
+      "Địa chỉ quay về (Return Location) ở hàm gọi cùng các tham số và biến cục bộ của hàm được gọi.",
+      "Toàn bộ biến static của tất cả các lớp trong project.",
+      "Bộ nhớ Heap của hệ điều hành Windows."
+    ],
+    "correct": 1,
+    "explanation": "Stack Frame lưu địa chỉ quay về (để CPU quay lại đúng dòng dở dang sau khi return) cùng toàn bộ tham số và biến cục bộ riêng của lần gọi hàm đó."
+  },
+  {
+    "id": 21,
+    "category": "CLO 6.5 • StackOverflowException",
+    "bloom": "Understand",
+    "question": "Nguyên nhân nào gây ra ngoại lệ nghiêm trọng StackOverflowException khiến chương trình C# sập ngay lập tức?",
+    "options": [
+      "Ép kiểu từ int sang byte với giá trị lớn hơn 255.",
+      "Hàm gọi lồng nhau hoặc đệ quy vô tận thiếu điều kiện dừng, Push quá nhiều Stack Frame vượt trần dung lượng Stack (~1–4 MB).",
+      "Quên bật Console.OutputEncoding = Encoding.UTF8.",
+      "Chia một số thực double cho 0.0."
+    ],
+    "correct": 1,
+    "explanation": "Mỗi luồng chỉ có ~1–4 MB bộ nhớ Stack; khi gọi vô tận không Pop ra, Stack bị tràn và sập mà không thể bắt bằng try-catch trong .NET hiện đại."
+  },
+  {
+    "id": 22,
+    "category": "CLO 6.4 • Thư viện FCL",
+    "bloom": "Remember",
+    "question": "Các lớp Console, Math, Random và Convert trong .NET Framework Class Library (FCL) đều nằm trong Namespace cơ bản nào?",
+    "options": [
+      "System.IO",
+      "System",
+      "System.Collections.Generic",
+      "System.Windows.Forms"
+    ],
+    "correct": 1,
+    "explanation": "Namespace System chứa các kiểu dữ liệu cơ bản và các lớp tiện ích nền tảng như Console, Math, Random, Convert, DateTime."
+  },
+  {
+    "id": 23,
+    "category": "CLO 6.4 • Random.Next",
+    "bloom": "Apply",
+    "question": "Để sinh một số nguyên ngẫu nhiên nằm trong đoạn đóng từ 1 đến 6 (bao gồm cả mặt 1 và mặt 6 của viên xúc xắc), ta phải gọi lệnh nào?",
+    "options": [
+      "rnd.Next(1, 6)",
+      "rnd.Next(1, 7)",
+      "rnd.Next(0, 6)",
+      "rnd.Next(6)"
+    ],
+    "correct": 1,
+    "explanation": "Trong C#, rnd.Next(min, maxExclusive) có cận trên là cận loại trừ (không bao gồm maxExclusive). Vì vậy muốn lấy từ 1..6 bắt buộc viết rnd.Next(1, 7)."
+  },
+  {
+    "id": 24,
+    "category": "CLO 6.4 • Bẫy khởi tạo Random",
+    "bloom": "Analyze",
+    "question": "Vì sao KHÔNG nên viết Random rnd = new Random(); bên trong một vòng lặp chạy 1,000 lần liên tiếp để bốc số ngẫu nhiên?",
+    "options": [
+      "Vì lớp Random chỉ cho phép tạo tối đa 10 đối tượng trong một project.",
+      "Vì CPU chạy quá nhanh khiến nhiều lượt lặp liên tiếp nhận cùng seed theo nhịp đồng hồ, tạo ra dãy số giống hệt nhau.",
+      "Vì new Random() chỉ sinh được số chẵn bên trong vòng lặp.",
+      "Vì từ khóa new gây lỗi CS0120 trong vòng lặp for."
+    ],
+    "correct": 1,
+    "explanation": "Hãy tạo đúng MỘT đối tượng Random dùng chung (ở Main() rồi truyền vào tham số hàm hoặc biến static Random), tránh trùng seed đồng hồ."
+  },
+  {
+    "id": 25,
+    "category": "CLO 6.4 • Kiểu liệt kê enum",
+    "bloom": "Understand",
+    "question": "Cho khai báo: enum GameStatus { Continue, Won, Lost }. Nếu không chỉ định số cụ thể, giá trị số nguyên ngầm định của Won và lợi ích chính của enum là gì?",
+    "options": [
+      "Won có giá trị 0; giúp chương trình tự động kết nối Internet.",
+      "Won có giá trị 1; giúp đặt tên hằng rõ nghĩa thay thế 'Magic Numbers' (0, 1, 2) và đảm bảo an toàn kiểu.",
+      "Won có giá trị 2; giúp biến thành kiểu chuỗi string.",
+      "Won không có giá trị số nào."
+    ],
+    "correct": 1,
+    "explanation": "Mặc định phần tử đầu tiên của enum là 0 (Continue), tiếp theo là 1 (Won), 2 (Lost). Dùng enum giúp code tự giải thích và chống gán nhầm số bừa bãi."
+  },
+  {
+    "id": 26,
+    "category": "CLO 6.5 • Refactoring & SRP",
+    "bloom": "Understand",
+    "question": "Theo nguyên lý Đơn nhiệm (Single Responsibility) và Tách bạch Logic - UI, hàm static bool IsPrime(int n) được viết chuẩn mực khi nào?",
+    "options": [
+      "Bên trong hàm dùng Console.ReadLine() để hỏi người dùng nhập n và Console.WriteLine() để in kết quả.",
+      "Chỉ nhận tham số int n, thực hiện thuật toán kiểm tra và dùng return trả về true/false, hoàn toàn không tự in ra Console.",
+      "Phải khai báo tất cả biến là static cấp lớp thay cho tham số.",
+      "Phải trả về kiểu void để đỡ tốn bộ nhớ."
+    ],
+    "correct": 1,
+    "explanation": "Tách bạch Business Logic khỏi I/O giúp hàm IsPrime có thể tái sử dụng để đếm số nguyên tố, kiểm thử đơn vị hoặc nhúng vào giao diện Web/GUI."
+  },
+  {
+    "id": 27,
+    "category": "CLO 6.2 • Lỗi cú pháp hàm",
+    "bloom": "Analyze",
+    "question": "Lỗi biên dịch dây chuyền nào xảy ra khi lập trình viên gõ thừa dấu chấm phẩy ngay cuối dòng tiêu đề định nghĩa hàm: static int Square(int x); { return x * x; }?",
+    "options": [
+      "Chương trình vẫn biên dịch bình thường.",
+      "Trình biên dịch báo lỗi cú pháp vì dấu chấm phẩy ';' kết thúc phần khai báo làm thân hàm {...} bên dưới mất liên kết.",
+      "Hàm Square tự động biến thành kiểu void.",
+      "Chương trình tự nhân 3 giá trị của x."
+    ],
+    "correct": 1,
+    "explanation": "Không bao giờ đặt dấu chấm phẩy ';' sau cặp ngoặc đơn của dòng tiêu đề định nghĩa hàm đầy đủ { ... }."
+  },
+  {
+    "id": 28,
+    "category": "CLO 6.3 • Lỗi truyền sai thứ tự",
+    "bloom": "Apply",
+    "question": "Cho hàm static void PrintStudent(int age, string name). Nếu ở Main() ta gọi PrintStudent(\"An\", 20); thì lỗi gì xảy ra?",
+    "options": [
+      "C# tự động đảo ngược lại 20 và \"An\" cho đúng.",
+      "Lỗi biên dịch CS1503 vì đối số 1 kiểu string không tương thích với tham số 1 kiểu int (sai thứ tự đối số).",
+      "Lỗi CS0120 thiếu static.",
+      "In ra bình thường nhưng đổi tên thành số 20."
+    ],
+    "correct": 1,
+    "explanation": "C# ghép đối số với tham số theo đúng VỊ TRÍ THỨ TỰ (positional matching). Truyền sai thứ tự khác kiểu gây lỗi biên dịch CS1503 ngay lập tức."
+  },
+  {
+    "id": 29,
+    "category": "CLO 6.5 • Debug F10 vs F11",
+    "bloom": "Apply",
+    "question": "Trong Visual Studio khi đang dừng tại dòng gọi một hàm con ở Breakpoint (F9), sự khác biệt cốt lõi giữa nhấn F10 và F11 là gì?",
+    "options": [
+      "F10 chạy toàn bộ chương trình bỏ qua mọi Breakpoint; F11 tắt Debug.",
+      "F10 (Step Over) chạy trọn vẹn hàm con rồi dừng ở dòng kế tiếp; F11 (Step Into) nhảy thẳng con trỏ vàng vào bên trong từng dòng của hàm con.",
+      "F10 xóa Stack Frame; F11 tự động sửa lỗi CS0161.",
+      "F10 và F11 hoàn toàn giống nhau."
+    ],
+    "correct": 1,
+    "explanation": "Dùng F10 khi đã tin tưởng hàm con chạy đúng để đi nhanh qua hàm gọi; dùng F11 khi muốn bước sâu vào bên trong hàm con và quan sát cửa sổ Call Stack."
+  },
+  {
+    "id": 30,
+    "category": "CLO 6.4 • Kiểm thử biên số thực",
+    "bloom": "Evaluate",
+    "question": "Khi kiểm tra tam giác vuông trong hàm IsRightTriangle(1.0, 1.0, Math.Sqrt(2)), vì sao phải dùng Math.Abs(a*a + b*b - c*c) < 1e-6 thay vì viết a*a + b*b == c*c?",
+    "options": [
+      "Vì C# không hỗ trợ toán tử == cho kiểu double.",
+      "Vì sai số biểu diễn số thực dấu phẩy động IEEE 754 khiến Math.Sqrt(2) * Math.Sqrt(2) lệch nhẹ (2.0000000000000004), dẫn đến phép == trả về false sai.",
+      "Vì Math.Abs nhanh hơn phép nhân gấp 100 lần.",
+      "Vì hằng số 1e-6 biến số thực thành kiểu int."
+    ],
+    "correct": 1,
+    "explanation": "Với mọi phép so sánh bằng trên số thực double, luôn dùng trị tuyệt đối hiệu số nhỏ hơn sai số epsilon (ví dụ 1e-6 hoặc 1e-9) để tránh sai số IEEE 754."
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.QUIZ_CHAPTER_01 = (typeof QUIZ_CHAPTER_01 !== 'undefined') ? QUIZ_CHAPTER_01 : [];
   window.QUIZ_CHAPTER_02 = (typeof QUIZ_CHAPTER_02 !== 'undefined') ? QUIZ_CHAPTER_02 : [];
@@ -3056,7 +3482,8 @@ if (typeof window !== 'undefined') {
   window.QUIZ_CHAPTER_04 = (typeof QUIZ_CHAPTER_04 !== 'undefined') ? QUIZ_CHAPTER_04 : [];
   window.QUIZ_CHAPTER_04_LAB = (typeof QUIZ_CHAPTER_04_LAB !== 'undefined') ? QUIZ_CHAPTER_04_LAB : [];
   window.QUIZ_CHAPTER_05 = (typeof QUIZ_CHAPTER_05 !== 'undefined') ? QUIZ_CHAPTER_05 : [];
+  window.QUIZ_BUOI_06 = (typeof QUIZ_BUOI_06 !== 'undefined') ? QUIZ_BUOI_06 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05 };
+  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06 };
 }

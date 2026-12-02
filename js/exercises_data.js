@@ -903,6 +903,140 @@ const EXERCISES_CHAPTER_05 = [
   }
 ];
 
+// ============================================================================
+// BỘ BÀI TẬP BUỔI 6: HÀM & CẤU TRÚC CHƯƠNG TRÌNH (PHẦN 1)
+// ============================================================================
+const EXERCISES_BUOI_06 = [
+  {
+    "id": "b6-sr1",
+    "type": "self-review",
+    "category": "CLO 6.1–6.3 • Cú pháp Hàm",
+    "number": "Self-Review 6.1",
+    "title": "Điền Vào Chỗ Trống: Giải Phẫu Hàm, Tham Số & Lỗi Biên Dịch Kinh Điển",
+    "description": "Kiểm tra khả năng nắm vững 6 thành phần hàm C#, quy tắc từ khóa static, tham số vs đối số và các mã lỗi CS0120, CS0161, CS1503.",
+    "question": "Hoàn thành các câu điền khuyết bên dưới về nền tảng viết hàm trong C#."
+  },
+  {
+    "id": "b6-sr2",
+    "type": "self-review",
+    "category": "CLO 6.4–6.5 • Scope & Random",
+    "number": "Self-Review 6.2",
+    "title": "Nhận Định Đúng / Sai: Phạm Vi Biến, Call Stack (LIFO), Math & Random",
+    "description": "Đánh giá tính đúng/sai và đọc phân tích kỹ thuật cho các khẳng định quan trọng trong Buổi 06.",
+    "question": "Chọn Đúng hoặc Sai cho từng mệnh đề kỹ thuật bên dưới."
+  },
+  {
+    "id": "b6-sr3",
+    "type": "self-review",
+    "category": "CLO 6.1–6.5 • Ôn thi Đề cương",
+    "number": "Self-Review 6.3",
+    "title": "Tự Luận Ngân Hàng Đề Thi Đề Cương (Mục 8.2 — CLO4 & CLO6) & Truy Vết Call Stack",
+    "description": "Luyện trả lời chuẩn 2.0 điểm theo ma trận Đề cương UDA (1.0đ bản chất + 1.0đ ví dụ C#) và giải mã bài tập truy vết ngăn xếp.",
+    "question": "Trình bày ngắn gọn câu trả lời có kèm từ khóa cốt lõi cho 3 câu hỏi dưới đây."
+  },
+  {
+    "id": "b6-ex1",
+    "type": "exercises",
+    "category": "Phần I • Boss - Worker",
+    "number": "Bài 1.3 (Lab 06)",
+    "title": "Hệ Thống Tính Tiền Điện Bậc Thang Theo Mô Hình Boss–Worker",
+    "description": "Tái cấu trúc bài toán tiền điện từ Lab 01 thành 4 hàm static độc lập: ReadNonNegativeInt(prompt, minVal), CalcRawElectricityBill(kwh), CalcTotalWithVAT(raw, vatRate) và PrintElectricInvoice(...).",
+    "question": "Áp dụng đơn giá 4 bậc: 50 kWh đầu (1,800đ), 50 kWh kế (2,000đ), 100 kWh kế (2,500đ), từ kWh 201 trở lên (3,000đ) và thuế VAT 8%.\nTest Cases kiểm thử chuẩn:\n• 40 kWh -> 72,000 -> +VAT = 77,760 VNĐ\n• 80 kWh -> 150,000 -> +VAT = 162,000 VNĐ\n• 150 kWh -> 315,000 -> +VAT = 340,200 VNĐ\n• 250 kWh -> 590,000 -> +VAT = 637,200 VNĐ",
+    "hint": "Viết hàm ReadNonNegativeInt dùng lại 2 lần: lần 1 minValue = 0 (chỉ số cũ), lần 2 minValue = oldIdx (chỉ số mới).",
+    "solution": "```csharp\nusing System;\nclass ElectricBillingModular {\n    static int ReadNonNegativeInt(string prompt, int minValue) {\n        while (true) {\n            Console.Write(prompt);\n            if (int.TryParse(Console.ReadLine(), out int val) && val >= minValue)\n                return val;\n            Console.WriteLine($\"[Loi] Nhap so nguyen >= {minValue}!\");\n        }\n    }\n    static double CalcRawElectricityBill(int kwh) {\n        if (kwh <= 50) return kwh * 1800.0;\n        if (kwh <= 100) return 50 * 1800.0 + (kwh - 50) * 2000.0;\n        if (kwh <= 200) return 50 * 1800.0 + 50 * 2000.0 + (kwh - 100) * 2500.0;\n        return 440_000.0 + (kwh - 200) * 3000.0;\n    }\n    static double CalcTotalWithVAT(double raw, double vatRate) => raw * (1.0 + vatRate);\n    static void Main() {\n        int oldIdx = ReadNonNegativeInt(\"Chi so cu: \", 0);\n        int newIdx = ReadNonNegativeInt(\"Chi so moi: \", oldIdx);\n        int kwh = newIdx - oldIdx;\n        double raw = CalcRawElectricityBill(kwh);\n        double total = CalcTotalWithVAT(raw, 0.08);\n        Console.WriteLine($\"San luong: {kwh} kWh | Truoc VAT: {raw:N0} | Tong +VAT: {total:N0} VND\");\n    }\n}\n```"
+  },
+  {
+    "id": "b6-ex2",
+    "type": "exercises",
+    "category": "Phần I • Worker gọi Worker",
+    "number": "Bài 1.4 (Lab 06)",
+    "title": "Bộ Thẩm Định Lịch Pháp (Năm Nhuận, Số Ngày Trong Tháng & Ngày Hợp Lệ)",
+    "description": "Thiết kế chuỗi hàm gọi nhau: IsLeapYear(year) -> GetDaysInMonth(month, year) -> IsValidDate(day, month, year).",
+    "question": "Viết 3 hàm static:\n1. bool IsLeapYear(int year)\n2. int GetDaysInMonth(int month, int year) (tháng sai trả -1; tháng 2 gọi IsLeapYear)\n3. bool IsValidDate(int day, int month, int year)\nKiểm chứng các mốc: 29/02/2024 (true), 29/02/1900 (false), 29/02/2000 (true), 31/04/2026 (false).",
+    "hint": "Điều kiện năm nhuận: (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0).",
+    "solution": "```csharp\nstatic bool IsLeapYear(int year) => (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);\nstatic int GetDaysInMonth(int month, int year) {\n    if (month < 1 || month > 12 || year < 1) return -1;\n    switch (month) {\n        case 2: return IsLeapYear(year) ? 29 : 28;\n        case 4: case 6: case 9: case 11: return 30;\n        default: return 31;\n    }\n}\nstatic bool IsValidDate(int day, int month, int year) {\n    int maxDay = GetDaysInMonth(month, year);\n    return maxDay > 0 && day >= 1 && day <= maxDay;\n}\n```"
+  },
+  {
+    "id": "b6-ex3",
+    "type": "exercises",
+    "category": "Phần II • Mini-Lab Slide 38-41",
+    "number": "Mini-Lab 2.3 (Slide 38)",
+    "title": "Bộ Tiện Ích Hình Học Chính Xác & Kiểm Thử Sai Số Thực (1e-6)",
+    "description": "Xây dựng CalcTrapezoidArea(dayLon, dayBe, chieuCao) và IsRightTriangle(a, b, c) tuân thủ Đơn nhiệm SRP.",
+    "question": "1. CalcTrapezoidArea trả về -1 nếu có kích thước <= 0.\n2. IsRightTriangle kiểm tra tam giác hợp lệ và định lý Pythagoras cho cả 3 hoán vị cạnh huyền với sai số EPS = 1e-6.\nKiểm thử đặc biệt bộ (1.0, 1.0, Math.Sqrt(2)) phải trả về true!",
+    "hint": "Bắt buộc dùng Math.Abs(a*a + b*b - c*c) < 1e-6 thay vì phép ==.",
+    "expectedOutput": "S hinh thang (10,6,4) = 32.00\nTam giac (1, 1, sqrt(2)) vuong? True",
+    "solution": "```csharp\nstatic double CalcTrapezoidArea(double dayLon, double dayBe, double chieuCao) {\n    if (dayLon <= 0 || dayBe <= 0 || chieuCao <= 0) return -1;\n    return (dayLon + dayBe) * chieuCao / 2.0;\n}\nstatic bool IsRightTriangle(double a, double b, double c) {\n    if (a <= 0 || b <= 0 || c <= 0) return false;\n    if (a + b <= c || a + c <= b || b + c <= a) return false;\n    const double EPS = 1e-6;\n    return Math.Abs(a * a + b * b - c * c) < EPS\n        || Math.Abs(a * a + c * c - b * b) < EPS\n        || Math.Abs(b * b + c * c - a * a) < EPS;\n}\n```"
+  },
+  {
+    "id": "b6-ex4",
+    "type": "exercises",
+    "category": "Phần III • Scope & Call Stack",
+    "number": "Bài 3.3 (Lab 06)",
+    "title": "Thử Thách Truy Vết Call Stack & Hiệu Ứng Che Khuất (ScopeStackDrill)",
+    "description": "Dự đoán chính xác 5 dòng output khi kết hợp static int k = 10, local int k = 5 trong Main(), StepA(int k) và StepB(), rồi dùng F11 kiểm chứng.",
+    "question": "Cho:\nstatic int k = 10;\nstatic void Main() { int k = 5; Console.WriteLine($\"M1:{k}\"); StepA(k); StepB(); Console.WriteLine($\"M2:{k}\"); }\nstatic void StepA(int k) { k += 3; StepB(); Console.WriteLine($\"A1:{k}\"); }\nstatic void StepB() { k *= 2; Console.WriteLine($\"B1:{k}\"); }\nHãy điền kết quả 5 dòng và giải thích từng Push/Pop Stack Frame.",
+    "hint": "StepB() không có biến cục bộ k nên sửa trực tiếp static k, còn tham số k của StepA(k) chỉ là bản sao cục bộ của Main().",
+    "expectedOutput": "M1:5\nB1:20\nA1:8\nB1:40\nM2:5",
+    "solution": "1. Main in M1:5 (local che static).\n2. StepA(5) nâng param k lên 8, gọi StepB(). StepB nhân đôi static k (10 -> 20) in B1:20 rồi Pop.\n3. StepA in A1:8 rồi Pop (hủy k=8).\n4. Main gọi StepB(): static k (20 -> 40) in B1:40.\n5. Main in M2:5 (local của Main không đổi)."
+  },
+  {
+    "id": "b6-ex5",
+    "type": "exercises",
+    "category": "Phần IV • Random & Xác suất",
+    "number": "Bài 4.3 (Slide 38–41)",
+    "title": "Mô Phỏng Tung 2 Xúc Xắc Kiểm Nghiệm Xác Suất Tổng Bằng 7",
+    "description": "Thực hiện hàm SimulateTwoDiceSum7(Random rnd, int trials) chạy 600,000 lần và kiểm chứng hội tụ xác suất 6/36 ≈ 16.67%.",
+    "question": "Dùng rnd.Next(1, 7) để sinh mặt 2 viên xúc xắc trong trials lần. Nếu d1 + d2 == 7 thì tăng biến đếm. Mở rộng đếm thêm tổng bằng 2 (1/36) và tổng bằng 12 (1/36).",
+    "hint": "Khởi tạo Random rnd = new Random(); ở ngoài vòng lặp và ép kiểu (double)countSum7 / trials * 100.0 trước khi chia.",
+    "solution": "```csharp\nstatic double SimulateTwoDiceSum7(Random rnd, int trials) {\n    if (trials <= 0) return 0.0;\n    int countSum7 = 0;\n    for (int i = 0; i < trials; i++) {\n        int die1 = rnd.Next(1, 7);\n        int die2 = rnd.Next(1, 7);\n        if (die1 + die2 == 7) countSum7++;\n    }\n    return (double)countSum7 / trials * 100.0;\n}\n```"
+  },
+  {
+    "id": "b6-ex6",
+    "type": "exercises",
+    "category": "Phần V • Refactoring SRP",
+    "number": "Bài 5.3 (Lab 06)",
+    "title": "Tái Cấu Trúc Chương Trình Quản Lý Điểm Sinh Viên Theo Nguyên Lý Đơn Nhiệm",
+    "description": "Chuyển đổi hàm Main() dài viết gộp sang 4 hàm sạch: ReadValidScore(subject), CalcWeightedAverage(math, phys, chem), GetAcademicRank(avg), PrintScoreReport(...).",
+    "question": "Biết Toán hệ số 2, Lý hệ số 1, Hóa hệ số 1. Điểm nhập phải trong đoạn [0, 10]. Xếp loại: >= 8.0 Giỏi, >= 6.5 Khá, >= 5.0 Trung Bình, còn lại Yếu.",
+    "hint": "Tách hoàn toàn Console.ReadLine vào ReadValidScore và Console.WriteLine vào PrintScoreReport; CalcWeightedAverage và GetAcademicRank thuần tính toán.",
+    "solution": "```csharp\nstatic double ReadValidScore(string subject) {\n    while (true) {\n        Console.Write($\"Nhap diem {subject} (0..10): \");\n        if (double.TryParse(Console.ReadLine(), out double s) && s >= 0 && s <= 10) return s;\n        Console.WriteLine(\"  [Loi] Diem khong hop le!\");\n    }\n}\nstatic double CalcWeightedAverage(double m, double p, double c) => (m * 2.0 + p + c) / 4.0;\nstatic string GetAcademicRank(double avg) => (avg >= 8.0) ? \"Gioi\" : (avg >= 6.5 ? \"Kha\" : (avg >= 5.0 ? \"Trung Binh\" : \"Yeu\"));\n```"
+  },
+  {
+    "id": "b6-ex7",
+    "type": "making-a-difference",
+    "category": "Tổng hợp 6.1 • MathHelper",
+    "number": "Tổng hợp 6.1 (BTVN)",
+    "title": "Xây Dựng Thư Viện Số Học MathHelper (5 Hàm Static + Menu Tương Tác)",
+    "description": "Dự án thực hành tự luyện tổng hợp thiết kế 5 hàm thuật toán số học gọi tái sử dụng lẫn nhau.",
+    "question": "Viết đủ 5 hàm:\n1. IsPerfectNumber(int n): Kiểm tra số hoàn hảo (6, 28, 496 -> true).\n2. GCD(int a, int b): Ước chung lớn nhất (Euclid, dùng Math.Abs xử lý số âm).\n3. LCM(int a, int b): Bội chung nhỏ nhất trả về long bằng cách GỌI LẠI GCD(a, b): Math.Abs((long)a / gcd * b).\n4. ReverseNumber(int n) và 5. IsPalindrome(int n) (gọi lại ReverseNumber, số âm trả false).",
+    "hint": "Đặt phép chia / gcd trước phép nhân * b trong LCM để chống tràn số khi a, b lớn.",
+    "solution": "```csharp\nstatic int GCD(int a, int b) {\n    a = Math.Abs(a); b = Math.Abs(b);\n    while (b != 0) { int r = a % b; a = b; b = r; }\n    return a;\n}\nstatic long LCM(int a, int b) {\n    int g = GCD(a, b);\n    return (g == 0) ? 0 : Math.Abs((long)a / g * b);\n}\nstatic int ReverseNumber(int n) {\n    int rev = 0, tmp = Math.Abs(n);\n    while (tmp > 0) { rev = rev * 10 + tmp % 10; tmp /= 10; }\n    return (n < 0) ? -rev : rev;\n}\nstatic bool IsPalindrome(int n) => n >= 0 && n == ReverseNumber(n);\n```"
+  },
+  {
+    "id": "b6-ex8",
+    "type": "making-a-difference",
+    "category": "Tổng hợp 6.2 • Capstone",
+    "number": "Đồ án Mini 6.2 (Rubric 10đ)",
+    "title": "Capstone Project: Vòng Quay May Mắn & Tài Khoản Đổi Thưởng (LuckyArenaApp)",
+    "description": "Tích hợp 100% kiến thức Buổi 05 & 06: enum, Random có trọng số, checked chống tràn xu, quản lý phạm vi biến và tách bạch UI–Logic.",
+    "question": "Thiết kế enum RewardBox { Empty, Bronze, Silver, Gold, Jackpot } và enum BetValidation { Ok, InvalidAmount, InsufficientCoins }. Quản lý playerCoins = 1000. Các Worker: ValidateBet(bet, coins), SpinRewardBox(Random rnd) (35% Empty, 30% Bronze x1.5, 20% Silver x2, 12% Gold x3, 3% Jackpot x10), CalcPayout(bet, box) (bọc khối checked bảo vệ tràn int), PrintRoundSummary(...).",
+    "hint": "Dùng 1 biến Random rnd ở Main(), quay 1..100 để phân chia 5 ngưỡng phần thưởng; bọc try { checked { ... } } catch (OverflowException) trong CalcPayout.",
+    "solution": "```csharp\nenum RewardBox { Empty, Bronze, Silver, Gold, Jackpot }\nstatic RewardBox SpinRewardBox(Random rnd) {\n    int roll = rnd.Next(1, 101);\n    if (roll <= 35) return RewardBox.Empty;\n    if (roll <= 65) return RewardBox.Bronze;\n    if (roll <= 85) return RewardBox.Silver;\n    if (roll <= 97) return RewardBox.Gold;\n    return RewardBox.Jackpot;\n}\nstatic int CalcPayout(int bet, RewardBox box) {\n    checked {\n        switch (box) {\n            case RewardBox.Bronze: return (int)(bet * 1.5);\n            case RewardBox.Silver: return bet * 2;\n            case RewardBox.Gold: return bet * 3;\n            case RewardBox.Jackpot: return bet * 10;\n            default: return 0;\n        }\n    }\n}\n```"
+  },
+  {
+    "id": "b6-ex9",
+    "type": "making-a-difference",
+    "category": "Tổng hợp 6.3 • Mở rộng",
+    "number": "Tổng hợp 6.3 (BTVN)",
+    "title": "Dự Án Mở Rộng: Bộ Chuyển Đổi Đơn Vị & Mô Phỏng Game Gacha (Random + enum Rarity)",
+    "description": "Hai bài tập luyện tập về nhà giúp rèn phản xạ thiết kế thư viện hàm chuyển đổi và thống kê xác suất 10,000 lượt.",
+    "question": "• Phần A (UnitConverterApp): Viết 5 hàm thuần túy CelsiusToFahrenheit, FahrenheitToCelsius, KmToMiles, KgToPounds, VndToUsd + ShowConverterMenu().\n• Phần B (GachaSimulator): Khai báo enum Rarity { Common, Rare, Epic, Legendary }, viết RollGachaRarity(Random rnd) (50% / 30% / 15% / 5%) và chạy 10,000 lượt đối chiếu % thực nghiệm vs thiết kế.",
+    "hint": "Tất cả hàm chuyển đổi đơn vị chỉ nhận double và return Math.Round(..., 2) để dễ tái sử dụng.",
+    "solution": "```csharp\nenum Rarity { Common, Rare, Epic, Legendary }\nstatic double CelsiusToFahrenheit(double c) => Math.Round(c * 9.0 / 5.0 + 32.0, 2);\nstatic Rarity RollGachaRarity(Random rnd) {\n    int p = rnd.Next(1, 101);\n    if (p <= 50) return Rarity.Common;\n    if (p <= 80) return Rarity.Rare;\n    if (p <= 95) return Rarity.Epic;\n    return Rarity.Legendary;\n}\n```"
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.EXERCISES_CHAPTER_01 = (typeof EXERCISES_CHAPTER_01 !== 'undefined') ? EXERCISES_CHAPTER_01 : [];
   window.EXERCISES_CHAPTER_02 = (typeof EXERCISES_CHAPTER_02 !== 'undefined') ? EXERCISES_CHAPTER_02 : [];
@@ -910,7 +1044,8 @@ if (typeof window !== 'undefined') {
   window.EXERCISES_CHAPTER_04 = (typeof EXERCISES_CHAPTER_04 !== 'undefined') ? EXERCISES_CHAPTER_04 : [];
   window.EXERCISES_CHAPTER_04_LAB = (typeof EXERCISES_CHAPTER_04_LAB !== 'undefined') ? EXERCISES_CHAPTER_04_LAB : [];
   window.EXERCISES_CHAPTER_05 = (typeof EXERCISES_CHAPTER_05 !== 'undefined') ? EXERCISES_CHAPTER_05 : [];
+  window.EXERCISES_BUOI_06 = (typeof EXERCISES_BUOI_06 !== 'undefined') ? EXERCISES_BUOI_06 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05 };
+  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06 };
 }
