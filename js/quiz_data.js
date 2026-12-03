@@ -3475,6 +3475,432 @@ const QUIZ_BUOI_06 = [
   }
 ];
 
+// ============================================================================
+// BỘ CÂU HỎI TRẮC NGHIỆM BUỔI 7: REF/OUT, OVERLOADING, GENERIC <T> & ĐỆ QUY (30 CÂU)
+// ============================================================================
+const QUIZ_BUOI_07 = [
+  {
+    "id": 1,
+    "category": "CLO 7.1 • Pass-by-Value vs Reference",
+    "bloom": "Understand",
+    "question": "Vì sao hàm static void SwapFail(int x, int y) không thể hoán đổi giá trị hai biến a và b ở trong hàm Main()?",
+    "options": [
+      "Vì kiểu int không hỗ trợ phép gán bên trong hàm phụ.",
+      "Vì theo cơ chế mặc định Pass-by-Value, hàm nhận bản sao trên Stack Frame riêng chứ không trỏ vào ô nhớ gốc.",
+      "Vì biến a và b trong Main luôn là hằng số chỉ đọc.",
+      "Vì hàm void bị cấm thay đổi giá trị mọi tham số cục bộ."
+    ],
+    "correct": 1,
+    "explanation": "Mặc định trong C# là truyền tham trị (Pass-by-Value): mọi thay đổi trên tham số bản sao x, y sẽ biến mất khi Stack Frame của SwapFail bị thu hồi."
+  },
+  {
+    "id": 2,
+    "category": "CLO 7.1 • Bí danh Alias & RAM",
+    "bloom": "Understand",
+    "question": "Khi truyền đối số với từ khóa ref, tham số hình thức trong hàm con đóng vai trò gì trên bộ nhớ RAM?",
+    "options": [
+      "Một biến hoàn toàn độc lập chứa giá trị bằng 0.",
+      "Một bản sao được lưu trữ trên vùng nhớ Heap.",
+      "Một Bí danh (Alias) lưu địa chỉ tham chiếu trỏ thẳng tới đúng ô nhớ thật của biến gốc ở hàm gọi.",
+      "Một hằng số biên dịch không thể gán giá trị mới."
+    ],
+    "correct": 2,
+    "explanation": "Từ khóa ref truyền địa chỉ biến gốc để tham số trở thành Bí danh (Alias) cùng thao tác trên một ô nhớ vật lý."
+  },
+  {
+    "id": 3,
+    "category": "CLO 7.1 • Quy tắc từ khóa ref",
+    "bloom": "Apply",
+    "question": "Đoạn mã: int x; SquareRef(ref x); (biết static void SquareRef(ref int a) { a *= a; }) sẽ gặp kết quả nào khi biên dịch?",
+    "options": [
+      "Lỗi biên dịch CS0165 vì biến x truyền cho ref chưa được khởi tạo giá trị trước khi gọi.",
+      "Chạy bình thường và gán x = 0.",
+      "Lỗi runtime DivideByZeroException.",
+      "Tự động khởi tạo x = 1 trước khi nhân."
+    ],
+    "correct": 0,
+    "explanation": "Tham số ref truyền dữ liệu 2 chiều (Vào & Ra) nên C# bắt buộc biến truyền vào phải được gán giá trị hợp lệ trước khi gọi (tránh CS0165)."
+  },
+  {
+    "id": 4,
+    "category": "CLO 7.1 • Lỗi gọi ref thiếu từ khóa",
+    "bloom": "Apply",
+    "question": "Nếu hàm khai báo static void Swap(ref int x, ref int y) nhưng ở Main() lại viết Swap(a, b); thiếu ref, trình biên dịch báo lỗi gì?",
+    "options": [
+      "CS0161: Thiếu lệnh return.",
+      "CS1620: Đối số truyền vào bắt buộc phải đi kèm từ khóa 'ref'.",
+      "CS0120: Thiếu static.",
+      "Không báo lỗi, C# tự hiểu đó là ref."
+    ],
+    "correct": 1,
+    "explanation": "C# bắt buộc ghi tường minh ref/out ở cả hai đầu (lúc khai báo và lúc gọi) để tránh biến bị sửa ngầm ngoài ý muốn (CS1620)."
+  },
+  {
+    "id": 5,
+    "category": "CLO 7.2 • Khác biệt ref vs out",
+    "bloom": "Analyze",
+    "question": "Điểm khác biệt quan trọng nhất giữa tham số out và ref trong C# là gì?",
+    "options": [
+      "Biến ngoài truyền cho out không cần gán giá trị trước, nhưng thân hàm BẮT BUỘC phải gán mọi biến out trước khi thoát hàm.",
+      "Từ khóa out chỉ dùng được cho kiểu chuỗi string.",
+      "Từ khóa ref cho phép trả về tối đa 2 biến, còn out không giới hạn.",
+      "Tham số out không cần viết từ khóa out ở lúc gọi hàm."
+    ],
+    "correct": 0,
+    "explanation": "out là tham số 1 chiều đi Ra: bên ngoài chưa cần khởi tạo nhưng bên trong hàm bắt buộc phải gán đủ trên mọi nhánh thực thi (nếu quên sẽ bị CS0177)."
+  },
+  {
+    "id": 6,
+    "category": "CLO 7.2 • Bẫy lỗi CS0177",
+    "bloom": "Analyze",
+    "question": "Vì sao hàm static void Check(bool ok, out int res) { if (ok) res = 10; } gây lỗi biên dịch CS0177?",
+    "options": [
+      "Vì chưa khởi tạo res trong Main().",
+      "Vì tham số ok chưa được truyền bằng ref.",
+      "Vì khi ok bằng false, hàm kết thúc mà tham số out int res chưa từng được gán giá trị.",
+      "Vì kiểu bool không đi cùng kiểu int."
+    ],
+    "correct": 2,
+    "explanation": "C# kiểm tra mọi đường đi thực thi: nhánh else ngầm định không gán giá trị cho res trước khi kết thúc hàm nên báo lỗi CS0177."
+  },
+  {
+    "id": 7,
+    "category": "CLO 7.2 • Inline out & Discard",
+    "bloom": "Apply",
+    "question": "Khi chỉ muốn kiểm tra chuỗi s có phải số nguyên hợp lệ không mà KHÔNG cần giữ lại con số sau khi chuyển đổi, cách viết gọn chuẩn .NET hiện đại nào đúng?",
+    "options": [
+      "bool ok = int.TryParse(s, ref 0);",
+      "bool ok = int.TryParse(s, out null);",
+      "bool ok = int.TryParse(s, out int _temp);",
+      "bool ok = int.TryParse(s, out _);"
+    ],
+    "correct": 3,
+    "explanation": "Toán tử discard (out _) cho phép bỏ qua giá trị đầu ra của tham số out mà không cần tạo biến lưu trữ dư thừa (C# 7.0+)."
+  },
+  {
+    "id": 8,
+    "category": "CLO 7.1 • Từ khóa in",
+    "bloom": "Understand",
+    "question": "Từ khóa in trong khai báo static double Calc(in double a, in double b) có tác dụng gì?",
+    "options": [
+      "Cho phép sửa giá trị của biến a bên trong hàm Calc.",
+      "Truyền tham chiếu chỉ đọc (readonly ref): đọc thẳng biến gốc không tốn copy nhưng CẤM sửa đổi bên trong hàm (CS8331).",
+      "Tự động đọc giá trị biến a từ bàn phím Console.",
+      "Biến đổi hàm thành hàm Đệ quy."
+    ],
+    "correct": 1,
+    "explanation": "Modifier 'in' truyền địa chỉ ô nhớ để tối ưu hiệu năng nhưng khóa quyền ghi; mọi phép gán lại biến 'in' đều bị trình biên dịch chặn đứng (CS8331)."
+  },
+  {
+    "id": 9,
+    "category": "CLO 7.2 • Truyền hằng vào ref/out",
+    "bloom": "Apply",
+    "question": "Lời gọi SquareRef(ref 5); báo lỗi biên dịch (CS0206 / CS1510) vì nguyên nhân nào?",
+    "options": [
+      "Vì số 5 là hằng số (literal), không phải tên một biến có ô nhớ cụ thể để ghi kết quả ra ngoài.",
+      "Vì số 5 là số lẻ.",
+      "Vì phải viết (int)5.",
+      "Vì hằng số 5 quá nhỏ."
+    ],
+    "correct": 0,
+    "explanation": "Tham số ref và out đòi hỏi một biến khả ghi (l-value); hằng số hay biểu thức (out a + b) không có vị trí biến để lưu kết quả trả ra."
+  },
+  {
+    "id": 10,
+    "category": "CLO 7.2 • Trace Value + ref + out",
+    "bloom": "Analyze",
+    "question": "Cho static void Trace(int a, ref int b, out int c) { a += 10; b *= 2; c = a + b; }. Gọi int x=5, y=3, z; Trace(x, ref y, out z); Kết quả in ra \"{x}, {y}, {z}\" là gì?",
+    "options": [
+      "15, 6, 21",
+      "5, 3, 8",
+      "5, 6, 21",
+      "15, 3, 18"
+    ],
+    "correct": 2,
+    "explanation": "a là tham trị nên x vẫn là 5 (còn a thành 15); b là ref nên y từ 3 thành 6; c = a + b = 15 + 6 = 21 => In ra: 5, 6, 21."
+  },
+  {
+    "id": 11,
+    "category": "CLO 7.3 • Nạp chồng hàm (Overloading)",
+    "bloom": "Understand",
+    "question": "Chữ ký hàm (Method Signature) trong C# dùng để phân biệt các hàm Nạp chồng gồm những yếu tố nào?",
+    "options": [
+      "Kiểu trả về + Tên hàm.",
+      "Tên hàm + Danh sách tham số (Số lượng, Kiểu, Thứ tự kiểu, hoặc Modifier ref/out/in).",
+      "Chỉ dựa vào tên các tham số hình thức.",
+      "Tên hàm + Số dòng lệnh bên trong thân hàm."
+    ],
+    "correct": 1,
+    "explanation": "Chữ ký hàm được xác định bởi Tên hàm và danh sách kiểu/số lượng/thứ tự/modifier của tham số; tên tham số và Kiểu trả về KHÔNG nằm trong Chữ ký hàm."
+  },
+  {
+    "id": 12,
+    "category": "CLO 7.3 • Bẫy CS0111 Return Type",
+    "bloom": "Apply",
+    "question": "Đặt hai hàm static int Square(int x) và static double Square(int x) trong cùng một lớp sẽ dẫn đến điều gì?",
+    "options": [
+      "Biên dịch thành công vì khác kiểu trả về.",
+      "Tự động chọn hàm double khi truyền số thực.",
+      "Lỗi biên dịch CS0111 vì trùng hoàn toàn Tên hàm và Tham số (Kiểu trả về không tạo signature mới).",
+      "Chỉ báo cảnh báo nhẹ lúc chạy."
+    ],
+    "correct": 2,
+    "explanation": "Nếu người gọi viết Square(5); mà không hứng giá trị, compiler không biết gọi bản int hay double nên C# cấm nạp chồng chỉ khác Return Type (CS0111)."
+  },
+  {
+    "id": 13,
+    "category": "CLO 7.3 • Tham số tùy chọn (CS1737)",
+    "bloom": "Apply",
+    "question": "Khai báo hàm nào sau đây BỊ LỖI BIÊN DỊCH (CS1737) về vị trí tham số tùy chọn?",
+    "options": [
+      "static int Power(int b, int exp = 2)",
+      "static void PrintBox(string title, int width = 30, char border = '*')",
+      "static void Log(int level = 1, string message)",
+      "static double CalcPrice(double price, double discount = 0, double vat = 0.08)"
+    ],
+    "correct": 2,
+    "explanation": "Mọi tham số tùy chọn (= giá trị mặc định) BẮT BUỘC phải đặt ở cuối danh sách sau tất cả tham số bắt buộc (phương án C đặt level = 1 đứng trước string message)."
+  },
+  {
+    "id": 14,
+    "category": "CLO 7.3 • Đối số đặt tên (Named Arguments)",
+    "bloom": "Apply",
+    "question": "Với hàm static void PrintBox(string title, int width = 30, char border = '*'), làm sao gọi hàm mà giữ nguyên width = 30 nhưng đổi border thành '#'?",
+    "options": [
+      "PrintBox(\"IT26M\", '#');",
+      "PrintBox(\"IT26M\", , '#');",
+      "PrintBox(\"IT26M\", border: '#');",
+      "PrintBox(width: 30, '#');"
+    ],
+    "correct": 2,
+    "explanation": "Named Arguments (border: '#') cho phép chỉ định đích danh tham số cần truyền và bỏ qua các tham số tùy chọn đứng trước nó."
+  },
+  {
+    "id": 15,
+    "category": "CLO 7.3 • Expression-Bodied Methods",
+    "bloom": "Understand",
+    "question": "Khi nào lập trình viên nên sử dụng cú pháp rút gọn => (như static int Square(int x) => x * x;)?",
+    "options": [
+      "Khi thân hàm chỉ gồm duy nhất 1 biểu thức trả về hoặc 1 câu lệnh đơn.",
+      "Khi thân hàm có nhiều vòng lặp lồng nhau.",
+      "Bắt buộc cho mọi hàm có sử dụng từ khóa out.",
+      "Chỉ dùng được trong hàm Generic."
+    ],
+    "correct": 0,
+    "explanation": "Expression-bodied members (=>) giúp rút gọn cú pháp cho các hàm có thân gồm duy nhất 1 biểu thức hoặc câu lệnh đơn."
+  },
+  {
+    "id": 16,
+    "category": "CLO 7.3 • Mơ hồ cuộc gọi CS0121",
+    "bloom": "Analyze",
+    "question": "Cho hai hàm nạp chồng: static void Show(int a, long b) {} và static void Show(long a, int b) {}. Khi gọi Show(5, 10); điều gì xảy ra?",
+    "options": [
+      "Gọi hàm thứ nhất vì đứng trước.",
+      "Gọi hàm thứ hai.",
+      "Báo lỗi CS0121 (Ambiguous Call) vì cả hai hàm đều khớp ngang nhau khi cần thăng cấp 1 đối số int lên long.",
+      "Tự động gọi lần lượt cả hai hàm."
+    ],
+    "correct": 2,
+    "explanation": "Số 5 và 10 đều có thể thăng cấp ngầm sang long, nên cả hai overload đều ngang hạng nhau, trình biên dịch báo lỗi CS0121."
+  },
+  {
+    "id": 17,
+    "category": "CLO 7.3 • Động lực Generic <T>",
+    "bloom": "Understand",
+    "question": "Nhược điểm chính của việc dùng Method Overloading thay vì Generic <T> khi thuật toán bên trong các hàm là giống hệt nhau (ví dụ DisplayArray cho int[], double[], char[]) là gì?",
+    "options": [
+      "Overloading không biên dịch được với kiểu double.",
+      "Gây lặp mã nguồn (vi phạm DRY), tốn công bảo trì sửa đổi ở nhiều hàm giống hệt nhau.",
+      "Overloading không cho phép dùng vòng lặp foreach.",
+      "Overloading luôn chậm hơn đệ quy."
+    ],
+    "correct": 1,
+    "explanation": "Theo Deitel Fig. 20.1 & 20.3, khi logic giống hệt nhau và chỉ khác tên kiểu dữ liệu, Overloading gây trùng lặp code; Generic <T> giải quyết bằng đúng 1 khuôn mẫu."
+  },
+  {
+    "id": 18,
+    "category": "CLO 7.3 • Generic & Type Inference",
+    "bloom": "Apply",
+    "question": "Cho hàm static void Swap<T>(ref T a, ref T b). Lời gọi nào sau đây KHÔNG hợp lệ trong Main()?",
+    "options": [
+      "int x = 1, y = 2; Swap(ref x, ref y);",
+      "string s1 = \"A\", s2 = \"B\"; Swap<string>(ref s1, ref s2);",
+      "double d1 = 1.5, d2 = 2.5; Swap(ref d1, ref d2);",
+      "int a = 5; double b = 9.0; Swap(ref a, ref b);"
+    ],
+    "correct": 3,
+    "explanation": "Trình biên dịch cần suy diễn ĐÚNG MỘT kiểu T chung cho cả a và b; truyền đồng thời ref int và ref double không tìm được 1 kiểu T đồng nhất."
+  },
+  {
+    "id": 19,
+    "category": "CLO 7.3 • Ràng buộc IComparable<T>",
+    "bloom": "Apply",
+    "question": "Tại sao viết if (y > max) bên trong hàm Generic static T Maximum<T>(T x, T y) lại gây lỗi CS0019?",
+    "options": [
+      "Vì dấu '>' chỉ dùng cho chuỗi.",
+      "Vì trình biên dịch không đảm bảo mọi kiểu T có thể truyền vào đều định nghĩa toán tử '>'.",
+      "Vì hàm Generic không cho phép dùng câu lệnh if.",
+      "Vì biến max chưa dùng từ khóa out."
+    ],
+    "correct": 1,
+    "explanation": "Trình biên dịch không biết trước T có hỗ trợ toán tử '>' hay không; ta phải dùng ràng buộc where T : IComparable<T> kết hợp phương thức .CompareTo()."
+  },
+  {
+    "id": 20,
+    "category": "CLO 7.3 • Kết quả CompareTo()",
+    "bloom": "Apply",
+    "question": "Khi hàm Maximum<T> có ràng buộc where T : IComparable<T>, lệnh y.CompareTo(max) > 0 mang ý nghĩa gì?",
+    "options": [
+      "y lớn hơn (hoặc đứng sau theo thứ tự từ điển) so với max.",
+      "y luôn nhỏ hơn max.",
+      "y bằng với max.",
+      "y và max khác kiểu dữ liệu."
+    ],
+    "correct": 0,
+    "explanation": "a.CompareTo(b) trả về số dương (> 0) khi a lớn hơn b, bằng 0 khi a == b, và âm (< 0) khi a nhỏ hơn b."
+  },
+  {
+    "id": 21,
+    "category": "CLO 7.3 • Generic nhiều tham số kiểu",
+    "bloom": "Remember",
+    "question": "Trong khai báo hàm Generic có nhiều tham số kiểu như static void DisplayPair<TKey, TVal>(TKey k, TVal v), hai kiểu TKey và TVal:",
+    "options": [
+      "Bắt buộc lúc gọi phải cùng một kiểu dữ liệu.",
+      "Có thể đại diện cho hai kiểu khác nhau hoàn toàn (ví dụ string và int).",
+      "Phải đặt tên đúng là T1 và T2 mới biên dịch được.",
+      "Chỉ dùng được với giá trị null."
+    ],
+    "correct": 1,
+    "explanation": "Mỗi tham số kiểu (TKey, TVal) độc lập với nhau nên dễ dàng tiếp nhận các cặp khác kiểu như DisplayPair(\"IT26M\", 45)."
+  },
+  {
+    "id": 22,
+    "category": "CLO 7.3 • Chiến lược thiết kế",
+    "bloom": "Analyze",
+    "question": "Khi nào nên ưu tiên chọn Method Overloading thay vì hàm Generic <T>?",
+    "options": [
+      "Khi thuật toán bên trong giống hệt nhau hoàn toàn, chỉ khác tên kiểu.",
+      "Khi thuật toán tính toán bên trong KHÁC NHAU cho mỗi kiểu (ví dụ CalcArea hình tròn vs hình chữ nhật) hoặc số lượng tham số thay đổi.",
+      "Khi muốn dùng thêm where T : IComparable<T>.",
+      "Khi muốn giảm hiệu năng Boxing."
+    ],
+    "correct": 1,
+    "explanation": "Quy tắc thiết kế: Thuật toán giống hệt -> Generic <T>; Thuật toán hoặc số lượng đối số khác nhau -> Method Overloading."
+  },
+  {
+    "id": 23,
+    "category": "CLO 7.4 • 2 Điều kiện Đệ quy",
+    "bloom": "Remember",
+    "question": "Mọi hàm Đệ quy viết đúng chuẩn bắt buộc phải có đầy đủ hai thành phần nào?",
+    "options": [
+      "Từ khóa ref và từ khóa out.",
+      "Vòng lặp for và câu lệnh switch-case.",
+      "Điểm neo dừng (Base Case) và Bước thu nhỏ (Recursive Step tiến về Base Case).",
+      "Ít nhất hai tham số kiểu <T1, T2>."
+    ],
+    "correct": 2,
+    "explanation": "Thiếu Base Case hoặc Recursive Step không thu nhỏ tiến về điểm dừng sẽ gây đệ quy vô tận và làm tràn ngăn xếp."
+  },
+  {
+    "id": 24,
+    "category": "CLO 7.4 • Bẫy StackOverflowException",
+    "bloom": "Understand",
+    "question": "Nguyên nhân nào gây ra ngoại lệ StackOverflowException khi thực thi hàm Đệ quy?",
+    "options": [
+      "Hàm gọi quá nhanh vượt quá tốc độ CPU.",
+      "Thiếu Base Case hoặc tham số thu nhỏ sai hướng khiến lời gọi tự lặp vô hạn, lấp đầy kín vùng nhớ Call Stack.",
+      "Kiểu dữ liệu trả về là long thay vì int.",
+      "Quên ghi using System; ở đầu tệp."
+    ],
+    "correct": 1,
+    "explanation": "Mỗi lời gọi đệ quy đẩy thêm 1 Stack Frame lên vùng Stack hữu hạn (~1–4 MB); gọi vô hạn sẽ đẩy tràn Stack dẫn đến StackOverflowException."
+  },
+  {
+    "id": 25,
+    "category": "CLO 7.4 • Trace Call Stack 5!",
+    "bloom": "Analyze",
+    "question": "Khi thực thi Factorial(5) (với if (n <= 1) return 1; else return n * Factorial(n - 1);), câu khẳng định nào ĐÚNG về pha hồi quy (Unwinding)?",
+    "options": [
+      "Factorial(5) tính xong 120 đầu tiên trước khi gọi Factorial(4).",
+      "Stack Frame của Factorial(1) trả về 1 trước tiên, rồi các khung 2!, 3!, 4!, 5! lần lượt rút ra theo thứ tự LIFO.",
+      "Chỉ có duy nhất 1 Stack Frame tồn tại trong suốt thời gian chạy.",
+      "Nếu n = 0 thì hàm bị lỗi StackOverflow."
+    ],
+    "correct": 1,
+    "explanation": "Theo hình Deitel Fig. 7.16, chuỗi gọi đi xuống tới Base Case 1! rồi hồi quy từ đáy (LIFO): 1 -> 2 -> 6 -> 24 -> 120."
+  },
+  {
+    "id": 26,
+    "category": "CLO 7.4 • Hiệu năng Fibonacci(n)",
+    "bloom": "Analyze",
+    "question": "Vì sao hàm đệ quy Fibonacci(n) = Fibonacci(n - 1) + Fibonacci(n - 2) chạy rất chậm (O(2^n)) khi n = 45?",
+    "options": [
+      "Vì phép cộng hai số long mất nhiều thời gian.",
+      "Vì đệ quy 2 nhánh không nhớ gây tính lặp đi lặp lại vô số bài toán con giống nhau trên cây gọi nhị phân.",
+      "Vì hàm Fibonacci không có Base Case.",
+      "Vì C# không hỗ trợ đệ quy với số lớn hơn 30."
+    ],
+    "correct": 1,
+    "explanation": "Khi vẽ cây gọi F(4), F(2) bị tính lại 2 lần; với n = 45 tổng số lời gọi lên tới hơn 2 tỷ lần — dùng vòng lặp for chỉ mất O(n) bước."
+  },
+  {
+    "id": 27,
+    "category": "CLO 7.4 • Trace PrintBinary & Euclid GCD",
+    "bloom": "Apply",
+    "question": "Cho static void PrintBinary(int n) { if (n > 1) PrintBinary(n / 2); Console.Write(n % 2); }. Lời gọi PrintBinary(13); in ra kết quả gì?",
+    "options": [
+      "1011",
+      "1101",
+      "1110",
+      "13"
+    ],
+    "correct": 1,
+    "explanation": "Pha đi xuống: 13 -> 6 -> 3 -> 1. Lúc hồi quy LIFO in ngược phần dư từ đáy lên: 1 (1%2), 1 (3%2), 0 (6%2), 1 (13%2) => 1101."
+  },
+  {
+    "id": 28,
+    "category": "CLO 7.4 • Tháp Hà Nội",
+    "bloom": "Remember",
+    "question": "Số bước di chuyển tối thiểu để giải bài toán Tháp Hà Nội với n = 4 đĩa là bao nhiêu (công thức 2^n - 1)?",
+    "options": [
+      "7 bước",
+      "8 bước",
+      "15 bước",
+      "31 bước"
+    ],
+    "correct": 2,
+    "explanation": "Với n đĩa, số bước di chuyển tối thiểu là 2^n - 1. Khi n = 4: 2^4 - 1 = 16 - 1 = 15 bước."
+  },
+  {
+    "id": 29,
+    "category": "CLO 7.4 • Debug F11 & Call Stack",
+    "bloom": "Apply",
+    "question": "Trong Visual Studio 2022, khi đang dừng ở Breakpoint (F9) trước lời gọi hàm Đệ quy Factorial(5), tổ hợp phím/thao tác nào cho phép bước VÀO từng tầng gọi và xem các tầng đang xếp chồng?",
+    "options": [
+      "Nhấn F10 Step Over và mở cửa sổ Error List.",
+      "Nhấn F11 (Step Into) liên tiếp và mở Debug -> Windows -> Call Stack (Ctrl+Alt+C).",
+      "Nhấn Ctrl + F5 để chạy không debug.",
+      "Xóa lệnh Console.WriteLine."
+    ],
+    "correct": 1,
+    "explanation": "F11 (Step Into) giúp đi vào từng tầng hàm con và cửa sổ Call Stack (Ctrl+Alt+C) hiển thị từng Stack Frame từ Main() ở đáy lên đến lời gọi hiện tại ở đỉnh."
+  },
+  {
+    "id": 30,
+    "category": "CLO 7.2 & 7.3 • Mini-Lab SolveQuadratic",
+    "bloom": "Analyze",
+    "question": "Trong bài Mini-Lab Giải phương trình bậc 2 ax^2 + bx + c = 0 dùng out double x1, out double x2, nếu a = 1, b = 1, c = 1 (Delta < 0 vô nghiệm), hàm phải làm gì trước khi return 0?",
+    "options": [
+      "Không cần gán gì cho x1, x2 rồi return 0; luôn.",
+      "Bắt buộc gán giá trị xác định (ví dụ x1 = x2 = double.NaN;) cho cả hai tham số out trước khi return 0; để tránh lỗi CS0177.",
+      "Đổi out sang ref để khỏi gán.",
+      "Gán a = 0 trước khi return."
+    ],
+    "correct": 1,
+    "explanation": "Mọi nhánh thoát khỏi hàm (kể cả nhánh vô nghiệm hoặc a == 0) đều bắt buộc phải gán đủ giá trị cho tất cả biến out (x1, x2) để tránh CS0177."
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.QUIZ_CHAPTER_01 = (typeof QUIZ_CHAPTER_01 !== 'undefined') ? QUIZ_CHAPTER_01 : [];
   window.QUIZ_CHAPTER_02 = (typeof QUIZ_CHAPTER_02 !== 'undefined') ? QUIZ_CHAPTER_02 : [];
@@ -3483,7 +3909,8 @@ if (typeof window !== 'undefined') {
   window.QUIZ_CHAPTER_04_LAB = (typeof QUIZ_CHAPTER_04_LAB !== 'undefined') ? QUIZ_CHAPTER_04_LAB : [];
   window.QUIZ_CHAPTER_05 = (typeof QUIZ_CHAPTER_05 !== 'undefined') ? QUIZ_CHAPTER_05 : [];
   window.QUIZ_BUOI_06 = (typeof QUIZ_BUOI_06 !== 'undefined') ? QUIZ_BUOI_06 : [];
+  window.QUIZ_BUOI_07 = (typeof QUIZ_BUOI_07 !== 'undefined') ? QUIZ_BUOI_07 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06 };
+  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06, QUIZ_BUOI_07 };
 }

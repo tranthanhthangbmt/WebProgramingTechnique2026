@@ -1037,6 +1037,145 @@ const EXERCISES_BUOI_06 = [
   }
 ];
 
+// ============================================================================
+// BỘ BÀI TẬP BUỔI 7: TỪ DỄ ĐẾN KHÓ — REF/OUT, NẠP CHỒNG, GENERIC <T> & ĐỆ QUY
+// ============================================================================
+const EXERCISES_BUOI_07 = [
+  {
+    "id": "b7-sr1",
+    "type": "self-review",
+    "category": "CLO 7.1–7.4 • Điền khuyết",
+    "number": "Self-Review 7.1",
+    "title": "Điền Vào Chỗ Trống: Từ Khóa ref/out/in, Generic <T>, Ràng Buộc & Đệ Quy",
+    "description": "Kiểm tra khả năng nhớ chính xác quy tắc bộ nhớ tham số, mã lỗi biên dịch kinh điển (CS0165, CS0177, CS0111), ràng buộc kiểu và điều kiện dừng đệ quy.",
+    "question": "Điền đúng từ khóa hoặc mã lỗi còn thiếu vào 5 câu hỏi ngắn bên dưới."
+  },
+  {
+    "id": "b7-sr2",
+    "type": "self-review",
+    "category": "CLO 7.1–7.4 • Đúng / Sai",
+    "number": "Self-Review 7.2",
+    "title": "Nhận Định Đúng / Sai: Overloading, Optional Params, <T> & Trade-Off Đệ Quy",
+    "description": "Phân tích 5 nhận định dễ gây nhầm lẫn nhất trong Buổi 07 về chữ ký hàm, vị trí tham số mặc định, CompareTo() và hiệu năng Fibonacci.",
+    "question": "Chọn Đúng hoặc Sai cho từng khẳng định kỹ thuật."
+  },
+  {
+    "id": "b7-sr3",
+    "type": "self-review",
+    "category": "CLO 7.1–7.4 • Ôn thi Đề cương",
+    "number": "Self-Review 7.3",
+    "title": "Tự Luận Ngân Hàng Đề Thi Đề Cương (CLO5 & CLO6 — Thang 2.0đ)",
+    "description": "Luyện trả lời đủ 2 vế (1.0đ bản chất + 1.0đ mã nguồn C#) cho 3 câu hỏi ngân hàng đề thi về ref/out, Generic <T> và Đệ quy.",
+    "question": "Trả lời ngắn gọn kèm các từ khóa cốt lõi cho 3 câu tự luận dưới đây."
+  },
+  {
+    "id": "b7-ex1",
+    "type": "exercises",
+    "category": "Phần I • ★☆☆ Mức Dễ",
+    "number": "Bài 1.3–1.5 (Dễ)",
+    "title": "Khởi Động Với ref, Inline out, Discard out _ & Đa Kết Quả Cơ Bản",
+    "description": "Chùm 3 bài Dễ giúp làm quen nhanh: (1.3) DoubleValue(ref int n) & ResetIfNegative(ref int n); (1.4) IsNumericString dùng out _ & ReadIntInRange; (1.5) CalcSumAndDiff dùng out.",
+    "question": "Viết và chạy kiểm chứng:\n1. DoubleValue(ref x) biến 7 -> 14; ResetIfNegative(ref y) biến -12 -> 0.\n2. IsNumericString(s) dùng return int.TryParse(s, out _);.\n3. CalcSumAndDiff(15, 4, out int sum, out int diff) -> sum = 19, diff = 11.",
+    "hint": "Luôn viết chữ ref / out ở CẢ dòng định nghĩa hàm lẫn dòng gọi hàm trong Main().",
+    "expectedOutput": "DoubleValue(7) = 14 | ResetIfNegative(-12) = 0\nIsNumeric('2026') = True | IsNumeric('12abc') = False\nCalcSumAndDiff(15, 4): Tong=19, Hieu=11",
+    "solution": "```csharp\nstatic void DoubleValue(ref int n) => n *= 2;\nstatic void ResetIfNegative(ref int n) { if (n < 0) n = 0; }\nstatic bool IsNumericString(string s) => int.TryParse(s, out _);\nstatic void CalcSumAndDiff(int a, int b, out int sum, out int diff) {\n    sum = a + b;\n    diff = Math.Abs(a - b);\n}\n```"
+  },
+  {
+    "id": "b7-ex2",
+    "type": "exercises",
+    "category": "Phần I • ★★☆–★★★",
+    "number": "Bài 1.6–1.7 (TB & Khó)",
+    "title": "Đổi Giây SplitTime (out) & Giao Dịch ATM An Toàn WithdrawSafe (ref + out)",
+    "description": "Rèn kỹ năng xử lý mọi nhánh rẽ cho tham số out (tránh CS0177) và kết hợp ref + out kiểm tra điều kiện số dư tài khoản.",
+    "question": "• Bài 1.6 (Trung bình): bool SplitTime(int totalSeconds, out int hours, out int minutes, out int seconds) — trả false và gán 0 hết nếu âm; test 3665 -> 01:01:05.\n• Bài 1.7 (Khó): bool WithdrawSafe(ref long balance, long amount, out string statusMessage) — chỉ trừ balance khi amount > 0, chia hết 50,000 và <= balance.",
+    "hint": "Nếu quên gán out ở nhánh return false ban đầu, trình biên dịch sẽ lập tức báo lỗi CS0177.",
+    "expectedOutput": "3665s -> 01:01:05\nRut 500,000 thanh cong! So du con: 1,500,000 VND",
+    "solution": "```csharp\nstatic bool SplitTime(int totalSeconds, out int hours, out int minutes, out int seconds) {\n    if (totalSeconds < 0) { hours = minutes = seconds = 0; return false; }\n    hours = totalSeconds / 3600;\n    minutes = (totalSeconds % 3600) / 60;\n    seconds = totalSeconds % 60;\n    return true;\n}\nstatic bool WithdrawSafe(ref long balance, long amount, out string msg) {\n    if (amount <= 0 || amount % 50000 != 0) { msg = \"So tien phai > 0 va chia het cho 50,000!\"; return false; }\n    if (amount > balance) { msg = \"So du khong du!\"; return false; }\n    balance -= amount;\n    msg = $\"Rut {amount:N0} thanh cong! So du con: {balance:N0} VND\";\n    return true;\n}\n```"
+  },
+  {
+    "id": "b7-ex3",
+    "type": "exercises",
+    "category": "Phần II • ★☆☆–★★☆",
+    "number": "Bài 2.3–2.6 (Dễ & TB)",
+    "title": "Nạp Chồng Multiply, Optional GreetStudent, Biểu Thức Gọn => & CalcFinalPrice",
+    "description": "Chuỗi bài luyện tập Phần II từ Dễ đến Trung bình làm chủ Method Signature, tham số tùy chọn đặt cuối và Named Arguments.",
+    "question": "1. (Dễ) Nạp chồng Multiply(int a, int b), Multiply(int a, int b, int c) và Multiply(double a, double b) bằng =>.\n2. (Dễ) Viết GreetStudent(string name, string className = \"IT26M\", string greeting = \"Xin chao\") và thử gọi bằng Named Argument giữ nguyên lớp.\n3. (TB) Viết double CalcFinalPrice(double basePrice, double discountPercent = 0.0, double vatPercent = 8.0); test CalcFinalPrice(1000000, vatPercent: 10).",
+    "hint": "Đặt toàn bộ tham số có dấu '=' ở cuối danh sách; dùng tên tham số kèm ':' (vd: vatPercent: 10) để bỏ qua tham số ở giữa.",
+    "expectedOutput": "Multiply: 12 | 30 | 10.5\nXin chao, ban An (Lop IT26M)!\nGia sau VAT 10%: 1,100,000 VND",
+    "solution": "```csharp\nstatic int Multiply(int a, int b) => a * b;\nstatic int Multiply(int a, int b, int c) => a * b * c;\nstatic double Multiply(double a, double b) => a * b;\nstatic void GreetStudent(string name, string className = \"IT26M\", string greeting = \"Xin chao\")\n    => Console.WriteLine($\"{greeting}, ban {name} (Lop {className})!\");\nstatic double CalcFinalPrice(double basePrice, double discountPercent = 0.0, double vatPercent = 8.0)\n    => basePrice * (1.0 - discountPercent / 100.0) * (1.0 + vatPercent / 100.0);\n```"
+  },
+  {
+    "id": "b7-ex4",
+    "type": "exercises",
+    "category": "Phần III • ★☆☆–★★☆",
+    "number": "Bài 3.3–3.6 (Dễ & TB)",
+    "title": "Hàm Generic <T>: MinTwo<T>, PrintField<TLabel, TVal> & CountOccurrences<T>",
+    "description": "Từ những hàm Generic 1 dòng cực dễ đến duyệt tìm và đếm phần tử tổng quát trên mảng với where T : IComparable<T>.",
+    "question": "1. (Dễ) T MinTwo<T>(T a, T b) where T : IComparable<T> trả về giá trị nhỏ hơn.\n2. (Dễ) void PrintField<TLabel, TValue>(TLabel label, TValue val) in thông tin thẻ sinh viên.\n3. (TB) int CountOccurrences<T>(T[] arr, T target) where T : IComparable<T> đếm số lần target xuất hiện trong arr.",
+    "hint": "Luôn dùng item.CompareTo(target) == 0 thay vì == hay > khi biến mang kiểu T.",
+    "expectedOutput": "Min(12, 5)=5 | Min(\"Java\", \"C#\")=C#\nSo lan '5' xuat hien: 3",
+    "solution": "```csharp\nstatic T MinTwo<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) <= 0 ? a : b;\nstatic void PrintField<TLabel, TValue>(TLabel label, TValue val)\n    => Console.WriteLine($\"- {label,-15}: {val}\");\nstatic int CountOccurrences<T>(T[] arr, T target) where T : IComparable<T> {\n    int cnt = 0;\n    foreach (T item in arr) if (item.CompareTo(target) == 0) cnt++;\n    return cnt;\n}\n```"
+  },
+  {
+    "id": "b7-ex5",
+    "type": "exercises",
+    "category": "Phần III • ★★★ Mức Khó",
+    "number": "Bài 3.7 (Khó)",
+    "title": "Sắp Xếp 3 Biến Generic (SortThreeGeneric<T>) & Kiểm Tra Mảng Tăng Dần",
+    "description": "Kết hợp sức mạnh bộ ba ref + Generic <T> + ràng buộc IComparable<T> dùng chung cho mọi kiểu số và chuỗi.",
+    "question": "1. Viết SortThreeGeneric<T>(ref T a, ref T b, ref T c) where T : IComparable<T> tái sử dụng Swap<T> để sắp xếp a <= b <= c.\n2. Viết bool IsSortedAscending<T>(T[] arr) where T : IComparable<T>.\nKiểm thử với (\"Zebra\", \"Cat\", \"Ant\") -> \"Ant, Cat, Zebra\".",
+    "hint": "So sánh 3 cặp (a,b), (a,c), (b,c): hễ trước > sau (CompareTo > 0) thì gọi Swap(ref ..., ref ...).",
+    "expectedOutput": "Sorted strings: Ant, Cat, Zebra\nIsSorted({1, 3, 5, 5}): True | IsSorted({5, 2}): False",
+    "solution": "```csharp\nstatic void Swap<T>(ref T a, ref T b) { T tmp = a; a = b; b = tmp; }\nstatic void SortThreeGeneric<T>(ref T a, ref T b, ref T c) where T : IComparable<T> {\n    if (a.CompareTo(b) > 0) Swap(ref a, ref b);\n    if (a.CompareTo(c) > 0) Swap(ref a, ref c);\n    if (b.CompareTo(c) > 0) Swap(ref b, ref c);\n}\nstatic bool IsSortedAscending<T>(T[] arr) where T : IComparable<T> {\n    for (int i = 0; i < arr.Length - 1; i++)\n        if (arr[i].CompareTo(arr[i + 1]) > 0) return false;\n    return true;\n}\n```"
+  },
+  {
+    "id": "b7-ex6",
+    "type": "exercises",
+    "category": "Phần IV • ★☆☆–★★★",
+    "number": "Bài 4.3–4.7 (Dễ -> Khó)",
+    "title": "Chuỗi Bài Đệ Quy Từ Dễ Đến Khó: PrintAsc/Desc, CountDigits, SumDigits & Palindrome",
+    "description": "Hiểu sâu pha đi xuống (Winding) vs pha hồi quy (Unwinding) trên Call Stack qua các bài toán đệ quy từ dễ đến khó.",
+    "question": "• (Dễ) PrintDesc(int n) & PrintAsc(int n) in dãy số 5..1 và 1..5; SumEven(int n); CountDigits(int n).\n• (TB) SumDigits(int n) (1234 -> 10) và đối chiếu FibRecCount(n, ref calls) vs vòng lặp FibLoop.\n• (Khó) bool IsPalindromeRec(string s, int left, int right) kiểm tra chuỗi đối xứng không phân biệt hoa thường.",
+    "hint": "Đặt lệnh in trước lời gọi đệ quy sẽ in theo chiều đi xuống (5..1); đặt sau lời gọi đệ quy sẽ in ở pha hồi quy (1..5).",
+    "expectedOutput": "Desc: 5 4 3 2 1 | Asc: 1 2 3 4 5\nCountDigits(2026) = 4 | SumDigits(1234) = 10\nIsPalindrome(\"Radar\") = True",
+    "solution": "```csharp\nstatic void PrintAsc(int n) { if (n <= 0) return; PrintAsc(n - 1); Console.Write(n + \" \"); }\nstatic int CountDigits(int n) { n = Math.Abs(n); return (n < 10) ? 1 : 1 + CountDigits(n / 10); }\nstatic int SumDigits(int n) { n = Math.Abs(n); return (n < 10) ? n : (n % 10) + SumDigits(n / 10); }\nstatic bool IsPalindromeRec(string s, int left, int right) {\n    if (left >= right) return true;\n    if (char.ToLower(s[left]) != char.ToLower(s[right])) return false;\n    return IsPalindromeRec(s, left + 1, right - 1);\n}\n```"
+  },
+  {
+    "id": "b7-ex7",
+    "type": "making-a-difference",
+    "category": "Mini-Lab 5.2 • Trọng tâm",
+    "number": "Mini-Lab 5.2 (Slide 41–43)",
+    "title": "Hệ Thống Giải Phương Trình Bậc 2 (out) + Swap<T> + Lũy Thừa Đệ Quy PowerRec",
+    "description": "Bài thực hành trọng tâm tại lớp kết hợp đầy đủ ref/out, Generic <T> và Đệ quy tuân thủ SRP (không đặt Console.WriteLine trong hàm logic).",
+    "question": "Viết đủ 3 hàm:\n1. Swap<T>(ref T a, ref T b)\n2. int SolveQuadratic(double a, double b, double c, out double x1, out double x2): trả -1 (vô số), 0 (vô nghiệm), 1 (1/kép), 2 (2 nghiệm với x1 <= x2 nhờ gọi Swap).\n3. double PowerRec(double baseVal, int exp): hỗ trợ cả exp == 0 và exp < 0.\nKiểm thử đủ 7 Test Cases (TC1..TC7).",
+    "hint": "Xử lý sớm a == 0 (suy biến bậc nhất/hằng số) và luôn gán x1 = x2 = double.NaN trước khi return -1 hoặc 0 để không lỗi CS0177.",
+    "expectedOutput": "Solve(1,-3,2): count=2, x1=1, x2=2\nSolve(0,2,-8): count=1, x=4\nSolve(0,0,0): count=-1\nPowerRec(2,-2) = 0.25",
+    "solution": "```csharp\nstatic int SolveQuadratic(double a, double b, double c, out double x1, out double x2) {\n    if (a == 0) {\n        if (b == 0) { x1 = x2 = double.NaN; return c == 0 ? -1 : 0; }\n        x1 = x2 = -c / b; return 1;\n    }\n    double delta = b * b - 4 * a * c;\n    if (delta < 0)  { x1 = x2 = double.NaN; return 0; }\n    if (delta == 0) { x1 = x2 = -b / (2 * a); return 1; }\n    double sqrtD = Math.Sqrt(delta);\n    x1 = (-b - sqrtD) / (2 * a); x2 = (-b + sqrtD) / (2 * a);\n    if (x1 > x2) Swap(ref x1, ref x2);\n    return 2;\n}\nstatic double PowerRec(double baseVal, int exp) {\n    if (exp == 0) return 1;\n    if (exp < 0) return 1.0 / PowerRec(baseVal, -exp);\n    return baseVal * PowerRec(baseVal, exp - 1);\n}\n```"
+  },
+  {
+    "id": "b7-ex8",
+    "type": "making-a-difference",
+    "category": "Tổng hợp 5.3 • Tiện ích",
+    "number": "Tổng hợp 5.3 (Lab 07)",
+    "title": "Thư Viện Thống Kê ArrayMathHelper (out Đa Trị + Generic Range + Optional Style)",
+    "description": "Kết hợp out trả về 3 thông số thống kê một lượt, hàm Generic lọc đoạn giá trị [low..high] và Optional Parameters định dạng hiển thị.",
+    "question": "Xây dựng 3 hàm:\n1. bool GetArrayStats(int[] arr, out int min, out int max, out double avg)\n2. int CountInRange<T>(T[] arr, T low, T high) where T : IComparable<T>\n3. void PrintArrayStyled<T>(T[] arr, string separator = \", \", string prefix = \"[\", string suffix = \"]\")",
+    "hint": "Nhớ kiểm tra arr == null || arr.Length == 0 ở đầu GetArrayStats và gán mặc định min = 0; max = 0; avg = 0; trước khi return false.",
+    "solution": "```csharp\nstatic bool GetArrayStats(int[] arr, out int min, out int max, out double avg) {\n    if (arr == null || arr.Length == 0) { min = max = 0; avg = 0.0; return false; }\n    min = max = arr[0]; long sum = 0;\n    foreach (int v in arr) { if (v < min) min = v; if (v > max) max = v; sum += v; }\n    avg = (double)sum / arr.Length; return true;\n}\nstatic int CountInRange<T>(T[] arr, T low, T high) where T : IComparable<T> {\n    int cnt = 0;\n    foreach (T x in arr) if (x.CompareTo(low) >= 0 && x.CompareTo(high) <= 0) cnt++;\n    return cnt;\n}\n```"
+  },
+  {
+    "id": "b7-ex9",
+    "type": "making-a-difference",
+    "category": "Đồ án Mini 5.4 • Capstone",
+    "number": "Capstone 5.4 (Rubric 10đ)",
+    "title": "Đồ Án Mini Cuối Buổi: Ứng Dụng Khám Phá Thuật Toán AlgoExplorerApp",
+    "description": "Menu lặp 4 chức năng tích hợp: Giải PT bậc 2 (out + Swap<T>), Mô phỏng Tháp Hà Nội đếm bước bằng ref (kiểm chứng 2^n - 1), Generic Maximum/Clamp và Đệ quy GCD/PrintBinary.",
+    "question": "Xây dựng Console Menu hoàn chỉnh cho phép chọn 1..4 hoặc 0 để thoát (dùng int.TryParse chặn mọi nhập sai). Với Tháp Hà Nội, giới hạn n trong [1..6], gọi Hanoi(n, 'A', 'B', 'C', ref steps) và so sánh tổng bước thực tế với Math.Pow(2, n) - 1.",
+    "hint": "Tách riêng ShowMenu() và ReadIntInRange(); đặt steps = 0 ngay trước mỗi lần gọi Hanoi().",
+    "solution": "```csharp\nstatic void Hanoi(int n, char src, char aux, char dest, ref int steps) {\n    if (n == 1) { steps++; Console.WriteLine($\"Buoc {steps}: Dia 1 ({src} -> {dest})\"); return; }\n    Hanoi(n - 1, src, dest, aux, ref steps);\n    steps++;\n    Console.WriteLine($\"Buoc {steps}: Dia {n} ({src} -> {dest})\");\n    Hanoi(n - 1, aux, src, dest, ref steps);\n}\n```"
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.EXERCISES_CHAPTER_01 = (typeof EXERCISES_CHAPTER_01 !== 'undefined') ? EXERCISES_CHAPTER_01 : [];
   window.EXERCISES_CHAPTER_02 = (typeof EXERCISES_CHAPTER_02 !== 'undefined') ? EXERCISES_CHAPTER_02 : [];
@@ -1045,7 +1184,8 @@ if (typeof window !== 'undefined') {
   window.EXERCISES_CHAPTER_04_LAB = (typeof EXERCISES_CHAPTER_04_LAB !== 'undefined') ? EXERCISES_CHAPTER_04_LAB : [];
   window.EXERCISES_CHAPTER_05 = (typeof EXERCISES_CHAPTER_05 !== 'undefined') ? EXERCISES_CHAPTER_05 : [];
   window.EXERCISES_BUOI_06 = (typeof EXERCISES_BUOI_06 !== 'undefined') ? EXERCISES_BUOI_06 : [];
+  window.EXERCISES_BUOI_07 = (typeof EXERCISES_BUOI_07 !== 'undefined') ? EXERCISES_BUOI_07 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06 };
+  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06, EXERCISES_BUOI_07 };
 }

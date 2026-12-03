@@ -1647,7 +1647,180 @@ PictureBox picMusic = new PictureBox() { SizeMode = PictureBoxSizeMode.StretchIm
             "standardAnswer": "Khi Main() gọi Square(10), CLR lưu địa chỉ quay về R2 và Push một Stack Frame (Activation Record) mới chứa tham số y=10 lên đỉnh Method-Call Stack (Main tạm dừng bên dưới). Khi Square gặp return 100, Frame của Square bị Pop khỏi đỉnh (LIFO), biến cục bộ bị hủy sạch khỏi RAM và CPU nhảy về đúng địa chỉ R2 ở Main()."
         }
     ]
-}
+},
+  "b7-sr1": {
+    "mode": "fill-blank",
+    "title": "Self-Review 7.1: Điền vào chỗ trống Tham số ref/out/in, Generic & Đệ quy",
+    "items": [
+      {
+        "id": "a",
+        "label": "a)",
+        "prefix": "Truyền biến chưa được gán giá trị vào tham số ref sẽ gây ra mã lỗi biên dịch",
+        "suffix": "(khắc phục bằng cách khởi tạo trước hoặc chuyển sang dùng out).",
+        "acceptable": [
+          "cs0165",
+          "CS0165"
+        ],
+        "correctAnswer": "CS0165",
+        "explanation": "ref cho phép hàm đọc biến ngay lập tức nên C# cấm truyền biến chưa gán (CS0165)."
+      },
+      {
+        "id": "b",
+        "label": "b)",
+        "prefix": "Nếu một nhánh thoát hàm (return) quên gán giá trị cho tham số out, Visual Studio sẽ báo lỗi",
+        "suffix": ".",
+        "acceptable": [
+          "cs0177",
+          "CS0177"
+        ],
+        "correctAnswer": "CS0177",
+        "explanation": "CS0177: Tham số out bắt buộc phải được gán trên MỌI đường đi thực thi trước khi thoát hàm."
+      },
+      {
+        "id": "c",
+        "label": "c)",
+        "prefix": "Để hàm Generic <T> có thể gọi được phương thức a.CompareTo(b), ta phải gắn ràng buộc: where T :",
+        "suffix": "<T>.",
+        "acceptable": [
+          "IComparable",
+          "icomparable"
+        ],
+        "correctAnswer": "IComparable",
+        "explanation": "IComparable<T> đảm bảo kiểu T truyền vào hỗ trợ phép so sánh thứ tự qua .CompareTo()."
+      },
+      {
+        "id": "d",
+        "label": "d)",
+        "prefix": "Khi chỉ muốn dùng TryParse để kiểm tra chuỗi có phải số hay không mà bỏ qua kết quả số nhận được, ta dùng cú pháp discard:",
+        "suffix": ".",
+        "acceptable": [
+          "out _",
+          "out_",
+          "_"
+        ],
+        "correctAnswer": "out _",
+        "explanation": "Cú pháp out _ (discard) thông báo cho compiler bỏ qua biến đầu ra không dùng tới."
+      },
+      {
+        "id": "e",
+        "label": "e)",
+        "prefix": "Mọi hàm Đệ quy đều bắt buộc có bước thu nhỏ (Recursive Step) và trường hợp neo dừng gọi là",
+        "suffix": "(nếu thiếu sẽ gây StackOverflowException).",
+        "acceptable": [
+          "base case",
+          "diem neo dung",
+          "điểm neo dừng",
+          "dieu kien dung",
+          "điều kiện dừng"
+        ],
+        "correctAnswer": "Base Case (Điểm neo dừng)",
+        "explanation": "Base Case giúp hàm đệ quy trả kết quả trực tiếp và dừng quá trình tự gọi lại."
+      }
+    ]
+  },
+  "b7-sr2": {
+    "mode": "true-false",
+    "title": "Self-Review 7.2: Nhận định Đúng / Sai về Overloading, Optional, Generic & Đệ quy",
+    "items": [
+      {
+        "id": "a",
+        "label": "a)",
+        "statement": "Có thể nạp chồng hai hàm static int Calc(int x) và static double Calc(int x) trong cùng một lớp vì chúng khác kiểu trả về.",
+        "correct": false,
+        "explanation": "Sai (False). Kiểu trả về KHÔNG nằm trong Method Signature của C# — hai hàm này gây lỗi biên dịch CS0111."
+      },
+      {
+        "id": "b",
+        "label": "b)",
+        "statement": "Khi khai báo hàm có tham số tùy chọn (= default), các tham số tùy chọn bắt buộc phải nằm ở cuối danh sách (sau tham số bắt buộc).",
+        "correct": true,
+        "explanation": "Đúng (True). Nếu đặt tham số có giá trị mặc định đứng trước tham số bắt buộc sẽ bị lỗi CS1737."
+      },
+      {
+        "id": "c",
+        "label": "c)",
+        "statement": "Trong C#, từ khóa 'in' vừa cho phép truyền tham chiếu hiệu năng cao vừa cho phép hàm con sửa thẳng giá trị biến gốc.",
+        "correct": false,
+        "explanation": "Sai (False). 'in' là readonly ref — hàm con chỉ được ĐỌC chứ CẤM sửa đổi biến (lỗi CS8331)."
+      },
+      {
+        "id": "d",
+        "label": "d)",
+        "statement": "Gọi Swap(ref a, ref b) với a là int và b là double sẽ tự động suy diễn kiểu thành công cho hàm Generic Swap<T>.",
+        "correct": false,
+        "explanation": "Sai (False). Type Inference yêu cầu cả hai đối số phải đồng nhất về cùng một kiểu T."
+      },
+      {
+        "id": "e",
+        "label": "e)",
+        "statement": "Với bài toán tính số Fibonacci thứ 45, vòng lặp for O(n) nhanh hơn vượt trội so với hàm đệ quy 2 nhánh O(2^n).",
+        "correct": true,
+        "explanation": "Đúng (True). Đệ quy Fibonacci 2 nhánh không nhớ lặp lại hơn 2 tỷ lời gọi ở n=45, còn vòng lặp for chỉ mất 44 bước."
+      }
+    ]
+  },
+  "b7-sr3": {
+    "mode": "concepts",
+    "title": "Self-Review 7.3: Trả lời tự luận Ngân hàng Đề cương (CLO5 & CLO6)",
+    "items": [
+      {
+        "id": "q1",
+        "label": "1. So sánh truyền tham số Value, ref và out trong C# (điều kiện khởi tạo, quyền đọc/ghi) kèm ví dụ:",
+        "placeholder": "Nêu rõ sự khác biệt giữa bản sao (Value), 2 chiều (ref) và 1 chiều ra (out)...",
+        "keyConcepts": [
+          "value",
+          "ban sao",
+          "bản sao",
+          "ref",
+          "khoi tao",
+          "khởi tạo",
+          "2 chieu",
+          "2 chiều",
+          "out",
+          "bat buoc gan",
+          "bắt buộc gán",
+          "alias",
+          "bi danh"
+        ],
+        "standardAnswer": "Value truyền bản sao (an toàn, không đổi biến gốc). ref truyền bí danh 2 chiều (bắt buộc khởi tạo trước khi gọi, đọc & sửa biến gốc). out truyền 1 chiều ra (không cần khởi tạo trước nhưng hàm bắt buộc gán đủ mọi nhánh trước khi return; ví dụ DivideWithRemainder hoặc int.TryParse)."
+      },
+      {
+        "id": "q2",
+        "label": "2. Nêu khái niệm Hàm Generic <T> và vai trò của ràng buộc where T : IComparable<T>:",
+        "placeholder": "Giải thích tham số kiểu <T> và lý do cần .CompareTo()...",
+        "keyConcepts": [
+          "tham so kieu",
+          "tham số kiểu",
+          "nhieu kieu",
+          "nhiều kiểu",
+          "icomparable",
+          "compareto",
+          "so sanh",
+          "so sánh",
+          "cs0019"
+        ],
+        "standardAnswer": "Hàm Generic dùng tham số kiểu <T> viết 1 khuôn mẫu chạy cho mọi kiểu dữ liệu (an toàn kiểu và không copy-paste). Do không thể dùng trực tiếp dấu '>' trên T bất kỳ (CS0019), ta gắn where T : IComparable<T> để dùng phương thức a.CompareTo(b) (ví dụ Maximum<T>)."
+      },
+      {
+        "id": "q3",
+        "label": "3. Trình bày 2 thành phần bắt buộc của Đệ quy và nguyên nhân lỗi StackOverflowException:",
+        "placeholder": "Nêu Base Case, Recursive Step và giới hạn Call Stack...",
+        "keyConcepts": [
+          "base case",
+          "neo dung",
+          "neo dừng",
+          "recursive step",
+          "thu nho",
+          "thu nhỏ",
+          "call stack",
+          "stack frame",
+          "vo han",
+          "vô hạn"
+        ],
+        "standardAnswer": "Đệ quy gồm 2 điều kiện: (1) Base Case (điểm neo dừng thoát thẳng không gọi lại) và (2) Recursive Step (tự gọi lại với kích thước thu nhỏ tiến về Base Case). Thiếu Base Case hoặc thu nhỏ sai hướng đẩy Stack Frame vô hạn làm tràn vùng nhớ Call Stack (~1–4MB) dẫn đến StackOverflowException."
+      }
+    ]
+  }
 };
 
 // ============================================================================

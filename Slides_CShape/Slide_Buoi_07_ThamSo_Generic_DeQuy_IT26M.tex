@@ -1,0 +1,1700 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% 1. FONT & LANGUAGE SETUP FOR XELATEX
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% 2. PACKAGES
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{./images/}{./Slides_CShape/images/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds,calc}
+\usepackage[skins,breakable,listings]{tcolorbox}
+\tcbset{boxsep=2pt, top=3pt, bottom=3pt, left=5pt, right=5pt}
+
+% 3. UNIVERSITY & C# THEME COLORS
+\definecolor{UniNavy}{RGB}{15, 44, 89}
+\definecolor{UniBlue}{RGB}{29, 93, 155}
+\definecolor{CSharpPurple}{RGB}{104, 33, 122}
+\definecolor{UniLightBlue}{RGB}{232, 241, 252}
+\definecolor{UniOrange}{RGB}{225, 112, 18}
+\definecolor{UniGreen}{RGB}{30, 132, 73}
+\definecolor{UniDark}{RGB}{33, 37, 41}
+\definecolor{CodeBg}{RGB}{248, 249, 250}
+\definecolor{CSharpKeyword}{RGB}{0, 0, 255}
+\definecolor{CSharpString}{RGB}{163, 21, 21}
+\definecolor{CSharpComment}{RGB}{0, 128, 0}
+\definecolor{AlertRed}{RGB}{192, 57, 43}
+
+% 4. BEAMER THEME CONFIGURATION
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamercolor{structure}{fg=UniNavy}
+\setbeamercolor{palette primary}{bg=UniNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=UniBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=UniDark,fg=white}
+\setbeamercolor{frametitle}{bg=UniNavy,fg=white}
+\setbeamercolor{title}{bg=UniNavy,fg=white}
+\setbeamercolor{block title}{bg=UniBlue,fg=white}
+\setbeamercolor{block body}{bg=UniLightBlue!45,fg=UniDark}
+\setbeamercolor{block title alerted}{bg=AlertRed,fg=white}
+\setbeamercolor{block body alerted}{bg=AlertRed!10,fg=UniDark}
+\setbeamercolor{block title example}{bg=UniGreen,fg=white}
+\setbeamercolor{block body example}{bg=UniGreen!10,fg=UniDark}
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.4ex,dp=1ex,left]{author in head/foot}%
+      \hspace*{1em}\tiny\textbf{Kỹ Thuật Lập Trình (C\#) -- IT26M}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.47\paperwidth,ht=2.4ex,dp=1ex,center]{title in head/foot}%
+      \tiny Chương 3 (Buổi 07): Tham Số \texttt{ref}/\texttt{out}, Overloading, Generic \texttt{<T>} \& Đệ Quy
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.4ex,dp=1ex,right]{date in head/foot}%
+      \tiny Slide \insertframenumber{} / \inserttotalframenumber\hspace*{1em}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% 5. LISTINGS CONFIGURATION (STRICT ASCII INSIDE CODE BLOCKS)
+\lstdefinelanguage{CSharpCustom}{
+  language=[Sharp]C,
+  morekeywords={var,dynamic,partial,where,yield,async,await,out,ref,in,params,is,as,nameof,checked,unchecked,decimal,byte,sbyte,short,ushort,uint,long,ulong,float,double,bool,char,string,static,void,const,readonly,true,false,null,enum,return,if,else,switch,case,default,for,foreach,while,do,break,continue,new,using,namespace,class},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\lstset{
+  language=CSharpCustom,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{CSharpKeyword}\bfseries,
+  commentstyle=\color{CSharpComment}\itshape,
+  stringstyle=\color{CSharpString},
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{UniBlue!40},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  columns=flexible,
+  keepspaces=true,
+  xleftmargin=12pt,
+  framexleftmargin=10pt,
+  aboveskip=2pt,
+  belowskip=2pt
+}
+
+\lstdefinestyle{terminalStyle}{
+  basicstyle=\ttfamily\scriptsize\color{white},
+  backgroundcolor=\color{UniDark},
+  frame=single,
+  rulecolor=\color{UniDark},
+  numbers=none,
+  keywordstyle=\color{white},
+  stringstyle=\color{green!50!white},
+  commentstyle=\color{yellow!60!white},
+  xleftmargin=4pt,
+  framexleftmargin=4pt,
+  aboveskip=2pt,
+  belowskip=2pt
+}
+
+% 6. METADATA
+\title[KTLT C\# -- Buổi 07]{\textbf{CHƯƠNG 3: HÀM VÀ CẤU TRÚC CHƯƠNG TRÌNH (P2)}}
+\subtitle{Truyền Tham Số (\texttt{ref}, \texttt{out}, \texttt{in}), Nạp Chồng Hàm, Hàm Generic \texttt{<T>} \& Đệ Quy}
+\author[Khoa CNTT -- ĐH Đông Á]{Giảng viên: Khoa Công Nghệ Thông Tin -- ĐH Đông Á (UDA)}
+\institute[IT26M -- Khóa 2026]{Học phần: Kỹ Thuật Lập Trình (4 Tín chỉ -- Thời lượng: 135 phút)\\Giáo trình: \textit{Visual C\# How to Program} (Deitel, Ch. 7 \& Ch. 20)}
+\date[Buổi 07/16]{Lớp IT26M -- Học kỳ năm học 2026--2027}
+
+\begin{document}
+
+% ==============================================================================
+% PHẦN 1 (SLIDES 01 - 15): TRUYỀN THAM SỐ (VALUE, REF, OUT, IN)
+% ==============================================================================
+
+% SLIDE 01: TITLE PAGE
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% SLIDE 02: THÍ NGHIỆM GÂY SỐC & ĐỘNG LỰC MỞ ĐẦU
+\begin{frame}[fragile]{Bài Toán Gây Sốc Đầu Giờ: Vì Sao \texttt{Swap(a, b)} Thất Bại?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Thử nghiệm 1: Hàm Hoán Đổi Bị "Vô Hiệu"},fonttitle=\small\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont]
+static void SwapFail(int x, int y)
+{
+    int temp = x;
+    x = y;
+    y = temp; // Chi doi ban sao!
+}
+static void Main()
+{
+    int a = 5, b = 9;
+    SwapFail(a, b);
+    Console.WriteLine($"a={a}, b={b}");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Ket qua in ra: a=5, b=9 (KHONG DOI!)
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Thử nghiệm 2: Nỗi Ám Ảnh Lặp Mã Nguồn},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Vấn đề 1:} Làm sao hàm con sửa được \textit{trực tiếp} biến ở \texttt{Main}, hoặc trả về \textbf{2--3 kết quả cùng lúc} (vd: nghiệm $x_1, x_2$)?
+          \item \textbf{Vấn đề 2:} Viết 1 hàm \texttt{Maximum} cho \texttt{int}, \texttt{double}, \texttt{string} $\to$ phải Copy--Paste 3 lần?
+          \item \textbf{Vấn đề 3:} Làm sao tính $n!$, Tháp Hà Nội mà không cần vòng lặp phức tạp?
+        \end{itemize}
+      \end{tcolorbox}
+      \begin{block}{\textbf{Bí mật nằm trong 3 tiết hôm nay:}}
+        \footnotesize Từ khóa \textbf{\texttt{ref}/\texttt{out}} (Tiết 1), \textbf{Overloading \& Generic \texttt{<T>}} (Tiết 2) và \textbf{Đệ quy \textit{Recursion}} (Tiết 3).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 03: MỤC TIÊU BÀI HỌC & 4 CHUẨN ĐẦU RA (CLOs)
+\begin{frame}{Mục Tiêu Bài Học \& 4 Chuẩn Đầu Ra Buổi 07 (CLOs)}
+  \begin{block}{\textbf{Bám sát Đề cương Chi tiết Học phần (Mục 3.3 \& Mục 3.4 -- Chương 3):}}
+    \begin{itemize}\small\setlength{\itemsep}{3pt}
+      \item \textbf{CLO 7.1 (Analyze -- CLO5):} Phân tích bản chất vùng nhớ \textbf{Tham trị (Pass-by-Value)} với \textbf{Tham chiếu (Pass-by-Reference)} trên Method-Call Stack; giải thích rạch ròi sự khác nhau giữa \texttt{ref}, \texttt{out} và \texttt{in}.
+      \item \textbf{CLO 7.2 (Apply -- CLO6):} Vận dụng thuần thục \textbf{\texttt{ref}/\texttt{out}} để hoán đổi biến, chuẩn hóa hàm \texttt{TryParse} và thiết kế hàm trả về đa giá trị (\textit{Multiple Return Values}).
+      \item \textbf{CLO 7.3 (Apply -- CLO6):} Áp dụng \textbf{Nạp chồng hàm (Method Overloading)}, tham số tùy chọn và xây dựng được \textbf{Hàm Generic \texttt{<T>}} kèm ràng buộc \texttt{where T : IComparable<T>}.
+      \item \textbf{CLO 7.4 (Analyze -- CLO5, CLO6):} Thiết kế hàm \textbf{Đệ quy (Recursion)} chuẩn xác với \textit{Base Case} và \textit{Recursive Step}; đánh giá đánh đổi hiệu năng giữa Đệ quy và Vòng lặp.
+    \end{itemize}
+  \end{block}
+  \begin{alertblock}{\textbf{Lưu ý Lập trình Thủ tục (.NET 8):}}
+    \footnotesize Toàn bộ ví dụ dùng hàm \texttt{static} trong một lớp đơn giản -- tập trung 100\% vào cơ chế bộ nhớ, kiểu tham số và giải thuật trước khi sang mảng \& OOP.
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 04: TIẾN TRÌNH GIẢNG DẠY 3 TIẾT (135 PHÚT)
+\begin{frame}{Tiến Trình Giảng Dạy 3 Tiết Tích Hợp (135 Phút = 3 × 45')}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniNavy!5,colframe=UniNavy,title=\textbf{TIẾT 1 (00' -- 45')},fonttitle=\footnotesize\bfseries]
+        \footnotesize\textbf{Mục 3.3: Truyền Tham Số}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{1pt}
+          \item Tham trị vs Tham chiếu (RAM)
+          \item Khái niệm Bí danh (\textit{Alias})
+          \item Từ khóa \texttt{ref} (2 chiều)
+          \item Từ khóa \texttt{out} (1 chiều ra)
+          \item Inline \texttt{out} \& Discard \texttt{out \_}
+          \item Từ khóa \texttt{in} (\texttt{readonly ref})
+          \item 3 Lỗi biên dịch (\texttt{CS0165}, \texttt{CS1620}, \texttt{CS0177})
+          \item \textbf{[CHECKPOINT 1]:} Trace \texttt{ref/out}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!5,colframe=CSharpPurple,title=\textbf{TIẾT 2 (45' -- 90')},fonttitle=\footnotesize\bfseries]
+        \footnotesize\textbf{Mục 3.4: Overloading \& \texttt{<T>}}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{1pt}
+          \item Nạp chồng hàm (Fig. 7.14)
+          \item Chữ ký hàm \& Bẫy \texttt{CS0111}
+          \item Tham số tùy chọn (Fig. 7.15)
+          \item Đối số đặt tên \& \texttt{=>}
+          \item Động lực Generic (Fig. 20.1)
+          \item Hàm Generic \texttt{Swap<T>}
+          \item Ràng buộc \texttt{IComparable<T>}
+          \item \textbf{[CHECKPOINT 2]:} Viết \texttt{Clamp<T>}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!5,colframe=UniGreen,title=\textbf{TIẾT 3 (90' -- 135')},fonttitle=\footnotesize\bfseries]
+        \footnotesize\textbf{Đệ Quy, Debug \& Mini-Lab}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{1pt}
+          \item Tư duy Đệ quy \& 2 Điều kiện
+          \item Call Stack của $5!$ (Fig. 7.16)
+          \item \texttt{Factorial}, \texttt{Fibonacci}, \texttt{GCD}
+          \item Tháp Hà Nội (Fig. 7.24)
+          \item Đánh đổi: Đệ quy vs Vòng lặp
+          \item Debug \texttt{F11} + \texttt{Call Stack}
+          \item \textbf{[MINI-LAB 20']:} PT Bậc 2 + \texttt{<T>}
+          \item Đề thi, BTVN \& Cầu nối B8
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \begin{block}{\textbf{Tài liệu tham chiếu trọng tâm:}}
+    \scriptsize Deitel \textit{Visual C\# How to Program} -- Ch. 7 (Mục 7.12--7.18: Overloading, Optional Params, Recursion, Value/Reference Types, \texttt{ref/out}) \& Ch. 20 (Mục 20.1--20.5: Generic Methods, Type Constraints).
+  \end{block}
+\end{frame}
+
+% SLIDE 05: CƠ CHẾ PASS-BY-VALUE TRÊN RAM
+\begin{frame}{Mục 3.3 -- Truyền Tham Trị (Pass-by-Value): Bản Sao Trên RAM}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Kiểu Giá Trị trong Giáo Trình (Fig. 7.18)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.33\textheight,keepaspectratio]{fig7_18_value_var.png}
+        \par\vspace{1mm}\scriptsize Biến kiểu giá trị (\texttt{int}, \texttt{double}, \texttt{bool}) chứa trực tiếp dữ liệu bên trong ô nhớ của chính nó.
+      \end{tcolorbox}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+        \item \textbf{Mặc định trong C\#:} Khi truyền \texttt{SwapFail(a, b)}, CLR \textbf{photocopy} giá trị \texttt{5} và \texttt{9} vào ô nhớ mới.
+        \item Mọi phép gán \texttt{x = y} chỉ sửa \textbf{tờ photocopy}, bản gốc \texttt{a, b} ở \texttt{Main} an toàn tuyệt đối!
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniNavy,title=\textbf{Mô Hình 2 Stack Frames Tách Biệt (RAM)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[scale=0.88, transform shape,
+          box/.style={draw=UniNavy, fill=white, rounded corners=2pt, minimum width=2.3cm, minimum height=0.65cm, align=center, font=\scriptsize},
+          framebox/.style={draw=UniBlue, dashed, rounded corners=4pt, inner sep=6pt}]
+          \node[box, fill=UniLightBlue!50] (a) {\textbf{a} = \textcolor{AlertRed}{\textbf{5}} \tiny(0x100)};
+          \node[box, fill=UniLightBlue!50, below=0.25cm of a] (b) {\textbf{b} = \textcolor{AlertRed}{\textbf{9}} \tiny(0x104)};
+          \node[above=0.15cm of a, font=\scriptsize\bfseries, color=UniNavy] {Stack Frame: Main()};
+          \begin{pgfonlayer}{background}
+            \node[framebox, fit=(a)(b)] (f1) {};
+          \end{pgfonlayer}
+
+          \node[box, fill=UniOrange!15, right=1.35cm of a] (x) {\textbf{x} = \textcolor{UniGreen}{\textbf{9}} \tiny(0x200)};
+          \node[box, fill=UniOrange!15, below=0.25cm of x] (y) {\textbf{y} = \textcolor{UniGreen}{\textbf{5}} \tiny(0x204)};
+          \node[above=0.15cm of x, font=\scriptsize\bfseries, color=CSharpPurple] {Stack Frame: SwapFail()};
+          \begin{pgfonlayer}{background}
+            \node[framebox, draw=CSharpPurple, fit=(x)(y)] (f2) {};
+          \end{pgfonlayer}
+
+          \draw[->, thick, UniOrange] (a.east) -- node[above, font=\tiny] {copy 5} (x.west);
+          \draw[->, thick, UniOrange] (b.east) -- node[below, font=\tiny] {copy 9} (y.west);
+        \end{tikzpicture}
+        \par\vspace{1.5mm}\scriptsize \textcolor{AlertRed}{\textbf{Kết luận:}} Khi \texttt{SwapFail} kết thúc, vùng \texttt{0x200, 0x204} bị xóa sạch khỏi Stack! \texttt{a, b} ở \texttt{Main} không hề bị tác động.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 06: TRUYỀN THAM CHIẾU & KHÁI NIỆM BÍ DANH (ALIAS)
+\begin{frame}{Truyền Tham Chiếu (Pass-by-Reference) \& Bí Danh (Alias)}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Biến Chứa Địa Chỉ Tham Chiếu (Fig. 7.19)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.33\textheight,keepaspectratio]{fig7_19_ref_var.png}
+        \par\vspace{1mm}\scriptsize Khác với kiểu giá trị lưu dữ liệu, biến \textbf{tham chiếu} lưu \textit{mũi tên trỏ tới vị trí bộ nhớ thật} của dữ liệu.
+      \end{tcolorbox}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+        \item \textbf{Ý tưởng đột phá:} Thay vì copy giá trị \texttt{5}, hàm \texttt{Main} trao \textbf{tọa độ ô nhớ thật} của \texttt{a} cho hàm con.
+        \item \textbf{Bí danh (Alias):} Tham số \texttt{x} trong hàm con trở thành \textit{tên gọi khác} cùng chỉ vào 1 ô nhớ vật lý với \texttt{a}!
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Bản Đồ Bộ Nhớ Khi Gọi Bằng \texttt{ref}},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[scale=0.88, transform shape,
+          box/.style={draw=UniNavy, fill=white, rounded corners=2pt, minimum width=2.45cm, minimum height=0.68cm, align=center, font=\scriptsize},
+          aliasbox/.style={draw=UniGreen, fill=UniGreen!15, rounded corners=2pt, minimum width=2.2cm, minimum height=0.68cm, align=center, font=\scriptsize}]
+          \node[box, fill=UniLightBlue!55] (a) {\textbf{a} = \textbf{5 $\to$ 9} \tiny(@0x100)};
+          \node[box, fill=UniLightBlue!55, below=0.35cm of a] (b) {\textbf{b} = \textbf{9 $\to$ 5} \tiny(@0x104)};
+          \node[above=0.15cm of a, font=\scriptsize\bfseries, color=UniNavy] {Main() sở hữu RAM thật};
+
+          \node[aliasbox, right=1.35cm of a] (x) {\textbf{ref x} \tiny(alias @0x100)};
+          \node[aliasbox, below=0.35cm of x] (y) {\textbf{ref y} \tiny(alias @0x104)};
+          \node[above=0.15cm of x, font=\scriptsize\bfseries, color=UniGreen] {SwapRef() cầm mũi tên};
+
+          \draw[->, very thick, UniGreen] (x.west) -- node[above, font=\tiny\bfseries] {trỏ thẳng} (a.east);
+          \draw[->, very thick, UniGreen] (y.west) -- node[below, font=\tiny\bfseries] {trỏ thẳng} (b.east);
+        \end{tikzpicture}
+        \par\vspace{1.5mm}\scriptsize \textcolor{UniGreen}{\textbf{Tác động tức thì:}} Gán \texttt{x = y} ở \texttt{SwapRef} chính là ghi thẳng dữ liệu vào ô nhớ \texttt{@0x100} của \texttt{a} ở \texttt{Main}!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 07: TỪ KHÓA REF & SỬA THÀNH CÔNG SWAP
+\begin{frame}[fragile]{Từ Khóa \texttt{ref} (Truyền Tham Chiếu 2 Chiều) \& Hoán Đổi Thành Công}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Code Chuẩn: \texttt{SwapRef(ref int x, ref int y)}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont]
+static void SwapRef(ref int x, ref int y)
+{
+    int temp = x; // Doc tu o nho cua a
+    x = y;        // Ghi de vao o nho cua a
+    y = temp;     // Ghi de vao o nho cua b
+}
+
+static void Main()
+{
+    int a = 5, b = 9; // BAT BUOC khoi tao!
+    SwapRef(ref a, ref b); // Phai ghi ref!
+    Console.WriteLine($"Sau SwapRef: a={a}, b={b}");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Sau SwapRef: a=9, b=5 (THANH CONG!)
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{block}{\textbf{3 Quy tắc vàng của từ khóa \texttt{ref}:}}
+        \begin{enumerate}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Dữ liệu đi 2 chiều (Vào \& Ra):} Hàm con vừa \textbf{đọc được} giá trị gốc ban đầu, vừa \textbf{sửa được} giá trị gốc đó.
+          \item \textbf{Bắt buộc khởi tạo trước:} Biến truyền vào \texttt{ref} PHẢI được gán giá trị hợp lệ trước khi gọi hàm.
+          \item \textbf{Ký hiệu tường minh ở 2 đầu:} C\# bắt buộc ghi rõ \texttt{ref} cả ở \textit{lúc khai báo hàm} lẫn \textit{lúc gọi hàm} -- giúp lập trình viên không bao giờ bị "sửa ngầm biến" ngoài ý muốn!
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 08: TỪ KHÓA OUT (TRẢ VỀ ĐA GIÁ TRỊ)
+\begin{frame}[fragile]{Từ Khóa \texttt{out} (Output Parameters): Trả Về Đa Giá Trị}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{Cơ chế \texttt{out}: Mang nhiều kết quả về \texttt{Main}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+// Tinh dong thoi Tong va Tich qua tham so out
+static void CalcSumProd(int a, int b,
+                        out int sum, out int prod)
+{
+    sum = a + b;  // BAT BUOC phai gan truoc return
+    prod = a * b; // Du a, b the nao cung phai gan
+}
+
+static void Main()
+{
+    int s, p; // Chua can khoi tao gia tri truoc!
+    CalcSumProd(4, 5, out s, out p);
+    Console.WriteLine($"Tong={s}, Tich={p}");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Tong=9, Tich=20
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Bản chất 1 chiều RA của \texttt{out}},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Lệnh \texttt{return} của C\# chỉ trả về được đúng \textbf{1 giá trị} (hoặc 1 Tuple).
+          \item Từ khóa \texttt{out} mở thêm "cửa phụ" cho phép một hàm xuất đồng thời \textbf{nhiều biến kết quả} trực tiếp ra ngoài.
+          \item \textbf{Trước khi gọi:} Biến ngoài \texttt{Main} \textit{không cần} khởi tạo sẵn.
+          \item \textbf{Trong thân hàm:} Không được đọc giá trị cũ của biến \texttt{out}; \textbf{BẮT BUỘC} phải gán giá trị cho mọi biến \texttt{out} trên mọi nhánh trước khi thoát hàm!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 09: GIẢI MÃ LỆNH TRYPARSE & CÚ PHÁP C# HIỆN ĐẠI (INLINE OUT & DISCARD)
+\begin{frame}[fragile]{Giải Mã \texttt{int.TryParse(..., out int x)} \& Cú Pháp \texttt{out \_} (C\# 7.0+)}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Cách viết Cổ điển vs Hiện đại (Inline \texttt{out})},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+// 1. Cach cu (C# 6 tro ve truoc): khai bao roi
+int oldVal;
+bool okOld = int.TryParse("123", out oldVal);
+
+// 2. Inline out (C# 7.0+): khai bao ngay tai cho goi!
+bool ok1 = int.TryParse("123", out int num);
+Console.WriteLine($"TryParse: {ok1}/{num}");
+
+// 3. Discard (out _): chi muon kiem tra dung/sai,
+//    khong can giu lai gia tri so da phan tich!
+bool ok2 = int.TryParse("abc", out _);
+Console.WriteLine($"Hop le? {ok2}");
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> TryParse: True/123
+> Hop le? False
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{block}{\textbf{Bí mật đằng sau mẫu Try-Parse Pattern:}}
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \texttt{bool} làm \textbf{giá trị trả về chính}: báo hiệu \textit{Thành công (true)} hay \textit{Thất bại (false)} mà không gây sập chương trình!
+          \item Tham số \textbf{\texttt{out int num}} làm \textbf{kênh phụ}: chở kết quả số nguyên ra ngoài khi chuyển đổi thành công (trả \texttt{0} nếu lỗi).
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{\textbf{Mẹo viết code sạch (.NET 8):}}
+        \footnotesize Dùng \texttt{out int x} giúp tiết kiệm 1 dòng khai báo biến thừa; dùng \texttt{out \_} (gạch dưới \textit{discard}) khi bạn chỉ muốn kiểm tra tính hợp lệ của chuỗi.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 10: CODE WALKTHROUGH GIÁO TRÌNH FIG. 7.20
+\begin{frame}[fragile]{Phân Tích Mã Nguồn Giáo Trình (Fig. 7.20): \texttt{SquareRef} vs \texttt{SquareOut} vs \texttt{Square}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{ReferenceAndOutputParameters (Deitel Fig. 7.20)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont]
+static void SquareRef(ref int x) => x = x * x;
+
+static void SquareOut(out int x) => x = 6 * 6;
+
+static int SquareValue(int x) => x * x; // khong doi goc
+
+static void Main()
+{
+    int y = 5; // Phai khoi tao y cho ref
+    int z;     // Chua khoi tao z cho out
+    SquareRef(ref y);
+    SquareOut(out z);
+    int res = SquareValue(7);
+    Console.WriteLine($"y={y}, z={z}, res={res}");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> y=25, z=36, res=49
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Trace từng dòng biến \texttt{y} và \texttt{z}},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Biến \texttt{y = 5}:} Có sẵn giá trị \texttt{5} nên đủ điều kiện đi qua cổng \texttt{ref}. Hàm đọc \texttt{5 * 5 = 25} rồi ghi đè trực tiếp lại vào \texttt{y}.
+          \item \textbf{Biến \texttt{z}:} Khai báo chưa gán (\textit{unassigned}). Cấm truyền vào \texttt{ref}, nhưng truyền vào \texttt{out} hợp lệ vì \texttt{SquareOut} cam kết gán \texttt{x = 36}.
+          \item \textbf{Hàm \texttt{SquareValue(7)}:} Nhận tham trị nên trả kết quả mới qua \texttt{return}, an toàn nhất khi không cần sửa biến ngoài.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 11: TỪ KHÓA IN & BẢNG SO SÁNH 4 CƠ CHẾ TRUYỀN THAM SỐ
+\begin{frame}[fragile]{Từ Khóa \texttt{in} (\texttt{readonly ref}) \& Bảng Đối Chiếu 4 Cơ Chế Tham Số}
+  \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Mở rộng C\# 7.2+: \texttt{in} -- Tham chiếu Chỉ Đọc (Tránh Copy Nhưng Cấm Sửa)},fonttitle=\scriptsize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.2}\selectfont,numbers=none]
+static double CalcHypotenuse(in double a, in double b) => Math.Sqrt(a * a + b * b);
+// Neu co tinh viet a = 0; ben trong -> LOI CS8331 (bien 'in' la readonly)! CalcHypotenuse(3, 4) -> 5
+\end{lstlisting}
+  \end{tcolorbox}
+
+  \vspace{0.5mm}
+  \scriptsize\setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{l l c c c X}
+    \toprule
+    \textbf{Cơ chế} & \textbf{Hướng} & \textbf{Khởi tạo?} & \textbf{Đọc gốc?} & \textbf{Gán/Sửa trong hàm} & \textbf{Mục đích sử dụng chuẩn} \\
+    \midrule
+    \textbf{Value (Mặc định)} & Vào & Bắt buộc & Bản sao & Chỉ sửa bản sao & Bảo vệ dữ liệu gốc (an toàn nhất) \\
+    \textbf{\texttt{ref} (Reference)} & Vào \& Ra & Bắt buộc & Biến gốc & Đọc \& sửa biến gốc & Hoán đổi (\texttt{Swap}), cập nhật biến cộng dồn \\
+    \textbf{\texttt{out} (Output)} & Ra & Không cần & Cấm trước gán & \textbf{Bắt buộc gán} & Trả về đa kết quả, mẫu \texttt{TryParse} \\
+    \textbf{\texttt{in} (Readonly Ref)} & Vào & Bắt buộc & Biến gốc & \textbf{Cấm sửa (Error)} & Truyền \texttt{struct} lớn tối ưu hiệu năng \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% SLIDE 12: CASE STUDY THỰC TẾ — CHIA LẤY NGUYÊN/DƯ & THIẾT KẾ PT BẬC 2
+\begin{frame}[fragile]{Case Study Thực Tế: Hàm Trả Về Thương, Dư \& Thiết Kế Nghiệm}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Case Study: Phép chia an toàn trả 3 thông tin},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+static bool DivideWithRemainder(
+    int a, int b, out int quotient, out int remainder)
+{
+    if (b == 0) // Chong chia cho 0!
+    {
+        quotient = 0;  // Van phai gan du bi loi!
+        remainder = 0; // Neu quen -> Loi CS0177!
+        return false;
+    }
+    quotient = a / b;
+    remainder = a % b;
+    return true;
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> DivideWithRemainder(17, 5, out q, out r)
+> Output: 17 / 5 = 3 du 2
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Áp dụng tư duy thiết kế chữ ký hàm:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Trong \texttt{Main()}:}
+          \texttt{if (DivideWithRemainder(17, 5, out int q, out int r))}\\
+          $\to$ In ra: \texttt{17 / 5 = 3 du 2}.
+          \item \textbf{Nhìn thấy bài toán Mini-Lab Tiết 3:} Giải phương trình bậc 2 $ax^2 + bx + c = 0$:
+          \begin{itemize}\scriptsize
+            \item Đầu vào (\textit{Value}): \texttt{double a, double b, double c}
+            \item Giá trị \texttt{return}: \texttt{int} số lượng nghiệm (\texttt{-1, 0, 1, 2})
+            \item Kênh \texttt{out}: \texttt{out double x1, out double x2}
+          \end{itemize}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 13: 3 BẪY LỖI BIÊN DỊCH KINH ĐIỂN CỦA REF / OUT
+\begin{frame}[fragile]{3 Bẫy Lỗi Biên Dịch Kinh Điển Của \texttt{ref} / \texttt{out} \& Cách Sửa}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{1. Lỗi \texttt{CS0165}: Chưa gán \texttt{ref}},fonttitle=\scriptsize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.0}{6.9}\selectfont,numbers=none,xleftmargin=4pt,framexleftmargin=3pt]
+int x; // Chua khoi tao!
+SquareRef(ref x); // LOI!
+\end{lstlisting}
+        \scriptsize\textbf{Nguyên nhân:} \texttt{ref} cho phép hàm đọc biến ngay lập tức, biến rỗng sẽ đọc rác.\\
+        \textbf{Cách sửa:} Gán \texttt{int x = 5;} trước khi truyền \texttt{ref}, hoặc đổi sang \texttt{out}.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{2. Lỗi \texttt{CS1620}: Quên \texttt{ref}/\texttt{out}},fonttitle=\scriptsize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.0}{6.9}\selectfont,numbers=none,xleftmargin=4pt,framexleftmargin=3pt]
+int a = 5, b = 9;
+SwapRef(a, b); // LOI!
+\end{lstlisting}
+        \scriptsize\textbf{Nguyên nhân:} Thiếu từ khóa \texttt{ref}/\texttt{out} tại vị trí lời gọi hàm.\\
+        \textbf{Cách sửa:} Ghi tường minh cả 2 bên: \texttt{SwapRef(ref a, ref b);}.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{3. Lỗi \texttt{CS0177}: Quên gán \texttt{out}},fonttitle=\scriptsize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.0}{6.9}\selectfont,numbers=none,xleftmargin=4pt,framexleftmargin=3pt]
+static void F(bool ok, out int r)
+{
+    if (ok) r = 10;
+    // Else quen gan r -> LOI!
+}
+\end{lstlisting}
+        \scriptsize\textbf{Nguyên nhân:} Có 1 đường thực thi kết thúc hàm mà biến \texttt{out} chưa được gán.\\
+        \textbf{Cách sửa:} Gán giá trị mặc định cho biến \texttt{out} ở mọi nhánh \texttt{if/else}!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{1.5mm}
+  \begin{alertblock}{\textbf{Mẹo thi thực hành C\# (Bonus \texttt{CS0206}):}}
+    \footnotesize Không thể truyền hằng số (\texttt{ref 5}) hoặc biểu thức (\texttt{out a + b}) vào \texttt{ref}/\texttt{out} vì chúng \textbf{không phải ô nhớ biến cụ thể} để ghi kết quả ra ngoài!
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 14: CHECKPOINT TIẾT 1
+\begin{frame}[fragile]{Checkpoint Tiết 1 (10 Phút): Truy Vết Bộ Nhớ \texttt{Value} vs \texttt{ref} vs \texttt{out}}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{Bài 1: Đoạn mã sau in ra màn hình số nào?},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.8}{7.8}\selectfont]
+static void TraceParams(int a, ref int b, out int c)
+{
+    a += 10;
+    b *= 2;
+    c = a + b;
+}
+
+static void Main()
+{
+    int tx = 5, ty = 3, tz;
+    TraceParams(tx, ref ty, out tz);
+    Console.WriteLine($"{tx}, {ty}, {tz}");
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!10,colframe=UniGreen,title=\textbf{Giải thích từng bước (Đáp án Check):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \texttt{a} nhận tham trị từ \texttt{tx = 5}: \texttt{a} tăng lên \texttt{15}, \textbf{\texttt{tx} vẫn là 5}.
+          \item \texttt{b} là bí danh \texttt{ref} của \texttt{ty = 3}: \texttt{b *= 2} đẩy \textbf{\texttt{ty} thành 6}.
+          \item \texttt{c} là \texttt{out} của \texttt{tz}: \texttt{c = 15 + 6 = 21} $\implies$ \textbf{\texttt{tz} là 21}.
+        \end{itemize}
+\begin{lstlisting}[style=terminalStyle]
+> Output chuan: 5, 6, 21
+\end{lstlisting}
+      \end{tcolorbox}
+      \begin{block}{\textbf{Bài 2 (Viết nhanh 3'):}}
+        \footnotesize Viết chữ ký hàm nhận bán kính \texttt{r} (value) và trả ra cùng lúc \texttt{area} và \texttt{perimeter} dùng \texttt{out}.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 15: TỔNG KẾT TIẾT 1 & CHUYỂN TIẾP TIẾT 2
+\begin{frame}[fragile]{Tổng Kết Tiết 1 \& Câu Hỏi Mở Sang Tiết 2}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!35,colframe=UniBlue,title=\textbf{3 Điểm Chốt Của Mục 3.3 (Truyền Tham Số)},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Pass-by-Value (Mặc định):} Copy dữ liệu qua Stack Frame mới $\to$ an toàn nhưng không đổi được biến gốc.
+          \item \textbf{\texttt{ref}:} Truyền bí danh 2 chiều (Vào + Ra), bắt buộc biến phải có giá trị trước khi gọi.
+          \item \textbf{\texttt{out} \& \texttt{in}:} \texttt{out} xuất đa giá trị 1 chiều ra (cấm quên gán trong hàm); \texttt{in} là \texttt{ref} chỉ đọc chống sửa.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Thử thách mới mở ra cho Tiết 2:},fonttitle=\small\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont,numbers=none]
+int x = 5, y = 9;
+SwapRef(ref x, ref y); // Chay tot voi int!
+
+string s1 = "C#", s2 = ".NET";
+SwapRef(ref s1, ref s2); // LOI BIEN DICH CS1503!
+// Khong the truyen string vao tham so int!
+\end{lstlisting}
+        \footnotesize Chẳng lẽ muốn hoán đổi \texttt{double}, \texttt{string}, \texttt{char} ta phải viết lại 4--5 hàm \texttt{Swap} giống hệt nhau? \\
+        $\implies$ Hãy bước vào \textbf{Nạp chồng Hàm \& Hàm Generic \texttt{<T>}}!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% PHẦN 2 (SLIDES 16 - 30): NẠP CHỒNG HÀM, THAM SỐ LINH HOẠT & GENERIC <T>
+% ==============================================================================
+
+% SLIDE 16: MỞ ĐẦU TIẾT 2
+\begin{frame}{Tiết 2: Nạp Chồng Hàm, Tham Số Linh Hoạt \& Hàm Generic \texttt{<T>}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniNavy!6,colframe=UniNavy,title=\textbf{Bối cảnh Thiết kế API Dễ Dùng},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Hãy quan sát hàm \texttt{Console.WriteLine(...)} của .NET!
+          \item Chúng ta có thể truyền \texttt{int}, \texttt{double}, \texttt{bool}, \texttt{string}, thậm chí không truyền gì \texttt{Console.WriteLine()} mà \textbf{vẫn chỉ gọi ĐÚNG 1 tên hàm}!
+          \item Làm thế nào C\# làm được điều kỳ diệu đó mà không bắt lập trình viên nhớ hàng chục tên hàm như \texttt{WriteInt}, \texttt{WriteDouble}, \texttt{WriteStr}?
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Lộ trình 2 Vũ khí của Tiết 2 (45'):},fonttitle=\small\bfseries]
+        \begin{enumerate}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Vũ khí 1 -- Nạp chồng Hàm (\textit{Method Overloading}):} Nhiều hàm trùng tên khác danh sách tham số (kết hợp Tham số tùy chọn \& Named Arguments).
+          \item \textbf{Vũ khí 2 -- Hàm Generic \texttt{<T>} (Mục 3.4 Đề cương):} Viết đúng \textbf{1 khuôn mẫu duy nhất} tự động thích ứng với mọi kiểu dữ liệu!
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 17: NẠP CHỒNG HÀM (METHOD OVERLOADING - FIG. 7.14)
+\begin{frame}[fragile]{Nạp Chồng Hàm (Method Overloading -- Giáo Trình Fig. 7.14)}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Ví dụ \texttt{Square()} đa kiểu (Deitel Fig. 7.14)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont]
+// Phien ban 1: nhan tham so int
+static int Square(int intValue)
+{
+    Console.Write("Called Square(int): ");
+    return intValue * intValue;
+}
+
+// Phien ban 2: CUNG TEN nhung nhan double!
+static double Square(double doubleValue)
+{
+    Console.Write("Called Square(double): ");
+    return doubleValue * doubleValue;
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Called Square(int): 49
+> Called Square(double): 56.25
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Cơ chế Chọn Hàm lúc Biên dịch},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \texttt{Square(7)} $\to$ trình biên dịch thấy đối số \texttt{int}, tự chọn phiên bản 1 $\to$ \texttt{49}.
+          \item \texttt{Square(7.5)} $\to$ thấy đối số \texttt{double}, tự chọn phiên bản 2 $\to$ \texttt{56.25}.
+          \item \textbf{Ý nghĩa:} Nạp chồng giúp đặt cùng một tên logic cho các hàm thực hiện \textit{cùng một chức năng} trên các kiểu/số lượng đầu vào khác nhau (như \texttt{Math.Abs}, \texttt{Math.Max}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 18: CHỮ KÝ HÀM & BẪY LỖI CS0111
+\begin{frame}[fragile]{Quy Tắc Chữ Ký Hàm (\textit{Method Signature}) \& Bẫy Lỗi \texttt{CS0111}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Chữ ký hàm trong C\# gồm gì?},fonttitle=\footnotesize\bfseries]
+        \centering \textbf{\texttt{Method Signature = Tên hàm + Danh sách kiểu tham số}}\\
+        \vspace{2mm}
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Hợp lệ} để nạp chồng khi khác ít nhất 1 yếu tố:
+          \begin{enumerate}\scriptsize
+            \item \textbf{Số lượng} tham số: \texttt{Add(a, b)} vs \texttt{Add(a, b, c)}.
+            \item \textbf{Kiểu dữ liệu} tham số: \texttt{Max(int, int)} vs \texttt{Max(double, double)}.
+            \item \textbf{Thứ tự kiểu} tham số: \texttt{Log(string, int)} vs \texttt{Log(int, string)}.
+            \item \textbf{Modifier} (\texttt{ref}/\texttt{out}/\texttt{in}): \texttt{F(int)} vs \texttt{F(ref int)}.
+          \end{enumerate}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Bẫy Kinh Điển \texttt{CS0111}: Return Type KHÔNG Tính!},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont]
+static int Square(int x)
+{
+    return x * x;
+}
+
+// LOI BIEN DICH CS0111!
+// Trung ten + trung tham so (int x),
+// chi khac kieu tra ve (double vs int)!
+static double Square(int x)
+{
+    return x * x;
+}
+\end{lstlisting}
+        \scriptsize\textbf{Lý do:} Nếu người dùng chỉ gọi \texttt{Square(5);} mà không hứng kết quả, trình biên dịch không biết phải gọi bản \texttt{int} hay \texttt{double}!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 19: THAM SỐ TÙY CHỌN (OPTIONAL PARAMETERS - FIG. 7.15)
+\begin{frame}[fragile]{Tham Số Tùy Chọn (Optional Parameters -- Giáo Trình Fig. 7.15)}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Hàm \texttt{Power} có giá trị mặc định (Fig. 7.15)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+static int Power(int baseValue, int exponent = 2)
+{
+    int result = 1;
+    for (int i = 0; i < exponent; i++)
+        result *= baseValue;
+    return result;
+}
+
+static void Main()
+{
+    Console.WriteLine(Power(3));    // exponent = 2
+    Console.WriteLine(Power(2, 3)); // exponent = 3
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Power(3) = 9   |   Power(2, 3) = 8
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{2 Quy Tắc Khi Khai Báo Giá Trị Mặc Định},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Quy tắc vị trí (Cực kỳ quan trọng):} Mọi tham số tùy chọn (\texttt{= value}) \textbf{BẮT BUỘC phải đặt ở cuối danh sách} (sau tất cả các tham số bắt buộc)!
+          \item Ví dụ \textcolor{AlertRed}{SAI}: \texttt{F(int a = 1, int b)} $\to$ Lỗi \texttt{CS1737}!
+          \item \textbf{Giá trị mặc định phải là hằng số:} Giá trị gắn sau dấu \texttt{=} phải tính được lúc biên dịch (hằng số, chuỗi cố định, \texttt{null}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 20: ĐỐI SỐ ĐẶT TÊN (NAMED ARGUMENTS) & EXPRESSION-BODIED METHODS (=>)
+\begin{frame}[fragile]{Đối Số Đặt Tên (\textit{Named Arguments}) \& Hàm Biểu Thức Gọn (\texttt{=>})}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{Named Arguments: Gọi theo tên, không phụ thuộc thứ tự},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+// Truyen doi so theo ten: doc cuc ky ro nghia!
+int r1 = Power(exponent: 4, baseValue: 2); // 16
+
+// Ket hop nhieu tham so tuy chon:
+static void PrintBox(string title, int width = 30,
+                     char border = '*')
+{ /* in khung tieu de */ }
+
+// Bo qua tham so giua (width=30), chi doi border!
+PrintBox("IT26M", border: '#');
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Hàm Expression-Bodied (\texttt{=>}) trong C\# hiện đại},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont,numbers=none]
+// Viet day du (Block body):
+static int Add(int a, int b)
+{
+    return a + b;
+}
+
+// Viet gon 1 dong voi toan tu => (Expression body):
+static int AddFast(int a, int b) => a + b;
+static bool IsEven(int n) => n % 2 == 0;
+\end{lstlisting}
+        \scriptsize Dùng \texttt{=>} khi thân hàm chỉ gồm \textbf{duy nhất 1 biểu thức trả về} hoặc 1 câu lệnh đơn, giúp mã nguồn sạch gọn chuẩn C\# .NET 8!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 21: ĐỘNG LỰC GENERIC (FIG. 20.1 - 20.3)
+\begin{frame}[fragile]{Động Lực Generic (Fig. 20.1--20.3): Giới Hạn Của Nạp Chồng Hàm}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Bi kịch Copy-Paste 3 Hàm \texttt{DisplayArray} (Fig. 20.1)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont]
+static void DisplayArray(int[] arr) {
+    foreach (var e in arr) Console.Write(e + " ");
+    Console.WriteLine();
+}
+static void DisplayArray(double[] arr) {
+    foreach (var e in arr) Console.Write(e + " ");
+    Console.WriteLine();
+}
+static void DisplayArray(char[] arr) {
+    foreach (var e in arr) Console.Write(e + " ");
+    Console.WriteLine();
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Tại sao Overloading chưa đủ tốt?},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Quan sát phần thân 3 hàm bên trái: \textbf{GIỐNG NHAU 100\%} từ dấu chấm phẩy đến vòng \texttt{foreach}!
+          \item Chỉ khác duy nhất \textbf{tên kiểu dữ liệu} (\texttt{int}, \texttt{double}, \texttt{char}).
+          \item Nếu mai này có thêm kiểu \texttt{long}, \texttt{string}, \texttt{Student} $\to$ Lặp code (\textit{DRY Violation}), bảo trì ác mộng!
+          \item \textbf{Giải pháp Deitel Fig. 20.3:} Biến bản thân \textit{Kiểu dữ liệu} thành một tham số tổng quát \textbf{\texttt{<T>}}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 22: MỤC 3.4 — HÀM GENERIC <T> LÀ GÌ?
+\begin{frame}{Mục 3.4 Đề Cương -- Hàm Generic \texttt{<T>}: Khuôn Mẫu Tham Số Kiểu}
+  \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Khái niệm Hàm Tổng quát (Generic Method -- Chapter 20)},fonttitle=\small\bfseries]
+    \footnotesize \textbf{Hàm Generic} là hàm sử dụng \textbf{Tham số Kiểu (\textit{Type Parameter})} đặt trong cặp ngoặc nhọn \textbf{\texttt{<T>}} ngay sau tên hàm đóng vai trò như "chỗ trống" đại diện cho bất kỳ kiểu dữ liệu nào sẽ được điền vào khi gọi hàm.
+  \end{tcolorbox}
+
+  \vspace{1mm}
+  \centering
+  \begin{tikzpicture}[scale=0.92, transform shape,
+    tpl/.style={draw=CSharpPurple, very thick, fill=CSharpPurple!10, rounded corners=4pt, minimum width=4.6cm, minimum height=1.35cm, align=center, font=\scriptsize},
+    inst/.style={draw=UniBlue, thick, fill=UniLightBlue!45, rounded corners=4pt, minimum width=3.2cm, minimum height=1.0cm, align=center, font=\scriptsize}]
+    \node[tpl] (gen) {\textbf{1 Khuôn mẫu duy nhất trong Source Code}\\ \texttt{static void Swap\textcolor{CSharpPurple}{<T>}(ref \textcolor{CSharpPurple}{T} a, ref \textcolor{CSharpPurple}{T} b)}};
+
+    \node[inst, below left=1.0cm and 0.6cm of gen] (i1) {\textbf{T = int}\\ \texttt{Swap(ref x, ref y)}};
+    \node[inst, below=1.0cm of gen] (i2) {\textbf{T = double}\\ \texttt{Swap(ref d1, ref d2)}};
+    \node[inst, below right=1.0cm and 0.6cm of gen] (i3) {\textbf{T = string}\\ \texttt{Swap(ref s1, ref s2)}};
+
+    \draw[->, thick, UniBlue] (gen.south) -- (i1.north);
+    \draw[->, thick, UniBlue] (gen.south) -- (i2.north);
+    \draw[->, thick, UniBlue] (gen.south) -- (i3.north);
+  \end{tikzpicture}
+
+  \vspace{1mm}
+  \begin{block}{\textbf{3 Lợi ích vàng:}}
+    \footnotesize (1) \textbf{Viết 1 lần, chạy mọi kiểu} (Code Reuse); (2) \textbf{An toàn kiểu lúc biên dịch} (Type Safety -- không mất hiệu năng Boxing như \texttt{object}); (3) \textbf{Hiệu năng gốc} nhờ CLR sinh mã máy riêng cho từng kiểu giá trị.
+  \end{block}
+\end{frame}
+
+% SLIDE 23: GIẢI PHẪU SWAP<T> & SUY DIỄN KIỂU (TYPE INFERENCE)
+\begin{frame}[fragile]{Giải Phẫu \texttt{Swap<T>(ref T a, ref T b)} \& Cơ Chế Suy Diễn Kiểu}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{Hàm \texttt{Swap<T>} hoàn chỉnh + Kết hợp \texttt{ref}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+// <T> khai bao Tham so kieu ngay sau ten ham
+static void Swap<T>(ref T a, ref T b)
+{
+    T temp = a; // Bien cuc bo cung mang kieu T!
+    a = b;
+    b = temp;
+}
+
+static void Main()
+{
+    string s1 = "C#", s2 = ".NET";
+    Swap<string>(ref s1, ref s2); // Ghi tuong minh
+    int x = 5, y = 9;
+    Swap(ref x, ref y);           // Type Inference!
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> s1=.NET, s2=C#   |   x=9, y=5
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Type Inference (Suy diễn kiểu tự động)},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Khi gọi \texttt{Swap(ref s1, ref s2)}, trình biên dịch thấy cả \texttt{s1} và \texttt{s2} là \texttt{string} $\to$ tự hiểu \texttt{T} chính là \texttt{string}!
+          \item \textbf{Chú ý đồng nhất kiểu:} Nếu truyền \texttt{Swap(ref intVar, ref doubleVar)} $\to$ trình biên dịch \textbf{báo lỗi} vì không tìm được 1 kiểu \texttt{T} chung cho cả \texttt{ref int} lẫn \texttt{ref double}.
+          \item Bây giờ \texttt{Swap<T>} chạy ngon lành cho \texttt{int}, \texttt{double}, \texttt{char}, \texttt{string}, \texttt{DateTime}...!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 24: DISPLAYARRAY<T> & ĐA THAM SỐ KIỂU <TKey, TVal>
+\begin{frame}[fragile]{Ứng Dụng \texttt{DisplayArray<T>} \& Đa Tham Số Kiểu \texttt{<TKey, TVal>}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Từ 3 hàm Fig. 20.1 rút gọn thành 1 hàm Fig. 20.3},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+// 1. Dung chung cho moi kieu mang T[]
+static void DisplayArray<T>(T[] arr)
+{
+    foreach (T item in arr)
+        Console.Write(item + " ");
+    Console.WriteLine();
+}
+
+// 2. Ham co NHIEU tham so kieu cach nhau boi dau phay
+static void DisplayPair<TKey, TVal>(TKey key, TVal val)
+{
+    Console.WriteLine($"[{key}] => {val}");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> 10 20 30
+> [IT26M] => 45
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Quy ước đặt tên Tham số Kiểu trong C\#},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Chỉ có 1 kiểu:} Luôn dùng chữ cái hoa \textbf{\texttt{T}} (\textit{Type}).
+          \item \textbf{Có nhiều kiểu:} Bắt đầu bằng chữ \texttt{T} đứng trước tên mô tả vai trò như \textbf{\texttt{TKey}}, \textbf{\texttt{TValue}}, \textbf{\texttt{TInput}}, \textbf{\texttt{TResult}}.
+          \item \textbf{Ví dụ gọi trong \texttt{Main()}:}\\
+          \texttt{DisplayArray(new int[] \{10, 20, 30\});}\\
+          \texttt{DisplayPair("IT26M", 45);}\\
+          $\to$ \texttt{TKey} tự suy diễn là \texttt{string}, \texttt{TVal} là \texttt{int}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 25: VÌ SAO KHÔNG THỂ VIẾT x > y? RÀNG BUỘC WHERE T : ICOMPARABLE<T>
+\begin{frame}[fragile]{Vì Sao \texttt{<T>} Không Thể Viết \texttt{x > y}? Ràng Buộc \texttt{where T : IComparable<T>}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Bi kịch khi dùng toán tử \texttt{>} trên kiểu \texttt{T} bất kỳ},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont]
+static T BadMax<T>(T x, T y)
+{
+    // LOI BIEN DICH CS0019!
+    // Toan tu '>' khong ap dung duoc cho kieu T!
+    if (y > x) return y;
+    return x;
+}
+\end{lstlisting}
+        \scriptsize\textbf{Lý do:} Trình biên dịch hỏi: \textit{"Nếu ngày mai người ta truyền kiểu \texttt{bool} hoặc một kiểu dữ liệu tự tạo không có phép so sánh lớn hơn thì sao?"} $\to$ C\# từ chối biên dịch!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Giải pháp: Ràng buộc \texttt{where T : IComparable<T>}},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Ràng buộc (\textit{Type Constraint}) \texttt{where T : IComparable<T>} giống như \textbf{"tấm vé chứng nhận"}: chỉ nhận các kiểu \textbf{biết tự so sánh} (\texttt{int}, \texttt{double}, \texttt{char}, \texttt{string}, \texttt{DateTime}...).
+          \item Khi đã gắn tấm vé này, hàm được phép gọi \textbf{\texttt{a.CompareTo(b)}}:
+          \begin{itemize}\scriptsize
+            \item Trả về \textbf{\texttt{> 0}}: nếu \texttt{a} đứng sau (lớn hơn) \texttt{b}.
+            \item Trả về \textbf{\texttt{== 0}}: nếu \texttt{a} bằng \texttt{b}.
+            \item Trả về \textbf{\texttt{< 0}}: nếu \texttt{a} đứng trước (nhỏ hơn) \texttt{b}.
+          \end{itemize}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 26: CODE WALKTHROUGH FIG. 20.4 MAXIMUM<T>
+\begin{frame}[fragile]{Giải Phẫu Giáo Trình (Fig. 20.4): \texttt{Maximum<T>} Với \texttt{CompareTo()}}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{MaximumTest (Deitel Fig. 20.4 -- Chuẩn .NET 8)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont]
+static T Maximum<T>(T x, T y, T z) where T : IComparable<T>
+{
+    T max = x; // Gia su ban dau x lon nhat
+    if (y.CompareTo(max) > 0) max = y;
+    if (z.CompareTo(max) > 0) max = z;
+    return max;
+}
+
+static void Main()
+{
+    Console.WriteLine(Maximum(3, 4, 5));
+    Console.WriteLine(Maximum(6.6, 8.8, 7.7));
+    Console.WriteLine(Maximum("pear", "apple", "orange"));
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> 5  |  8.8  |  pear  (theo thu tu tu dien ABC)
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Điều gì xảy ra bên trong?},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Với \texttt{Maximum(3, 4, 5)}: \texttt{T} là \texttt{int}, so sánh số học \texttt{4 > 3} $\to$ \texttt{5}.
+          \item Với \texttt{Maximum("pear", "apple", "orange")}: \texttt{T} là \texttt{string}, \texttt{CompareTo} so sánh theo thứ tự chữ cái $\implies$ \texttt{"pear"} lớn hơn \texttt{"orange"} và \texttt{"apple"}.
+          \item Mọi kiểu truyền vào đều được kiểm tra thỏa mãn \texttt{IComparable<T>} ngay lúc nhấn Build!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 27: KẾT HỢP GENERIC <T> + OUT: FINDMINMAX<T>
+\begin{frame}[fragile]{Kết Hợp Sức Mạnh Kép: Generic \texttt{<T>} + \texttt{out} (\texttt{FindMinMax<T>})}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{1 Hàm tìm đồng thời Min và Max cho MỌI kiểu},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+static void FindMinMax<T>(T a, T b, out T min, out T max)
+    where T : IComparable<T>
+{
+    if (a.CompareTo(b) <= 0)
+    {
+        min = a; max = b;
+    }
+    else
+    {
+        min = b; max = a;
+    }
+}
+static void Main()
+{
+    FindMinMax(42, 17, out int mn, out int mx);
+    Console.WriteLine($"min={mn}, max={mx}");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> min=17, max=42
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \begin{block}{\textbf{Giá trị thực chiến cho kỹ sư:}}
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Kết hợp kỹ thuật Tiết 1 (\texttt{out} đa giá trị + inline \texttt{out int mn}) và kỹ thuật Tiết 2 (Generic \texttt{<T>} + \texttt{where T : IComparable<T>}).
+          \item Có thể gọi ngay cho chuỗi: \texttt{FindMinMax("Zebra", "Ant", out var first, out var last);}.
+          \item Là mẫu thiết kế lý tưởng cho các hàm thư viện tiện ích (\textit{Utility Library Methods}).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 28: CHIẾN LƯỢC THIẾT KẾ — OVERLOADING VS GENERIC <T>
+\begin{frame}{Chiến Lược Thiết Kế: Khi Nào Dùng Overloading vs Khi Nào Dùng Generic \texttt{<T>}?}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    \textbf{Tiêu chí đánh giá} & \textbf{Method Overloading (Nạp chồng)} & \textbf{Generic Method \texttt{<T>}} \\
+    \midrule
+    \textbf{Bản chất} & Nhiều hàm cùng tên, mỗi hàm 1 phần thân riêng & \textbf{1 hàm duy nhất} tham số hóa theo kiểu \texttt{<T>} \\
+    \textbf{Thuật toán bên trong} & Khi thuật toán cho từng kiểu \textbf{KHÁC NHAU} (vd: \texttt{CalcArea(radius)} vs \texttt{CalcArea(w, h)}) & Khi thuật toán cho mọi kiểu \textbf{GIỐNG HỆT NHAU} (vd: \texttt{Swap}, \texttt{DisplayArray}, \texttt{Maximum}) \\
+    \textbf{Số lượng tham số} & Cho phép thay đổi linh hoạt (2 tham số vs 3 tham số) & Danh sách tham số cố định theo khuôn mẫu \\
+    \textbf{Khả năng bảo trì} & Kém nếu logic giống nhau (phải sửa nhiều hàm) & \textbf{Tuyệt vời} -- sửa lỗi 1 chỗ áp dụng cho tất cả kiểu \\
+    \textbf{Yêu cầu ràng buộc} & Không cần \texttt{where}, dùng trực tiếp toán tử `+`, `-`, `*` & Nếu so sánh/tính toán đặc thù cần \texttt{where T : ...} \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{2mm}
+  \begin{alertblock}{\textbf{Quy tắc ngón tay cái (Rule of Thumb):}}
+    \footnotesize \textbf{1)} Thuật toán giống hệt, chỉ đổi kiểu dữ liệu $\implies$ chọn \textbf{Generic \texttt{<T>}}. \\
+    \textbf{2)} Thuật toán khác nhau hoặc số lượng đối số khác nhau $\implies$ chọn \textbf{Method Overloading} (hoặc Optional Params).
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 29: BẪY LỖI PHỔ BIẾN TIẾT 2 (CS0121 AMBIGUOUS CALL & CS0311)
+\begin{frame}[fragile]{2 Bẫy Lỗi Tiết 2 Cần Tránh: \texttt{CS0121} (Mơ Hồ) \& \texttt{CS0311} (Thiếu Ràng Buộc)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{1. Lỗi \texttt{CS0121}: Gọi hàm Mơ hồ (Ambiguous Call)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont]
+static void Calc(int a, double b = 1.0) { }
+static void Calc(int a) { }
+
+// Khi goi trong Main:
+Calc(5); // Thang 2 hay thang 1 (mac dinh b=1.0)?
+// Wait: Calc(5) uu tien khop chinh xac Calc(int),
+// nhung voi:
+static void Show(int x, long y) { }
+static void Show(long x, int y) { }
+Show(5, 10); // LOI CS0121! Ca hai deu phai ep 1 so!
+\end{lstlisting}
+        \scriptsize\textbf{Cách tránh:} Không thiết kế các hàm nạp chồng tạo cặp đối số đối xứng (\texttt{int, long} vs \texttt{long, int}).
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{2. Lỗi \texttt{CS0311} / \texttt{CS1061}: Quên \texttt{where}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont]
+// Neu thieu dong where T : IComparable<T>
+static T Min<T>(T a, T b)
+{
+    // LOI CS1061: 'T' does not contain CompareTo!
+    return a.CompareTo(b) < 0 ? a : b;
+}
+
+// Hoac truyen kieu khong co IComparable vao
+// ham da co rang buoc -> LOI CS0311!
+\end{lstlisting}
+        \scriptsize\textbf{Cách sửa:} Luôn nhớ cặp bài trùng: \texttt{where T : IComparable<T>} đi kèm với \texttt{.CompareTo()}.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 30: CHECKPOINT TIẾT 2 (10 PHÚT)
+\begin{frame}[fragile]{Checkpoint Tiết 2 (10 Phút): Nâng Cấp Hàm Generic \texttt{Clamp<T>}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{Thử thách viết hàm \texttt{Clamp<T>} (Ép giá trị trong khoảng)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+// Neu val < min tra ve min
+// Neu val > max tra ve max
+// Nguoc lai giu nguyen val
+static T Clamp<T>(T val, T min, T max)
+    where T : IComparable<T>
+{
+    if (val.CompareTo(min) < 0) return min;
+    if (val.CompareTo(max) > 0) return max;
+    return val;
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Clamp(120, 0, 100) = 100 | Clamp(-5, 0, 100) = 0
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Câu hỏi Trắc nghiệm Nhanh:},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\footnotesize\setlength{\itemsep}{3pt}
+          \item Hai hàm \texttt{int Foo(int a)} và \texttt{double Foo(int a)} đặt cùng lớp có biên dịch được không? \\
+          $\to$ \textcolor{AlertRed}{\textbf{KHÔNG (\texttt{CS0111})}}.
+          \item Khai báo \texttt{void Log(int a = 0, string msg)} có hợp lệ không? \\
+          $\to$ \textcolor{AlertRed}{\textbf{KHÔNG (\texttt{CS1737})}} -- tham số mặc định phải ở cuối.
+          \item Gọi \texttt{Clamp(3.5, 0.0, 10.0)} trả về mấy? \\
+          $\to$ \textcolor{UniGreen}{\textbf{3.5}}.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% PHẦN 3 (SLIDES 31 - 45): ĐỆ QUY, PHÂN TÍCH HIỆU NĂNG, DEBUG & MINI-LAB
+% ==============================================================================
+
+% SLIDE 31: MỞ ĐẦU TIẾT 3 — TƯ DUY ĐỆ QUY (RECURSION)
+\begin{frame}{Tiết 3: Tư Duy Đệ Quy (Recursion) -- Nghệ Thuật Chia Nhỏ Chính Mình}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Khái niệm Hàm Đệ quy (Deitel Ch. 7 -- Mục 7.16)},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Định nghĩa:} Một \textbf{Hàm Đệ quy (\textit{Recursive Method})} là hàm \textbf{tự gọi lại chính nó} (trực tiếp hoặc gián tiếp qua hàm khác) để giải bài toán cùng dạng nhưng ở quy mô nhỏ hơn.
+          \item \textbf{Hình ảnh trực quan:}
+          \begin{itemize}\scriptsize
+            \item Búp bê Nga \textit{Matryoshka}: mở búp bê lớn thấy búp bê y hệt nhưng nhỏ hơn, cho đến con búp bê đặc nhỏ nhất cuối cùng.
+            \item Khái niệm Giai thừa toán học: \\
+            $5! = 5 \times 4!$ \quad và điểm neo $1! = 1$ (hoặc $0! = 1$).
+          \end{itemize}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Tại sao phải học Đệ quy?},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Biến những bài toán cấu trúc cây/phân nhánh cực phức tạp (Tháp Hà Nội, Duyệt thư mục ổ đĩa, QuickSort, Tìm đường mê cung) thành chỉ \textbf{5--10 dòng code ngắn gọn}.
+          \item Rèn luyện tư duy quy nạp toán học và nắm sâu bản chất \textbf{Call Stack} (đã học ở Buổi 06).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 32: 2 ĐIỀU KIỆN SỐNG CÒN CỦA ĐỆ QUY
+\begin{frame}{Hai Điều Kiện Sống Còn Của Mọi Hàm Đệ Quy}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!10,colframe=UniGreen,title=\textbf{1. Điểm Neo Dừng (\textit{Base Case})},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Trường hợp \textbf{đơn giản nhất} mà hàm biết ngay đáp án trực tiếp mà \textbf{không cần tự gọi lại nữa}.
+          \item Ví dụ với Giai thừa: \\
+          \texttt{if (n <= 1) return 1;}
+          \item Ví dụ với ƯCLN Euclid: \\
+          \texttt{if (b == 0) return a;}
+          \item \textbf{Vai trò:} Chốt chặn ngăn đệ quy chạy vĩnh viễn!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniBlue!8,colframe=UniBlue,title=\textbf{2. Bước Thu Nhỏ (\textit{Recursive Step})},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Chia bài toán hiện tại thành một phần xử lý ngay + \textbf{lời gọi lại chính hàm đó} với kích thước bài toán \textbf{nhỏ dần tiến về Base Case}.
+          \item Ví dụ với Giai thừa: \\
+          \texttt{return n * Factorial(n - 1);}
+          \item \textbf{Bẫy tử thần:} Nếu gọi \texttt{Factorial(n)} hoặc \texttt{Factorial(n + 1)} $\to$ không bao giờ chạm Base Case!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{2mm}
+  \begin{alertblock}{\textbf{Công thức kiểm tra trước khi chạy hàm Đệ quy (2-Point Check):}}
+    \footnotesize \textbf{(1)} Có nhánh \texttt{return} thoát thẳng không gọi đệ quy? \quad \textbf{(2)} Mỗi lần gọi lại, tham số có thực sự \textbf{tiến sát về điểm dừng} không?
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 33: GIẢI PHẪU CHUỖI ĐỆ QUY 5! TRÊN CALL STACK (FIG. 7.16)
+\begin{frame}{Giải Phẫu Chuỗi Đệ Quy \texttt{5!} Trên Call Stack (Giáo Trình Fig. 7.16)}
+  \begin{columns}[T]
+    \begin{column}{0.61\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{2 Pha của Đệ quy: (a) Đẩy xuống Stack $\to$ (b) Hồi quy trả về},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{fig7_16_recursive_5_fact.png}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.36\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Chuyện gì diễn ra trên RAM?},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Pha (a) Đi xuống (Winding):} Từng Stack Frame \texttt{5!}, \texttt{4!}, \texttt{3!}, \texttt{2!}, \texttt{1!} lần lượt được xếp chồng lên Call Stack, chờ lời gọi con trả kết quả.
+          \item \textbf{Điểm chạm đáy:} \texttt{1!} đạt Base Case, trả thẳng \texttt{1}.
+          \item \textbf{Pha (b) Hồi quy (Unwinding):} Stack Frame rút ra theo thứ tự LIFO: \texttt{2*1=2} $\to$ \texttt{3*2=6} $\to$ \texttt{4*6=24} $\to$ \texttt{5*24=120}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 34: MÃ NGUỒN FACTORIAL (FIG. 7.17) & THẢM HỌA STACKOVERFLOWEXCEPTION
+\begin{frame}[fragile]{Mã Nguồn \texttt{Factorial(long n)} (Fig. 7.17) \& Thảm Họa \texttt{StackOverflowException}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Cài đặt Giai thừa Đệ quy (Deitel Fig. 7.17)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont]
+static long Factorial(long number)
+{
+    // 1. Diem neo dung (Base Case): 0! = 1, 1! = 1
+    if (number <= 1)
+        return 1;
+    // 2. Buoc thu nho (Recursive Step)
+    else
+        return number * Factorial(number - 1);
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Factorial(5) = 120   |   Factorial(0) = 1
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Bẫy Tử Thần: \texttt{StackOverflowException}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.3}\selectfont,numbers=none]
+static long BadFactorial(long n)
+{
+    // QUEN Base Case hoac n khong giam!
+    return n * BadFactorial(n - 1);
+}
+\end{lstlisting}
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Mỗi lời gọi mở thêm 1 \textit{Stack Frame} tốn bộ nhớ trên vùng Stack (thường giới hạn chỉ vài MB, $\sim 10^4$ tầng).
+          \item Đệ quy vô tận lấp kín Call Stack $\to$ CLR lập tức "khai tử" ứng dụng bằng \textbf{\texttt{StackOverflowException}}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 35: FIBONACCI(N) & BÙNG NỔ CÂY NHỊ PHÂN O(2^n)
+\begin{frame}[fragile]{Đệ Quy Kinh Điển 1: Dãy \texttt{Fibonacci(n)} \& Cây Nhị Phân $O(2^n)$}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Công thức Đệ quy 2 nhánh (Fig. 7.18--7.19)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont]
+// Fib: 0, 1, 1, 2, 3, 5, 8, 13, 21...
+static long Fibonacci(int n)
+{
+    if (n <= 1) return n; // Base Case: 0, 1
+    return Fibonacci(n - 1) + Fibonacci(n - 2);
+}
+\end{lstlisting}
+        \vspace{1mm}
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Gọi \texttt{Fibonacci(6)} trả về \textbf{\texttt{8}}.
+          \item Nhưng để tính \texttt{Fib(5)}, máy đã phải tính lại \texttt{Fib(3)} \textbf{2 lần}, \texttt{Fib(2)} \textbf{3 lần}!
+          \item Với \texttt{n = 45}, số lời gọi lên tới \textbf{hơn 2 tỷ lần} -- máy treo hàng chục giây!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!8,colframe=UniOrange,title=\textbf{Cây gọi nhị phân trùng lặp của \texttt{Fib(4)}},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[scale=0.82, transform shape,
+          level distance=0.85cm,
+          sibling distance=2.2cm,
+          edge from parent/.style={draw=UniNavy,->,thick},
+          every node/.style={draw=UniBlue, fill=white, rounded corners=2pt, font=\scriptsize}]
+          \node {\texttt{F(4)}}
+            child { node {\texttt{F(3)}}
+              child { node[fill=AlertRed!15] {\texttt{F(2)}}
+                child { node {\texttt{F(1)}} }
+                child { node {\texttt{F(0)}} }
+              }
+              child { node {\texttt{F(1)}} }
+            }
+            child [sibling distance=1.4cm] { node[fill=AlertRed!15] {\texttt{F(2)}}
+              child { node {\texttt{F(1)}} }
+              child { node {\texttt{F(0)}} }
+            };
+        \end{tikzpicture}
+        \par\vspace{1mm}\scriptsize Ô màu đỏ \texttt{F(2)} bị tính lặp vô ích! \\
+        $\implies$ Bài học vàng: Đệ quy 2 nhánh không nhớ (\textit{Memoization}) rất chậm -- dùng vòng lặp \texttt{for} chỉ tốn $O(n)$ bước!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 36: ĐỆ QUY KINH ĐIỂN 2 — ƯCLN EUCLID GCD(a, b) & ĐỔI NHỊ PHÂN PRINTBINARY(n)
+\begin{frame}[fragile]{Đệ Quy Kinh Điển 2: ƯCLN Euclid \texttt{GCD(a, b)} \& Đổi Nhị Phân \texttt{PrintBinary(n)}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{1. Thuật toán Euclid (Chỉ 1 nhánh, siêu nhanh)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont]
+// Uoc chung lon nhat: GCD(a, b) = GCD(b, a % b)
+static int GCD(int a, int b)
+{
+    if (b == 0) return a;   // Base Case
+    return GCD(b, a % b);   // Thu nho rat nhanh!
+}
+\end{lstlisting}
+        \scriptsize\textbf{Trace \texttt{GCD(48, 18)}:} \\
+        \texttt{GCD(48, 18)} $\to$ \texttt{GCD(18, 12)} $\to$ \texttt{GCD(12, 6)} $\to$ \texttt{GCD(6, 0)} $\implies$ \textbf{\texttt{6}}! (Chỉ 4 bước, chạy cực nhanh!)
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{2. Tận dụng LIFO Stack: In số Nhị phân xuôi chiều},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.4}\selectfont]
+static void PrintBinary(int n)
+{
+    if (n > 1) PrintBinary(n / 2); // Di xuong truoc
+    Console.Write(n % 2);          // In luc hoi quy!
+}
+\end{lstlisting}
+        \scriptsize\textbf{Trace \texttt{PrintBinary(13)}:} \\
+        Đi xuống: \texttt{13} $\to$ \texttt{6} $\to$ \texttt{3} $\to$ \texttt{1}. \\
+        Lúc hồi quy LIFO tự động in ngược phần dư: \texttt{1} $\to$ \texttt{1} $\to$ \texttt{0} $\to$ \texttt{1} $\implies$ \textbf{\texttt{1101}} (Không cần mảng đảo ngược!)
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 37: THÁP HÀ NỘI (TOWERS OF HANOI - FIG. 7.24)
+\begin{frame}[fragile]{Bài Toán Kinh Điển: Tháp Hà Nội \texttt{Hanoi(..., ref steps)}}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Mô hình 4 đĩa trong Giáo trình (Fig. 7.24)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.35\textheight,keepaspectratio]{fig7_24_hanoi_towers.png}
+        \par\vspace{1mm}\scriptsize Luật chơi: Mỗi lần chuyển 1 đĩa trên cùng; đĩa lớn không bao giờ đè lên đĩa nhỏ. Tổng bước tối thiểu cho $n$ đĩa: \textbf{$2^n - 1$}.
+      \end{tcolorbox}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{1pt}
+        \item $n = 3 \to 7$ bước; $n = 4 \to 15$ bước; \\
+              $n = 64 \to \approx 1.84 \times 10^{19}$ bước!
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{Đệ quy + \texttt{ref int steps} (6 dòng kỳ diệu)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{5.7}{6.7}\selectfont,xleftmargin=9pt,framexleftmargin=8pt]
+static void Hanoi(int n, char src, char aux,
+                  char dest, ref int steps)
+{
+    if (n == 1) {
+        steps++;
+        Console.WriteLine($"B{steps}: D1 {src}->{dest}");
+        return;
+    }
+    Hanoi(n - 1, src, dest, aux, ref steps);
+    steps++;
+    Console.WriteLine($"B{steps}: D{n} {src}->{dest}");
+    Hanoi(n - 1, aux, src, dest, ref steps);
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> B1: D1 A->C | B2: D2 A->B | B3: D1 C->B
+> B4: D3 A->C ... Tong 7 buoc (2^3 - 1)
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 38: ĐÁNH ĐỔI KỸ THUẬT — ĐỆ QUY VS VÒNG LẶP
+\begin{frame}{Đánh Đổi Kỹ Thuật (Trade-Off): Đệ Quy (Recursion) vs Vòng Lặp (Iteration)}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    \textbf{Khía cạnh kỹ thuật} & \textbf{Đệ Quy (\textit{Recursion})} & \textbf{Vòng Lặp (\textit{Iteration: for / while})} \\
+    \midrule
+    \textbf{Cách lặp lại} & Bằng chuỗi \textbf{tự gọi hàm} liên tiếp & Bằng cấu trúc điều khiển lặp trực tiếp \\
+    \textbf{Điều kiện kết thúc} & Đạt đến \textbf{Base Case} & Biểu thức điều kiện lặp chuyển thành \texttt{false} \\
+    \textbf{Chi phí bộ nhớ RAM} & \textbf{Tốn kém hơn} (mở nhiều Stack Frames) & \textbf{Cực thấp} (chỉ dùng biến đếm cố định $O(1)$) \\
+    \textbf{Tốc độ thực thi} & Chậm hơn do chi phí gọi/thu hồi hàm & Nhanh hơn, ít overhead điều phối \\
+    \textbf{Nguy cơ khi sai} & Gây sập app (\texttt{StackOverflowException}) & Treo vòng lặp vô tận (dễ phát hiện bằng CPU) \\
+    \textbf{Khi nào nên chọn?} & Bài toán chia nhỏ tự nhiên: Tháp Hà Nội, Cây thư mục, QuickSort, GCD, Parse biểu thức & Đếm tuyến tính, cộng dồn, tính giai thừa/Fibonacci đơn giản cần hiệu năng tối đa \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{2mm}
+  \begin{block}{\textbf{Nguyên tắc Deitel Software Engineering Observation:}}
+    \footnotesize Đệ quy thường ngắn gọn, thanh lịch và phản ánh đúng bản chất định nghĩa toán học; nhưng nếu một bài toán viết bằng vòng lặp đơn giản tương đương, hãy cân nhắc dùng vòng lặp để tiết kiệm Stack và đạt hiệu năng cao nhất!
+  \end{block}
+\end{frame}
+
+% SLIDE 39: KỸ NĂNG DEBUG VISUAL STUDIO CHO REF/OUT & ĐỆ QUY
+\begin{frame}{Kỹ Năng Debug Visual Studio: Soi \texttt{ref}/\texttt{out} Với \texttt{F11} \& Cửa Sổ \texttt{Call Stack}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniNavy!6,colframe=UniNavy,title=\textbf{1. Theo dõi biến \texttt{ref} / \texttt{out} bằng \texttt{F11} + \texttt{Watch}},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\footnotesize\setlength{\itemsep}{2pt}
+          \item Đặt Breakpoint (\texttt{F9}) ngay trước dòng gọi \texttt{SwapRef(ref a, ref b)}.
+          \item Nhấn \textbf{\texttt{F11} (Step Into)} để bước vào bên trong thân hàm con.
+          \item Mở cửa sổ \textbf{Locals / Watch 1}: quan sát biến \texttt{x} trong hàm con đổi từ \texttt{5} thành \texttt{9} -- ngay khi con trỏ lệnh chạm \texttt{\}} kết thúc hàm, quay về \texttt{Main} và thấy biến \texttt{a} cũng đổi sang \texttt{9}!
+          \item Với \texttt{out}: biến ngoài trước lúc vào hiển thị \texttt{0}, và nhận kết quả ngay khoảnh khắc rời hàm.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{2. Cửa sổ \texttt{Call Stack} soi độ sâu Đệ quy},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Khi bước vào \texttt{Factorial(5)}, mở menu \textbf{Debug $\to$ Windows $\to$ Call Stack} (\texttt{Ctrl+Alt+C}).
+          \item Nhấn \texttt{F11} liên tiếp 5 lần sẽ thấy \textbf{5 dòng chồng lên nhau}:
+          \begin{itemize}\scriptsize
+            \item \texttt{Factorial(number = 1)} $\leftarrow$ \textit{đỉnh Stack}
+            \item \texttt{Factorial(number = 2)}
+            \item ...
+            \item \texttt{Factorial(number = 5)}
+            \item \texttt{Main()} $\leftarrow$ \textit{đáy Stack}
+          \end{itemize}
+          \item Nhấp đúp bất kỳ tầng nào trên \texttt{Call Stack} để kiểm tra giá trị \texttt{number} riêng biệt của tầng đó!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 40: HANDS-ON MINI-LAB TẠI LỚP (20 PHÚT)
+\begin{frame}{Hands-On Mini-Lab Tại Lớp (20 Phút): Tích Hợp \texttt{out}, \texttt{<T>} \& Đệ Quy}
+  \begin{tcolorbox}[colback=UniNavy!5,colframe=UniNavy,title=\textbf{Đề bài thực hành tổng hợp Buổi 07 (Viết 3 hàm \texttt{static} chuẩn công nghiệp):},fonttitle=\small\bfseries]
+    \begin{enumerate}\small\setlength{\itemsep}{3pt}
+      \item \textbf{Hàm 1 (Generic + \texttt{ref}):} Viết hàm \texttt{static void Swap<T>(ref T a, ref T b)} hoán đổi hai giá trị bất kỳ kiểu \texttt{T}.
+      \item \textbf{Hàm 2 (\texttt{out} đa giá trị + Bẫy \texttt{a = 0}):} Viết hàm giải phương trình bậc 2 $ax^2 + bx + c = 0$: \\
+      \texttt{static int SolveQuadratic(double a, double b, double c, out double x1, out double x2)}
+      \begin{itemize}\footnotesize
+        \item Giá trị trả về (\texttt{int}): \texttt{-1} nếu vô số nghiệm; \texttt{0} nếu vô nghiệm; \texttt{1} nếu có 1 nghiệm (hoặc nghiệm kép $x_1 = x_2$); \texttt{2} nếu có 2 nghiệm phân biệt (sắp xếp $x_1 \le x_2$ nhờ gọi \texttt{Swap(ref x1, ref x2)}!).
+      \end{itemize}
+      \item \textbf{Hàm 3 (Đệ quy):} Viết hàm \texttt{static double PowerRec(double baseVal, int exp)} tính $baseVal^{exp}$ dùng đệ quy (hỗ trợ cả $exp = 0$ và $exp < 0$).
+    \end{enumerate}
+  \end{tcolorbox}
+  \vspace{1mm}
+  \begin{alertblock}{\textbf{Quy chuẩn tách UI:}}
+    \footnotesize \texttt{SolveQuadratic} \textbf{KHÔNG ĐƯỢC} chứa lệnh \texttt{Console.WriteLine} bên trong! Toàn bộ việc in kết quả đặt tại \texttt{Main()}.
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 41: BẢNG TEST CASES KIỂM THỬ MINI-LAB
+\begin{frame}{Bảng Test Cases Kiểm Thử Chuẩn Cho Mini-Lab Buổi 07}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l l c c X}
+    \toprule
+    \textbf{Test Case} & \textbf{Đầu vào \texttt{(a, b, c)}} & \textbf{Return mong đợi} & \textbf{Kết quả \texttt{x1, x2}} & \textbf{Mục tiêu kiểm thử (Edge Cases)} \\
+    \midrule
+    \textbf{TC1 ($\Delta > 0$)} & \texttt{(1, -3, 2)} & \texttt{2} & \texttt{x1 = 1, x2 = 2} & 2 nghiệm phân biệt, thứ tự tăng dần \\
+    \textbf{TC2 ($\Delta = 0$)} & \texttt{(1, -4, 4)} & \texttt{1} & \texttt{x1 = 2, x2 = 2} & Nghiệm kép gán đủ cả 2 biến \texttt{out} \\
+    \textbf{TC3 ($\Delta < 0$)} & \texttt{(1, 1, 1)} & \texttt{0} & \texttt{NaN, NaN} & Vô nghiệm thực (không quên gán \texttt{out}!) \\
+    \textbf{TC4 ($a = 0, b \ne 0$)} & \texttt{(0, 2, -8)} & \texttt{1} & \texttt{x1 = 4, x2 = 4} & Suy biến về phương trình bậc nhất $2x - 8 = 0$ \\
+    \textbf{TC5 ($a=b=c=0$)} & \texttt{(0, 0, 0)} & \texttt{-1} & \texttt{NaN, NaN} & Phương trình vô số nghiệm $0x = 0$ \\
+    \textbf{TC6 ($a < 0$)} & \texttt{(-1, 3, -2)} & \texttt{2} & \texttt{x1 = 1, x2 = 2} & Kiểm tra \texttt{Swap(ref x1, ref x2)} đảo đúng chiều \\
+    \textbf{TC7 (PowerRec)} & \texttt{(2, 5)} \& \texttt{(2, -2)} & \texttt{32} \& \texttt{0.25} & --- & Kiểm tra đệ quy mũ dương và mũ âm \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{2mm}
+  \begin{block}{\textbf{Vì sao phải kiểm thử cả TC3, TC4, TC5?}}
+    \footnotesize Sinh viên hay mắc lỗi chỉ kiểm tra $\Delta > 0$ mà quên trường hợp $a = 0$ gây chia cho \texttt{0} tại \texttt{2 * a} (ra \texttt{NaN}/\texttt{Infinity}), hoặc quên gán \texttt{x1, x2} ở nhánh vô nghiệm (bị lỗi biên dịch \texttt{CS0177})!
+  \end{block}
+\end{frame}
+
+% SLIDE 42: LỜI GIẢI MẪU MINI-LAB (PHẦN 1: SWAP<T> & SOLVEQUADRATIC)
+\begin{frame}[fragile]{Lời Giải Mẫu Mini-Lab (P1): \texttt{Swap<T>} \& \texttt{SolveQuadratic}}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.2}\selectfont]
+static void Swap<T>(ref T a, ref T b) { T temp = a; a = b; b = temp; }
+
+static int SolveQuadratic(double a, double b, double c, out double x1, out double x2)
+{
+    if (a == 0) {
+        if (b == 0) {
+            x1 = x2 = double.NaN; // Bat buoc gan out o moi nhanh!
+            return c == 0 ? -1 : 0;
+        }
+        x1 = x2 = -c / b;
+        return 1;
+    }
+    double delta = b * b - 4 * a * c;
+    if (delta < 0)  { x1 = x2 = double.NaN; return 0; }
+    if (delta == 0) { x1 = x2 = -b / (2 * a); return 1; }
+
+    double sqrtD = Math.Sqrt(delta);
+    x1 = (-b - sqrtD) / (2 * a);
+    x2 = (-b + sqrtD) / (2 * a);
+    if (x1 > x2) Swap(ref x1, ref x2); // Bao dam luon x1 <= x2 ke ca khi a < 0!
+    return 2;
+}
+\end{lstlisting}
+\end{frame}
+
+% SLIDE 43: LỜI GIẢI MẪU MINI-LAB (PHẦN 2: POWERREC & MAIN)
+\begin{frame}[fragile]{Lời Giải Mẫu Mini-Lab (Phần 2): \texttt{PowerRec} \& Hàm Điều Phối \texttt{Main()}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{\texttt{PowerRec} \& Boss \texttt{Main()}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.2}\selectfont]
+static double PowerRec(double baseVal, int exp)
+{
+    if (exp == 0) return 1;
+    if (exp < 0) return 1.0 / PowerRec(baseVal, -exp);
+    return baseVal * PowerRec(baseVal, exp - 1);
+}
+
+static void Main()
+{
+    int count = SolveQuadratic(1, -3, 2, out double r1, out double r2);
+    if (count == 2)
+        Console.WriteLine($"2 nghiem: x1={r1}, x2={r2}");
+    Console.WriteLine($"2^5 = {PowerRec(2, 5)}");
+    Console.WriteLine($"2^-2 = {PowerRec(2, -2)}");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> 2 nghiem: x1=1, x2=2
+> 2^5 = 32   |   2^-2 = 0.25
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Điểm ăn điểm tối đa (Clean Code):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Sử dụng mẫu \textbf{Early Return} xử lý \texttt{a == 0} và \texttt{delta < 0} trước giúp thân hàm phẳng, không lồng \texttt{if/else} rối mắt.
+          \item Phối hợp \textbf{Generic \texttt{Swap<double>}} để chuẩn hóa thứ tự nghiệm $x_1 \le x_2$.
+          \item Hàm \texttt{PowerRec} có 2 điểm neo rõ ràng cho số mũ âm và mũ \texttt{0}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 44: NGÂN HÀNG ĐỀ THI, BTVN & CHECKLIST 4 CLOs BUỔI 07
+\begin{frame}{Ngân Hàng Đề Thi (\texttt{CLO5}/\texttt{CLO6}), Bài Tập Về Nhà \& Checklist 4 CLOs}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{Câu hỏi Ngân hàng Đề thi UDA (Lý thuyết + Code):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Câu 1 (CLO5 -- 2.0đ):} So sánh truyền tham số \texttt{Value}, \texttt{ref} và \texttt{out} trong C\# về điều kiện khởi tạo và quyền đọc/ghi. Cho ví dụ minh họa hàm dùng \texttt{out}.
+          \item \textbf{Câu 2 (CLO6 -- 2.0đ):} Trình bày khái niệm Hàm Generic \texttt{<T>} và ràng buộc \texttt{where T : IComparable<T>}. Viết hàm \texttt{Swap<T>} và \texttt{Max<T>}.
+          \item \textbf{Câu 3 (CLO5 -- 2.0đ):} Nêu 2 thành phần bắt buộc của Đệ quy và nguyên nhân gây lỗi \texttt{StackOverflowException}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{3 Bài Tập Về Nhà (Nộp Canvas trước Buổi 08):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{BT1:} Thư viện thống kê \texttt{GetStats(a, b, c, out min, out max, out avg)}.
+          \item \textbf{BT2:} Bộ hàm Generic \texttt{CountEquals<T>(T[] arr, T target)} kết hợp \texttt{IComparable<T>}.
+          \item \textbf{BT3:} Đệ quy \texttt{PrintBinary(n)} và \texttt{Hanoi(n, 'A', 'B', 'C', ref steps)} kiểm chứng $2^n - 1$ bước.
+        \end{itemize}
+      \end{tcolorbox}
+      \begin{tcolorbox}[colback=UniGreen!10,colframe=UniGreen,title=\textbf{Checklist 4 CLOs Buổi 07:},fonttitle=\scriptsize\bfseries]
+        \scriptsize $\checkmark$ \textbf{7.1:} \texttt{Value/ref/out/in} \quad $\checkmark$ \textbf{7.2:} \texttt{TryParse/out} \quad $\checkmark$ \textbf{7.3:} Overload \& \texttt{<T>} \quad $\checkmark$ \textbf{7.4:} Đệ quy
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 45: CẦU NỐI SANG BUỔI 08
+\begin{frame}{Cầu Nối Sang Buổi 08: Lưu Đồ Thuật Toán \& Rẽ Nhánh Nâng Cao}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Khép lại Chương 3: Hàm \& Cấu trúc Chương trình},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Qua \textbf{Buổi 06 + Buổi 07}, các em đã làm chủ trọn vẹn \textbf{kiến trúc Hàm thủ tục trong C\#}:
+          \item Từ chia nhỏ \textit{Boss--Worker}, \textit{Call Stack}, truyền tham số \texttt{Value/ref/out/in}, nạp chồng hàm, hàm Generic \texttt{<T>} đến Đệ quy.
+          \item Mọi viên gạch công cụ của một \textbf{lập trình viên C\# bài bản} đã nằm chắc trong tay!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Đón chờ Buổi 08 (Chương 4 -- Phần 1):},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Tư duy Thuật toán (Ch. 5 Deitel):} Viết Mã giả (\textit{Pseudocode}) và vẽ Lưu đồ (\textit{Flowchart}) chuẩn quốc tế trước khi gõ phím!
+          \item \textbf{Cấu trúc Điều khiển Rẽ nhánh:} Thành thạo \texttt{if}, \texttt{if--else} lồng nhau, lỗi \textit{Dangling-Else}, toán tử ba ngôi \texttt{?:}.
+          \item \textbf{Đọc hiểu \& Thiết kế Menu thực tế} (tính thuế lũy tiến, xếp loại học lực, phân tích logic nghiệp vụ).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{2mm}
+  \begin{center}
+    \normalsize \textbf{CẢM ƠN CÁC EM SINH VIÊN LỚP IT26M ĐÃ THAM GIA BUỔI 07!}\\
+    \footnotesize \color{gray} Hãy hoàn thiện Mini-Lab, chạy đủ 7 Test Cases và nộp 3 bài tập về nhà trước Buổi 08!
+  \end{center}
+\end{frame}
+
+\end{document}

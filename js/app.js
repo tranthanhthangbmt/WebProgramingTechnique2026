@@ -6,7 +6,7 @@
 
 // State Management
 const savedChapter = parseInt(localStorage.getItem('activeChapter'), 10);
-const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 19];
+const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 19];
 const AppState = {
   currentTab: localStorage.getItem('activeTab') || 'overview',
   currentChapter: VALID_CHAPTERS.includes(savedChapter) ? savedChapter : 1,
@@ -30,6 +30,9 @@ function getCurrentQuiz() {
   if (AppState.currentChapter === 19) {
     return (typeof QUIZ_CHAPTER_04 !== 'undefined') ? QUIZ_CHAPTER_04 : [];
   }
+  if (AppState.currentChapter === 7) {
+    return (typeof QUIZ_BUOI_07 !== 'undefined') ? QUIZ_BUOI_07 : [];
+  }
   if (AppState.currentChapter === 6) {
     return (typeof QUIZ_BUOI_06 !== 'undefined') ? QUIZ_BUOI_06 : [];
   }
@@ -52,6 +55,9 @@ function getCurrentExercises() {
   if (AppState.currentChapter === 19) {
     return (typeof EXERCISES_CHAPTER_04 !== 'undefined') ? EXERCISES_CHAPTER_04 : [];
   }
+  if (AppState.currentChapter === 7) {
+    return (typeof EXERCISES_BUOI_07 !== 'undefined') ? EXERCISES_BUOI_07 : [];
+  }
   if (AppState.currentChapter === 6) {
     return (typeof EXERCISES_BUOI_06 !== 'undefined') ? EXERCISES_BUOI_06 : [];
   }
@@ -73,6 +79,9 @@ function getCurrentExercises() {
 function getCurrentTranscripts() {
   if (AppState.currentChapter === 19) {
     return (typeof SLIDE_TRANSCRIPTS_CHAPTER_04 !== 'undefined') ? SLIDE_TRANSCRIPTS_CHAPTER_04 : {};
+  }
+  if (AppState.currentChapter === 7) {
+    return (typeof SLIDE_TRANSCRIPTS_BUOI_07 !== 'undefined') ? SLIDE_TRANSCRIPTS_BUOI_07 : {};
   }
   if (AppState.currentChapter === 6) {
     return (typeof SLIDE_TRANSCRIPTS_BUOI_06 !== 'undefined') ? SLIDE_TRANSCRIPTS_BUOI_06 : {};
