@@ -1,7 +1,7 @@
 # HƯỚNG DẪN SỬ DỤNG SƠ BỘ: TUTOR AI LẬP TRÌNH C# (.NET 8)
 
 > **Liên kết truy cập trực tiếp Tutor AI (Google Gemini):**  
-> 👉 **[Mở Tutor AI C# (.NET 8) trên Google Gemini](https://share.gemini.google/AUPvYknU0TZ4)**  
+> 👉 **[Mở Tutor AI C# (.NET 8) trên Google Gemini](https://share.gemini.google/lmTThxooSkkf)**  
 > *(Lưu ý: Vui lòng đăng nhập tài khoản Google/Gmail cá nhân trước khi mở để sử dụng đầy đủ tính năng **Canvas** gõ code).*  
 > **Phiên thực hành mẫu đầy đủ:** [ExampleUse1.md](./ExampleUse1.md) • **Mục lục 72 mã bài tập (Buổi 01–07):** [00_MucLuc_Va_Mau_MoRong_CSDL_Tutor.pdf](../csdlTutor/00_MucLuc_Va_Mau_MoRong_CSDL_Tutor.pdf)
 
@@ -20,7 +20,7 @@ Tutor AI được thiết lập theo phương pháp **rèn tư duy chủ động
 ## 2. Quy trình 4 bước thực hành cho người mới (theo phiên mẫu `ExampleUse1.md`)
 
 ### Bước 1 — Mở link Tutor AI & Khởi động Canvas gõ code
-1. Mở link **[https://share.gemini.google/AUPvYknU0TZ4](https://share.gemini.google/AUPvYknU0TZ4)**.
+1. Mở link **[https://share.gemini.google/lmTThxooSkkf](https://share.gemini.google/lmTThxooSkkf)**.
 2. Gửi tin nhắn chọn buổi học (ví dụ: **`"tôi muốn làm bài buổi 6, mở canvas để tôi gõ code"`** — hoặc ở bản `v2.0` chỉ cần gửi lời chào là Canvas đã tự mở sẵn để gõ luôn).
 3. Cửa sổ bên trái bật chế độ **Xem trước** hiển thị không gian **VS Code Dark (`Program.cs`)** gồm:
    - Nút **`Đề bài`** (góc trên trái) để bật/tắt bảng yêu cầu và Test Case chuẩn.

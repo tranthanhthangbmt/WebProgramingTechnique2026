@@ -20,7 +20,11 @@ const AppState = {
   isPlayingAudio: false,
   videoViewMode: 'theater',
   isFeedAllTranscriptsOpen: false,
-  feedPlayingSlide: null
+  feedPlayingSlide: null,
+  tutorSession: 1,
+  tutorDiffFilter: 'all',
+  tutorCoachMode: 'default',
+  tutorSearch: ''
 };
 
 // ============================================================================
@@ -141,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuizEngine();
   initExerciseHub();
   initCodeRepository();
+  initTutorBank();
   initNavScroll();
 });
 
@@ -456,6 +461,13 @@ function switchChapter(ch) {
   const searchInput = document.getElementById('exerciseSearchInput');
   if (searchInput) searchInput.value = '';
   renderExerciseList();
+
+  // Đồng bộ Buổi học ở mục Tutor AI nếu nằm trong Buổi 1..7 và không ở chế độ 'all'
+  if (chapterNum >= 1 && chapterNum <= 7 && AppState.tutorSession !== 'all') {
+    AppState.tutorSession = chapterNum;
+    if (typeof renderTutorSessionTabs === 'function') renderTutorSessionTabs();
+    if (typeof renderTutorExerciseList === 'function') renderTutorExerciseList();
+  }
 
   // Cập nhật trạng thái các nút cuộn tab
   if (typeof updateNavScrollButtons === 'function') {
@@ -1408,16 +1420,40 @@ window.toggleSolution = function(id) {
 };
 
 window.copyCode = function(btn, text) {
-  navigator.clipboard.writeText(text).then(() => {
+  const showDone = () => {
+    if (!btn) return;
     const originalText = btn.innerHTML;
     btn.innerHTML = '✅ Đã sao chép!';
+    const prevBg = btn.style.background;
     btn.style.background = '#10B981';
     setTimeout(() => {
       btn.innerHTML = originalText;
-      btn.style.background = '';
+      btn.style.background = prevBg;
     }, 2000);
-  });
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(showDone).catch(() => fallbackCopyText(text, showDone));
+  } else {
+    fallbackCopyText(text, showDone);
+  }
 };
+
+function fallbackCopyText(text, onSuccess) {
+  const tmp = document.createElement('textarea');
+  tmp.value = text;
+  tmp.style.position = 'fixed';
+  tmp.style.left = '-9999px';
+  document.body.appendChild(tmp);
+  tmp.select();
+  try {
+    document.execCommand('copy');
+    if (typeof onSuccess === 'function') onSuccess();
+  } catch (e) {
+    console.error('Copy failed:', e);
+  }
+  document.body.removeChild(tmp);
+}
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -1629,3 +1665,177 @@ window.closeTutorImage = closeTutorImage;
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeTutorImage();
 });
+
+// ============================================================================
+// TUTOR AI SESSION EXERCISE BANK (CSDL_Tutor_AI_CShape.pdf -> Tab Tutor AI)
+// ============================================================================
+const TUTOR_EXERCISE_INDEX = {};
+
+function initTutorBank() {
+  if (typeof TUTOR_CSDL_SESSIONS === 'undefined' || !Array.isArray(TUTOR_CSDL_SESSIONS)) return;
+
+  TUTOR_CSDL_SESSIONS.forEach(sess => {
+    sess.exercises.forEach(ex => {
+      TUTOR_EXERCISE_INDEX[ex.code] = { ...ex, session: sess.session, sessionTitle: sess.title };
+    });
+  });
+
+  if (AppState.currentChapter >= 1 && AppState.currentChapter <= 7) {
+    AppState.tutorSession = AppState.currentChapter;
+  } else {
+    AppState.tutorSession = 1;
+  }
+
+  const coachSelect = document.getElementById('tutorCoachMode');
+  if (coachSelect) {
+    coachSelect.addEventListener('change', (e) => {
+      AppState.tutorCoachMode = e.target.value;
+    });
+  }
+
+  const searchEl = document.getElementById('tutorExerciseSearch');
+  if (searchEl) {
+    searchEl.addEventListener('input', (e) => {
+      AppState.tutorSearch = (e.target.value || '').trim().toLowerCase();
+      renderTutorExerciseList();
+    });
+  }
+
+  const previewPre = document.getElementById('tutorInstructionPreview');
+  if (previewPre && typeof TUTOR_INSTRUCTION_V6_TEXT === 'string') {
+    previewPre.textContent = TUTOR_INSTRUCTION_V6_TEXT;
+  }
+
+  renderTutorSessionTabs();
+  renderTutorExerciseList();
+}
+
+window.copyTutorInstructionV6 = function(btn) {
+  if (typeof TUTOR_INSTRUCTION_V6_TEXT !== 'string' || !TUTOR_INSTRUCTION_V6_TEXT) return;
+  window.copyCode(btn, TUTOR_INSTRUCTION_V6_TEXT);
+};
+
+function renderTutorSessionTabs() {
+  const container = document.getElementById('tutorSessionTabs');
+  if (!container || typeof TUTOR_CSDL_SESSIONS === 'undefined') return;
+
+  const totalCount = TUTOR_CSDL_SESSIONS.reduce((acc, s) => acc + s.exercises.length, 0);
+  let html = TUTOR_CSDL_SESSIONS.map(s => {
+    const isActive = AppState.tutorSession === s.session;
+    return `<button type="button" class="tutor-session-pill ${isActive ? 'active' : ''}" onclick="selectTutorSession(${s.session})">
+      <span>Buổi ${s.session}</span>
+      <span class="tutor-pill-count">${s.exercises.length}</span>
+    </button>`;
+  }).join('');
+
+  html += `<button type="button" class="tutor-session-pill ${AppState.tutorSession === 'all' ? 'active' : ''}" onclick="selectTutorSession('all')">
+    <span>Tất cả các buổi</span>
+    <span class="tutor-pill-count">${totalCount}</span>
+  </button>`;
+
+  container.innerHTML = html;
+}
+
+window.selectTutorSession = function(sessionVal) {
+  AppState.tutorSession = sessionVal === 'all' ? 'all' : parseInt(sessionVal, 10);
+  renderTutorSessionTabs();
+  renderTutorExerciseList();
+};
+
+window.setTutorDiffFilter = function(diff) {
+  AppState.tutorDiffFilter = diff;
+  document.querySelectorAll('.tutor-diff-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-diff') === diff);
+  });
+  renderTutorExerciseList();
+};
+
+function renderTutorExerciseList() {
+  const listEl = document.getElementById('tutorExerciseList');
+  const metaBar = document.getElementById('tutorSessionMetaBar');
+  if (!listEl || typeof TUTOR_CSDL_SESSIONS === 'undefined') return;
+
+  const targetSessions = AppState.tutorSession === 'all'
+    ? TUTOR_CSDL_SESSIONS
+    : TUTOR_CSDL_SESSIONS.filter(s => s.session === AppState.tutorSession);
+
+  const filtered = [];
+  targetSessions.forEach(s => {
+    s.exercises.forEach(ex => {
+      const matchDiff = AppState.tutorDiffFilter === 'all' || ex.difficulty === AppState.tutorDiffFilter;
+      const q = AppState.tutorSearch;
+      const matchSearch = !q ||
+        ex.code.toLowerCase().includes(q) ||
+        ex.name.toLowerCase().includes(q) ||
+        ex.topic.toLowerCase().includes(q) ||
+        ex.prompt.toLowerCase().includes(q);
+      if (matchDiff && matchSearch) {
+        filtered.push({ ...ex, session: s.session, sessionTitle: s.title });
+      }
+    });
+  });
+
+  if (metaBar) {
+    if (AppState.tutorSession === 'all') {
+      metaBar.innerHTML = `<div><strong>Tất cả Buổi 01 → Buổi 07</strong> • Tổng hợp toàn bộ kho bài tập CSDL PDF</div><div>Hiển thị: <strong>${filtered.length}</strong> bài</div>`;
+    } else if (targetSessions.length === 1) {
+      const s = targetSessions[0];
+      metaBar.innerHTML = `<div><strong>Buổi ${String(s.session).padStart(2, '0')}:</strong> ${escapeHtml(s.title)} <span style="opacity:0.75;">(${escapeHtml(s.reference)})</span></div><div>Hiển thị: <strong>${filtered.length}/${s.exercises.length}</strong> bài</div>`;
+    }
+  }
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2rem; background: var(--bg-subtle); border: 1px dashed var(--border-color); border-radius: 10px; color: var(--text-muted);">Không tìm thấy bài tập phù hợp với bộ lọc hiện tại.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(ex => {
+    const lvlEmoji = ex.difficulty === 'easy' ? '🟢' : (ex.difficulty === 'medium' ? '🟡' : '🔴');
+    return `<article class="tutor-ex-card">
+      <div>
+        <div class="tutor-ex-head">
+          <div class="tutor-ex-badges">
+            <span class="tutor-ex-code">${escapeHtml(ex.code)}</span>
+            <span class="tutor-ex-level ${ex.difficulty}">${lvlEmoji} ${escapeHtml(ex.level)}</span>
+          </div>
+          <span class="tutor-ex-topic">Buổi ${String(ex.session).padStart(2, '0')}</span>
+        </div>
+        <h4 class="tutor-ex-title">${escapeHtml(ex.name)}</h4>
+        <div class="tutor-ex-topic" style="margin-top: 0.25rem;">🎯 <strong>Trọng tâm:</strong> ${escapeHtml(ex.topic)}</div>
+      </div>
+
+      <div class="tutor-ex-prompt">
+        <strong>Đề bài:</strong> ${escapeHtml(ex.prompt)}
+      </div>
+
+      <div class="tutor-ex-tests">
+        <strong>🧪 Test Cases chuẩn:</strong> ${escapeHtml(ex.testCases)}
+      </div>
+
+      <div class="tutor-ex-actions">
+        <button type="button" class="tutor-ex-btn-ai" onclick="copyTutorPrompt(this, '${escapeHtml(ex.code)}', 'ai')">
+          🤖 Copy Đề gửi Tutor AI
+        </button>
+        <button type="button" class="tutor-ex-btn-raw" onclick="copyTutorPrompt(this, '${escapeHtml(ex.code)}', 'raw')">
+          📋 Copy Đề bài
+        </button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+window.copyTutorPrompt = function(btn, code, mode) {
+  const ex = TUTOR_EXERCISE_INDEX[code];
+  if (!ex) return;
+
+  let text = '';
+  if (mode === 'raw') {
+    text = `[${ex.code}] ${ex.name}\nĐề bài: ${ex.prompt}\nTest Cases chuẩn: ${ex.testCases}`;
+  } else {
+    const chosenMode = (AppState.tutorCoachMode && AppState.tutorCoachMode !== 'default')
+      ? AppState.tutorCoachMode
+      : ex.level;
+    text = `Mở Canvas và hướng dẫn mình làm bài ${ex.code} (Buổi ${String(ex.session).padStart(2, '0')} — Cấp độ hướng dẫn: ${chosenMode}).\n[Tên bài]: ${ex.name}\n[Đề bài]: ${ex.prompt}\n[Test Cases chuẩn]: ${ex.testCases}`;
+  }
+  window.copyCode(btn, text);
+};
