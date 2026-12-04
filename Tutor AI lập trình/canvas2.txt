@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor AI C# (.NET 8) — B4-01 Canvas Thực Hành</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'Consolas', 'Monaco', 'monospace'],
+                    },
+                    colors: {
+                        ide: {
+                            bg: '#0f111a',
+                            panel: '#161925',
+                            editor: '#12141e',
+                            border: '#262b3d',
+                            hover: '#1f2437',
+                            accent: '#3b82f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for VS Code aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #12141e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e344b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #434c6e;
+        }
+
+        /* Editor line numbers & textarea sync */
+        #code-editor {
+            tab-size: 4;
+            -moz-tab-size: 4;
+            line-height: 1.6;
+        }
+        #line-numbers {
+            line-height: 1.6;
+            user-select: none;
+        }
+
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-ide-bg text-slate-200 font-sans min-h-screen flex flex-col selection:bg-blue-500/30 selection:text-blue-200">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-ide-panel border-b border-ide-border px-4 py-3 sticky top-0 z-30 shadow-md">
+        <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Left: Title & Badge -->
+            <div class="flex items-center gap-3 flex-wrap">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-bold text-slate-100 tracking-tight">
+                            Tutor AI C# (.NET 8) — Canvas Thực Hành
+                        </h1>
+                        <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                            B4-01
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 hidden sm:block">
+                        Rèn luyện tư duy lập trình qua thực hành trực tiếp
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Guidance Level Selector -->
+            <div class="flex items-center gap-2 bg-ide-bg p-1 rounded-xl border border-ide-border self-start md:self-auto">
+                <span class="text-xs text-slate-400 pl-2 pr-1 hidden sm:inline font-medium">Cấp độ:</span>
+                <button id="btn-level-easy" onclick="setGuidanceLevel('easy')"
+                    class="level-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-ide-hover">
+                    <span>🟢</span> <span>Dễ</span>
+                </button>
+                <button id="btn-level-medium" onclick="setGuidanceLevel('medium')"
+                    class="level-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                    <span>🟡</span> <span>Trung bình</span>
+                </button>
+                <button id="btn-level-hard" onclick="setGuidanceLevel('hard')"
+                    class="level-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-ide-hover">
+                    <span>🔴</span> <span>Khó</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN SPLIT-PANE LAYOUT ==================== -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- ========== LEFT PANEL: PROBLEM & GUIDANCE (5 cols on lg) ========== -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+            
+            <!-- Problem Statement Card -->
+            <div class="bg-ide-panel border border-ide-border rounded-xl p-4 sm:p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-blue-400 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Đề bài B4-01
+                    </h2>
+                    <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Vòng lặp cơ bản</span>
+                </div>
+
+                <h3 class="text-lg font-bold text-slate-100 mb-2">
+                    Tính tổng các số chẵn từ 1 đến N
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                    Viết chương trình C# nhập vào một số nguyên dương <code class="px-1.5 py-0.5 rounded bg-slate-800 text-blue-300 font-mono text-xs">N</code> từ bàn phím. Tính và in ra màn hình tổng tất cả các số chẵn từ <code class="px-1.5 py-0.5 rounded bg-slate-800 text-blue-300 font-mono text-xs">1</code> đến <code class="px-1.5 py-0.5 rounded bg-slate-800 text-blue-300 font-mono text-xs">N</code>.
+                </p>
+
+                <!-- Input/Output Examples Table -->
+                <div class="rounded-lg overflow-hidden border border-ide-border bg-ide-editor">
+                    <div class="px-3 py-2 bg-slate-800/60 border-b border-ide-border text-xs font-semibold text-slate-300">
+                        Ví dụ Input / Output
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm font-mono">
+                            <thead class="bg-slate-800/30 text-slate-400 border-b border-ide-border">
+                                <tr>
+                                    <th class="py-2 px-3 font-medium">Input (N)</th>
+                                    <th class="py-2 px-3 font-medium">Output</th>
+                                    <th class="py-2 px-3 font-medium font-sans">Giải thích</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-ide-border/60 text-slate-300">
+                                <tr class="hover:bg-ide-hover/40">
+                                    <td class="py-2 px-3 text-emerald-400">6</td>
+                                    <td class="py-2 px-3 text-amber-300 font-semibold">12</td>
+                                    <td class="py-2 px-3 text-slate-400 font-sans text-xs">2 + 4 + 6</td>
+                                </tr>
+                                <tr class="hover:bg-ide-hover/40">
+                                    <td class="py-2 px-3 text-emerald-400">5</td>
+                                    <td class="py-2 px-3 text-amber-300 font-semibold">6</td>
+                                    <td class="py-2 px-3 text-slate-400 font-sans text-xs">2 + 4</td>
+                                </tr>
+                                <tr class="hover:bg-ide-hover/40">
+                                    <td class="py-2 px-3 text-emerald-400">1</td>
+                                    <td class="py-2 px-3 text-amber-300 font-semibold">0</td>
+                                    <td class="py-2 px-3 text-slate-400 font-sans text-xs">Không có số chẵn nào</td>
+                                </tr>
+                                <tr class="hover:bg-ide-hover/40">
+                                    <td class="py-2 px-3 text-emerald-400">10</td>
+                                    <td class="py-2 px-3 text-amber-300 font-semibold">30</td>
+                                    <td class="py-2 px-3 text-slate-400 font-sans text-xs">2 + 4 + 6 + 8 + 10</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Guidance Box -->
+            <div id="guidance-container" class="bg-ide-panel border border-ide-border rounded-xl p-4 sm:p-5 shadow-sm flex-1">
+                <!-- Content injected dynamically by JS based on selected level -->
+            </div>
+
+        </section>
+
+        <!-- ========== RIGHT PANEL: CODE EDITOR & CONSOLE (7 cols on lg) ========== -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+
+            <!-- Editor Card -->
+            <div class="bg-ide-panel border border-ide-border rounded-xl overflow-hidden shadow-sm flex flex-col">
+                
+                <!-- Editor Toolbar -->
+                <div class="bg-[#1b1f2e] border-b border-ide-border px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <!-- File Tab -->
+                    <div class="flex items-center gap-2 bg-ide-editor px-3 py-1.5 rounded-t-lg border-t-2 border-t-blue-500 border-x border-ide-border -mb-2.5 pb-2.5">
+                        <span class="text-xs font-mono font-bold text-purple-400">C#</span>
+                        <span class="text-xs sm:text-sm font-mono text-slate-200">Program.cs</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button onclick="resetTemplate()" title="Khôi phục khung mẫu ban đầu"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            <span class="hidden sm:inline">Khôi phục khung mẫu</span>
+                            <span class="sm:hidden">Khôi phục</span>
+                        </button>
+
+                        <button id="btn-copy" onclick="copyCode()" title="Sao chép toàn bộ code"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span id="copy-text">Sao chép code</span>
+                        </button>
+
+                        <button onclick="runAllTests()"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Chạy thử & Kiểm tra</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Code Editor Area -->
+                <div class="relative flex bg-ide-editor min-h-[300px] sm:min-h-[340px] max-h-[480px] overflow-hidden">
+                    <!-- Line Numbers -->
+                    <div id="line-numbers"
+                        class="w-11 sm:w-12 py-3 pr-2.5 text-right font-mono text-xs sm:text-sm text-slate-600 bg-[#0e1018] border-r border-ide-border/60 overflow-hidden shrink-0">
+                        1
+                    </div>
+                    <!-- Textarea -->
+                    <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                        class="flex-1 w-full py-3 px-3 sm:px-4 bg-transparent text-slate-100 font-mono text-xs sm:text-sm focus:outline-none resize-none overflow-auto whitespace-pre"
+                        placeholder="// Nhập code C# của bạn tại đây..."></textarea>
+                </div>
+
+                <!-- Editor Status Bar -->
+                <div class="bg-[#1b1f2e] border-t border-ide-border px-3 py-1.5 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                    <div class="flex items-center gap-3">
+                        <span>UTF-8</span>
+                        <span>Spaces: 4</span>
+                        <span class="text-blue-400">.NET 8 (C# 12)</span>
+                    </div>
+                    <div id="cursor-pos">Ln 1, Col 1</div>
+                </div>
+            </div>
+
+            <!-- Interactive Test & Output Console -->
+            <div class="bg-ide-panel border border-ide-border rounded-xl overflow-hidden shadow-sm flex flex-col">
+                <!-- Console Header & Custom Input -->
+                <div class="bg-[#1b1f2e] border-b border-ide-border px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Console & Kiểm thử tự động</span>
+                    </div>
+
+                    <!-- Custom N Runner -->
+                    <div class="flex items-center gap-2">
+                        <label for="custom-n" class="text-xs text-slate-400 font-mono">N =</label>
+                        <input id="custom-n" type="number" value="10"
+                            class="w-24 px-2.5 py-1 rounded-lg bg-ide-editor border border-ide-border text-xs font-mono text-emerald-300 focus:outline-none focus:border-blue-500">
+                        <button onclick="runCustomN()"
+                            class="px-3 py-1 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition-colors">
+                            Chạy với N này
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Console Body -->
+                <div class="p-4 space-y-4">
+                    
+                    <!-- Static Analysis / Warnings Container -->
+                    <div id="static-feedback" class="hidden space-y-2"></div>
+
+                    <!-- Custom Run Output Box -->
+                    <div>
+                        <div class="text-xs font-semibold text-slate-400 mb-1.5 flex items-center justify-between">
+                            <span>Kết quả chạy Console:</span>
+                            <button onclick="clearConsole()" class="text-[11px] text-slate-500 hover:text-slate-300">Xóa log</button>
+                        </div>
+                        <div id="console-output"
+                            class="bg-ide-editor border border-ide-border rounded-lg p-3 font-mono text-xs sm:text-sm text-slate-300 min-h-[64px] max-h-[160px] overflow-y-auto whitespace-pre-wrap">
+<span class="text-slate-500 italic">Nhấn "Chạy với N này" hoặc "Chạy thử & Kiểm tra" để xem kết quả...</span></div>
+                    </div>
+
+                    <!-- Automated Test Cases Grid -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-400">Bộ Test Case tự động (5 bài kiểm tra):</span>
+                            <span id="test-summary" class="text-xs font-mono text-slate-500">Chưa chạy</span>
+                        </div>
+                        <div id="test-cases-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Toast Notification (replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-slate-800 border border-slate-700 text-slate-100 px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-sm">
+            <span id="toast-icon">✅</span>
+            <span id="toast-msg">Thông báo</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // -------------------- STARTER TEMPLATE --------------------
+        const STARTER_TEMPLATE = `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Bài B4-01: Tính tổng các số chẵn từ 1 đến N
+        // Nhập code của bạn ở đây:
+        
+    }
+}`;
+
+        // -------------------- TEST CASES --------------------
+        const TEST_CASES = [
+            { n: 1, expected: 0 },
+            { n: 5, expected: 6 },
+            { n: 6, expected: 12 },
+            { n: 10, expected: 30 },
+            { n: 100, expected: 2550 }
+        ];
+
+        // -------------------- DOM ELEMENTS --------------------
+        const editor = document.getElementById('code-editor');
+        const lineNumbers = document.getElementById('line-numbers');
+        const cursorPos = document.getElementById('cursor-pos');
+        const consoleOutput = document.getElementById('console-output');
+        const staticFeedback = document.getElementById('static-feedback');
+        const testCasesGrid = document.getElementById('test-cases-grid');
+        const testSummary = document.getElementById('test-summary');
+        const guidanceContainer = document.getElementById('guidance-container');
+
+        let currentLevel = 'medium';
+
+        // -------------------- INITIALIZATION --------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            editor.value = STARTER_TEMPLATE;
+            updateLineNumbers();
+            setGuidanceLevel('medium');
+            renderInitialTestCases();
+        });
+
+        // -------------------- EDITOR ENHANCEMENTS --------------------
+        function updateLineNumbers() {
+            const lines = editor.value.split('\n').length;
+            let nums = '';
+            for (let i = 1; i <= lines; i++) {
+                nums += i + '\n';
+            }
+            lineNumbers.textContent = nums;
+        }
+
+        function updateCursorPosition() {
+            const textBeforeCursor = editor.value.substring(0, editor.selectionStart);
+            const lines = textBeforeCursor.split('\n');
+            const ln = lines.length;
+            const col = lines[lines.length - 1].length + 1;
+            cursorPos.textContent = `Ln ${ln}, Col ${col}`;
+        }
+
+        editor.addEventListener('input', () => {
+            updateLineNumbers();
+            updateCursorPosition();
+        });
+
+        editor.addEventListener('scroll', () => {
+            lineNumbers.scrollTop = editor.scrollTop;
+        });
+
+        editor.addEventListener('click', updateCursorPosition);
+        editor.addEventListener('keyup', updateCursorPosition);
+
+        // Handle Tab key (4 spaces) & auto-closing brackets
+        editor.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = editor.selectionStart;
+                const end = editor.selectionEnd;
+                editor.value = editor.value.substring(0, start) + '    ' + editor.value.substring(end);
+                editor.selectionStart = editor.selectionEnd = start + 4;
+                updateLineNumbers();
+                updateCursorPosition();
+            }
+        });
+
+        // -------------------- GUIDANCE LEVEL LOGIC --------------------
+        function setGuidanceLevel(level) {
+            currentLevel = level;
+
+            // Update pill button styles
+            const buttons = {
+                easy: document.getElementById('btn-level-easy'),
+                medium: document.getElementById('btn-level-medium'),
+                hard: document.getElementById('btn-level-hard')
+            };
+
+            Object.keys(buttons).forEach(k => {
+                buttons[k].className = 'level-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-ide-hover';
+            });
+
+            if (level === 'easy') {
+                buttons.easy.className = 'level-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm';
+                renderEasyGuidance();
+            } else if (level === 'medium') {
+                buttons.medium.className = 'level-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm';
+                renderMediumGuidance();
+            } else {
+                buttons.hard.className = 'level-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm';
+                renderHardGuidance();
+            }
+        }
+
+        function renderEasyGuidance() {
+            guidanceContainer.innerHTML = `
+                <div class="fade-in space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                            <span>🟢</span> Hướng dẫn Cấp độ Dễ
+                        </h2>
+                        <span class="text-xs text-emerald-300/80 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Có lý thuyết & từng bước</span>
+                    </div>
+
+                    <!-- Collapsible Theory Box -->
+                    <details open class="group bg-ide-editor border border-emerald-500/30 rounded-xl overflow-hidden">
+                        <summary class="cursor-pointer px-4 py-3 bg-emerald-500/10 text-emerald-300 font-semibold text-sm flex items-center justify-between select-none">
+                            <span>📚 Hộp Lý Thuyết & Cú Pháp Nhanh</span>
+                            <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </summary>
+                        <div class="p-4 space-y-3 text-xs sm:text-sm text-slate-300">
+                            <div>
+                                <div class="text-slate-400 text-xs mb-1">1. Đọc số nguyên từ bàn phím:</div>
+                                <code class="block bg-[#0c0e15] p-2 rounded border border-ide-border font-mono text-xs text-blue-300">int n = int.Parse(Console.ReadLine());</code>
+                                <div class="text-[11px] text-slate-500 mt-1">Hoặc an toàn hơn: <code class="text-slate-300">int.TryParse(Console.ReadLine(), out int n);</code></div>
+                            </div>
+                            <div>
+                                <div class="text-slate-400 text-xs mb-1">2. Vòng lặp for duyệt từ 1 đến N:</div>
+                                <code class="block bg-[#0c0e15] p-2 rounded border border-ide-border font-mono text-xs text-purple-300">for (int i = 1; i &lt;= n; i++) { ... }</code>
+                            </div>
+                            <div>
+                                <div class="text-slate-400 text-xs mb-1">3. Kiểm tra số chẵn bằng toán tử chia lấy dư (%):</div>
+                                <code class="block bg-[#0c0e15] p-2 rounded border border-ide-border font-mono text-xs text-amber-300">if (i % 2 == 0)</code>
+                            </div>
+                            <div>
+                                <div class="text-slate-400 text-xs mb-1">4. Biến tích lũy tổng & In kết quả:</div>
+                                <code class="block bg-[#0c0e15] p-2 rounded border border-ide-border font-mono text-xs text-emerald-300">long sum = 0;<br>sum += i; // tương đương sum = sum + i<br>Console.WriteLine(sum);</code>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- 4-Step Checklist -->
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Checklist 4 bước thực hiện:</h3>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-ide-editor border border-ide-border hover:border-emerald-500/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="mt-0.5 rounded accent-emerald-500">
+                            <span class="text-xs sm:text-sm text-slate-300"><strong>Bước 1:</strong> Đọc giá trị <code class="font-mono text-blue-300">n</code> từ <code class="font-mono text-blue-300">Console.ReadLine()</code>.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-ide-editor border border-ide-border hover:border-emerald-500/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="mt-0.5 rounded accent-emerald-500">
+                            <span class="text-xs sm:text-sm text-slate-300"><strong>Bước 2:</strong> Khai báo biến <code class="font-mono text-emerald-300">long sum = 0;</code> để lưu tổng.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-ide-editor border border-ide-border hover:border-emerald-500/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="mt-0.5 rounded accent-emerald-500">
+                            <span class="text-xs sm:text-sm text-slate-300"><strong>Bước 3:</strong> Dùng vòng lặp <code class="font-mono text-purple-300">for</code> duyệt từ 1 đến <code class="font-mono text-blue-300">n</code>, nếu <code class="font-mono text-amber-300">i % 2 == 0</code> thì cộng dồn vào <code class="font-mono text-emerald-300">sum</code>.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-ide-editor border border-ide-border hover:border-emerald-500/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="mt-0.5 rounded accent-emerald-500">
+                            <span class="text-xs sm:text-sm text-slate-300"><strong>Bước 4:</strong> In biến <code class="font-mono text-emerald-300">sum</code> ra màn hình bằng <code class="font-mono text-blue-300">Console.WriteLine(sum);</code>.</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMediumGuidance() {
+            guidanceContainer.innerHTML = `
+                <div class="fade-in space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-semibold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                            <span>🟡</span> Gợi mở Tư duy (Trung bình)
+                        </h2>
+                        <span class="text-xs text-amber-300/80 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">Phương pháp Socratic</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        Hãy tự trả lời 3 câu hỏi tư duy dưới đây trước khi gõ code vào trình soạn thảo nhé:
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-ide-editor border border-amber-500/25">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-200 mb-1">Nhận biết số chẵn</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                        Trong C#, làm thế nào để kiểm tra một số nguyên <code class="font-mono text-amber-300">i</code> có chia hết cho 2 hay không?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-ide-editor border border-amber-500/25">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-200 mb-1">Kiểu dữ liệu của biến tổng</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                        Nếu người dùng nhập <code class="font-mono text-amber-300">N = 100,000</code>, tổng các số chẵn sẽ vượt quá giới hạn của kiểu <code class="font-mono text-slate-300">int</code> (~2.1 tỷ). Bạn nên dùng kiểu dữ liệu nào cho biến tổng để tránh tràn số?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-ide-editor border border-amber-500/25">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-200 mb-1">Tối ưu vòng lặp (Thử thách nhỏ)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                        Có cách nào duyệt vòng lặp trực tiếp qua các số chẵn (<code class="font-mono text-slate-300">2, 4, 6, ...</code>) mà <strong>không cần dùng câu lệnh if</strong> không?
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHardGuidance() {
+            guidanceContainer.innerHTML = `
+                <div class="fade-in h-full flex flex-col justify-center">
+                    <div class="p-5 rounded-xl bg-gradient-to-br from-rose-950/40 to-ide-editor border border-rose-500/30 text-center space-y-3">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-2xl">
+                            🔥
+                        </div>
+                        <h2 class="text-base font-bold text-rose-300 uppercase tracking-wide">
+                            Chế độ Tự Lực 100%
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+                            Không có gợi ý code hay lý thuyết! Hãy tự thiết kế thuật toán và viết code hoàn chỉnh.
+                        </p>
+                        <div class="pt-2 border-t border-rose-500/20 text-xs text-rose-200/80">
+                            💡 <strong>Lưu ý các trường hợp biên:</strong> <code class="font-mono bg-rose-950/60 px-1.5 py-0.5 rounded">N = 1</code>, <code class="font-mono bg-rose-950/60 px-1.5 py-0.5 rounded">N &lt;= 0</code> hoặc <code class="font-mono bg-rose-950/60 px-1.5 py-0.5 rounded">N</code> rất lớn gây tràn số <code class="font-mono">int</code>.
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------- TOOLBAR ACTIONS --------------------
+        function resetTemplate() {
+            editor.value = STARTER_TEMPLATE;
+            updateLineNumbers();
+            updateCursorPosition();
+            showToast('🔄', 'Đã khôi phục khung mẫu ban đầu');
+        }
+
+        function copyCode() {
+            // Use document.execCommand('copy') for iframe compatibility
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = editor.value;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                const copyText = document.getElementById('copy-text');
+                copyText.textContent = 'Đã sao chép!';
+                showToast('✅', 'Đã sao chép code vào bộ nhớ tạm');
+                setTimeout(() => {
+                    copyText.textContent = 'Sao chép code';
+                }, 2000);
+            } catch (err) {
+                showToast('⚠️', 'Không thể sao chép tự động, hãy nhấn Ctrl+C');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function clearConsole() {
+            consoleOutput.innerHTML = '<span class="text-slate-500 italic">Đã xóa log console...</span>';
+            staticFeedback.classList.add('hidden');
+            staticFeedback.innerHTML = '';
+        }
+
+        function showToast(icon, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // -------------------- STATIC ANALYSIS --------------------
+        function analyzeCodeStatically(code) {
+            const warnings = [];
+            const cleanCode = code.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+
+            if (!/Console\.Write(Line)?\s*\(/.test(cleanCode)) {
+                warnings.push({
+                    type: 'warn',
+                    msg: 'Chưa thấy lệnh <code>Console.WriteLine(...)</code> hoặc <code>Console.Write(...)</code> để in kết quả ra màn hình.'
+                });
+            }
+
+            if (!/Console\.ReadLine\s*\(/.test(cleanCode)) {
+                warnings.push({
+                    type: 'warn',
+                    msg: 'Chưa thấy lệnh <code>Console.ReadLine()</code> để đọc dữ liệu N từ bàn phím.'
+                });
+            }
+
+            // Check if using int for sum/tong instead of long
+            if (/\bint\s+(sum|tong|s|total)\s*=/i.test(cleanCode)) {
+                warnings.push({
+                    type: 'info',
+                    msg: 'Gợi ý tối ưu: Bạn đang khai báo biến tổng kiểu <code>int</code>. Với N lớn (ví dụ N = 100,000), nên dùng kiểu <code>long</code> để tránh tràn số.'
+                });
+            }
+
+            // Basic brace mismatch check
+            const openBraces = (cleanCode.match(/\{/g) || []).length;
+            const closeBraces = (cleanCode.match(/\}/g) || []).length;
+            if (openBraces !== closeBraces) {
+                warnings.push({
+                    type: 'error',
+                    msg: `Lỗi cú pháp: Số lượng dấu ngoặc nhọn không khớp (mở: ${openBraces}, đóng: ${closeBraces}).`
+                });
+            }
+
+            return warnings;
+        }
+
+        function renderStaticFeedback(warnings) {
+            if (!warnings.length) {
+                staticFeedback.classList.add('hidden');
+                staticFeedback.innerHTML = '';
+                return;
+            }
+            staticFeedback.classList.remove('hidden');
+            staticFeedback.innerHTML = warnings.map(w => {
+                const styles = w.type === 'error'
+                    ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                    : w.type === 'warn'
+                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                        : 'bg-blue-500/10 border-blue-500/30 text-blue-300';
+                const icon = w.type === 'error' ? '❌' : w.type === 'warn' ? '⚠️' : '💡';
+                return `<div class="px-3 py-2 rounded-lg border text-xs flex items-start gap-2 ${styles}">
+                            <span class="shrink-0">${icon}</span>
+                            <span>${w.msg}</span>
+                        </div>`;
+            }).join('');
+        }
+
+        // -------------------- LIGHTWEIGHT C# TO JS EVALUATOR --------------------
+        function extractMainBody(code) {
+            // Remove single-line and multi-line comments
+            let cleaned = code.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+            // Remove using directives & namespace
+            cleaned = cleaned.replace(/^\s*using\s+[\w.]+;\s*$/gm, '');
+
+            // Check if Main method exists
+            const mainRegex = /static\s+(?:void|int|async\s+Task)\s+Main\s*\([^)]*\)\s*\{/;
+            const match = mainRegex.exec(cleaned);
+            if (!match) {
+                // Top-level statements
+                return cleaned;
+            }
+
+            // Extract balanced braces for Main body
+            let startIndex = match.index + match[0].length;
+            let depth = 1;
+            let i = startIndex;
+            while (i < cleaned.length && depth > 0) {
+                if (cleaned[i] === '{') depth++;
+                else if (cleaned[i] === '}') depth--;
+                i++;
+            }
+            if (depth !== 0) {
+                throw new Error('Không tìm thấy dấu đóng ngoặc "}" tương ứng của hàm Main().');
+            }
+            return cleaned.substring(startIndex, i - 1);
+        }
+
+        function transpileCSharpToJS(csCode) {
+            let js = extractMainBody(csCode);
+
+            // Convert C# interpolated strings $"..." to JS template literals `...`
+            js = js.replace(/\$"((?:[^"\\]|\\.)*)"/g, (match, content) => {
+                const converted = content.replace(/\{([^}]+)\}/g, '${$1}');
+                return '`' + converted + '`';
+            });
+
+            // Handle int.TryParse / long.TryParse with inline out declaration: int.TryParse(expr, out int n)
+            js = js.replace(/\b(?:int|long|Int32|Int64)\.TryParse\s*\(([^,]+),\s*out\s+(?:int|long|var)\s+(\w+)\s*\)/g,
+                '(__tryParse($1, (__v) => { $2 = __v; }))');
+
+            // Collect inline out variables to declare them at the top
+            const outVars = [];
+            const outDeclRegex = /\b(?:int|long|Int32|Int64)\.TryParse\s*\([^,]+,\s*out\s+(?:int|long|var)\s+(\w+)\s*\)/g;
+            let m;
+            const rawBody = extractMainBody(csCode);
+            while ((m = outDeclRegex.exec(rawBody)) !== null) {
+                outVars.push(m[1]);
+            }
+
+            // Handle int.TryParse / long.TryParse with existing variable: int.TryParse(expr, out n)
+            js = js.replace(/\b(?:int|long|Int32|Int64)\.TryParse\s*\(([^,]+),\s*out\s+(\w+)\s*\)/g,
+                '(__tryParse($1, (__v) => { $2 = __v; }))');
+
+            // Handle Console.ReadLine()
+            js = js.replace(/Console\.ReadLine\s*\(\s*\)/g, '__readLine()');
+
+            // Handle int.Parse, long.Parse, Convert.ToInt32, Convert.ToInt64
+            js = js.replace(/\b(?:int|long|Int32|Int64)\.Parse\s*\(/g, '__parseInt(');
+            js = js.replace(/\bConvert\.ToInt(?:32|64)\s*\(/g, '__parseInt(');
+
+            // Handle Console.WriteLine & Console.Write
+            js = js.replace(/Console\.WriteLine\s*\(/g, '__writeLine(');
+            js = js.replace(/Console\.Write\s*\(/g, '__write(');
+
+            // Handle Math methods (Math.Abs, Math.Max, Math.Min, etc.)
+            js = js.replace(/\bMath\.Abs\b/g, 'Math.abs');
+            js = js.replace(/\bMath\.Max\b/g, 'Math.max');
+            js = js.replace(/\bMath\.Min\b/g, 'Math.min');
+
+            // Replace C# type declarations with 'let'
+            js = js.replace(/\b(?:int|long|double|float|decimal|string|bool|var|short|uint|ulong)\s+(?=[a-zA-Z_]\w*\s*(?:=|;|,))/g, 'let ');
+
+            // Handle numeric suffixes like 0L, 100L
+            js = js.replace(/\b(\d+)[lL]\b/g, '$1');
+
+            // Inject loop guard to prevent infinite loops
+            js = js.replace(/(for\s*\([^)]*\)\s*\{|while\s*\([^)]*\)\s*\{|do\s*\{)/g,
+                '$1 if (++__loopCount > 200000) throw new Error("Vòng lặp chạy quá 200,000 lần (nghi ngờ lặp vô hạn)."); ');
+
+            // Prepend out variable declarations & loop counter
+            const outDeclHeader = outVars.length ? `let ${[...new Set(outVars)].join(', ')};\n` : '';
+            return `let __loopCount = 0;\n${outDeclHeader}\n${js}`;
+        }
+
+        function executeCSharp(csCode, inputN) {
+            const outputs = [];
+            let readCalled = false;
+
+            const __readLine = () => {
+                readCalled = true;
+                return String(inputN);
+            };
+            const __writeLine = (val = '') => {
+                outputs.push(String(val) + '\n');
+            };
+            const __write = (val = '') => {
+                outputs.push(String(val));
+            };
+            const __parseInt = (val) => {
+                const parsed = parseInt(String(val).trim(), 10);
+                if (isNaN(parsed)) throw new Error(`Không thể chuyển "${val}" sang số nguyên.`);
+                return parsed;
+            };
+            const __tryParse = (val, setter) => {
+                const parsed = parseInt(String(val).trim(), 10);
+                if (isNaN(parsed)) {
+                    setter(0);
+                    return false;
+                }
+                setter(parsed);
+                return true;
+            };
+
+            const jsCode = transpileCSharpToJS(csCode);
+            const runner = new Function('__readLine', '__writeLine', '__write', '__parseInt', '__tryParse', jsCode);
+            runner(__readLine, __writeLine, __write, __parseInt, __tryParse);
+
+            return {
+                output: outputs.join('').trim(),
+                readCalled
+            };
+        }
+
+        // Extract last integer from output string so "Tong la: 30" still matches 30
+        function extractResultNumber(outputStr) {
+            if (!outputStr) return null;
+            const matches = outputStr.match(/-?\d+/g);
+            if (!matches || matches.length === 0) return null;
+            return parseInt(matches[matches.length - 1], 10);
+        }
+
+        // -------------------- RUNNERS --------------------
+        function runCustomN() {
+            const code = editor.value;
+            const customN = document.getElementById('custom-n').value;
+
+            const warnings = analyzeCodeStatically(code);
+            renderStaticFeedback(warnings);
+
+            try {
+                const res = executeCSharp(code, customN);
+                if (res.output === '') {
+                    consoleOutput.innerHTML = `<span class="text-amber-300">Chương trình chạy xong với N = ${customN} nhưng không có output nào được in ra.</span>`;
+                } else {
+                    consoleOutput.innerHTML = `<span class="text-slate-500">&gt; Input N = ${customN}</span>\n<span class="text-emerald-300">${escapeHtml(res.output)}</span>`;
+                }
+            } catch (err) {
+                renderExecutionError(err);
+            }
+        }
+
+        function renderInitialTestCases() {
+            testCasesGrid.innerHTML = TEST_CASES.map((tc, idx) => `
+                <div class="p-2.5 rounded-lg bg-ide-editor border border-ide-border text-xs font-mono flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Test #${idx + 1}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400">Chờ</span>
+                    </div>
+                    <div class="text-slate-300">N = <span class="text-blue-300">${tc.n}</span></div>
+                    <div class="text-slate-500 text-[11px]">Kỳ vọng: ${tc.expected}</div>
+                </div>
+            `).join('');
+        }
+
+        function runAllTests() {
+            const code = editor.value;
+            const warnings = analyzeCodeStatically(code);
+            renderStaticFeedback(warnings);
+
+            let passedCount = 0;
+            let firstError = null;
+            const resultsHtml = [];
+
+            for (let i = 0; i < TEST_CASES.length; i++) {
+                const tc = TEST_CASES[i];
+                try {
+                    const res = executeCSharp(code, tc.n);
+                    const actualNum = extractResultNumber(res.output);
+                    const isPass = actualNum === tc.expected;
+                    if (isPass) passedCount++;
+
+                    resultsHtml.push(`
+                        <div class="p-2.5 rounded-lg border text-xs font-mono flex flex-col gap-1 ${isPass ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-rose-500/10 border-rose-500/40'}">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-300 font-semibold">Test #${i + 1}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isPass ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                                    ${isPass ? 'PASS' : 'FAIL'}
+                                </span>
+                            </div>
+                            <div class="text-slate-300">N = <span class="text-blue-300">${tc.n}</span></div>
+                            <div class="text-[11px] text-slate-400">Kỳ vọng: <span class="text-slate-200">${tc.expected}</span></div>
+                            <div class="text-[11px] ${isPass ? 'text-emerald-300' : 'text-rose-300'}">Thực tế: ${actualNum !== null ? actualNum : '(trống)'}</div>
+                        </div>
+                    `);
+                } catch (err) {
+                    if (!firstError) firstError = err;
+                    resultsHtml.push(`
+                        <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/40 text-xs font-mono flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-300 font-semibold">Test #${i + 1}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">LỖI</span>
+                            </div>
+                            <div class="text-slate-300">N = <span class="text-blue-300">${tc.n}</span></div>
+                            <div class="text-[11px] text-rose-300">Lỗi biên dịch/chạy</div>
+                        </div>
+                    `);
+                }
+            }
+
+            testCasesGrid.innerHTML = resultsHtml.join('');
+
+            if (firstError) {
+                testSummary.textContent = 'Lỗi thực thi';
+                testSummary.className = 'text-xs font-mono text-rose-400 font-semibold';
+                renderExecutionError(firstError);
+                return;
+            }
+
+            testSummary.textContent = `Đạt ${passedCount}/${TEST_CASES.length} test cases`;
+            testSummary.className = passedCount === TEST_CASES.length
+                ? 'text-xs font-mono text-emerald-400 font-semibold'
+                : 'text-xs font-mono text-amber-400 font-semibold';
+
+            if (passedCount === TEST_CASES.length) {
+                consoleOutput.innerHTML = `<span class="text-emerald-400 font-semibold">🎉 Xuất sắc! Code của bạn đã vượt qua toàn bộ ${TEST_CASES.length}/${TEST_CASES.length} bài kiểm tra!</span>\n<span class="text-slate-400 text-xs">Bạn có thể nhấn "Sao chép code" và dán vào khung chat để Tutor AI nhận xét chi tiết hơn về phong cách viết code nhé.</span>`;
+                showToast('🎉', 'Chúc mừng! Vượt qua 5/5 Test Cases!');
+            } else {
+                consoleOutput.innerHTML = `<span class="text-amber-300">Đã vượt qua ${passedCount}/${TEST_CASES.length} test cases.</span>\n<span class="text-slate-400 text-xs">Hãy kiểm tra lại các test case bị FAIL (màu đỏ) ở bên dưới để tìm nguyên nhân nhé!</span>`;
+            }
+        }
+
+        function renderExecutionError(err) {
+            consoleOutput.innerHTML = `<span class="text-rose-400 font-semibold">❌ Lỗi khi chạy thử trên trình duyệt:</span>\n<span class="text-rose-300">${escapeHtml(err.message)}</span>\n\n<span class="text-slate-400 text-xs">💡 Lưu ý: Trình chạy nhanh trên trình duyệt hỗ trợ cú pháp C# cơ bản. Nếu bạn dùng cú pháp C# nâng cao (LINQ, hàm riêng...) hoặc gặp lỗi khó hiểu, hãy nhấn <strong>"Sao chép code"</strong> và dán vào khung chat để Tutor AI chấm bài trực tiếp cho bạn!</span>`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+    </script>
+</body>
+</html>

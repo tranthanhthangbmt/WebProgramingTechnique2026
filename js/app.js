@@ -1605,3 +1605,27 @@ function initNavScroll() {
     }
   }, true);
 }
+
+// ============================================================================
+// TUTOR AI GUIDE LIGHTBOX VIEWER
+// ============================================================================
+function openTutorImage(src, caption) {
+  const modal = document.getElementById('tutorImageModal');
+  const img = document.getElementById('tutorLightboxImg');
+  const cap = document.getElementById('tutorLightboxCaption');
+  if (!modal || !img) return;
+  img.src = src;
+  if (cap) cap.textContent = caption || '';
+  modal.classList.add('is-open');
+}
+window.openTutorImage = openTutorImage;
+
+function closeTutorImage() {
+  const modal = document.getElementById('tutorImageModal');
+  if (modal) modal.classList.remove('is-open');
+}
+window.closeTutorImage = closeTutorImage;
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeTutorImage();
+});

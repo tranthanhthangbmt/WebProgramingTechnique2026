@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor AI C# Workspace - B6-01</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Full-Viewport Lock */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* VS Code Dark Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424242;
+            border-radius: 5px;
+            border: 2px solid #1e1e1e;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555555;
+        }
+
+        /* Critical: Exact Matching Typography & Vertical Line Numbers */
+        #lineNumbers {
+            width: 52px;
+            min-width: 52px;
+            max-width: 52px;
+            flex-shrink: 0;
+            white-space: pre;
+            text-align: right;
+            padding: 14px 12px 14px 0;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            color: #858585;
+            background-color: #1e1e1e;
+            border-right: 1px solid #2d2d2d;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            box-sizing: border-box;
+            cursor: text;
+        }
+
+        #codeEditor {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            caret-color: #ffffff;
+            border: none;
+            outline: none;
+            resize: none;
+            padding: 14px 16px;
+            margin: 0;
+            overflow: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            tab-size: 4;
+            -moz-tab-size: 4;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+    <!-- Top Bar (height: 48px, #252526) -->
+    <header class="h-[48px] bg-[#252526] border-b border-[#333333] px-3 flex items-center justify-between gap-2 shrink-0 select-none">
+        <!-- Left: Toggle, Title, Status Badge -->
+        <div class="flex items-center gap-2.5 min-w-0">
+            <button id="toggleSidebarBtn" type="button" title="Bật/Tắt bảng đề bài"
+                class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#333333] hover:bg-[#3e3e42] text-[#d4d4d4] border border-[#454545] transition-colors flex items-center gap-1.5 shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <span>Đề bài</span>
+            </button>
+
+            <span class="text-xs sm:text-sm font-semibold text-white truncate">
+                C# (.NET 8) Workspace — Program.cs | B6-01
+            </span>
+
+            <span class="hidden lg:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Sẵn sàng gõ code
+            </span>
+        </div>
+
+        <!-- Right: Font Controls, Reset, Copy -->
+        <div class="flex items-center gap-2 shrink-0">
+            <!-- Font Size Controls -->
+            <div class="flex items-center bg-[#1e1e1e] border border-[#3c3c3c] rounded-md overflow-hidden" title="Chỉnh cỡ chữ">
+                <button id="fontDecreaseBtn" type="button" class="px-2.5 py-1 text-xs font-semibold text-[#d4d4d4] hover:bg-[#3e3e42] transition-colors" aria-label="Giảm cỡ chữ">A-</button>
+                <span id="fontSizeLabel" class="px-1.5 text-[11px] text-[#858585] border-x border-[#3c3c3c] font-mono hidden sm:inline">15px</span>
+                <button id="fontIncreaseBtn" type="button" class="px-2.5 py-1 text-xs font-semibold text-[#d4d4d4] hover:bg-[#3e3e42] transition-colors" aria-label="Tăng cỡ chữ">A+</button>
+            </div>
+
+            <!-- Reset Button -->
+            <button id="resetBtn" type="button"
+                class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#3c3c3c] hover:bg-[#4c4c4c] text-[#d4d4d4] border border-[#4c4c4c] transition-colors">
+                Đặt lại mẫu
+            </button>
+
+            <!-- Primary Copy Button -->
+            <button id="copyBtn" type="button"
+                class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#007acc] hover:bg-[#1f8ad2] text-white shadow-sm transition-colors">
+                📋 Sao chép code gửi Tutor
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Body (flex: 1; display: flex; min-height: 0;) -->
+    <main class="flex-1 flex min-h-0 overflow-hidden">
+
+        <!-- Collapsible Left Panel (Hidden by default so editor has maximum space) -->
+        <aside id="problemPanel" class="hidden w-[300px] shrink-0 bg-[#252526] border-r border-[#333333] overflow-y-auto p-4 space-y-4">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">Đề bài B6-01</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🟢 Dễ (Cấp 1/3)</span>
+                </div>
+                <h1 class="text-sm font-bold text-white leading-snug">
+                    B6-01 — Hàm Static Đầu Tiên: Lời Chào & Tính Chu Vi / Diện Tích Hình Chữ Nhật
+                </h1>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#858585]">Yêu cầu</h2>
+                <div class="bg-[#1e1e1e] border border-[#333333] rounded-lg p-3 text-xs leading-relaxed space-y-2 text-[#d4d4d4]">
+                    <p>1. <code class="font-mono text-amber-300">PrintHeader(string title)</code> (<code class="font-mono text-sky-400">void</code>): in tiêu đề trang trí ra màn hình.</p>
+                    <p>2. <code class="font-mono text-amber-300">CalcPerimeter(double w, double h)</code>: trả về chu vi hình chữ nhật.</p>
+                    <p>3. <code class="font-mono text-amber-300">CalcArea(double w, double h)</code>: trả về diện tích hình chữ nhật.</p>
+                    <p>4. Trong <code class="font-mono text-amber-300">Main()</code>: nhập <code class="font-mono text-sky-300">w, h</code> từ bàn phím và gọi cả 3 hàm trên.</p>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#858585]">Test Case chuẩn</h2>
+                <div class="bg-[#1e1e1e] border border-[#333333] rounded-lg p-3 font-mono text-xs space-y-1.5">
+                    <div><span class="text-[#858585]">Input:</span> <span class="text-sky-300">w = 4.5, h = 2.0</span></div>
+                    <div class="border-t border-[#333333] pt-1.5"><span class="text-[#858585]">Output:</span> <span class="text-emerald-400">Chu vi = 13.00, Diện tích = 9.00</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Editor Container -->
+        <section class="flex-1 flex flex-col min-w-0 bg-[#1e1e1e] overflow-hidden">
+            <!-- Tab Bar (height: 35px, #2d2d2d) -->
+            <div class="h-[35px] bg-[#2d2d2d] flex items-center shrink-0 select-none border-b border-[#1e1e1e]">
+                <div class="h-full px-4 bg-[#1e1e1e] border-t-2 border-t-[#007acc] flex items-center gap-2 text-xs font-medium text-white">
+                    <span class="text-[10px] font-bold px-1 py-0.5 rounded bg-purple-600/30 text-purple-300 font-mono">C#</span>
+                    <span class="font-mono">Program.cs</span>
+                </div>
+            </div>
+
+            <!-- Code Area (Vertical Line Numbers + Direct Editable Textarea) -->
+            <div class="flex-1 flex min-h-0 relative overflow-hidden">
+                <div id="lineNumbers" aria-hidden="true">1</div>
+                <textarea id="codeEditor"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    wrap="off"
+                    aria-label="Trình soạn thảo mã nguồn C# Program.cs"></textarea>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Status Bar (height: 26px, #007acc) -->
+    <footer class="h-[26px] bg-[#007acc] text-white text-[12px] px-3 flex items-center justify-between shrink-0 font-mono select-none">
+        <div class="flex items-center gap-3">
+            <span id="cursorStatus">Ln 1, Col 1</span>
+            <span class="opacity-60">|</span>
+            <span>Spaces: 4</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span>UTF-8</span>
+            <span class="opacity-60">|</span>
+            <span>C# (.NET 8)</span>
+        </div>
+    </footer>
+
+    <!-- Green Toast Notification (Copy Confirmation) -->
+    <div id="toast" class="fixed bottom-10 right-4 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-medium shadow-xl border border-emerald-400/40">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span>Đã sao chép code! Hãy dán vào khung chat để gửi Tutor.</span>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+    <div id="resetModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-[#252526] border border-[#3c3c3c] rounded-xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <h3 class="text-sm font-semibold text-white">Đặt lại mẫu ban đầu?</h3>
+            <p class="text-xs text-[#d4d4d4] leading-relaxed">
+                Toàn bộ code bạn đã gõ trong <code class="font-mono text-amber-300">Program.cs</code> sẽ được đặt lại về khung mẫu ban đầu.
+            </p>
+            <div class="flex justify-end gap-2">
+                <button id="cancelResetBtn" type="button" class="px-3.5 py-1.5 rounded-md text-xs font-medium bg-[#3c3c3c] hover:bg-[#4c4c4c] text-white transition-colors">
+                    Hủy
+                </button>
+                <button id="confirmResetBtn" type="button" class="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition-colors">
+                    Đặt lại mẫu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Starter Code for B6-01 (Strictly no solution code)
+        const STARTER_CODE = `/*
+ * MÃ BÀI TẬP: B6-01 — Hàm Static Đầu Tiên (.NET 8)
+ * YÊU CẦU:
+ *   1. PrintHeader(string title) (void): in tiêu đề trang trí ra màn hình.
+ *   2. CalcPerimeter(double w, double h): trả về chu vi hình chữ nhật.
+ *   3. CalcArea(double w, double h): trả về diện tích hình chữ nhật.
+ *   4. Trong Main(): nhập w, h từ bàn phím và gọi cả 3 hàm trên.
+ * TEST CASE MONG ĐỢI:
+ *   w = 4.5, h = 2.0 => Chu vi = 13.00, Diện tích = 9.00
+ */
+
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        // TODO: Nhập chiều dài, chiều rộng và gọi 3 hàm tại đây
+
+    }
+
+    // TODO: Viết 3 hàm static bên dưới đây
+
+}`;
+
+        // DOM References
+        const codeEditor = document.getElementById('codeEditor');
+        const lineNumbers = document.getElementById('lineNumbers');
+        const cursorStatus = document.getElementById('cursorStatus');
+        const problemPanel = document.getElementById('problemPanel');
+        const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+        const fontDecreaseBtn = document.getElementById('fontDecreaseBtn');
+        const fontIncreaseBtn = document.getElementById('fontIncreaseBtn');
+        const fontSizeLabel = document.getElementById('fontSizeLabel');
+        const resetBtn = document.getElementById('resetBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const toast = document.getElementById('toast');
+        const resetModal = document.getElementById('resetModal');
+        const cancelResetBtn = document.getElementById('cancelResetBtn');
+        const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+        let currentFontSize = 15;
+        let toastTimer = null;
+
+        /**
+         * Generate vertical line numbers separated strictly by '\n'
+         */
+        function updateLineNumbers() {
+            const count = codeEditor.value.split('\n').length;
+            const lines = [];
+            for (let i = 1; i <= count; i++) {
+                lines.push(i);
+            }
+            lineNumbers.textContent = lines.join('\n');
+        }
+
+        /**
+         * Update live cursor Ln X, Col Y in Status Bar
+         */
+        function updateCursorPosition() {
+            const pos = codeEditor.selectionStart || 0;
+            const before = codeEditor.value.substring(0, pos);
+            const lines = before.split('\n');
+            const ln = lines.length;
+            const col = lines[lines.length - 1].length + 1;
+            cursorStatus.textContent = `Ln ${ln}, Col ${col}`;
+        }
+
+        /**
+         * Load starter code and place cursor at the first // TODO: line inside Main
+         */
+        function loadStarterCode() {
+            codeEditor.value = STARTER_CODE;
+            updateLineNumbers();
+
+            const todoTarget = '// TODO: Nhập chiều dài, chiều rộng và gọi 3 hàm tại đây';
+            const todoIndex = STARTER_CODE.indexOf(todoTarget);
+            const cursorPos = todoIndex !== -1 ? todoIndex + todoTarget.length : 0;
+
+            codeEditor.focus();
+            codeEditor.setSelectionRange(cursorPos, cursorPos);
+            updateCursorPosition();
+        }
+
+        /**
+         * Sync scroll between codeEditor and lineNumbers
+         */
+        codeEditor.addEventListener('scroll', () => {
+            lineNumbers.scrollTop = codeEditor.scrollTop;
+        });
+
+        /**
+         * Clicking lineNumbers automatically focuses codeEditor
+         */
+        lineNumbers.addEventListener('click', () => {
+            codeEditor.focus();
+        });
+
+        /**
+         * Live updates on input, keyup, click
+         */
+        codeEditor.addEventListener('input', () => {
+            updateLineNumbers();
+            updateCursorPosition();
+        });
+        codeEditor.addEventListener('keyup', updateCursorPosition);
+        codeEditor.addEventListener('click', updateCursorPosition);
+
+        /**
+         * Tab key inserts 4 spaces without losing focus
+         */
+        codeEditor.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = codeEditor.selectionStart;
+                const end = codeEditor.selectionEnd;
+                const indent = '    ';
+                codeEditor.value = codeEditor.value.substring(0, start) + indent + codeEditor.value.substring(end);
+                codeEditor.selectionStart = codeEditor.selectionEnd = start + indent.length;
+                updateLineNumbers();
+                updateCursorPosition();
+            }
+        });
+
+        /**
+         * Toggle Collapsible Left Problem Panel
+         */
+        toggleSidebarBtn.addEventListener('click', () => {
+            problemPanel.classList.toggle('hidden');
+            codeEditor.focus();
+        });
+
+        /**
+         * Font Size Controls (12px - 24px)
+         */
+        function setFontSize(size) {
+            currentFontSize = Math.max(12, Math.min(24, size));
+            codeEditor.style.fontSize = `${currentFontSize}px`;
+            lineNumbers.style.fontSize = `${currentFontSize}px`;
+            fontSizeLabel.textContent = `${currentFontSize}px`;
+            codeEditor.focus();
+        }
+
+        fontDecreaseBtn.addEventListener('click', () => setFontSize(currentFontSize - 1));
+        fontIncreaseBtn.addEventListener('click', () => setFontSize(currentFontSize + 1));
+
+        /**
+         * Show Green Toast Notification
+         */
+        function showToast() {
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        /**
+         * Copy Code with Clipboard API + execCommand Fallback
+         */
+        function fallbackCopy() {
+            codeEditor.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+        }
+
+        copyBtn.addEventListener('click', () => {
+            const text = codeEditor.value;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast())
+                    .catch(() => fallbackCopy());
+            } else {
+                fallbackCopy();
+            }
+            codeEditor.focus();
+        });
+
+        /**
+         * Custom Reset Modal Handlers
+         */
+        resetBtn.addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+            resetModal.classList.add('flex');
+        });
+
+        function closeResetModal() {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+            codeEditor.focus();
+        }
+
+        cancelResetBtn.addEventListener('click', closeResetModal);
+        resetModal.addEventListener('click', (e) => {
+            if (e.target === resetModal) closeResetModal();
+        });
+
+        confirmResetBtn.addEventListener('click', () => {
+            closeResetModal();
+            loadStarterCode();
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', loadStarterCode);
+    </script>
+</body>
+</html>

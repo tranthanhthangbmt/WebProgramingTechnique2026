@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor AI C# (.NET 8) — Canvas Thực Hành B4-01</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'Consolas', 'Monaco', 'monospace']
+                    },
+                    colors: {
+                        ide: {
+                            bg: '#0f111a',
+                            panel: '#161925',
+                            editor: '#12141e',
+                            toolbar: '#1b1f2e',
+                            border: '#262b3d',
+                            hover: '#1f2437'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Custom VS Code Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #12141e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e344b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #434c6e;
+        }
+
+        /* Main Flexbox Workspace */
+        #workspace {
+            display: flex;
+            width: 100%;
+            height: calc(100vh - 60px);
+            overflow: hidden;
+        }
+
+        #left-panel {
+            width: 40%;
+            min-width: 280px;
+            max-width: 65%;
+            height: 100%;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        #resizer {
+            width: 6px;
+            cursor: col-resize;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            transition: background-color 0.15s ease;
+            user-select: none;
+        }
+        #resizer:hover,
+        #resizer.active {
+            background-color: rgba(59, 130, 246, 0.25);
+        }
+        #resizer .resizer-handle {
+            width: 2px;
+            height: 44px;
+            border-radius: 9999px;
+            background-color: #2e344b;
+            transition: background-color 0.15s ease;
+        }
+        #resizer:hover .resizer-handle,
+        #resizer.active .resizer-handle {
+            background-color: #3b82f6;
+        }
+
+        #right-panel {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Responsive fallback for mobile/tablet */
+        @media (max-width: 900px) {
+            #workspace {
+                flex-direction: column;
+                height: auto;
+                min-height: calc(100vh - 60px);
+                overflow: visible;
+            }
+            #left-panel {
+                width: 100% !important;
+                min-width: 0;
+                max-width: 100%;
+                height: auto;
+                overflow-y: visible;
+            }
+            #resizer {
+                display: none !important;
+            }
+            #right-panel {
+                height: auto;
+                overflow: visible;
+            }
+        }
+
+        /* Synchronized Editor & Line Numbers */
+        #line-numbers,
+        #code-editor {
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        #line-numbers {
+            width: 50px;
+            min-width: 50px;
+            padding-left: 6px;
+            padding-right: 12px;
+            white-space: pre;
+            text-align: right;
+            user-select: none;
+            overflow: hidden;
+            background-color: #0e1018;
+            color: #4b5563;
+            border-right: 1px solid #262b3d;
+        }
+
+        #code-editor {
+            flex: 1;
+            width: 100%;
+            padding-left: 14px;
+            padding-right: 14px;
+            background: transparent;
+            color: #f1f5f9;
+            border: none;
+            outline: none;
+            resize: none;
+            white-space: pre;
+            overflow: auto;
+            tab-size: 4;
+            -moz-tab-size: 4;
+        }
+    </style>
+</head>
+<body class="bg-ide-bg text-slate-200 font-sans m-0 p-0 selection:bg-blue-500/30 selection:text-blue-200">
+
+    <!-- ==================== HEADER (60px) ==================== -->
+    <header class="h-[60px] bg-ide-panel border-b border-ide-border px-4 flex items-center justify-between gap-3 sticky top-0 z-30 shadow-md">
+        <!-- Left: Logo + Title + Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm sm:text-base font-bold text-slate-100 truncate">
+                        Tutor AI C# (.NET 8) — Canvas Thực Hành
+                    </h1>
+                    <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
+                        B4-01
+                    </span>
+                </div>
+                <p class="text-[11px] text-slate-400 hidden sm:block truncate">
+                    Rèn luyện tư duy lập trình qua thực hành trực tiếp
+                </p>
+            </div>
+        </div>
+
+        <!-- Right: 3 Guidance Levels -->
+        <div class="flex items-center gap-1.5 bg-ide-bg p-1 rounded-xl border border-ide-border shrink-0">
+            <span class="text-xs text-slate-400 pl-2 pr-1 hidden md:inline font-medium">Cấp độ:</span>
+            <button id="btn-level-easy" type="button"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-ide-hover">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                <span>Dễ</span>
+            </button>
+            <button id="btn-level-medium" type="button"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                <span>Trung bình</span>
+            </button>
+            <button id="btn-level-hard" type="button"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-ide-hover">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                <span>Khó</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE (FLEXBOX) ==================== -->
+    <main id="workspace" class="p-2.5 gap-0">
+
+        <!-- ========== LEFT PANEL: PROBLEM & GUIDANCE ========== -->
+        <section id="left-panel" class="flex flex-col gap-3 pr-1">
+            <!-- Problem Statement Card -->
+            <div class="bg-ide-panel border border-ide-border rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        ĐỀ BÀI B4-01
+                    </h2>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                        Vòng lặp cơ bản
+                    </span>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-100 mb-2">
+                    Tính tổng các số chẵn từ 1 đến N
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-3.5">
+                    Viết chương trình C# nhập vào một số nguyên dương
+                    <code class="px-1.5 py-0.5 rounded bg-slate-800 text-blue-300 font-mono text-xs">N</code>
+                    từ bàn phím. Tính và in ra màn hình tổng tất cả các số chẵn từ
+                    <code class="px-1.5 py-0.5 rounded bg-slate-800 text-blue-300 font-mono text-xs">1</code>
+                    đến
+                    <code class="px-1.5 py-0.5 rounded bg-slate-800 text-blue-300 font-mono text-xs">N</code>.
+                </p>
+
+                <!-- Input/Output Examples Table -->
+                <div class="rounded-lg overflow-hidden border border-ide-border bg-ide-editor">
+                    <div class="px-3 py-1.5 bg-slate-800/60 border-b border-ide-border text-xs font-semibold text-slate-300">
+                        Ví dụ Input / Output
+                    </div>
+                    <table class="w-full text-left text-xs font-mono">
+                        <thead class="bg-slate-800/30 text-slate-400 border-b border-ide-border">
+                            <tr>
+                                <th class="py-2 px-3 font-medium">Input (N)</th>
+                                <th class="py-2 px-3 font-medium">Output</th>
+                                <th class="py-2 px-3 font-medium font-sans">Giải thích</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-ide-border/60 text-slate-300">
+                            <tr class="hover:bg-ide-hover/40">
+                                <td class="py-1.5 px-3 text-emerald-400">6</td>
+                                <td class="py-1.5 px-3 text-amber-300 font-semibold">12</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-sans">2 + 4 + 6</td>
+                            </tr>
+                            <tr class="hover:bg-ide-hover/40">
+                                <td class="py-1.5 px-3 text-emerald-400">5</td>
+                                <td class="py-1.5 px-3 text-amber-300 font-semibold">6</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-sans">2 + 4</td>
+                            </tr>
+                            <tr class="hover:bg-ide-hover/40">
+                                <td class="py-1.5 px-3 text-emerald-400">1</td>
+                                <td class="py-1.5 px-3 text-amber-300 font-semibold">0</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-sans">Không có số chẵn nào</td>
+                            </tr>
+                            <tr class="hover:bg-ide-hover/40">
+                                <td class="py-1.5 px-3 text-emerald-400">10</td>
+                                <td class="py-1.5 px-3 text-amber-300 font-semibold">30</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-sans">2 + 4 + 6 + 8 + 10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Dynamic Guidance Card -->
+            <div id="guidance-card" class="bg-ide-panel border border-ide-border rounded-xl p-4 shadow-sm flex-1">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========== RESIZER SPLITTER (6px) ========== -->
+        <div id="resizer" title="Kéo để thay đổi kích thước khung đề bài">
+            <div class="resizer-handle"></div>
+        </div>
+
+        <!-- ========== RIGHT PANEL: CODE EDITOR & CONSOLE ========== -->
+        <section id="right-panel" class="gap-2.5 pl-0.5">
+
+            <!-- TOP: C# CODE EDITOR -->
+            <div class="bg-ide-panel border border-ide-border rounded-xl overflow-hidden shadow-sm flex flex-col flex-1 min-h-[260px]">
+                <!-- Editor Toolbar -->
+                <div class="bg-ide-toolbar border-b border-ide-border px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <!-- Left: Toggle Sidebar Button + File Tab -->
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <button id="toggle-sidebar-btn" type="button" title="Ẩn/Hiện khung đề bài (Ctrl + B)"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all cursor-pointer flex items-center gap-1.5">
+                            &laquo; Thu gọn đề
+                        </button>
+
+                        <div class="flex items-center gap-1.5 bg-ide-editor px-3 py-1.5 rounded-t-lg border-t-2 border-t-blue-500 border-x border-ide-border -mb-2.5 pb-2.5">
+                            <span class="text-xs font-mono font-bold text-purple-400">C#</span>
+                            <span class="text-xs sm:text-sm font-mono text-slate-200">Program.cs</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Action Buttons -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button id="btn-reset" type="button" title="Khôi phục khung mẫu ban đầu"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer">
+                            Khôi phục khung mẫu
+                        </button>
+                        <button id="btn-copy" type="button" title="Sao chép toàn bộ code"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer">
+                            Sao chép code
+                        </button>
+                        <button id="btn-run-all" type="button"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20 transition-colors cursor-pointer flex items-center gap-1.5">
+                            <span>&#9654;</span>
+                            <span>Chạy thử &amp; Kiểm tra</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Code Area with Synchronized Line Numbers -->
+                <div class="flex flex-1 bg-ide-editor overflow-hidden min-h-[180px]">
+                    <div id="line-numbers" aria-hidden="true">1</div>
+                    <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Bài B4-01: Tính tổng các số chẵn từ 1 đến N
+        // Nhập code của bạn ở đây:
+        
+    }
+}</textarea>
+                </div>
+
+                <!-- Status Bar -->
+                <div class="bg-ide-toolbar border-t border-ide-border px-3 py-1.5 flex items-center justify-between text-[11px] text-slate-400 font-mono shrink-0">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span>UTF-8</span>
+                        <span class="text-slate-600">|</span>
+                        <span>Spaces: 4</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-blue-400">.NET 8 (C# 12)</span>
+                        <span class="hidden sm:inline text-slate-600">|</span>
+                        <span class="hidden sm:inline text-indigo-300">Ctrl+B: Ẩn/Hiện đề</span>
+                    </div>
+                    <div id="cursor-pos">Ln 1, Col 1</div>
+                </div>
+            </div>
+
+            <!-- BOTTOM: CONSOLE & AUTO TEST -->
+            <div class="bg-ide-panel border border-ide-border rounded-xl overflow-hidden shadow-sm flex flex-col max-h-[44%] min-h-[200px] shrink-0">
+                <!-- Console Toolbar -->
+                <div class="bg-ide-toolbar border-b border-ide-border px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                            CONSOLE &amp; KIỂM THỬ TỰ ĐỘNG
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <label for="custom-n" class="text-xs text-slate-400 font-mono">N =</label>
+                        <input id="custom-n" type="number" value="10"
+                            class="w-20 px-2 py-1 rounded-lg bg-ide-editor border border-ide-border text-xs font-mono text-emerald-300 focus:outline-none focus:border-blue-500">
+                        <button id="btn-run-custom" type="button"
+                            class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition-colors cursor-pointer">
+                            Chạy với N này
+                        </button>
+                        <button id="btn-clear-log" type="button"
+                            class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer">
+                            Xóa log
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Console Body -->
+                <div class="p-3 space-y-2.5 overflow-y-auto flex-1">
+                    <!-- Static Analysis Feedback -->
+                    <div id="static-feedback" class="hidden space-y-1.5"></div>
+
+                    <!-- Console Output -->
+                    <div id="console-output"
+                        class="bg-ide-editor border border-ide-border rounded-lg p-3 font-mono text-xs text-slate-300 min-h-[56px] whitespace-pre-wrap">Nhấn "Chạy với N này" hoặc "Chạy thử &amp; Kiểm tra" để xem kết quả...</div>
+
+                    <!-- 5 Automated Test Cases -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-semibold text-slate-400">Bộ 5 Test Case tự động:</span>
+                            <span id="test-summary" class="text-xs font-mono text-slate-500">Chưa chạy</span>
+                        </div>
+                        <div id="test-cases-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 z-50 hidden">
+        <div class="bg-slate-800 border border-slate-600 text-slate-100 px-4 py-2 rounded-xl shadow-xl text-xs sm:text-sm flex items-center gap-2">
+            <span id="toast-msg">Thông báo</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Constants
+            var STARTER_CODE = [
+                'using System;',
+                '',
+                'class Program',
+                '{',
+                '    static void Main()',
+                '    {',
+                '        // Bài B4-01: Tính tổng các số chẵn từ 1 đến N',
+                '        // Nhập code của bạn ở đây:',
+                '        ',
+                '    }',
+                '}'
+            ].join('\n');
+
+            var TEST_CASES = [
+                { n: 1, expected: 0 },
+                { n: 5, expected: 6 },
+                { n: 6, expected: 12 },
+                { n: 10, expected: 30 },
+                { n: 100, expected: 2550 }
+            ];
+
+            // 2. DOM References
+            var workspace = document.getElementById('workspace');
+            var leftPanel = document.getElementById('left-panel');
+            var resizer = document.getElementById('resizer');
+            var toggleSidebarBtn = document.getElementById('toggle-sidebar-btn');
+
+            var btnEasy = document.getElementById('btn-level-easy');
+            var btnMedium = document.getElementById('btn-level-medium');
+            var btnHard = document.getElementById('btn-level-hard');
+            var guidanceCard = document.getElementById('guidance-card');
+
+            var editor = document.getElementById('code-editor');
+            var lineNumbers = document.getElementById('line-numbers');
+            var cursorPos = document.getElementById('cursor-pos');
+
+            var btnReset = document.getElementById('btn-reset');
+            var btnCopy = document.getElementById('btn-copy');
+            var btnRunAll = document.getElementById('btn-run-all');
+            var btnRunCustom = document.getElementById('btn-run-custom');
+            var btnClearLog = document.getElementById('btn-clear-log');
+            var customNInput = document.getElementById('custom-n');
+
+            var staticFeedback = document.getElementById('static-feedback');
+            var consoleOutput = document.getElementById('console-output');
+            var testCasesGrid = document.getElementById('test-cases-grid');
+            var testSummary = document.getElementById('test-summary');
+
+            var toast = document.getElementById('toast');
+            var toastMsg = document.getElementById('toast-msg');
+            var toastTimer = null;
+
+            // 3. State
+            var isSidebarHidden = false;
+            var savedLeftWidth = '40%';
+
+            // ==================== TOAST HELPER ====================
+            function showToast(message) {
+                toastMsg.textContent = message;
+                toast.classList.remove('hidden');
+                if (toastTimer) {
+                    clearTimeout(toastTimer);
+                }
+                toastTimer = setTimeout(function () {
+                    toast.classList.add('hidden');
+                }, 2400);
+            }
+
+            // ==================== SIDEBAR TOGGLE & CTRL+B ====================
+            function toggleSidebar() {
+                isSidebarHidden = !isSidebarHidden;
+
+                if (isSidebarHidden) {
+                    if (leftPanel.style.width) {
+                        savedLeftWidth = leftPanel.style.width;
+                    }
+                    leftPanel.style.display = 'none';
+                    resizer.style.display = 'none';
+                    toggleSidebarBtn.innerHTML = '&raquo; Mở đề bài';
+                    toggleSidebarBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600/25 hover:bg-blue-600/40 text-blue-200 border border-blue-500/60 transition-all cursor-pointer flex items-center gap-1.5';
+                } else {
+                    leftPanel.style.display = 'flex';
+                    leftPanel.style.width = savedLeftWidth;
+                    resizer.style.display = 'flex';
+                    toggleSidebarBtn.innerHTML = '&laquo; Thu gọn đề';
+                    toggleSidebarBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all cursor-pointer flex items-center gap-1.5';
+                }
+            }
+
+            toggleSidebarBtn.addEventListener('click', toggleSidebar);
+
+            document.addEventListener('keydown', function (e) {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                    e.preventDefault();
+                    toggleSidebar();
+                }
+            });
+
+            // ==================== RESIZABLE SPLITTER ====================
+            var isResizing = false;
+
+            resizer.addEventListener('mousedown', function (e) {
+                if (isSidebarHidden) return;
+                isResizing = true;
+                resizer.classList.add('active');
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function (e) {
+                if (!isResizing) return;
+                var rect = workspace.getBoundingClientRect();
+                var newWidthPx = e.clientX - rect.left - 10;
+                var minPx = 280;
+                var maxPx = rect.width * 0.65;
+                var clampedPx = Math.max(minPx, Math.min(maxPx, newWidthPx));
+                var percent = (clampedPx / rect.width) * 100;
+                leftPanel.style.width = percent.toFixed(2) + '%';
+                savedLeftWidth = leftPanel.style.width;
+            });
+
+            document.addEventListener('mouseup', function () {
+                if (!isResizing) return;
+                isResizing = false;
+                resizer.classList.remove('active');
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+            });
+
+            // ==================== GUIDANCE LEVELS ====================
+            function setGuidanceLevel(level) {
+                var inactiveClass = 'px-2.5 py-1 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-ide-hover cursor-pointer';
+                btnEasy.className = inactiveClass;
+                btnMedium.className = inactiveClass;
+                btnHard.className = inactiveClass;
+
+                if (level === 'easy') {
+                    btnEasy.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer';
+                    guidanceCard.innerHTML =
+                        '<div class="space-y-3">' +
+                            '<div class="flex items-center justify-between">' +
+                                '<h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Hướng dẫn Cấp độ Dễ</h3>' +
+                                '<span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Lý thuyết &amp; Khung sườn</span>' +
+                            '</div>' +
+                            '<div class="bg-ide-editor border border-emerald-500/30 rounded-lg p-3 space-y-2 text-xs text-slate-300">' +
+                                '<div class="font-semibold text-emerald-300">Hộp Lý Thuyết Cơ Bản:</div>' +
+                                '<div>1. <strong>Nhập N:</strong> <code class="text-blue-300 font-mono">int n = int.Parse(Console.ReadLine());</code></div>' +
+                                '<div>2. <strong>Vòng lặp for:</strong> <code class="text-purple-300 font-mono">for (int i = 1; i &lt;= n; i++)</code></div>' +
+                                '<div>3. <strong>Kiểm tra số chẵn:</strong> Dùng phép chia lấy dư <code class="text-amber-300 font-mono">i % 2 == 0</code></div>' +
+                                '<div>4. <strong>Tránh tràn số:</strong> Khai báo biến tổng kiểu <code class="text-emerald-300 font-mono">long sum = 0;</code></div>' +
+                            '</div>' +
+                            '<div class="bg-ide-editor border border-ide-border rounded-lg p-3">' +
+                                '<div class="text-xs font-semibold text-slate-300 mb-1.5">Khung sườn điền chỗ trống:</div>' +
+                                '<pre class="text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">int n = int.Parse(Console.ReadLine());\nlong sum = 0;\nfor (int i = 1; i &lt;= ___; i++)\n{\n    if (i % 2 == ___)\n    {\n        sum += ___;\n    }\n}\nConsole.WriteLine(___);</pre>' +
+                            '</div>' +
+                        '</div>';
+                } else if (level === 'medium') {
+                    btnMedium.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer';
+                    guidanceCard.innerHTML =
+                        '<div class="space-y-3">' +
+                            '<div class="flex items-center justify-between">' +
+                                '<h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400">Gợi mở Tư duy (Trung bình)</h3>' +
+                                '<span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Phương pháp Socratic</span>' +
+                            '</div>' +
+                            '<p class="text-xs text-slate-400">Hãy tự trả lời 3 câu hỏi dưới đây trước khi viết code nhé:</p>' +
+                            '<div class="space-y-2.5">' +
+                                '<div class="p-3 rounded-lg bg-ide-editor border border-amber-500/25">' +
+                                    '<div class="text-xs font-semibold text-slate-200 mb-1">1. Nhận biết số chẵn</div>' +
+                                    '<p class="text-xs text-slate-400">Trong C#, làm thế nào để kiểm tra một số nguyên <code class="font-mono text-amber-300">i</code> chia hết cho 2?</p>' +
+                                '</div>' +
+                                '<div class="p-3 rounded-lg bg-ide-editor border border-amber-500/25">' +
+                                    '<div class="text-xs font-semibold text-slate-200 mb-1">2. Duyệt vòng lặp</div>' +
+                                    '<p class="text-xs text-slate-400">Bạn sẽ duyệt <code class="font-mono text-amber-300">i</code> từ 1 đến N rồi kiểm tra chẵn, hay duyệt trực tiếp các số chẵn (2, 4, 6...) bằng bước nhảy <code class="font-mono text-slate-200">i += 2</code>?</p>' +
+                                '</div>' +
+                                '<div class="p-3 rounded-lg bg-ide-editor border border-amber-500/25">' +
+                                    '<div class="text-xs font-semibold text-slate-200 mb-1">3. Cộng dồn &amp; Tránh tràn số</div>' +
+                                    '<p class="text-xs text-slate-400">Nếu <code class="font-mono text-amber-300">N = 100,000</code>, tổng sẽ vượt quá giới hạn kiểu <code class="font-mono text-slate-200">int</code>. Nên dùng kiểu dữ liệu nào cho biến tổng?</p>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                } else {
+                    btnHard.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40 cursor-pointer';
+                    guidanceCard.innerHTML =
+                        '<div class="h-full flex flex-col justify-center">' +
+                            '<div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30 text-center space-y-2.5">' +
+                                '<div class="text-2xl">&#128293;</div>' +
+                                '<h3 class="text-sm font-bold text-rose-300 uppercase tracking-wide">Chế độ Tự Lực 100%</h3>' +
+                                '<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Không có gợi ý code hay lý thuyết! Hãy tự phân tích bài toán và hoàn thiện chương trình bằng chính tư duy của bạn.</p>' +
+                                '<div class="pt-2 border-t border-rose-500/20 text-xs text-rose-200/80">' +
+                                    '<strong>Lưu ý trường hợp biên:</strong> <code class="font-mono bg-rose-950/60 px-1 py-0.5 rounded">N = 1</code> (kết quả 0) và <code class="font-mono bg-rose-950/60 px-1 py-0.5 rounded">N</code> rất lớn gây tràn kiểu <code class="font-mono">int</code>.' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                }
+            }
+
+            btnEasy.addEventListener('click', function () { setGuidanceLevel('easy'); });
+            btnMedium.addEventListener('click', function () { setGuidanceLevel('medium'); });
+            btnHard.addEventListener('click', function () { setGuidanceLevel('hard'); });
+
+            // ==================== EDITOR LINE NUMBERS & CURSOR ====================
+            function updateLineNumbers() {
+                var lines = editor.value.split('\n').length;
+                var nums = [];
+                for (var i = 1; i <= lines; i++) {
+                    nums.push(i);
+                }
+                lineNumbers.textContent = nums.join('\n');
+            }
+
+            function updateCursorPos() {
+                var before = editor.value.substring(0, editor.selectionStart);
+                var parts = before.split('\n');
+                var ln = parts.length;
+                var col = parts[parts.length - 1].length + 1;
+                cursorPos.textContent = 'Ln ' + ln + ', Col ' + col;
+            }
+
+            editor.addEventListener('input', function () {
+                updateLineNumbers();
+                updateCursorPos();
+            });
+
+            editor.addEventListener('scroll', function () {
+                lineNumbers.scrollTop = editor.scrollTop;
+            });
+
+            editor.addEventListener('click', updateCursorPos);
+            editor.addEventListener('keyup', updateCursorPos);
+
+            editor.addEventListener('keydown', function (e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    var start = editor.selectionStart;
+                    var end = editor.selectionEnd;
+                    editor.value = editor.value.substring(0, start) + '    ' + editor.value.substring(end);
+                    editor.selectionStart = editor.selectionEnd = start + 4;
+                    updateLineNumbers();
+                    updateCursorPos();
+                }
+            });
+
+            // ==================== TOOLBAR ACTIONS ====================
+            btnReset.addEventListener('click', function () {
+                editor.value = STARTER_CODE;
+                updateLineNumbers();
+                updateCursorPos();
+                showToast('Đã khôi phục khung mẫu Program.cs');
+            });
+
+            btnCopy.addEventListener('click', function () {
+                var temp = document.createElement('textarea');
+                temp.value = editor.value;
+                temp.style.position = 'fixed';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    btnCopy.textContent = 'Đã sao chép!';
+                    showToast('Đã sao chép code vào bộ nhớ tạm');
+                    setTimeout(function () {
+                        btnCopy.textContent = 'Sao chép code';
+                    }, 1800);
+                } catch (err) {
+                    showToast('Không thể sao chép tự động, hãy nhấn Ctrl+C');
+                }
+                document.body.removeChild(temp);
+            });
+
+            btnClearLog.addEventListener('click', function () {
+                consoleOutput.textContent = 'Đã xóa log console.';
+                staticFeedback.classList.add('hidden');
+                staticFeedback.innerHTML = '';
+            });
+
+            // ==================== STATIC ANALYSIS ====================
+            function stripComments(code) {
+                return code
+                    .replace(/\/\/.*$/gm, '')
+                    .replace(/\/\*[\s\S]*?\*\//g, '');
+            }
+
+            function analyzeCode(code) {
+                var clean = stripComments(code);
+                var issues = [];
+                var hasBlockingError = false;
+
+                // Case-sensitivity checks
+                if (/Console\.Readline\s*\(/.test(clean)) {
+                    hasBlockingError = true;
+                    issues.push({
+                        level: 'error',
+                        text: 'Lỗi chữ hoa/thường: Sửa <code>Console.Readline()</code> thành <code>Console.ReadLine()</code> (chữ L viết hoa).'
+                    });
+                }
+                if (/Console\.Writeline\s*\(/.test(clean)) {
+                    hasBlockingError = true;
+                    issues.push({
+                        level: 'error',
+                        text: 'Lỗi chữ hoa/thường: Sửa <code>Console.Writeline()</code> thành <code>Console.WriteLine()</code> (chữ L viết hoa).'
+                    });
+                }
+
+                // Brace balance
+                var openB = (clean.match(/\{/g) || []).length;
+                var closeB = (clean.match(/\}/g) || []).length;
+                if (openB !== closeB) {
+                    hasBlockingError = true;
+                    issues.push({
+                        level: 'error',
+                        text: 'Lỗi cú pháp: Số dấu ngoặc nhọn không khớp (mở: ' + openB + ', đóng: ' + closeB + ').'
+                    });
+                }
+
+                // Required components
+                var hasRead = /Console\.ReadLine\s*\(/.test(clean);
+                var hasWrite = /Console\.Write(Line)?\s*\(/.test(clean);
+                var hasLoop = /\b(for|while)\s*\(/.test(clean);
+                var hasEvenLogic = /%\s*2\s*==\s*0|\+=\s*2|=\s*\w+\s*\+\s*2/.test(clean);
+                var hasAccumulate = /\+=\s*\w+|=\s*\w+\s*\+\s*\w+/.test(clean);
+
+                if (!hasRead) {
+                    issues.push({
+                        level: 'warn',
+                        text: 'Thiếu lệnh <code>Console.ReadLine()</code> để đọc giá trị N từ bàn phím.'
+                    });
+                }
+                if (!hasLoop) {
+                    issues.push({
+                        level: 'warn',
+                        text: 'Chưa thấy vòng lặp <code>for</code> hoặc <code>while</code> để duyệt từ 1 đến N.'
+                    });
+                } else if (!hasEvenLogic) {
+                    issues.push({
+                        level: 'warn',
+                        text: 'Chưa thấy điều kiện lọc số chẵn (ví dụ <code>i % 2 == 0</code> hoặc bước nhảy <code>i += 2</code>).'
+                    });
+                }
+                if (hasLoop && !hasAccumulate) {
+                    issues.push({
+                        level: 'warn',
+                        text: 'Chưa thấy phép cộng dồn vào biến tổng (ví dụ <code>sum += i;</code> hoặc <code>sum = sum + i;</code>).'
+                    });
+                }
+                if (!hasWrite) {
+                    issues.push({
+                        level: 'warn',
+                        text: 'Thiếu lệnh <code>Console.WriteLine(...)</code> hoặc <code>Console.Write(...)</code> để in kết quả.'
+                    });
+                }
+
+                // Tip: use long instead of int for sum
+                if (/\bint\s+(sum|tong|s|total)\s*=/i.test(clean)) {
+                    issues.push({
+                        level: 'info',
+                        text: 'Gợi ý tối ưu: Nên khai báo biến tổng kiểu <code>long</code> thay vì <code>int</code> để tránh tràn số khi N lớn.'
+                    });
+                }
+
+                var isCompleteLogic = !hasBlockingError && hasRead && hasWrite && hasLoop && hasEvenLogic && hasAccumulate;
+
+                return {
+                    issues: issues,
+                    hasBlockingError: hasBlockingError,
+                    isCompleteLogic: isCompleteLogic
+                };
+            }
+
+            function renderStaticFeedback(issues) {
+                if (issues.length === 0) {
+                    staticFeedback.classList.add('hidden');
+                    staticFeedback.innerHTML = '';
+                    return;
+                }
+                staticFeedback.classList.remove('hidden');
+                var html = '';
+                for (var i = 0; i < issues.length; i++) {
+                    var item = issues[i];
+                    var cls = item.level === 'error'
+                        ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                        : item.level === 'warn'
+                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                            : 'bg-blue-500/10 border-blue-500/30 text-blue-300';
+                    var badge = item.level === 'error' ? '[LỖI]' : item.level === 'warn' ? '[THIẾU]' : '[GỢI Ý]';
+                    html += '<div class="px-3 py-1.5 rounded-lg border text-xs ' + cls + '"><strong>' + badge + '</strong> ' + item.text + '</div>';
+                }
+                staticFeedback.innerHTML = html;
+            }
+
+            // ==================== C# LOGIC SIMULATOR ====================
+            function extractMainBody(code) {
+                var clean = stripComments(code).replace(/^\s*using\s+[\w.]+;\s*$/gm, '');
+                var match = /static\s+(?:void|int|async\s+Task)\s+Main\s*\([^)]*\)\s*\{/.exec(clean);
+                if (!match) {
+                    return clean;
+                }
+                var start = match.index + match[0].length;
+                var depth = 1;
+                var i = start;
+                while (i < clean.length && depth > 0) {
+                    if (clean[i] === '{') depth++;
+                    else if (clean[i] === '}') depth--;
+                    i++;
+                }
+                return clean.substring(start, i - 1);
+            }
+
+            function runSimulatedCSharp(code, inputN) {
+                var body = extractMainBody(code);
+                var outputs = [];
+
+                // Convert basic C# to JS safely
+                var js = body;
+                js = js.replace(/\$"((?:[^"\\]|\\.)*)"/g, function (_, content) {
+                    return '`' + content.replace(/\{([^}]+)\}/g, '${$1}') + '`';
+                });
+                js = js.replace(/\b(?:int|long|Int32|Int64)\.TryParse\s*\(([^,]+),\s*out\s+(?:int|long|var)\s+(\w+)\s*\)/g, '(__tryParse($1, function(v){ $2 = v; }))');
+                js = js.replace(/\b(?:int|long|Int32|Int64)\.TryParse\s*\(([^,]+),\s*out\s+(\w+)\s*\)/g, '(__tryParse($1, function(v){ $2 = v; }))');
+                js = js.replace(/Console\.ReadLine\s*\(\s*\)/g, '__readLine()');
+                js = js.replace(/\b(?:int|long|Int32|Int64)\.Parse\s*\(/g, '__parseInt(');
+                js = js.replace(/\bConvert\.ToInt(?:32|64)\s*\(/g, '__parseInt(');
+                js = js.replace(/Console\.WriteLine\s*\(/g, '__writeLine(');
+                js = js.replace(/Console\.Write\s*\(/g, '__write(');
+                js = js.replace(/\b(?:int|long|double|float|decimal|string|bool|var|short)\s+(?=[a-zA-Z_]\w*\s*(?:=|;|,))/g, 'let ');
+                js = js.replace(/\b(\d+)[lL]\b/g, '$1');
+                js = js.replace(/(for\s*\([^)]*\)\s*\{|while\s*\([^)]*\)\s*\{)/g, '$1 if (++__guard > 200000) throw new Error("Vòng lặp chạy quá 200,000 lần (nghi ngờ lặp vô hạn)."); ');
+
+                var fullJs = 'let __guard = 0;\n' + js;
+                var fn = new Function('__readLine', '__writeLine', '__write', '__parseInt', '__tryParse', fullJs);
+
+                fn(
+                    function () { return String(inputN); },
+                    function (v) { outputs.push((v === undefined ? '' : String(v)) + '\n'); },
+                    function (v) { outputs.push(v === undefined ? '' : String(v)); },
+                    function (v) {
+                        var num = parseInt(String(v).trim(), 10);
+                        if (isNaN(num)) throw new Error('Không thể chuyển "' + v + '" sang số nguyên.');
+                        return num;
+                    },
+                    function (v, setter) {
+                        var num = parseInt(String(v).trim(), 10);
+                        if (isNaN(num)) { setter(0); return false; }
+                        setter(num); return true;
+                    }
+                );
+
+                return outputs.join('').trim();
+            }
+
+            function extractLastNumber(str) {
+                if (!str) return null;
+                var matches = str.match(/-?\d+/g);
+                if (!matches || matches.length === 0) return null;
+                return parseInt(matches[matches.length - 1], 10);
+            }
+
+            // ==================== RUNNERS ====================
+            function renderInitialTests() {
+                var html = '';
+                for (var i = 0; i < TEST_CASES.length; i++) {
+                    var tc = TEST_CASES[i];
+                    html +=
+                        '<div class="p-2 rounded-lg bg-ide-editor border border-ide-border text-xs font-mono">' +
+                            '<div class="flex items-center justify-between mb-0.5">' +
+                                '<span class="text-slate-400">Test #' + (i + 1) + '</span>' +
+                                '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Chờ</span>' +
+                            '</div>' +
+                            '<div class="text-slate-300">N = <span class="text-blue-300">' + tc.n + '</span></div>' +
+                            '<div class="text-[11px] text-slate-500">Kỳ vọng: ' + tc.expected + '</div>' +
+                        '</div>';
+                }
+                testCasesGrid.innerHTML = html;
+            }
+
+            btnRunCustom.addEventListener('click', function () {
+                var code = editor.value;
+                var nVal = parseInt(customNInput.value, 10);
+                if (isNaN(nVal)) nVal = 10;
+
+                var analysis = analyzeCode(code);
+                renderStaticFeedback(analysis.issues);
+
+                if (analysis.hasBlockingError) {
+                    consoleOutput.textContent = 'Không thể chạy vì còn lỗi cú pháp/chính tả ở trên. Hãy sửa rồi chạy lại nhé!';
+                    return;
+                }
+
+                try {
+                    var out = runSimulatedCSharp(code, nVal);
+                    if (!out) {
+                        consoleOutput.textContent = '> Input N = ' + nVal + '\n(Chương trình chạy xong nhưng chưa in kết quả ra màn hình)';
+                    } else {
+                        consoleOutput.textContent = '> Input N = ' + nVal + '\n' + out;
+                    }
+                } catch (err) {
+                    consoleOutput.textContent = 'Lỗi thực thi: ' + err.message;
+                }
+            });
+
+            btnRunAll.addEventListener('click', function () {
+                var code = editor.value;
+                var analysis = analyzeCode(code);
+                renderStaticFeedback(analysis.issues);
+
+                if (analysis.hasBlockingError) {
+                    testSummary.textContent = 'Lỗi biên dịch';
+                    testSummary.className = 'text-xs font-mono text-rose-400 font-semibold';
+                    consoleOutput.textContent = 'Vui lòng sửa các lỗi màu đỏ ở trên trước khi kiểm thử tự động.';
+                    return;
+                }
+
+                var passed = 0;
+                var html = '';
+                var firstErr = null;
+
+                for (var i = 0; i < TEST_CASES.length; i++) {
+                    var tc = TEST_CASES[i];
+                    try {
+                        var out = runSimulatedCSharp(code, tc.n);
+                        var actual = extractLastNumber(out);
+                        var ok = (actual === tc.expected);
+                        if (ok) passed++;
+
+                        html +=
+                            '<div class="p-2 rounded-lg border text-xs font-mono ' + (ok ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-rose-500/10 border-rose-500/40') + '">' +
+                                '<div class="flex items-center justify-between mb-0.5">' +
+                                    '<span class="text-slate-200 font-semibold">Test #' + (i + 1) + '</span>' +
+                                    '<span class="text-[10px] px-1.5 py-0.5 rounded font-bold ' + (ok ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300') + '">' + (ok ? 'PASS' : 'FAIL') + '</span>' +
+                                '</div>' +
+                                '<div class="text-slate-300">N = <span class="text-blue-300">' + tc.n + '</span></div>' +
+                                '<div class="text-[11px] text-slate-400">Kỳ vọng: ' + tc.expected + '</div>' +
+                                '<div class="text-[11px] ' + (ok ? 'text-emerald-300' : 'text-rose-300') + '">Thực tế: ' + (actual !== null ? actual : '(trống)') + '</div>' +
+                            '</div>';
+                    } catch (err) {
+                        if (!firstErr) firstErr = err;
+                        html +=
+                            '<div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/40 text-xs font-mono">' +
+                                '<div class="flex items-center justify-between mb-0.5">' +
+                                    '<span class="text-slate-200 font-semibold">Test #' + (i + 1) + '</span>' +
+                                    '<span class="text-[10px] px-1.5 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300">LỖI</span>' +
+                                '</div>' +
+                                '<div class="text-slate-300">N = <span class="text-blue-300">' + tc.n + '</span></div>' +
+                                '<div class="text-[11px] text-rose-300">Lỗi thực thi</div>' +
+                            '</div>';
+                    }
+                }
+
+                testCasesGrid.innerHTML = html;
+
+                if (firstErr) {
+                    testSummary.textContent = 'Lỗi thực thi';
+                    testSummary.className = 'text-xs font-mono text-rose-400 font-semibold';
+                    consoleOutput.textContent = 'Lỗi khi chạy thử: ' + firstErr.message;
+                    return;
+                }
+
+                testSummary.textContent = 'Đạt ' + passed + '/' + TEST_CASES.length + ' test cases';
+                testSummary.className = passed === TEST_CASES.length
+                    ? 'text-xs font-mono text-emerald-400 font-semibold'
+                    : 'text-xs font-mono text-amber-400 font-semibold';
+
+                if (passed === TEST_CASES.length) {
+                    consoleOutput.textContent = 'Xuất sắc! Code của bạn đã vượt qua toàn bộ 5/5 test cases!\nHãy nhấn "Sao chép code" và dán vào khung chat để Tutor AI nhận xét chi tiết nhé.';
+                    showToast('Chúc mừng! Vượt qua 5/5 Test Cases!');
+                } else {
+                    consoleOutput.textContent = 'Đã đạt ' + passed + '/5 test cases. Hãy kiểm tra các test case bị FAIL (màu đỏ) để hoàn thiện logic nhé.';
+                }
+            });
+
+            // ==================== INITIAL RENDER ====================
+            setGuidanceLevel('medium');
+            updateLineNumbers();
+            updateCursorPos();
+            renderInitialTests();
+        });
+    </script>
+</body>
+</html>
