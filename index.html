@@ -502,116 +502,6 @@
         </div>
       </div>
 
-      <!-- Hướng dẫn Tự Tạo Tutor AI cá nhân trên Google Gemini (@donga.edu.vn) -->
-      <section id="tutor-create-guide" class="academic-card" style="margin-top: 1.5rem;">
-        <div class="card-header-styled" style="justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
-          <div style="display: flex; align-items: center; gap: 0.65rem;">
-            <span style="font-size: 1.5rem;">🛠️</span>
-            <div>
-              <h3 style="margin: 0;">Hướng dẫn Tự Tạo Tutor AI C# Riêng Trên Google Gemini (Tài khoản <code>@donga.edu.vn</code>)</h3>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem;">
-                Dành cho sinh viên / giảng viên muốn tự thiết lập Kỹ năng <strong><code>tutor ai cshape</code></strong> cá nhân từ bộ tệp chuẩn trong <code>Tutor AI lập trình/create</code>.
-              </p>
-            </div>
-          </div>
-          <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="btn-download" style="font-size: 0.82rem;">
-            🌐 Mở Google Gemini ↗
-          </a>
-        </div>
-
-        <div class="tutor-create-timeline">
-          <!-- Bước 1 -->
-          <div class="tutor-create-step">
-            <div class="tutor-create-num">1</div>
-            <div class="tutor-create-body">
-              <h4>Đăng nhập Google Gemini bằng tài khoản trường <code>@donga.edu.vn</code></h4>
-              <p>Truy cập <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><strong>https://gemini.google.com</strong></a> và đăng nhập bằng email cấp trường (<code>...@donga.edu.vn</code>) để mở quyền tạo Kỹ năng (Gem/Skill) và đính kèm tệp tri thức PDF.</p>
-            </div>
-          </div>
-
-          <!-- Bước 2 -->
-          <div class="tutor-create-step">
-            <div class="tutor-create-num">2</div>
-            <div class="tutor-create-body">
-              <h4>Mở Thanh bên → Tùy chỉnh → Kỹ năng</h4>
-              <p>Ở góc trên bên trái màn hình Gemini, bấm vào <strong>biểu tượng mở thanh bên (<code>☰</code>)</strong> → chọn mục <strong>Tùy chỉnh</strong> → chọn tiếp <strong>Kỹ năng</strong>.</p>
-            </div>
-          </div>
-
-          <!-- Bước 3 -->
-          <div class="tutor-create-step">
-            <div class="tutor-create-num">3</div>
-            <div class="tutor-create-body">
-              <h4>Nhấn nút <code>Tạo</code> → Chọn <code>Tạo thủ công</code></h4>
-              <p>Tại giao diện quản lý Kỹ năng, nhấn nút <strong>Tạo</strong> (hoặc <strong>+ Tạo</strong>) rồi chọn chế độ <strong>Tạo thủ công</strong> để mở biểu mẫu cấu hình Tutor AI.</p>
-            </div>
-          </div>
-
-          <!-- Bước 4 -->
-          <div class="tutor-create-step">
-            <div class="tutor-create-num">4</div>
-            <div class="tutor-create-body">
-              <h4>Đặt Tên, điền Mô tả &amp; Dán nội dung Chỉ dẫn (Instructions)</h4>
-              <div class="tutor-create-fields">
-                <div class="tutor-field-box">
-                  <div class="tutor-field-head">
-                    <span><strong>• Tên kỹ năng (Name):</strong></span>
-                    <button type="button" class="btn-copy-code tutor-copy-btn" onclick="copyCode(this, 'tutor ai cshape')">📋 Copy Tên</button>
-                  </div>
-                  <code>tutor ai cshape</code>
-                </div>
-
-                <div class="tutor-field-box">
-                  <div class="tutor-field-head">
-                    <span><strong>• Mô tả (Description):</strong></span>
-                    <button type="button" class="btn-copy-code tutor-copy-btn" onclick="copyCode(this, 'Trợ giảng AI môn Kỹ thuật Lập trình C# (.NET 8) — Lớp IT26M (ĐH Đông Á). Tra cứu 72 bài tập từ CSDL PDF theo từng buổi, mở Canvas VS Code Dark tương tác và hướng dẫn theo 3 cấp độ (Dễ, Trung bình, Khó) mà không giải hộ bài.')">📋 Copy Mô tả</button>
-                  </div>
-                  <p class="tutor-field-text">Trợ giảng AI môn Kỹ thuật Lập trình C# (.NET 8) — Lớp IT26M (ĐH Đông Á). Tra cứu 72 bài tập từ CSDL PDF theo từng buổi, mở Canvas VS Code Dark tương tác và hướng dẫn theo 3 cấp độ (Dễ, Trung bình, Khó) mà không giải hộ bài.</p>
-                </div>
-
-                <div class="tutor-field-box">
-                  <div class="tutor-field-head">
-                    <span><strong>• Chỉ dẫn (Instructions):</strong> Copy toàn bộ nội dung tệp <code>tutorInstruction_v6.md</code> dán vào ô Chỉ dẫn</span>
-                    <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
-                      <button type="button" class="tutor-ex-btn-ai" onclick="copyTutorInstructionV6(this)">📋 Copy toàn bộ Chỉ dẫn (v6)</button>
-                      <a href="./Tutor%20AI%20l%E1%BA%ADp%20tr%C3%ACnh/create/tutorInstruction_v6.md" download="tutorInstruction_v6.md" class="tutor-ex-btn-raw" style="text-decoration:none; display:inline-flex; align-items:center;">📥 Tải tutorInstruction_v6.md</a>
-                    </div>
-                  </div>
-                  <details class="tutor-instruction-preview">
-                    <summary>👁️ Xem nhanh nội dung tệp chỉ dẫn <code>tutorInstruction_v6.md</code></summary>
-                    <pre id="tutorInstructionPreview">Đang nạp nội dung chỉ dẫn v6...</pre>
-                  </details>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bước 5 -->
-          <div class="tutor-create-step">
-            <div class="tutor-create-num">5</div>
-            <div class="tutor-create-body">
-              <h4>Nhấn <code>Thêm tệp</code> → <code>Thư mục</code> → Chọn file PDF kiến thức từ <code>Tutor AI lập trình/create</code></h4>
-              <p>Ngay bên dưới ô Chỉ dẫn, nhấn nút <strong>Thêm tệp</strong> → chọn <strong>Thư mục</strong> <em>(hoặc tải file từ máy tính / Google Drive)</em> → chọn nạp tệp <strong><code>CSDL_Tutor_AI_CShape.pdf</code></strong>.</p>
-              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.55rem; align-items: center;">
-                <a href="./Tutor%20AI%20l%E1%BA%ADp%20tr%C3%ACnh/create/CSDL_Tutor_AI_CShape.pdf" download="CSDL_Tutor_AI_CShape.pdf" target="_blank" class="btn-download" style="font-size: 0.82rem;">
-                  📕 Tải CSDL_Tutor_AI_CShape.pdf (1.5 MB)
-                </a>
-                <span style="font-size: 0.82rem; color: var(--text-muted);">Nguồn: <code>Tutor AI lập trình/create/CSDL_Tutor_AI_CShape.pdf</code></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bước 6 -->
-          <div class="tutor-create-step">
-            <div class="tutor-create-num">6</div>
-            <div class="tutor-create-body">
-              <h4>Nhấn <code>Lưu</code> &amp; Kiểm thử Tutor AI vừa tạo</h4>
-              <p>Nhấn <strong>Lưu</strong> ở góc trên để kích hoạt Kỹ năng <code>tutor ai cshape</code>. Khi mở trò chuyện mới, bạn nhắn tên Buổi hoặc copy ngay một đề bài ở <a href="#tutor-exercise-bank"><strong>Kho Đề Bài phía trên</strong></a> dán vào để hệ thống xác định đề bài và bật Canvas lập trình C#!</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
 
     <!-- ----------------------------------------------------------------------
@@ -809,6 +699,20 @@ class Addition
           <a href="https://share.gemini.google/lmTThxooSkkf" target="_blank" rel="noopener noreferrer" class="tutor-btn-primary">
             🚀 Mở Tutor AI C# trên Google Gemini ↗
           </a>
+          <div class="tutor-hero-downloads">
+            <div class="tutor-hero-downloads-label">📦 Bộ tệp Tutor AI (<code>create/</code>) — Tải nhanh:</div>
+            <div class="tutor-hero-download-row">
+              <a href="./Tutor%20AI%20l%E1%BA%ADp%20tr%C3%ACnh/create/canvas5.txt" download="canvas5.txt" class="tutor-btn-dl tutor-btn-dl-canvas" title="Tải xuống tệp canvas5.txt (43 KB)">
+                📄 Tải <code>canvas5.txt</code> <span class="tutor-dl-size">(43 KB)</span>
+              </a>
+              <button type="button" class="tutor-btn-dl-copy" onclick="copyTutorCanvas5(this)" title="Copy nhanh toàn bộ nội dung canvas5.txt">
+                📋
+              </button>
+            </div>
+            <a href="./Tutor%20AI%20l%E1%BA%ADp%20tr%C3%ACnh/create/CSDL_Tutor_AI_CShape.pdf" download="CSDL_Tutor_AI_CShape.pdf" target="_blank" class="tutor-btn-dl tutor-btn-dl-pdf" title="Tải xuống CSDL_Tutor_AI_CShape.pdf (1.5 MB)">
+              📕 Tải <code>CSDL_Tutor_AI_CShape.pdf</code> <span class="tutor-dl-size">(1.5 MB)</span>
+            </a>
+          </div>
           <a href="#tutor-guide-steps" class="tutor-btn-secondary">
             📖 Xem hướng dẫn 4 bước bên dưới
           </a>
@@ -1120,14 +1024,18 @@ class Addition
           <div class="tutor-create-step">
             <div class="tutor-create-num">5</div>
             <div class="tutor-create-body">
-              <h4>Nhấn <code>Thêm tệp</code> → <code>Thư mục</code> → Chọn file PDF kiến thức từ <code>Tutor AI lập trình/create</code></h4>
-              <p>Ngay bên dưới ô Chỉ dẫn, nhấn nút <strong>Thêm tệp</strong> → chọn <strong>Thư mục</strong> <em>(hoặc tải file từ máy tính / Google Drive)</em> → chọn nạp tệp <strong><code>CSDL_Tutor_AI_CShape.pdf</code></strong>.</p>
-              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.55rem; align-items: center;">
+              <h4>Nhấn <code>Thêm tệp</code> → <code>Thư mục</code> → Chọn bộ tệp kiến thức từ <code>Tutor AI lập trình/create</code></h4>
+              <p>Ngay bên dưới ô Chỉ dẫn, nhấn nút <strong>Thêm tệp</strong> → chọn <strong>Thư mục</strong> <em>(hoặc tải file từ máy tính / Google Drive)</em> → chọn nạp 2 tệp: <strong><code>CSDL_Tutor_AI_CShape.pdf</code></strong> (kho 72 đề bài) và <strong><code>canvas5.txt</code></strong> (mẫu giao diện Canvas chuẩn).</p>
+              <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.55rem; align-items: center;">
                 <a href="./Tutor%20AI%20l%E1%BA%ADp%20tr%C3%ACnh/create/CSDL_Tutor_AI_CShape.pdf" download="CSDL_Tutor_AI_CShape.pdf" target="_blank" class="btn-download" style="font-size: 0.82rem;">
                   📕 Tải CSDL_Tutor_AI_CShape.pdf (1.5 MB)
                 </a>
-                <span style="font-size: 0.82rem; color: var(--text-muted);">Nguồn: <code>Tutor AI lập trình/create/CSDL_Tutor_AI_CShape.pdf</code></span>
+                <a href="./Tutor%20AI%20l%E1%BA%ADp%20tr%C3%ACnh/create/canvas5.txt" download="canvas5.txt" class="btn-download" style="font-size: 0.82rem;">
+                  📄 Tải canvas5.txt (43 KB)
+                </a>
+                <button type="button" class="tutor-ex-btn-raw" onclick="copyTutorCanvas5(this)">📋 Copy canvas5.txt</button>
               </div>
+              <span style="display: inline-block; margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-muted);">Thư mục nguồn: <code>Tutor AI lập trình/create/</code></span>
             </div>
           </div>
 

@@ -2546,7 +2546,111 @@ body.dark-theme .tf-choice-btn.active-choice {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  min-width: 260px;
+  flex: 0 1 340px;
+  min-width: 270px;
+}
+
+.tutor-hero-downloads {
+  background: rgba(15, 23, 42, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.tutor-hero-downloads-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e0f2fe;
+  letter-spacing: 0.01em;
+}
+
+.tutor-hero-downloads-label code {
+  background: rgba(255, 255, 255, 0.14);
+  color: #bae6fd;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
+.tutor-hero-download-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.42rem;
+}
+
+.tutor-hero-download-row .tutor-btn-dl {
+  flex: 1 1 auto;
+}
+
+.tutor-btn-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.54rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.tutor-btn-dl code {
+  background: rgba(15, 23, 42, 0.42);
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+}
+
+.tutor-dl-size {
+  font-size: 0.74rem;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+.tutor-btn-dl-canvas {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.82), rgba(2, 132, 199, 0.9));
+}
+
+.tutor-btn-dl-canvas:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+}
+
+.tutor-btn-dl-pdf {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.84), rgba(217, 119, 6, 0.92));
+}
+
+.tutor-btn-dl-pdf:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+.tutor-btn-dl-copy {
+  flex: 0 0 auto;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.tutor-btn-dl-copy:hover {
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .tutor-btn-primary {
@@ -2842,6 +2946,11 @@ body.dark-theme .tutor-step-points code {
 
   .tutor-hero-card {
     padding: 1.15rem 1rem;
+  }
+
+  .tutor-hero-actions {
+    flex: 1 1 100%;
+    min-width: 0;
   }
 
   .tutor-steps-grid {

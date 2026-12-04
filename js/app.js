@@ -1715,6 +1715,11 @@ window.copyTutorInstructionV6 = function(btn) {
   window.copyCode(btn, TUTOR_INSTRUCTION_V6_TEXT);
 };
 
+window.copyTutorCanvas5 = function(btn) {
+  if (typeof TUTOR_CANVAS5_TEXT !== 'string' || !TUTOR_CANVAS5_TEXT) return;
+  window.copyCode(btn, TUTOR_CANVAS5_TEXT);
+};
+
 function renderTutorSessionTabs() {
   const container = document.getElementById('tutorSessionTabs');
   if (!container || typeof TUTOR_CSDL_SESSIONS === 'undefined') return;
