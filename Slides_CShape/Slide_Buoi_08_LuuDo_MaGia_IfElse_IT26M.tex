@@ -1,0 +1,1751 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% 1. FONT & LANGUAGE SETUP FOR XELATEX
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% 2. PACKAGES
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{./images/}{./Slides_CShape/images/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,shapes.geometric,arrows,arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage[skins,breakable,listings]{tcolorbox}
+\tcbset{boxsep=2pt, top=3pt, bottom=3pt, left=5pt, right=5pt}
+
+% 3. UNIVERSITY & C# THEME COLORS
+\definecolor{UniNavy}{RGB}{15, 44, 89}
+\definecolor{UniBlue}{RGB}{29, 93, 155}
+\definecolor{CSharpPurple}{RGB}{104, 33, 122}
+\definecolor{UniLightBlue}{RGB}{232, 241, 252}
+\definecolor{UniOrange}{RGB}{225, 112, 18}
+\definecolor{UniGreen}{RGB}{30, 132, 73}
+\definecolor{UniDark}{RGB}{33, 37, 41}
+\definecolor{CodeBg}{RGB}{248, 249, 250}
+\definecolor{CSharpKeyword}{RGB}{0, 0, 255}
+\definecolor{CSharpString}{RGB}{163, 21, 21}
+\definecolor{CSharpComment}{RGB}{0, 128, 0}
+\definecolor{AlertRed}{RGB}{192, 57, 43}
+
+% 4. BEAMER THEME CONFIGURATION
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamercolor{structure}{fg=UniNavy}
+\setbeamercolor{palette primary}{bg=UniNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=UniBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=UniDark,fg=white}
+\setbeamercolor{frametitle}{bg=UniNavy,fg=white}
+\setbeamercolor{title}{bg=UniNavy,fg=white}
+\setbeamercolor{block title}{bg=UniBlue,fg=white}
+\setbeamercolor{block body}{bg=UniLightBlue!45,fg=UniDark}
+\setbeamercolor{block title alerted}{bg=AlertRed,fg=white}
+\setbeamercolor{block body alerted}{bg=AlertRed!10,fg=UniDark}
+\setbeamercolor{block title example}{bg=UniGreen,fg=white}
+\setbeamercolor{block body example}{bg=UniGreen!10,fg=UniDark}
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.4ex,dp=1ex,left]{author in head/foot}%
+      \hspace*{1em}\tiny\textbf{Kỹ Thuật Lập Trình (C\#) -- IT26M}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.47\paperwidth,ht=2.4ex,dp=1ex,center]{title in head/foot}%
+      \tiny Chương 4 (Buổi 08): Lưu Đồ Thuật Toán, Mã Giả \& Cấu Trúc \texttt{If--Else}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.4ex,dp=1ex,right]{date in head/foot}%
+      \tiny Slide \insertframenumber{} / \inserttotalframenumber\hspace*{1em}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% 5. LISTINGS CONFIGURATION (STRICT ASCII INSIDE CODE BLOCKS)
+\lstdefinelanguage{CSharpCustom}{
+  language=[Sharp]C,
+  morekeywords={var,dynamic,partial,where,yield,async,await,out,ref,in,params,is,as,nameof,checked,unchecked,decimal,byte,sbyte,short,ushort,uint,long,ulong,float,double,bool,char,string,static,void,const,readonly,true,false,null,enum,return,if,else,switch,case,default,for,foreach,while,do,break,continue,new,using,namespace,class},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\lstset{
+  language=CSharpCustom,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{CSharpKeyword}\bfseries,
+  commentstyle=\color{CSharpComment}\itshape,
+  stringstyle=\color{CSharpString},
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{UniBlue!40},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  columns=flexible,
+  keepspaces=true,
+  xleftmargin=12pt,
+  framexleftmargin=10pt,
+  aboveskip=2pt,
+  belowskip=2pt
+}
+
+\lstdefinestyle{terminalStyle}{
+  basicstyle=\ttfamily\scriptsize\color{white},
+  backgroundcolor=\color{UniDark},
+  frame=single,
+  rulecolor=\color{UniDark},
+  numbers=none,
+  keywordstyle=\color{white},
+  stringstyle=\color{green!50!white},
+  commentstyle=\color{yellow!60!white},
+  xleftmargin=4pt,
+  framexleftmargin=4pt,
+  aboveskip=2pt,
+  belowskip=2pt
+}
+
+% 6. METADATA
+\title[KTLT C\# -- Buổi 08]{\textbf{CHƯƠNG 4: CẤU TRÚC ĐIỀU KHIỂN (PHẦN 1)}}
+\subtitle{Lưu Đồ Thuật Toán (Flowchart), Mã Giả (Pseudocode), Khối Lệnh \& Rẽ Nhánh \texttt{If--Else}}
+\author[Khoa CNTT -- ĐH Đông Á]{Giảng viên: Khoa Công Nghệ Thông Tin -- ĐH Đông Á (UDA)}
+\institute[IT26M -- Khóa 2026]{Học phần: Kỹ Thuật Lập Trình (4 Tín chỉ -- Thời lượng: 135 phút)\\Căn cứ Đề cương: Bài 7 (Mục 4.1--4.4) | Tham chiếu: Deitel \textit{Visual C\# How to Program}, Ch. 5}
+\date[Buổi 08/16]{Lớp IT26M -- Học kỳ năm học 2026--2027}
+
+\begin{document}
+
+% ==============================================================================
+% PHẦN 1 (SLIDES 01 - 15): THUẬT TOÁN, LƯU ĐỒ (FLOWCHART) & MÃ GIẢ (PSEUDOCODE)
+% ==============================================================================
+
+% SLIDE 01: TITLE PAGE
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% SLIDE 02: ĐỘNG LỰC MỞ ĐẦU & TRỌNG SỐ ĐỀ THI CLO3
+\begin{frame}[fragile]{Bài Toán Mở Đầu: Bản Vẽ Kiến Trúc vs "Lao Vào Xây Nhà Ngay"}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Thói Quen Nguy Hiểm Của Sinh Viên Năm Nhất},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Vừa đọc xong đề bài đã \textbf{gõ ngay code C\#} không phác thảo giải thuật.
+          \item Hậu quả phổ biến: code lồng nhau rối rắm (\textit{Spaghetti Code}), thiếu trường hợp biên (như điểm âm, chia cho 0, năm nhuận 1900), mất hàng giờ sửa sai logic.
+          \item Không kỹ sư xây dựng nào đổ bê tông khi chưa có \textbf{bản vẽ thiết kế}!
+        \end{itemize}
+      \end{tcolorbox}
+      \begin{alertblock}{\textbf{Điểm Nhấn Đề Cương (\texttt{Bảng 8.1}):}}
+        \footnotesize Riêng \textbf{CLO3 (\textit{Sơ đồ khối Flowchart \& Mã giả Pseudocode})} chiếm tới \textbf{20\% điểm thi Cuối kỳ} (2 câu tự luận)!
+      \end{alertblock}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Quy Trình Kỹ Sư Phần Mềm Chuẩn Mực},fonttitle=\small\bfseries]
+        \centering
+        \begin{tikzpicture}[node distance=0.42cm,
+          stepbox/.style={draw=UniNavy, fill=white, rounded corners=4pt, minimum width=5.2cm, minimum height=0.72cm, align=center, font=\footnotesize\bfseries}]
+          \node[stepbox, fill=UniLightBlue!50] (s1) {1. Phân tích Đề bài (Input / Process / Output)};
+          \node[stepbox, fill=CSharpPurple!10, below=of s1] (s2) {2. Vẽ Lưu đồ (Flowchart) / Viết Mã giả};
+          \node[stepbox, fill=UniOrange!15, below=of s2] (s3) {3. Ánh xạ 1--1 sang lệnh \texttt{if--else} C\#};
+          \node[stepbox, fill=UniGreen!15, below=of s3] (s4) {4. Kiểm thử Biên (Boundary Test Cases)};
+          \draw[-{Stealth[length=2.2mm]}, thick, UniNavy] (s1) -- (s2);
+          \draw[-{Stealth[length=2.2mm]}, thick, UniNavy] (s2) -- (s3);
+          \draw[-{Stealth[length=2.2mm]}, thick, UniNavy] (s3) -- (s4);
+        \end{tikzpicture}
+        \par\vspace{2mm}\scriptsize Quy trình chuẩn giúp giảm 70\% lỗi logic trước khi mở Visual Studio!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 03: MỤC TIÊU BÀI HỌC & 4 CHUẨN ĐẦU RA (CLOs)
+\begin{frame}{Mục Tiêu Bài Học \& 4 Chuẩn Đầu Ra Buổi 08 (CLOs)}
+  \begin{block}{\textbf{Bám sát Đề cương Học phần \texttt{CNTT.2026.27} -- Bài 7 (Mục 4.1 -- 4.4):}}
+    \begin{itemize}\small\setlength{\itemsep}{3pt}
+      \item \textbf{CLO 8.1 (Understand/Apply -- CLO3):} Trình bày được khái niệm Thuật toán với \textbf{5 đặc trưng}; vẽ và diễn giải chính xác \textbf{5 ký hiệu chuẩn của Lưu đồ thuật toán (Flowchart)}.
+      \item \textbf{CLO 8.2 (Apply -- CLO3):} Viết được \textbf{Mã giả (Pseudocode)} chuẩn mực theo tư duy \textit{Top-Down Stepwise Refinement} trước khi cài đặt bằng C\#.
+      \item \textbf{CLO 8.3 (Understand -- CLO2):} Phân biệt \textbf{Câu lệnh đơn}, \textbf{Khối lệnh \texttt{\{\}}}, \textbf{Câu lệnh rỗng \texttt{;}} và nắm vững \textbf{3 cấu trúc điều khiển cơ bản} (Tuần tự, Rẽ nhánh, Lặp -- Định lý Bohm--Jacopini).
+      \item \textbf{CLO 8.4 (Apply/Analyze -- CLO2, CLO5):} Vận dụng thuần thục \texttt{if}, \texttt{if...else}, \texttt{if...else if}, Nested \texttt{if}, toán tử \texttt{?:}; xử lý triệt để \textbf{Dangling-else}, bẫy chấm phẩy \texttt{;} và sai thứ tự miền điều kiện.
+    \end{itemize}
+  \end{block}
+  \begin{alertblock}{\textbf{Nguyên tắc Lập trình Thủ tục Buổi 08:}}
+    \footnotesize Áp dụng tư duy hàm \texttt{static} (đã học ở Buổi 06--07) để đóng gói từng thuật toán rẽ nhánh thành hàm rõ ràng, sạch đẹp (\textit{Guard Clauses}).
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 04: TIẾN TRÌNH GIẢNG DẠY 3 TIẾT (135 PHÚT)
+\begin{frame}{Tiến Trình Giảng Dạy 3 Tiết Tích Hợp (135 Phút = 3 × 45')}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniNavy!5,colframe=UniNavy,title=\textbf{TIẾT 1 (00' -- 45')},fonttitle=\footnotesize\bfseries]
+        \footnotesize\textbf{Mục 4.1 \& 4.2: Thuật Toán}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item 5 Đặc trưng Thuật toán
+          \item Bộ 5 ký hiệu chuẩn Flowchart
+          \item UML Activity Diagrams (Ch. 5)
+          \item Ví dụ Flowchart: Chẵn/Lẻ, ĐTB
+          \item Mã giả (\textit{Pseudocode}) chuẩn
+          \item Ví dụ: Tìm Max 3 số $a, b, c$
+          \item Tư duy Top-Down Stepwise
+          \item \textbf{[CHECKPOINT 1]:} Năm nhuận
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!5,colframe=CSharpPurple,title=\textbf{TIẾT 2 (45' -- 90')},fonttitle=\footnotesize\bfseries]
+        \footnotesize\textbf{Mục 4.3 \& 4.4: \texttt{If--Else}}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item Câu lệnh đơn, rỗng \texttt{;}, khối \texttt{\{\}}
+          \item Kiểu \texttt{bool} \& Đoản mạch \texttt{\&\&/||}
+          \item \texttt{if} đơn (\texttt{Fig. 5.3}) \& \texttt{if...else} (\texttt{5.4})
+          \item \texttt{if...else if} bậc thang (Xếp loại)
+          \item Nested \texttt{if} \& \textit{Guard Clauses}
+          \item Toán tử điều kiện 3 ngôi \texttt{?:}
+          \item 4 Bẫy tử huyệt (\textit{Dangling-else}, \texttt{;})
+          \item \textbf{[CHECKPOINT 2]:} Săn 3 bug
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!5,colframe=UniGreen,title=\textbf{TIẾT 3 (90' -- 135')},fonttitle=\footnotesize\bfseries]
+        \footnotesize\textbf{Case Study \& Mini-Lab}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item Case Study 1: Thuế Thu Nhập Lũy Tiến
+          \item Lập Bảng Kiểm thử Giá trị Biên
+          \item Case Study 2: Phân loại Tam giác
+          \item \textbf{[MINI-LAB 20']:} Hợp lệ Ngày/Tháng/Năm
+          \item Phân rã hàm \texttt{IsValidDate}
+          \item 7 Test Cases chuẩn (29/02/1900)
+          \item Ngân hàng Đề thi CLO3 \& BTVN
+          \item Cầu nối Buổi 09 (\texttt{switch--case})
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \begin{block}{\textbf{Tài liệu tham chiếu cốt lõi:}}
+    \scriptsize Đề cương \texttt{CNTT.2026.27} (Bài 7, Mục 4.1--4.4) \& Textbook Deitel \textit{Visual C\# How to Program (6th Ed.)} -- Chapter 5 (Mục 5.1--5.7, tr. 182--197).
+  \end{block}
+\end{frame}
+
+% SLIDE 05: KHÁI NIỆM THUẬT TOÁN & 5 ĐẶC TRƯNG BẮT BUỘC
+\begin{frame}{Mục 4.1 -- Khái Niệm Thuật Toán \& 5 Đặc Trưng Bắt Buộc}
+  \begin{block}{\textbf{Định nghĩa (Deitel Mục 5.2):}}
+    \footnotesize \textbf{Thuật toán (\textit{Algorithm})} là một dãy \textbf{hữu hạn} các thao tác được xác định rõ ràng theo một \textbf{trật tự logic cụ thể} nhằm giải quyết một bài toán từ dữ liệu đầu vào để thu được kết quả đầu ra mong muốn.
+  \end{block}
+
+  \vspace{1mm}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l l X X}
+    \toprule
+    \textbf{STT} & \textbf{Đặc trưng} & \textbf{Yêu cầu kỹ thuật bắt buộc} & \textbf{Phản ví dụ (KHÔNG phải thuật toán)} \\
+    \midrule
+    \textbf{1} & \textbf{Đầu vào (Input)} & Có 0 hoặc nhiều giá trị đầu vào xác định kiểu rõ ràng. & --- (nhiều bài toán tự sinh dữ liệu đầu vào) \\
+    \textbf{2} & \textbf{Đầu ra (Output)} & Có ít nhất 1 kết quả đầu ra đúng với đặc tả bài toán. & Chạy xong im lặng, không trả về hay hiển thị gì. \\
+    \textbf{3} & \textbf{Tính xác định} & Mỗi bước chỉ có \textbf{1 cách hiểu duy nhất}, không mơ hồ. & Ghi \textit{"Lấy một số bất kỳ rồi xử lý tùy ý"}. \\
+    \textbf{4} & \textbf{Tính hữu hạn} & Phải dừng lại sau một \textbf{số hữu hạn bước}. & Vòng lặp vô tận \texttt{while(true)} không điểm thoát. \\
+    \textbf{5} & \textbf{Tính hiệu quả} & Từng bước đủ đơn giản để thực thi chính xác trong thời gian hợp lý. & Lệnh giả \textit{"Tự đoán tất cả các mật khẩu trong 0 giây"}. \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{1mm}
+  \begin{exampleblock}{\textbf{Lưu ý quan trọng:}}
+    \scriptsize Thứ tự các hành động quyết định kết quả: \textit{Đánh răng $\to$ Ăn sáng $\to$ Đi học} khác hoàn toàn trình tự đảo lộn! Trong lập trình, thứ tự gọi câu lệnh là \textbf{Program Control}.
+  \end{exampleblock}
+\end{frame}
+
+% SLIDE 06: LƯU ĐỒ THUẬT TOÁN & 5 KÝ HIỆU CHUẨN (ĐÁP ÁN CÂU 1 CLO3)
+\begin{frame}{Lưu Đồ Thuật Toán (Flowchart) \& 5 Ký Hiệu Chuẩn (\textit{Đề thi CLO3 \#1})}
+  \begin{block}{\textbf{Khái niệm Lưu đồ (Flowchart):}}
+    \footnotesize Là biểu diễn \textbf{trực quan bằng hình học} cho các bước của một thuật toán, sử dụng các khối hình tiêu chuẩn nối với nhau bằng mũi tên chỉ hướng luồng điều khiển (\textit{Control Flow}).
+  \end{block}
+  \vspace{1mm}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{c l X l}
+    \toprule
+    \textbf{Ký hiệu (Hình vẽ)} & \textbf{Tên khối} & \textbf{Chức năng sư phạm chuẩn} & \textbf{Ví dụ C\# tương ứng} \\
+    \midrule
+    \raisebox{-0.2\height}{\begin{tikzpicture}\node[draw=UniNavy,fill=UniLightBlue,rounded rectangle,minimum width=1.6cm,minimum height=0.45cm,font=\tiny\bfseries]{Start / End};\end{tikzpicture}}
+    & \textbf{Oval (Terminal)} & Đánh dấu điểm \textbf{Bắt đầu} và \textbf{Kết thúc} thuật toán. & \texttt{Main() \{ ... \}} \\
+    \raisebox{-0.2\height}{\begin{tikzpicture}\node[draw=UniBlue,fill=cyan!12,trapezium,trapezium left angle=70,trapezium right angle=110,minimum width=1.5cm,minimum height=0.45cm,font=\tiny\bfseries]{Input/Output};\end{tikzpicture}}
+    & \textbf{Hình bình hành} & Thao tác \textbf{Nhập (Input)} dữ liệu / \textbf{Xuất (Output)} kết quả. & \texttt{Console.ReadLine()}, \texttt{WriteLine()} \\
+    \raisebox{-0.2\height}{\begin{tikzpicture}\node[draw=CSharpPurple,fill=CSharpPurple!10,rectangle,minimum width=1.6cm,minimum height=0.45cm,font=\tiny\bfseries]{Process};\end{tikzpicture}}
+    & \textbf{Hình chữ nhật} & Khối \textbf{Xử lý / Tính toán / Phép gán} biểu thức. & \texttt{dtb = (a + b) / 2.0;} \\
+    \raisebox{-0.3\height}{\begin{tikzpicture}\node[draw=UniOrange,fill=UniOrange!15,diamond,aspect=2.2,inner sep=1pt,font=\tiny\bfseries]{Cond?};\end{tikzpicture}}
+    & \textbf{Hình thoi} & Kiểm tra \textbf{Điều kiện rẽ nhánh} (\textit{Đúng/True} vs \textit{Sai/False}). & \texttt{if (n \% 2 == 0)} \\
+    \raisebox{-0.1\height}{\begin{tikzpicture}\draw[-{Stealth[length=2mm]},thick,UniGreen] (0,0) -- (1.4,0);\end{tikzpicture}}
+    & \textbf{Mũi tên (Flowline)} & Chỉ \textbf{chiều thực thi tuần tự} nối tiếp giữa các khối. & Trình tự chạy lệnh trên xuống dưới \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% SLIDE 07: ĐỐI CHIẾU UML ACTIVITY DIAGRAMS TRONG TEXTBOOK DEITEL
+\begin{frame}{UML Activity Diagrams Trong Giáo Trình Deitel (Ch. 5)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{So sánh Flowchart vs UML Activity (Deitel \texttt{5.4})},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Giáo trình \textit{Visual C\# How to Program} dùng \textbf{UML Activity Diagram} để mô hình hóa luồng xử lý.
+          \item \textbf{Chấm tròn đen đặc ($\bullet$):} Trạng thái đầu (\textit{Initial State} -- tương ứng Start).
+          \item \textbf{Chấm tròn đen viền ngoài ($\odot$):} Trạng thái kết thúc (\textit{Final State} -- End).
+          \item \textbf{Hình chữ nhật bo tròn:} Action State (hành động xử lý).
+          \item \textbf{Hình thoi ($\diamond$):} Decision / Merge kèm \textit{Guard Condition} \texttt{[x >= 60]}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Ví dụ \texttt{Fig. 5.3}: UML Activity của lệnh \texttt{if}},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.35\textheight,keepaspectratio]{fig5_03_if_single_uml.png}
+        \par\vspace{1.5mm}\scriptsize \textbf{UML Note} (khung xanh gấp góc) minh họa câu lệnh C\# tương ứng với từng khối Action State!
+      \end{tcolorbox}
+      \begin{block}{\textbf{Quy ước thi Cuối kỳ ĐH Đông Á (CLO3):}}
+        \scriptsize Trong bài thi viết, ưu tiên dùng \textbf{5 ký hiệu Flowchart chuẩn Slide 06} (Oval, Bình hành, Chữ nhật, Hình thoi, Mũi tên).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 08: VÍ DỤ FLOWCHART 1 - KIỂM TRA SỐ CHẴN / LẺ (CLO3 #2)
+\begin{frame}[fragile]{Ví Dụ Flowchart 1: Kiểm Tra Số Chẵn / Lẻ (\textit{CLO3 \#2})}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!20,colframe=UniNavy,title=\textbf{Sơ Đồ Khối Chuẩn (Đề thi 2.0 điểm -- CLO3)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[scale=0.73, transform shape, node distance=0.30cm,
+          term/.style={draw=UniNavy, fill=UniLightBlue, rounded rectangle, minimum width=2.4cm, minimum height=0.50cm, font=\scriptsize\bfseries},
+          io/.style={draw=UniBlue, fill=cyan!12, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=2.5cm, minimum height=0.50cm, font=\scriptsize},
+          dec/.style={draw=UniOrange, fill=UniOrange!15, diamond, aspect=2.1, inner sep=1pt, font=\scriptsize\bfseries},
+          arr/.style={-{Stealth[length=2mm]}, thick, UniDark}]
+          \node[term] (start) {Bắt đầu (Start)};
+          \node[io, below=of start] (inp) {Nhập số nguyên \texttt{n}};
+          \node[dec, below=of inp] (cond) {\texttt{n \% 2 == 0?}};
+          \node[io, below left=0.40cm and 0.6cm of cond] (even) {Xuất "Số chẵn"};
+          \node[io, below right=0.40cm and 0.6cm of cond] (odd) {Xuất "Số lẻ"};
+          \node[term, below=1.40cm of cond] (end) {Kết thúc (End)};
+
+          \draw[arr] (start) -- (inp);
+          \draw[arr] (inp) -- (cond);
+          \draw[arr] (cond.west) -| node[above, pos=0.25, font=\tiny\bfseries, color=UniGreen] {Đúng (True)} (even.north);
+          \draw[arr] (cond.east) -| node[above, pos=0.25, font=\tiny\bfseries, color=AlertRed] {Sai (False)} (odd.north);
+          \draw[arr] (even.south) |- (end.west);
+          \draw[arr] (odd.south) |- (end.east);
+        \end{tikzpicture}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Diễn giải \& Mã nguồn C\# tương ứng:},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\scriptsize\setlength{\itemsep}{1pt}
+          \item \textbf{Ý 1 (1.0đ):} Nhập \texttt{n} $\to$ kiểm tra số dư \texttt{n \% 2 == 0}.
+          \item \textbf{Ý 2 (1.0đ):} Đúng nhánh trái (Chẵn), Sai nhánh phải (Lẻ) $\to$ hội tụ về \textbf{Kết thúc}.
+        \end{enumerate}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.1}\selectfont,numbers=none]
+Console.Write("Nhap n = ");
+int n = int.Parse(Console.ReadLine());
+if (n % 2 == 0)
+    Console.WriteLine($"{n} la So chan");
+else
+    Console.WriteLine($"{n} la So le");
+\end{lstlisting}
+      \end{tcolorbox}
+      \begin{block}{\textbf{Bẫy số âm:}}
+        \scriptsize Dùng \texttt{n \% 2 == 0} an toàn cho cả \texttt{n = -4} và \texttt{n = -3} (tránh viết \texttt{n \% 2 == 1} vì \texttt{(-3)\%2 == -1})!
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 09: VÍ DỤ FLOWCHART 2 - XẾP LOẠI ĐẠT / CHƯA ĐẠT (CLO3 #4)
+\begin{frame}[fragile]{Ví Dụ Flowchart 2: Đánh Giá Điểm Đạt / Chưa Đạt (\textit{CLO3 \#4})}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!20,colframe=UniNavy,title=\textbf{Lưu Đồ Kiểm Tra Điểm Trung Bình (\texttt{dtb >= 5})},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[scale=0.73, transform shape, node distance=0.28cm,
+          term/.style={draw=UniNavy, fill=UniLightBlue, rounded rectangle, minimum width=2.2cm, minimum height=0.48cm, font=\scriptsize\bfseries},
+          io/.style={draw=UniBlue, fill=cyan!12, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=2.2cm, minimum height=0.48cm, font=\scriptsize},
+          dec/.style={draw=UniOrange, fill=UniOrange!15, diamond, aspect=2.3, inner sep=1pt, font=\scriptsize\bfseries},
+          arr/.style={-{Stealth[length=2mm]}, thick, UniDark}]
+          \node[term] (st) {Bắt đầu};
+          \node[io, below=of st] (in) {Nhập điểm TB \texttt{dtb}};
+          \node[dec, below=of in] (valid) {\texttt{0 <= dtb <= 10?}};
+          \node[io, right=1.1cm of valid] (err) {Xuất "Điểm không hợp lệ"};
+          \node[dec, below=0.38cm of valid] (pass) {\texttt{dtb >= 5.0?}};
+          \node[io, below left=0.38cm and 0.35cm of pass] (ok) {Xuất "ĐẠT"};
+          \node[io, below right=0.38cm and 0.35cm of pass] (fail) {Xuất "CHƯA ĐẠT"};
+          \node[term, below=1.4cm of pass] (ed) {Kết thúc};
+
+          \draw[arr] (st) -- (in);
+          \draw[arr] (in) -- (valid);
+          \draw[arr] (valid) -- node[above, font=\tiny\bfseries, color=AlertRed] {Sai} (err);
+          \draw[arr] (valid) -- node[left, font=\tiny\bfseries, color=UniGreen] {Đúng} (pass);
+          \draw[arr] (pass.west) -| node[above, pos=0.25, font=\tiny\bfseries, color=UniGreen] {Đúng} (ok);
+          \draw[arr] (pass.east) -| node[above, pos=0.25, font=\tiny\bfseries, color=AlertRed] {Sai} (fail);
+          \draw[arr] (ok.south) |- (ed.west);
+          \draw[arr] (fail.south) |- (ed.east);
+          \draw[arr] (err.south) |- (ed.east);
+        \end{tikzpicture}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Mã Giả Song Song (Ăn Điểm Tuyệt Đối):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont,numbers=none]
+BAT DAU
+  Nhap so thuc dtb
+  NEU (dtb < 0 HOAC dtb > 10) THI
+      Xuat "Diem khong hop le"
+  NGUOC LAI NEU (dtb >= 5.0) THI
+      Xuat "DAT"
+  NGUOC LAI
+      Xuat "CHUA DAT"
+  KET THUC NEU
+KET THUC
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Điểm cộng kỹ sư:} Kiểm tra \textbf{ràng buộc đầu vào \texttt{[0..10]}} trước khi xét Đạt/Rớt để phòng dữ liệu rác (như nhập \texttt{12} hay \texttt{-3}).
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 10: MÃ GIẢ (PSEUDOCODE) & QUY ƯỚC CHUẨN MỰC (MỤC 4.2)
+\begin{frame}{Mục 4.2 -- Mã Giả (Pseudocode) \& Quy Ước Viết Chuẩn Mực}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Ví Dụ Chuẩn Trong Textbook (\texttt{Fig. 5.1})},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.28\textheight,keepaspectratio]{fig5_01_pseudocode_add.png}
+        \par\vspace{1.5mm}\scriptsize \textbf{Định nghĩa:} Mã giả là ngôn ngữ bán hình thức kết hợp \textbf{câu chữ tự nhiên} với cấu trúc điều khiển giống code -- dùng để phác thảo thuật toán nhanh, \textbf{không bị trói buộc dấu chấm phẩy hay kiểu dữ liệu C\#}.
+      \end{tcolorbox}
+      \begin{block}{\textbf{3 Nguyên tắc viết Mã giả sạch:}}
+        \scriptsize \textbf{(1)} Mỗi dòng diễn tả 1 hành động rõ ràng; \textbf{(2)} Thụt đầu dòng (\textit{Indent}) cho thân \texttt{NẾU}/\texttt{LẶP}; \textbf{(3)} Đóng khối rõ bằng \texttt{KẾT THÚC NẾU}.
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniNavy,title=\textbf{Bảng Từ Khóa Mã Giả Chuẩn (Anh -- Việt)},fonttitle=\footnotesize\bfseries]
+        \scriptsize
+        \begin{tabularx}{\textwidth}{l l X}
+          \toprule
+          \textbf{Nhóm lệnh} & \textbf{Tiếng Việt} & \textbf{Tiếng Anh} \\
+          \midrule
+          Khởi đầu/Dừng & \texttt{BẮT ĐẦU} / \texttt{KẾT THÚC} & \texttt{BEGIN} / \texttt{END} \\
+          Nhập/Xuất & \texttt{Nhập} / \texttt{Xuất (In)} & \texttt{Input} / \texttt{Display} \\
+          Gán giá trị & \texttt{Gán x $\leftarrow$ biểu thức} & \texttt{Set x = expr} \\
+          Rẽ nhánh & \texttt{NẾU ... THÌ ...} & \texttt{IF ... THEN ...} \\
+          Ngược lại & \texttt{NGƯỢC LẠI} & \texttt{ELSE} \\
+          Đóng rẽ nhánh & \texttt{KẾT THÚC NẾU} & \texttt{END IF} \\
+          Trả về & \texttt{Trả về kết quả} & \texttt{RETURN value} \\
+          \bottomrule
+        \end{tabularx}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 11: VÍ DỤ MÃ GIẢ - TÌM MAX 3 SỐ A, B, C (CLO3 #3)
+\begin{frame}[fragile]{Ví Dụ Mã Giả: Tìm Số Lớn Nhất Trong 3 Số $a, b, c$ (\textit{CLO3 \#3})}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Cách Tối Ưu ("Lính Canh Max" -- 2 Phép So Sánh)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.5}\selectfont,numbers=none]
+BAT DAU
+  1. Nhap 3 so nguyen a, b, c
+  2. Gan max <- a        // Gia su a lon nhat
+  3. NEU (b > max) THI
+         max <- b
+     KET THUC NEU
+  4. NEU (c > max) THI
+         max <- c
+     KET THUC NEU
+  5. Xuat "So lon nhat la: ", max
+KET THUC
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Tại sao tối ưu hơn?} Không bị \texttt{if} lồng nhau, dễ mở rộng cho 4, 5 hay $N$ số!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniNavy,title=\textbf{Bảng Truy Vết (\textit{Trace Table}) Chứng Minh Đúng Đắn},fonttitle=\footnotesize\bfseries]
+        \scriptsize
+        \begin{tabularx}{\textwidth}{c c c c X}
+          \toprule
+          \textbf{Test \texttt{(a,b,c)}} & \textbf{B2: \texttt{max}} & \textbf{B3 (\texttt{b>max})} & \textbf{B4 (\texttt{c>max})} & \textbf{Output} \\
+          \midrule
+          \texttt{(12, 45, 29)} & \texttt{12} & Đúng $\to$ \texttt{45} & Sai ($29 \ngtr 45$) & \texttt{45} \\
+          \texttt{(8, 8, 8)} & \texttt{8} & Sai & Sai & \texttt{8} \\
+          \texttt{(-5, -2, -9)} & \texttt{-5} & Đúng $\to$ \texttt{-2} & Sai ($-9 \ngtr -2$) & \texttt{-2} \\
+          \bottomrule
+        \end{tabularx}
+      \end{tcolorbox}
+      \begin{alertblock}{\textbf{Lỗi sinh viên hay gặp:}}
+        \scriptsize Viết \texttt{a > b \&\& a > c} rồi thiếu \texttt{=} ở \texttt{>=} sẽ làm sai khi \texttt{a = b > c} (vd: \texttt{(10, 10, 3)})! Kỹ thuật \textit{"Lính canh \texttt{max = a}"} tự động miễn nhiễm bẫy này!
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 12: KỸ THUẬT TOP-DOWN STEPWISE REFINEMENT
+\begin{frame}{Kỹ Thuật Làm Mịn Từ Trên Xuống (Top-Down, Stepwise Refinement)}
+  \begin{block}{\textbf{Tư duy thiết kế của Ch. 5 Deitel (Mục 5.8 -- 5.9):}}
+    \footnotesize Thay vì viết chi tiết ngay lập tức, ta bắt đầu từ \textbf{tổng thể khái quát nhất (Top)}, rồi phân rã từng bước to thành các bước nhỏ hơn (\textbf{Refinement}) cho tới khi đủ chi tiết để dịch thẳng sang code C\#!
+  \end{block}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniNavy!6,colframe=UniNavy,title=\textbf{Bước 0 (Tầng Top -- Khái quát)},fonttitle=\scriptsize\bfseries]
+        \scriptsize \textbf{Bài toán:} Tính điểm cuối kỳ \& xếp loại sinh viên.
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textit{Nhập các đầu điểm của sinh viên}
+          \item \textit{Tính điểm tổng kết và xếp loại}
+          \item \textit{In phiếu điểm hoàn chỉnh}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!6,colframe=CSharpPurple,title=\textbf{Làm mịn Lần 1 (Phân rã)},fonttitle=\scriptsize\bfseries]
+        \scriptsize Chi tiết hóa dòng tính toán:
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Nhập \texttt{cc, gk, ck}
+          \item Kiểm tra hợp lệ \texttt{[0..10]}
+          \item Tính \texttt{tk = 0.2*cc + 0.3*gk + 0.5*ck}
+          \item Rẽ nhánh xếp loại A/B/C/D/F
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Làm mịn Lần 2 (Sẵn sàng C\#)},fonttitle=\scriptsize\bfseries]
+        \scriptsize Ánh xạ thẳng sang 3 hàm \texttt{static}:
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \texttt{ReadValidScore()}
+          \item \texttt{CalcFinalScore(...)}
+          \item \texttt{GetLetterGrade(tk)}
+          \item $\to$ Kết hợp gọn trong \texttt{Main()}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 13: SO SÁNH FLOWCHART VS PSEUDOCODE & ĐỊNH LÝ BOHM-JACOPINI
+\begin{frame}{So Sánh Flowchart vs Pseudocode \& 3 Cấu Trúc Điều Khiển}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Flowchart vs Pseudocode: Chọn công cụ nào?},fonttitle=\footnotesize\bfseries]
+        \scriptsize
+        \begin{tabularx}{\textwidth}{l X X}
+          \toprule
+          \textbf{Tiêu chí} & \textbf{Flowchart} & \textbf{Pseudocode} \\
+          \midrule
+          Trực quan & Rất cao, thấy luồng ngay & Khá, cần đọc theo dòng \\
+          Tốc độ viết & Chậm hơn nếu nhiều nhánh & Rất nhanh, dễ gõ \& sửa \\
+          Dịch sang C\# & Cần đổi khối hình $\to$ lệnh & Ánh xạ gần 1--1 sang C\# \\
+          Phù hợp & Bài ít nhánh, báo cáo & Thuật toán dài, phức tạp \\
+          \bottomrule
+        \end{tabularx}
+      \end{tcolorbox}
+      \begin{block}{\textbf{Định lý Bohm--Jacopini (1966):}}
+        \scriptsize Mọi chương trình (không \texttt{goto}) đều chỉ dùng \textbf{3 cấu trúc}: \textbf{(1) Tuần tự}, \textbf{(2) Rẽ nhánh}, \textbf{(3) Lặp}.
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{3 Khối Trong Deitel (\texttt{Fig. 6.21})},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{fig6_21_structured_summary.png}
+        \par\vspace{1mm}\tiny Mỗi khối đều có \textbf{1 lối vào -- 1 lối ra} (\textit{Single-Entry / Single-Exit}).
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 14: LỖI VẼ LƯU ĐỒ & CHECKPOINT TIẾT 1
+\begin{frame}[fragile]{Phòng Tránh Lỗi Vẽ Lưu Đồ \& Checkpoint Tiết 1 (10 Phút)}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{4 Lỗi Mất Điểm Thi Tự Luận CLO3:},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Dùng sai ký hiệu:} Đem hình chữ nhật đi hỏi điều kiện \texttt{if}, hoặc đem hình thoi chứa phép gán \texttt{x = 5}.
+          \item \textbf{Hình thoi thiếu nhãn:} Quên ghi chữ \textbf{Đúng/True} và \textbf{Sai/False} trên 2 nhánh đi ra từ hình thoi.
+          \item \textbf{Mũi tên cụt / Trôi nổi:} Nhánh kết thúc không kéo mũi tên hội tụ về khối Oval \textbf{Kết thúc (End)}.
+          \item \textbf{Viết code thô vào hình:} Ghi \texttt{Console.WriteLine(...)} thay vì ngôn ngữ thuật toán tự nhiên dễ hiểu.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{[CHECKPOINT 1]: Bài Toán Kiểm Tra Năm Nhuận},fonttitle=\footnotesize\bfseries]
+        \footnotesize \textbf{Đề bài:} Một năm dương lịch \texttt{y > 0} là \textbf{năm nhuận} nếu:
+        \begin{itemize}\scriptsize
+          \item Chia hết cho \texttt{400}, \textbf{HOẶC} (chia hết cho \texttt{4} \textbf{VÀ} không chia hết cho \texttt{100}).
+        \end{itemize}
+        \textbf{Yêu cầu trong 8 phút:} Vẽ nhanh Flowchart (hoặc viết Mã giả) kiểm tra năm \texttt{y}.
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.3}\selectfont,numbers=none]
+// Goi y khung Ma gia kiem tra dap an:
+Nhap so nguyen duong y
+NEU (y % 400 == 0) HOAC (y % 4 == 0 VA y % 100 != 0) THI
+    Xuat "Nam nhuan"
+NGUOC LAI
+    Xuat "Khong phai nam nhuan"
+KET THUC NEU
+\end{lstlisting}
+        \scriptsize \textit{Kiểm chứng nhanh:} \texttt{2024} (Nhuận), \texttt{2000} (Nhuận), \texttt{1900} (KHÔNG nhuận!).
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 15: TỔNG KẾT TIẾT 1 & CHUYỂN TIẾP TIẾT 2
+\begin{frame}[fragile]{Tổng Kết Tiết 1 \& Câu Hỏi Mở Sang Tiết 2}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!35,colframe=UniBlue,title=\textbf{3 Điểm Chốt Của Mục 4.1 \& 4.2},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Thuật toán:} Có 5 đặc trưng chuẩn (Input, Output, Xác định, Hữu hạn, Hiệu quả).
+          \item \textbf{Flowchart:} Dùng chuẩn 5 ký hiệu (Oval, Bình hành, Chữ nhật, Hình thoi, Mũi tên) -- chiếm \textbf{20\% điểm thi CLO3}.
+          \item \textbf{Mã giả + Top-Down:} Phác thảo từ khái quát đến chi tiết bằng cấu trúc khối trước khi dịch sang C\#.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Thử Thách Bước Sang Tiết 2 (\texttt{C\# If--Else}):},fonttitle=\small\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.5}\selectfont,numbers=none]
+int diem = 4;
+if (diem >= 5)
+    Console.WriteLine("Chuc mung!");
+    Console.WriteLine("Ban da dau mon!");
+// KET QUA IN RA GI?! -> "Ban da dau mon!" VAO LUC ROT!
+\end{lstlisting}
+        \footnotesize Tại sao một học sinh \textbf{4 điểm} vẫn bị hệ thống in câu \textit{"Ban da dau mon!"}? \\
+        $\implies$ Bí mật nằm ở \textbf{Câu lệnh, Khối lệnh \texttt{\{\}} \& 4 Bẫy \texttt{If--Else}} trong Tiết 2!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% PHẦN 2 (SLIDES 16 - 30): CÂU LỆNH, KHỐI LỆNH & CẤU TRÚC RẼ NHÁNH IF-ELSE
+% ==============================================================================
+
+% SLIDE 16: CÂU LỆNH ĐƠN, CÂU LỆNH RỖNG & KHỐI LỆNH (MỤC 4.3)
+\begin{frame}[fragile]{Mục 4.3 -- Câu Lệnh Đơn, Câu Lệnh Rỗng \& Khối Lệnh \texttt{\{\}}}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l l X X}
+    \toprule
+    \textbf{Loại lệnh} & \textbf{Ký hiệu C\#} & \textbf{Đặc điểm \& Phạm vi (Scope)} & \textbf{Ví dụ minh họa} \\
+    \midrule
+    \textbf{Câu lệnh đơn} & Kết thúc bằng \texttt{;} & Thực hiện 1 tác vụ độc lập (khai báo, gán, gọi hàm, \texttt{return}). & \texttt{int x = 10; Console.WriteLine(x);} \\
+    \textbf{Câu lệnh rỗng} & Chỉ có đúng 1 dấu \texttt{;} & Không làm gì cả! Thường là \textbf{bẫy lỗi logic} nếu đặt nhầm sau \texttt{if(...)}. & \texttt{if (a > 0); \{ ... \}} \textit{(nguy hiểm!)} \\
+    \textbf{Khối lệnh (Block)} & Cặp ngoặc \texttt{\{ ... \}} & Gom $N$ câu lệnh đơn thành \textbf{1 lệnh kép} (\textit{Compound Statement}). & \texttt{\{ int t = a; a = b; \}} \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{2mm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Phạm vi Biến Cục Bộ trong Khối \texttt{\{\}}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.5}\selectfont]
+if (grade >= 5)
+{
+    int bonus = 1; // Chi song trong block nay
+    Console.WriteLine(grade + bonus);
+}
+// Console.WriteLine(bonus); // LOI CS0103!
+// Bien 'bonus' da bi huy ngay tai dau '}'
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{\textbf{Deitel Mục 5.6.3 (Blocks):}}
+        \footnotesize C\# đối xử với cặp ngoặc \texttt{\{ ... \}} \textbf{y hệt 1 câu lệnh đơn}! Ở bất kỳ chỗ nào cú pháp chỉ cho phép 1 câu lệnh (như thân \texttt{if}, \texttt{else}), muốn chạy $\ge 2$ lệnh \textbf{BẮT BUỘC} bọc trong \texttt{\{ ... \}}.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 17: THỰC NGHIỆM CÓ {} VS KHÔNG {} & ALLMAN STYLE
+\begin{frame}[fragile]{Sự Khác Biệt Chí Mạng Giữa Có \texttt{\{\}} Và Không Có \texttt{\{\}}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Thử nghiệm LỖI: Thụt lề đánh lừa mắt},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.5}\selectfont]
+int diem = 4;
+if (diem >= 5)
+    Console.WriteLine("Chuc mung!");
+    Console.WriteLine("Ban da dau mon!");
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Ban da dau mon!  <-- CHAY SAI VOI DIEM 4!
+\end{lstlisting}
+        \scriptsize \textbf{Giải phẫu:} Trình biên dịch \textbf{bỏ qua dấu cách thụt lề}! Không có \texttt{\{\}}, lệnh \texttt{if} chỉ quản lý \textbf{duy nhất dòng 3}; dòng 4 luôn chạy bất chấp \texttt{diem}!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Cách viết Chuẩn \textit{Allman Style} (Deitel 5.1--5.2)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.5}\selectfont]
+int diem = 4;
+if (diem >= 5)
+{
+    Console.WriteLine("Chuc mung!");
+    Console.WriteLine("Ban da dau mon!");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> (Khong in gi ca -- Chinh xac 100%!)
+\end{lstlisting}
+        \scriptsize \textbf{Quy tắc vàng (Practice 5.1--5.2):} \textbf{Luôn mở đóng \texttt{\{\}}} cho mọi thân \texttt{if}/\texttt{else} dù chỉ có 1 dòng lệnh, và thụt lề \texttt{4 spaces} chuẩn Visual Studio!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 18: KIỂU BOOL, TOÁN TỬ QUAN HỆ, LOGIC & ĐOẢN MẠCH (SHORT-CIRCUIT)
+\begin{frame}[fragile]{Kiểu \texttt{bool}, Toán Tử So Sánh -- Logic \& Cơ Chế Đoản Mạch (\textit{Short-Circuit})}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniNavy,title=\textbf{Biểu Thức Điều Kiện trong \texttt{if (condition)}},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Khác với C/C++, điều kiện của \texttt{if(...)} trong C\# \textbf{BẮT BUỘC có kiểu \texttt{bool}} (\texttt{true} hoặc \texttt{false}) -- viết \texttt{if (1)} hoặc \texttt{if (x = 5)} sẽ \textbf{báo lỗi biên dịch ngay!}
+          \item \textbf{6 Toán tử Quan hệ:} \texttt{==}, \texttt{!=}, \texttt{>}, \texttt{<}, \texttt{>=}, \texttt{<=}.
+          \item \textbf{3 Toán tử Logic:} \texttt{\&\&} (VÀ -- cả hai đúng), \texttt{||} (HOẶC -- ít nhất 1 đúng), \texttt{!} (PHỦ ĐỊNH -- đảo ngược).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Sức Mạnh Đoản Mạch (\texttt{\&\&} và \texttt{||})},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.5}\selectfont]
+int n = 0, tong = 100;
+// Ve trai (n != 0) sai -> DUNG NGAY!
+// Khong danh gia (tong / n), tranh Crash!
+if (n != 0 && (tong / n) >= 10)
+{
+    Console.WriteLine("Dat chi tieu!");
+}
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Short-Circuit Evaluation:} \texttt{A \&\& B} dừng ngay nếu \texttt{A = false}; \texttt{A || B} dừng ngay nếu \texttt{A = true}. Cực kỳ hữu ích để rào điều kiện chia cho \texttt{0} hoặc \texttt{null}!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 19: CẤU TRÚC IF ĐƠN (SINGLE-SELECTION - FIG. 5.3)
+\begin{frame}[fragile]{Mục 4.4 (1/4): Cấu Trúc Rẽ Nhánh Đơn \texttt{if} (\textit{Single-Selection -- Fig. 5.3})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Sơ Đồ Activity Diagram (\texttt{Fig. 5.3} Deitel)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.33\textheight,keepaspectratio]{fig5_03_if_single_uml.png}
+        \par\vspace{1.5mm}\scriptsize Chỉ thực hiện khối lệnh bên trong khi điều kiện là \texttt{true}; nếu \texttt{false} thì \textbf{bỏ qua đi thẳng xuống lệnh tiếp theo}.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Ví Dụ: Cảnh Báo Nhiệt Độ \& Miễn Phí Ship},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+static void CheckOrder(decimal total)
+{
+    decimal shipFee = 30000m;
+    if (total >= 500000m)
+    {
+        shipFee = 0m;
+        Console.WriteLine("Ban duoc Freeship!");
+    }
+    Console.WriteLine($"Tong thu: {total + shipFee:N0}d");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Ban duoc Freeship!
+> Tong thu: 650,000d
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 20: CẤU TRÚC IF...ELSE ĐÔI (DOUBLE-SELECTION - FIG. 5.4)
+\begin{frame}[fragile]{Mục 4.4 (2/4): Cấu Trúc Rẽ Nhánh Đôi \texttt{if...else} (\textit{Double-Selection -- Fig. 5.4})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Sơ Đồ Activity Diagram (\texttt{Fig. 5.4} Deitel)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.31\textheight,keepaspectratio]{fig5_04_ifelse_uml.png}
+        \par\vspace{1.5mm}\scriptsize Chọn \textbf{chính xác 1 trong 2 ngã rẽ} (\texttt{true} vào \texttt{if}, \texttt{false} vào \texttt{else}) -- không bao giờ chạy cả hai nhánh cùng lúc!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Ví Dụ: Kiểm Tra Vé Xem Phim 18+},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont]
+static void CheckTicketAge(int age)
+{
+    if (age >= 18)
+    {
+        Console.WriteLine("Du tuoi xem phim 18+.");
+    }
+    else
+    {
+        int missing = 18 - age;
+        Console.WriteLine($"Thieu {missing} tuoi nua!");
+    }
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> CheckTicketAge(16) -> Thieu 2 tuoi nua!
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 21: PHỐI HỢP TUẦN TỰ (FIG. 5.2) & RẼ NHÁNH TRONG HÀM STATIC
+\begin{frame}[fragile]{Phối Hợp Khối Tuần Tự (\texttt{Fig. 5.2}) \& Rẽ Nhánh \texttt{If--Else}}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Khối Tuần Tự (Deitel \texttt{Fig. 5.2})},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=\textwidth,height=0.30\textheight,keepaspectratio]{fig5_02_sequence_uml.png}
+        \par\vspace{1.5mm}\scriptsize Theo nguyên tắc \textit{Control-Statement Stacking}, ta xếp nối tiếp khối \textbf{Tuần tự} nối với khối \textbf{Rẽ nhánh \texttt{if...else}} thành luồng 1 lối vào -- 1 lối ra sạch sẽ.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Hàm Tính Hóa Đơn Có Chiết Khấu VIP},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.1}{6.9}\selectfont]
+static decimal CalcBill(decimal price, int qty, bool isVip)
+{
+    // 1. Sequence: tinh tam tinh
+    decimal subTotal = price * qty;
+    decimal discountRate;
+    // 2. Selection: chon ty le giam
+    if (isVip || subTotal >= 2000000m)
+    {
+        discountRate = 0.10m; // Giam 10%
+    }
+    else
+    {
+        discountRate = 0.00m;
+    }
+    // 3. Sequence: tra ve ket qua cuoi
+    return subTotal * (1m - discountRate);
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 22: CẤU TRÚC IF...ELSE IF...ELSE BẬC THANG (LADDER)
+\begin{frame}[fragile]{Mục 4.4 (3/4): Cấu Trúc \texttt{if...else if...else} Bậc Thang (\textit{Deitel 5.6.1})}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{Code Chuẩn: \texttt{ClassifyAcademicGrade(double gpa)}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.3}\selectfont]
+static string ClassifyAcademicGrade(double gpa)
+{
+    if (gpa < 0.0 || gpa > 10.0)
+        return "Diem khong hop le";
+    else if (gpa >= 9.0)
+        return "Xuat sac (A+)";
+    else if (gpa >= 8.0)
+        return "Gioi (A)";
+    else if (gpa >= 6.5)
+        return "Kha (B)";
+    else if (gpa >= 5.0)
+        return "Trung binh (C)";
+    else
+        return "Yeu - Hoc lai (F)";
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniBlue,title=\textbf{Cơ Chế "Rơi Bậc Thang Loạt Trừ":},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Kiểm tra tuần tự từ \textbf{trên xuống dưới}.
+          \item Gặp điều kiện ĐÚNG đầu tiên (vd \texttt{gpa = 8.4} khớp \texttt{>= 8.0}) $\to$ thực hiện nhánh đó và \textbf{thoát ngay toàn bộ chuỗi}, bỏ qua các bậc dưới!
+          \item Nhánh \texttt{else} cuối cùng đóng vai trò \textbf{đón tất cả trường hợp còn lại}.
+          \item Lợi ích (Deitel 5.6.1): Tránh code lùi sâu vào trong nhiều cấp (\textit{Deep Indentation}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 23: NESTED IF (IF LỒNG NHAU) & CÂY QUYẾT ĐỊNH
+\begin{frame}[fragile]{Mục 4.4 (4/4): Câu Lệnh \texttt{if} Lồng Nhau (\textit{Nested \texttt{if}})}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{Ví Dụ: Xét Học Bổng ĐH Đông Á},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.1}{6.9}\selectfont]
+static void CheckScholarship(double gpa, int drl)
+{
+    if (gpa >= 8.0)
+    {
+        if (drl >= 80)
+        {
+            Console.WriteLine("Dat Hoc Bong!");
+        }
+        else
+        {
+            Console.WriteLine("Du GPA, thieu DRL.");
+        }
+    }
+    else
+    {
+        Console.WriteLine("Chua dat GPA 8.0.");
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!20,colframe=UniNavy,title=\textbf{Cây Quyết Định Đa Tiêu Chí},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape,
+          dec/.style={draw=UniOrange, fill=UniOrange!15, diamond, aspect=2.1, inner sep=1pt, font=\scriptsize\bfseries},
+          leaf/.style={draw=UniBlue, fill=white, rounded corners=3pt, minimum width=2.2cm, align=center, font=\scriptsize}]
+          \node[dec] (n1) {\texttt{gpa >= 8.0?}};
+          \node[dec, below left=0.55cm and 0.4cm of n1] (n2) {\texttt{drl >= 80?}};
+          \node[leaf, fill=AlertRed!12, below right=0.55cm and 0.4cm of n1] (f1) {Chưa đạt GPA};
+          \node[leaf, fill=UniGreen!15, below left=0.6cm and 0.1cm of n2] (ok) {Đạt Học bổng};
+          \node[leaf, fill=UniOrange!15, below right=0.6cm and 0.1cm of n2] (f2) {Thiếu ĐRL};
+          \draw[-{Stealth[length=2mm]}, thick] (n1) -| node[above, pos=0.25, font=\tiny\bfseries, color=UniGreen] {Đúng} (n2);
+          \draw[-{Stealth[length=2mm]}, thick] (n1) -| node[above, pos=0.25, font=\tiny\bfseries, color=AlertRed] {Sai} (f1);
+          \draw[-{Stealth[length=2mm]}, thick] (n2) -| node[above, pos=0.25, font=\tiny\bfseries, color=UniGreen] {Đúng} (ok);
+          \draw[-{Stealth[length=2mm]}, thick] (n2) -| node[above, pos=0.25, font=\tiny\bfseries, color=AlertRed] {Sai} (f2);
+        \end{tikzpicture}
+        \par\vspace{1.5mm}\scriptsize \textbf{Khi nào cần Nested \texttt{if}?} Khi muốn thông báo \textbf{nguyên nhân từ chối chi tiết} từng tầng thay vì gộp chung \texttt{\&\&}.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 24: LÀM PHẲNG NESTED IF BẰNG GUARD CLAUSES (EARLY RETURN)
+\begin{frame}[fragile]{Kỹ Thuật Clean Code: Làm Phẳng Nested \texttt{if} Bằng \textit{Guard Clauses}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Code Xấu: "Tháp Nghiêng 4 Cấp" (Hadouken Code)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.2}{7.1}\selectfont]
+static string RegisterExam(bool hasFee, int attend, double mid)
+{
+    if (hasFee) {
+        if (attend >= 80) {
+            if (mid >= 3.0) {
+                return "Du dieu kien du thi!";
+            } else {
+                return "Cam thi: Diem GK < 3.0";
+            }
+        } else {
+            return "Cam thi: Vang qua 20%";
+        }
+    } else {
+        return "Chua hoan thanh hoc phi!";
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Code Chuẩn: \textit{Guard Clauses} (Phẳng Đẹp Tuyệt Đối)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.2}{7.1}\selectfont]
+static string RegisterExam(bool hasFee, int attend, double mid)
+{
+    // Chan ngay cac dieu kien loi o cua (Guard)
+    if (!hasFee)    return "Chua hoan thanh hoc phi!";
+    if (attend < 80) return "Cam thi: Vang qua 20%";
+    if (mid < 3.0)   return "Cam thi: Diem GK < 3.0";
+
+    // Nhanh chinh (Happy Path) nam phang o day ham!
+    return "Du dieu kien du thi!";
+}
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Lợi ích sư phạm:} Giảm 3 tầng ngoặc lồng, lỗi sai được chặn từ trên xuống, mắt đọc tự nhiên như đọc danh sách kiểm tra!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 25: TOÁN TỬ ĐIỀU KIỆN 3 NGÔI (? :) - MỤC 5.6.4 DEITEL
+\begin{frame}[fragile]{Toán Tử Điều Kiện 3 Ngôi (\texttt{?:}) -- Deitel Mục 5.6.4}
+  \begin{block}{\textbf{Cú pháp (Conditional Operator -- Toán tử 3 ngôi duy nhất của C\#):}}
+    \centering\small \texttt{\textbf{kếtQuả = điềuKiện ? biểuThứcKhiĐúng : biểuThứcKhiSai;}}
+  \end{block}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{NÊN DÙNG: Gán giá trị / \texttt{return} / Chuỗi nội suy},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.4}\selectfont]
+// 1. Gan gia tri ngan gon trong 1 dong:
+int max = (a > b) ? a : b;
+int daysFeb = IsLeapYear(year) ? 29 : 28;
+
+// 2. Nhung truc tiep vao String Interpolation ($):
+double dtb = 6.5;
+Console.WriteLine($"Ket qua: {(dtb >= 5 ? "Dat" : "Rot")}");
+Console.WriteLine($"Co {count} {(count <= 1 ? "item" : "items")}");
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{CẤM LẠM DỤNG: Lồng 3--4 tầng \texttt{?:}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.2}\selectfont]
+// THAM HOA DOC CODE! Dung bao gio viet the nay:
+string r = x >= 9 ? "A+" : x >= 8 ? "A" : x >= 6.5 ? "B" : "C";
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{2 Lưu ý kỹ thuật:}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{1pt}
+          \item Hai vế sau \texttt{?} và \texttt{:} \textbf{phải trả về giá trị tương thích kiểu}.
+          \item Khi nhúng vào \texttt{\$"..."}, phải bọc toàn bộ biểu thức \texttt{?:} trong cặp ngoặc tròn \texttt{(...)} để tránh ký tự \texttt{:} đụng độ định dạng chuỗi!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 26: BẪY TỬ HUYỆT #1 - DANGLING-ELSE PROBLEM (MỤC 5.6.2)
+\begin{frame}[fragile]{Bẫy Tử Huyệt \#1: Lỗi \textit{Dangling-Else} (Deitel Mục 5.6.2)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Ảo Giác Thụt Lề vs Sự Thật Biên Dịch},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.4}\selectfont]
+int x = 3, y = 10;
+if (x > 5)
+    if (y > 5)
+        Console.WriteLine("Ca x va y > 5");
+else  // <- Mat nguoi nham tuong else thuoc (x > 5)!
+    Console.WriteLine("x <= 5!");
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> (Khong in ra gi ca! Vi sao?!)
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Quy tắc C\# Compiler:} Khi thiếu \texttt{\{\}}, mọi từ khóa \texttt{else} luôn tự động bám vào \textbf{lệnh \texttt{if} GẦN NHẤT phía trên chưa có \texttt{else}} (\texttt{if (y > 5)})!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Giải Pháp Triệt Để: Dùng Ngoặc Nhọn \texttt{\{\}}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.5}{7.4}\selectfont]
+int x = 3, y = 10;
+if (x > 5)
+{
+    if (y > 5)
+    {
+        Console.WriteLine("Ca x va y > 5");
+    }
+} // Dong kin if(x > 5) truoc khi mo else!
+else
+{
+    Console.WriteLine("x <= 5!");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> x <= 5!
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 27: BẪY TỬ HUYỆT #2 - CHẤM PHẨY THỪA ; & DẤU BẰNG =
+\begin{frame}[fragile]{Bẫy Tử Huyệt \#2: Dấu Chấm Phẩy \texttt{;} Sau \texttt{if(...)} \& Nhầm \texttt{=} Với \texttt{==}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Bẫy A: Dấu \texttt{;} biến thân \texttt{if} thành Lệnh Rỗng},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.3}\selectfont]
+int pin = 1234, input = 9999;
+if (input == pin); // <- DAU CHAM PHAY TAI HOA!
+{
+    Console.WriteLine("Mo khoa ket sat thanh cong!");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Mo khoa ket sat thanh cong! (DU NHAP SAI PIN!)
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Cơ chế:} C\# hiểu là \texttt{if (input == pin) \{ /* lam rong */ \}} rồi thoát ra! Khối \texttt{\{...\}} bên dưới trở thành khối lệnh bình thường \textbf{luôn chạy 100\%}!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Bẫy B: Nhầm Gán \texttt{=} Với So Sánh \texttt{==}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.3}\selectfont]
+int a = 5;
+// if (a = 10)  -> LOI CS0029: int != bool! (C# bao ngay)
+
+bool isAdmin = false;
+if (isAdmin = true) // NGUY HIEM! Khong bao loi, gan luon!
+{
+    Console.WriteLine("Quyen Admin duoc bat!");
+}
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Mẹo phòng tránh:} Với biến \texttt{bool}, viết gọn \texttt{if (isAdmin)} hoặc \texttt{if (!isAdmin)} -- tuyệt đối không viết \texttt{if (isAdmin == true)} để tránh gõ nhầm thành \texttt{=} !
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 28: BẪY TỬ HUYỆT #3 - SAI THỨ TỰ MIỀN & SO SÁNH SỐ THỰC DOUBLE
+\begin{frame}[fragile]{Bẫy Tử Huyệt \#3: Sai Thứ Tự Điều Kiện \& Bẫy Số Thực \texttt{double}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Bẫy A: Bậc Thang Bị "Nuốt Nhánh"},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.3}\selectfont]
+double diem = 9.2;
+if (diem >= 5.0)
+    Console.WriteLine("Trung binh"); // CHAY DONG NAY!
+else if (diem >= 8.0)
+    Console.WriteLine("Gioi"); // KHONG BAO GIO TOI DUOC!
+\end{lstlisting}
+        \scriptsize \textbf{Quy tắc xếp thang:} Với điều kiện dùng \texttt{>=}, luôn sắp từ \textbf{giá trị LỚN nhất xuống NHỎ nhất} (tập con hẹp kiểm tra trước tập bao trùm). Với \texttt{<}, sắp từ nhỏ lên lớn!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{Bẫy B: So Sánh Bằng Tuyệt Đối \texttt{double}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.3}\selectfont]
+double sum = 0.1 + 0.2; // Thuc te: 0.30000000000000004
+Console.WriteLine(sum == 0.3); // In ra: False!
+
+// CACH CHUAN: So sanh theo sai so cho phep epsilon
+const double EPS = 1e-9;
+if (Math.Abs(sum - 0.3) < EPS)
+    Console.WriteLine("Bang nhau trong sai so!");
+\end{lstlisting}
+        \scriptsize Với tiền tệ tài chính, luôn dùng kiểu \texttt{decimal} (\texttt{0.1m + 0.2m == 0.3m} cho \texttt{True}).
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 29: BẪY #4 (RÚT GỌN BOOL) & ÁNH XẠ 1-1 MÃ GIẢ SANG C# (CLO3 #5)
+\begin{frame}[fragile]{Bẫy \#4 (Rút Gọn \texttt{bool}) \& Ánh Xạ 1--1 Mã Giả Sang C\# (\textit{CLO3 \#5})}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniBlue,title=\textbf{Tinh Gọn Biểu Thức Trả Về \texttt{bool}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.2}\selectfont]
+// Dai dong du thua (Beginner):
+static bool IsEvenBad(int n)
+{
+    if (n % 2 == 0)
+        return true;
+    else
+        return false;
+}
+
+// Chuan ky su (Clean Code 1 dong):
+static bool IsEvenClean(int n)
+{
+    return n % 2 == 0;
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Ánh Xạ Chuẩn Mã Giả $\to$ C\# (\textit{Đề thi CLO3 \#5})},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.2}{7.1}\selectfont]
+// MA GIA:
+//   Nhap so nguyen x
+//   NEU (x > 0) THI Xuat "Duong"
+//   NGUOC LAI NEU (x < 0) THI Xuat "Am"
+//   NGUOC LAI Xuat "Bang 0"
+//   KET THUC NEU
+
+Console.Write("Nhap x = ");
+int x = int.Parse(Console.ReadLine());
+if (x > 0)      Console.WriteLine("Duong");
+else if (x < 0) Console.WriteLine("Am");
+else            Console.WriteLine("Bang 0");
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 30: CHECKPOINT TIẾT 2 - SĂN 3 BUG IF-ELSE
+\begin{frame}[fragile]{Checkpoint Tiết 2 (8 Phút): Truy Tìm \& Sửa 3 Bẫy Bug \texttt{If--Else}}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Đoạn Mã Có Sẵn 3 Lỗi Ngầm -- Hãy Phát Hiện!},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.4}{7.3}\selectfont]
+static string CheckSpeed(int speed)
+{
+    if (speed < 0);                 // BUG 1: dau ';' thua!
+        return "Toc do am!";
+
+    if (speed > 40)
+        if (speed <= 60)
+            return "Binh thuong";
+    else                            // BUG 2: Dangling-else!
+        return "Di cham (< 40)";
+
+    if (speed >= 50)                // BUG 3: Sai thu tu mien!
+        return "Canh bao nhe";
+    else if (speed >= 80)
+        return "Phat nguoi!";
+
+    return "Hop le";
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Đáp Án Giải Phẫu 3 Bug (Chấm Điểm Nhanh):},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\scriptsize\setlength{\itemsep}{2pt}
+          \item \textbf{Bug 1 (Dòng 3):} Dấu \texttt{;} sau \texttt{if (speed < 0);} làm \textbf{mọi giá trị} đều thoát ngay dòng 4 với \texttt{"Toc do am!"}.
+          \item \textbf{Bug 2 (Dòng 9):} \textit{Dangling-else} khiến \texttt{else} bám vào \texttt{if (speed <= 60)} thay vì \texttt{if (speed > 40)}.
+          \item \textbf{Bug 3 (Dòng 12--15):} Đặt \texttt{>= 50} trước \texttt{>= 80} làm \texttt{speed = 90} bị nuốt tại nhánh \texttt{"Canh bao nhe"}, không bao giờ chạm \texttt{"Phat nguoi!"}.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% PHẦN 3 (SLIDES 31 - 45): CASE STUDY, KIỂM THỬ BIÊN & MINI-LAB PHÒNG MÁY
+% ==============================================================================
+
+% SLIDE 31: MỞ TIẾT 3 - CASE STUDY 1: THUẾ THU NHẬP LŨY TIẾN
+\begin{frame}{Tiết 3 -- Case Study 1: Hệ Thống Tính Thuế Thu Nhập Cá Nhân Lũy Tiến}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=UniNavy!5,colframe=UniNavy,title=\textbf{Đặc Tả Bài Toán Nghiệp Vụ (4 Bậc Đã Giảm Trừ):},fonttitle=\footnotesize\bfseries]
+        \footnotesize Cho thu nhập tính thuế tháng \texttt{income} (triệu đồng):
+        \vspace{1mm}
+        \scriptsize
+        \begin{tabularx}{\textwidth}{l c X}
+          \toprule
+          \textbf{Bậc} & \textbf{Mức thu nhập \texttt{x}} & \textbf{Cách tính thuế lũy tiến từng phần} \\
+          \midrule
+          \textbf{Bậc 1} & $0 \le x \le 5$ & $5\% \times x$ \\
+          \textbf{Bậc 2} & $5 < x \le 10$ & $5\%(5) + 10\%(x - 5) = 0.25 + 0.10(x-5)$ \\
+          \textbf{Bậc 3} & $10 < x \le 18$ & $0.25 + 0.50 + 15\%(x - 10) = 0.75 + 0.15(x-10)$ \\
+          \textbf{Bậc 4} & $x > 18$ & $0.75 + 1.20 + 20\%(x - 18) = 1.95 + 0.20(x-18)$ \\
+          \bottomrule
+        \end{tabularx}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Cảnh Báo Sai Lầm Ngớ Ngẩn:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Người mới hay nhân cả \texttt{12M} với \texttt{15\%} = \texttt{1.8M} -- \textbf{SAI hoàn toàn!}
+          \item Tính \textbf{lũy tiến từng phần}: 5M đầu chịu 5\%, 5M tiếp theo chịu 10\%, chỉ 2M vượt trên 10M mới chịu 15\% (= \texttt{1.05M})!
+          \item Trước khi gõ C\#, ta thực hiện đúng quy trình: \textbf{Flowchart $\to$ Mã giả $\to$ Hàm \texttt{static}}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 32: CASE STUDY 1 - BƯỚC 1: FLOWCHART HOÀN CHỈNH
+\begin{frame}{Case Study 1 -- Bước 1: Vẽ Lưu Đồ Thuật Toán (Flowchart)}
+  \begin{tcolorbox}[colback=UniLightBlue!18,colframe=UniNavy,title=\textbf{Sơ Đồ Khối Thuế Lũy Tiến (Ràng Buộc $\ge 0$ $\to$ Xét Bậc Từ Dưới Lên)},fonttitle=\footnotesize\bfseries]
+    \centering
+    \begin{tikzpicture}[scale=0.68, transform shape, node distance=0.28cm,
+      term/.style={draw=UniNavy, fill=UniLightBlue, rounded rectangle, minimum width=2.0cm, minimum height=0.45cm, font=\scriptsize\bfseries},
+      io/.style={draw=UniBlue, fill=cyan!12, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=2.0cm, minimum height=0.45cm, font=\scriptsize},
+      proc/.style={draw=UniGreen, fill=UniGreen!12, rectangle, rounded corners=2pt, minimum width=3.1cm, minimum height=0.45cm, font=\scriptsize},
+      dec/.style={draw=UniOrange, fill=UniOrange!15, diamond, aspect=2.4, inner sep=1pt, font=\scriptsize\bfseries},
+      arr/.style={-{Stealth[length=2mm]}, thick, UniDark}]
+      \node[term] (s) {Bắt đầu};
+      \node[io, right=0.55cm of s] (in) {Nhập \texttt{x}};
+      \node[dec, right=0.55cm of in] (v) {\texttt{x < 0?}};
+      \node[io, right=0.95cm of v] (ve) {Báo lỗi};
+
+      \node[dec, below=0.52cm of v] (d1) {\texttt{x <= 5?}};
+      \node[proc, right=0.8cm of d1] (p1) {\texttt{tax = 0.05*x}};
+
+      \node[dec, below=0.42cm of d1] (d2) {\texttt{x <= 10?}};
+      \node[proc, right=0.8cm of d2] (p2) {\texttt{tax = 0.25 + 0.10*(x-5)}};
+
+      \node[dec, below=0.42cm of d2] (d3) {\texttt{x <= 18?}};
+      \node[proc, right=0.8cm of d3] (p3) {\texttt{tax = 0.75 + 0.15*(x-10)}};
+      \node[proc, below=0.42cm of d3] (p4) {\texttt{tax = 1.95 + 0.20*(x-18)}};
+
+      \node[io, right=1.8cm of p2] (out) {Xuất \texttt{tax}};
+      \node[term, below=0.85cm of out] (e) {Kết thúc};
+
+      \coordinate (bus) at ([xshift=0.75cm]p2.east);
+
+      \draw[arr] (s) -- (in);
+      \draw[arr] (in) -- (v);
+      \draw[arr] (v) -- node[above, font=\tiny\bfseries, color=UniGreen] {Đúng} (ve);
+      \draw[arr] (v) -- node[left, font=\tiny\bfseries, color=AlertRed] {Sai} (d1);
+
+      \draw[arr] (d1) -- node[above, font=\tiny\bfseries, color=UniGreen] {Đ} (p1);
+      \draw[arr] (d1) -- node[left, font=\tiny\bfseries, color=AlertRed] {S} (d2);
+      \draw[arr] (d2) -- node[above, font=\tiny\bfseries, color=UniGreen] {Đ} (p2);
+      \draw[arr] (d2) -- node[left, font=\tiny\bfseries, color=AlertRed] {S} (d3);
+      \draw[arr] (d3) -- node[above, font=\tiny\bfseries, color=UniGreen] {Đ} (p3);
+      \draw[arr] (d3) -- node[left, font=\tiny\bfseries, color=AlertRed] {S} (p4);
+
+      \draw[-, thick, UniDark] (p1.east) -| (bus);
+      \draw[-, thick, UniDark] (p2.east) -- (bus);
+      \draw[-, thick, UniDark] (p3.east) -| (bus);
+      \draw[-, thick, UniDark] (p4.east) -| (bus);
+      \draw[arr] (bus) -- (out.west);
+      \draw[arr] (out) -- (e);
+      \draw[arr] (ve.east) -| ([xshift=0.95cm]out.east) |- (e.east);
+    \end{tikzpicture}
+  \end{tcolorbox}
+\end{frame}
+
+% SLIDE 33: CASE STUDY 1 - BƯỚC 2: VIẾT MÃ GIẢ CHUẨN MỰC
+\begin{frame}[fragile]{Case Study 1 -- Bước 2: Chuyển Sang Mã Giả (\textit{Pseudocode})}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Mã Giả Tính Thuế Lũy Tiến (Theo Top-Down)},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3}{7.2}\selectfont,numbers=none]
+HAM CalculateTax(income)
+  NEU (income < 0) THI
+      Tra ve -1  // Bao hieu du lieu khong hop le
+  KET THUC NEU
+
+  NEU (income <= 5) THI
+      tax <- income * 0.05
+  NGUOC LAI NEU (income <= 10) THI
+      tax <- 0.25 + (income - 5) * 0.10
+  NGUOC LAI NEU (income <= 18) THI
+      tax <- 0.75 + (income - 10) * 0.15
+  NGUOC LAI
+      tax <- 1.95 + (income - 18) * 0.20
+  KET THUC NEU
+
+  Tra ve tax
+KET THUC HAM
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniNavy,title=\textbf{Giải Phẫu Thiết Kế Hàm:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Guard Clause \texttt{income < 0}:} Ngăn ngay thu nhập âm ở đầu hàm.
+          \item \textbf{Thứ tự tăng dần (\texttt{<= 5}, \texttt{<= 10}, \texttt{<= 18}):} Khi rơi tới nhánh \texttt{income <= 10}, ta mặc nhiên biết \texttt{income > 5}, không cần viết lặp lại \texttt{income > 5 \&\& income <= 10}!
+          \item \textbf{Tách biệt UI:} Hàm chỉ trả về số tiền thuế (\texttt{decimal}), việc in câu chữ nằm ở \texttt{Main()}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 34: CASE STUDY 1 - BƯỚC 3: CODE C# HOÀN CHỈNH (.NET 8)
+\begin{frame}[fragile]{Case Study 1 -- Bước 3: Ánh Xạ Code C\# (\texttt{decimal} Chính Xác)}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Hàm \texttt{CalculateTax} (Dùng Kiểu \texttt{decimal})},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.2}{7.1}\selectfont]
+static decimal CalculateTax(decimal income)
+{
+    if (income < 0m) return -1m;
+    if (income <= 5m)
+        return income * 0.05m;
+    else if (income <= 10m)
+        return 0.25m + (income - 5m) * 0.10m;
+    else if (income <= 18m)
+        return 0.75m + (income - 10m) * 0.15m;
+    else
+        return 1.95m + (income - 18m) * 0.20m;
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Hàm Boss \texttt{Main()} \& Output},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.1}{7.0}\selectfont,numbers=none]
+static void Main()
+{
+    Console.Write("Thu nhap (trieu VND): ");
+    if (!decimal.TryParse(Console.ReadLine(), out decimal inc) || inc < 0m)
+    {
+        Console.WriteLine("Du lieu khong hop le!");
+        return;
+    }
+    Console.WriteLine($"Thue: {CalculateTax(inc):F3} trieu");
+}
+\end{lstlisting}
+\begin{lstlisting}[style=terminalStyle]
+> Thu nhap (trieu VND): 12
+> Thue: 1.050 trieu
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 35: KỸ THUẬT KIỂM THỬ BIÊN (BOUNDARY VALUE TESTING)
+\begin{frame}{Kỹ Thuật Kiểm Thử Biên (\textit{Boundary Value Testing}) Cho Bài Toán Rẽ Nhánh}
+  \begin{block}{\textbf{Nguyên lý kiểm thử phần mềm (CLO5):}}
+    \footnotesize \textbf{90\% lỗi logic của \texttt{if--else} nằm ngay tại các điểm ranh giới (điểm gãy)!} Vì vậy không bao giờ chỉ thử 1--2 số đẹp giữa khoảng, mà phải thử đủ \textbf{trước biên -- đúng biên -- sau biên}.
+  \end{block}
+  \vspace{1mm}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l c c l X}
+    \toprule
+    \textbf{Test Case} & \textbf{Input (\texttt{income})} & \textbf{Kỳ vọng (\texttt{tax})} & \textbf{Nhánh kỳ vọng} & \textbf{Mục tiêu bắt lỗi} \\
+    \midrule
+    \textbf{TC1 (Âm biên)} & \texttt{-0.01} & \texttt{-1 (Lỗi)} & Guard \texttt{< 0} & Chặn thu nhập âm ngay sát số \texttt{0} \\
+    \textbf{TC2 (Biên 0)} & \texttt{0} & \texttt{0.000} & Bậc 1 (\texttt{<= 5}) & Không thu nhập $\implies$ 0 đồng thuế \\
+    \textbf{TC3 (Biên 5M)} & \texttt{5} & \texttt{0.250} & Bậc 1 (\texttt{<= 5}) & Kiểm tra nhầm dấu \texttt{< 5} với \texttt{<= 5} \\
+    \textbf{TC4 (Sau biên 5M)} & \texttt{6} & \texttt{0.350} & Bậc 2 (\texttt{<= 10}) & 5M đầu (0.25) + 1M sau (0.10) = 0.350 \\
+    \textbf{TC5 (Biên 10M)} & \texttt{10} & \texttt{0.750} & Bậc 2 (\texttt{<= 10}) & Khớp liên tục giữa Bậc 2 và Bậc 3 \\
+    \textbf{TC6 (Biên 18M)} & \texttt{18} & \texttt{1.950} & Bậc 3 (\texttt{<= 18}) & Khớp liên tục giữa Bậc 3 và Bậc 4 \\
+    \textbf{TC7 (Vượt 18M)} & \texttt{25} & \texttt{3.350} & Bậc 4 (\texttt{> 18}) & Kiểm tra bậc cao nhất \texttt{1.95 + 0.20*7} \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% SLIDE 36: CASE STUDY 2 - BÀI TOÁN KIỂM TRA & PHÂN LOẠI TAM GIÁC
+\begin{frame}{Case Study 2: Kiểm Tra 3 Cạnh Tam Giác \& Phân Loại (Thứ Tự Điều Kiện)}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=UniNavy!5,colframe=UniNavy,title=\textbf{Luật Phân Loại Tam Giác Với 3 Cạnh \texttt{a, b, c > 0}},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\footnotesize\setlength{\itemsep}{2pt}
+          \item \textbf{Bước 1 (Kiểm tra Tồn tại):} Phải thỏa bất đẳng thức tam giác: \\
+          \texttt{a > 0 \&\& b > 0 \&\& c > 0} và \texttt{a + b > c \&\& a + c > b \&\& b + c > a}.
+          \item \textbf{Bước 2 (Tam giác Đều):} \texttt{a == b \&\& b == c} (phải xét TRƯỚC Tam giác Cân!).
+          \item \textbf{Bước 3 (Tam giác Vuông):} Thỏa Pytago $a^2+b^2=c^2$ (hoặc hoán vị).
+          \item \textbf{Bước 4 (Tam giác Cân / Vuông cân):} Có ít nhất 2 cạnh bằng nhau.
+          \item \textbf{Bước 5:} Tam giác thường.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!8,colframe=AlertRed,title=\textbf{Tại Sao Phải Đặt "Đều" Trước "Cân"?},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Tam giác đều \texttt{(5, 5, 5)} \textbf{CŨNG thỏa mãn điều kiện Cân} (\texttt{a == b || b == c || a == c})!
+          \item Nếu viết \texttt{if (can) ... else if (deu)} thì \texttt{(5, 5, 5)} sẽ bị gắn nhầm nhãn \textbf{"Tam giác Cân"}!
+          \item Trường hợp \textbf{Vuông Cân} (vd \texttt{1, 1, $\sqrt{2}$}) cần kiểm tra kết hợp trước khi trả về Vuông hoặc Cân đơn thuần!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 37: CASE STUDY 2 - MÃ NGUỒN C# & TRACE 6 LOẠI TAM GIÁC
+\begin{frame}[fragile]{Case Study 2: Hàm \texttt{ClassifyTriangle} (\texttt{double} + \texttt{EPSILON})}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Code Chuẩn (Kết Hợp \texttt{Math.Abs < EPS})},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{5.8}{6.6}\selectfont]
+static bool Eq(double x, double y) => Math.Abs(x - y) < 1e-4;
+
+static string ClassifyTriangle(double a, double b, double c)
+{
+    if (a <= 0 || b <= 0 || c <= 0 ||
+        a + b <= c || a + c <= b || b + c <= a)
+        return "Khong phai tam giac";
+
+    bool isEqui = Eq(a, b) && Eq(b, c);
+    if (isEqui) return "Tam giac Deu";
+
+    bool isIso = Eq(a, b) || Eq(b, c) || Eq(a, c);
+    bool isRight = Eq(a*a + b*b, c*c) || Eq(a*a + c*c, b*b)
+                || Eq(b*b + c*c, a*a);
+
+    if (isIso && isRight) return "Tam giac Vuong Can";
+    if (isRight) return "Tam giac Vuong";
+    if (isIso)   return "Tam giac Can";
+    return "Tam giac Thuong";
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniNavy,title=\textbf{Kết Quả Kiểm Chứng 6 Bộ Input:},fonttitle=\footnotesize\bfseries]
+        \scriptsize
+        \begin{tabularx}{\textwidth}{l X}
+          \toprule
+          \textbf{\texttt{(a, b, c)}} & \textbf{Kết quả trả về} \\
+          \midrule
+          \texttt{(1, 2, 3)} & Không phải tam giác ($1+2=3$) \\
+          \texttt{(5, 5, 5)} & Tam giác Đều \\
+          \texttt{(3, 4, 5)} & Tam giác Vuông \\
+          \texttt{(5, 5, 8)} & Tam giác Cân \\
+          \texttt{(1, 1, 1.414214)} & Tam giác Vuông Cân \\
+          \texttt{(4, 6, 7)} & Tam giác Thường \\
+          \bottomrule
+        \end{tabularx}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 38: MINI-LAB TẠI LỚP (20 PHÚT): KIỂM TRA HỢP LỆ NGÀY / THÁNG / NĂM
+\begin{frame}{Mini-Lab Tại Lớp (20 Phút): Thiết Kế Hệ Thống Kiểm Tra Ngày Hợp Lệ}
+  \begin{tcolorbox}[colback=UniNavy!5,colframe=UniNavy,title=\textbf{Đề Bài Thực Hành Tổng Hợp Buổi 08 (Flowchart + Mã Giả + Hàm C\# \texttt{static}):},fonttitle=\small\bfseries]
+    \footnotesize Viết chương trình C\# (.NET 8) nhập vào 3 số nguyên \texttt{day}, \texttt{month}, \texttt{year} (an toàn bằng \texttt{int.TryParse}). Cho biết ngày \texttt{dd/MM/yyyy} đó có \textbf{Hợp lệ (Valid Date)} hay không theo lịch Dương lịch:
+    \begin{enumerate}\footnotesize\setlength{\itemsep}{2pt}
+      \item Yêu cầu \textbf{bắt buộc phải tách thành 3 hàm \texttt{static}} chuẩn thiết kế Top-Down:
+      \begin{itemize}\scriptsize
+        \item \texttt{static bool IsLeapYear(int year)}: Kiểm tra năm nhuận dương lịch.
+        \item \texttt{static int GetDaysInMonth(int month, int year)}: Trả về số ngày tối đa của tháng (28, 29, 30 hay 31; hoặc \texttt{0} nếu tháng không hợp lệ).
+        \item \texttt{static bool IsValidDate(int day, int month, int year)}: Kiểm tra ngày hợp lệ áp dụng kỹ thuật \textbf{Guard Clauses}.
+      \end{itemize}
+      \item Nếu hợp lệ, in thêm kết luận năm đó là \textbf{Năm nhuận} hay \textbf{Năm thường} (dùng toán tử \texttt{?:}).
+    \end{enumerate}
+  \end{tcolorbox}
+  \begin{alertblock}{\textbf{Quy trình thực hiện tại phòng máy (20'):}}
+    \footnotesize \textbf{5 phút đầu:} Vẽ nháp Flowchart / Mã giả cho \texttt{GetDaysInMonth} trên giấy $\to$ \textbf{15 phút sau:} Cài đặt và chạy đủ 7 Test Cases ở Slide 40!
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 39: MINI-LAB - SƠ ĐỒ PHÂN RÃ & LƯU ĐỒ HÀM GETDAYSINMONTH
+\begin{frame}{Mini-Lab -- Kiến Trúc Boss--Worker \& \texttt{GetDaysInMonth}}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!20,colframe=UniNavy,title=\textbf{Cây Phân Rã Chức Năng (Top-Down)},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape,
+          fn/.style={draw=UniNavy, fill=white, rounded corners=3pt, minimum width=2.45cm, minimum height=0.50cm, font=\scriptsize\bfseries}]
+          \node[fn, fill=UniLightBlue] (m) {\texttt{Main()} (Boss UI)};
+          \node[fn, fill=UniGreen!15, below=0.55cm of m] (v) {\texttt{IsValidDate(d,m,y)}};
+          \node[fn, fill=CSharpPurple!10, below left=0.65cm and -0.7cm of v] (g) {\texttt{GetDaysInMonth(m,y)}};
+          \node[fn, fill=UniOrange!15, below=1.45cm of v, xshift=1.45cm] (l) {\texttt{IsLeapYear(y)}};
+          \draw[-{Stealth[length=2mm]}, thick] (m) -- (v);
+          \draw[-{Stealth[length=2mm]}, thick] (m.east) -- ++(1.65,0) |- (l.east);
+          \draw[-{Stealth[length=2mm]}, thick] (v.south west) -- (g.north);
+          \draw[-{Stealth[length=2mm]}, thick] (g.south) |- (l.west);
+        \end{tikzpicture}
+        \par\vspace{2mm}\scriptsize \texttt{GetDaysInMonth} tách riêng logic đếm ngày 12 tháng, tái sử dụng được cho nhiều bài tập khác!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!6,colframe=CSharpPurple,title=\textbf{Quy Luật Số Ngày Trong Tháng (Cơ Sở Rẽ Nhánh):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Nhánh Lỗi:} Nếu \texttt{month < 1 || month > 12} $\to$ trả về \texttt{0}.
+          \item \textbf{Nhóm 30 ngày:} Các tháng \textbf{\texttt{4, 6, 9, 11}} $\to$ trả về \texttt{30}.
+          \item \textbf{Tháng 2 đặc biệt:} Nếu \texttt{month == 2}: \\
+          Dùng toán tử 3 ngôi: \texttt{IsLeapYear(year) ? 29 : 28}.
+          \item \textbf{Nhóm mặc định 31 ngày:} Còn lại (\texttt{1, 3, 5, 7, 8, 10, 12}) $\to$ trả về \texttt{31}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 40: MINI-LAB - BẢNG 7 TEST CASES BẮT BUỘC (BAO GỒM BIÊN THẾ KỶ 1900 / 2000)
+\begin{frame}{Mini-Lab -- Bảng 7 Test Cases Kiểm Thử Bắt Buộc (\textit{Edge Cases})}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{l c c X}
+    \toprule
+    \textbf{Test Case} & \textbf{Input \texttt{(day, month, year)}} & \textbf{Output \texttt{IsValidDate}} & \textbf{Ý nghĩa kiểm thử biên (Boundary Check)} \\
+    \midrule
+    \textbf{TC1 (Nhuận chia 4)} & \texttt{29 / 2 / 2024} & \texttt{True (Năm nhuận)} & Kiểm tra năm nhuận thường ($2024 \bmod 4 = 0, \bmod 100 \ne 0$) \\
+    \textbf{TC2 (Thế kỷ KHÔNG nhuận)} & \texttt{29 / 2 / 1900} & \texttt{False} & \textbf{Bẫy kinh điển:} \texttt{1900} chia hết cho 4 nhưng chia hết 100! \\
+    \textbf{TC3 (Thế kỷ NHUẬN)} & \texttt{29 / 2 / 2000} & \texttt{True (Năm nhuận)} & Chia hết cho \texttt{400} nên \texttt{2000} VẪN là năm nhuận! \\
+    \textbf{TC4 (Tháng có 30 ngày)} & \texttt{31 / 4 / 2026} & \texttt{False} & Kiểm tra chính xác nhóm tháng 4, 6, 9, 11 chỉ tối đa 30 ngày \\
+    \textbf{TC5 (Ngày biên dưới)} & \texttt{0 / 5 / 2026} & \texttt{False} & Kiểm tra Guard Clause chặn \texttt{day < 1} \\
+    \textbf{TC6 (Tháng biên trên)} & \texttt{15 / 13 / 2026} & \texttt{False} & Kiểm tra Guard Clause chặn \texttt{month > 12} \\
+    \textbf{TC7 (Ngày cuối năm)} & \texttt{31 / 12 / 2026} & \texttt{True (Năm thường)} & Kiểm tra ranh giới tháng 12 hợp lệ có 31 ngày \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{2mm}
+  \begin{alertblock}{\textbf{Mẹo tự kiểm tra lỗi phổ biến:}}
+    \footnotesize Sinh viên viết thiếu điều kiện \texttt{year \% 100 != 0} sẽ làm sai ngay ở \textbf{TC2 (\texttt{29/02/1900})}; viết thiếu \texttt{year \% 400 == 0} sẽ sai ngay ở \textbf{TC3 (\texttt{29/02/2000})}!
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 41: MINI-LAB - LỜI GIẢI MẪU (PHẦN 1: ISLEAPYEAR & GETDAYSINMONTH)
+\begin{frame}[fragile]{Mini-Lab -- Lời Giải Mẫu (P1): \texttt{IsLeapYear} \& \texttt{GetDaysInMonth}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Code Chuẩn C\# (.NET 8) -- Tách Hàm Gọn Đẹp},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.2}{7.1}\selectfont]
+static bool IsLeapYear(int year)
+{
+    return (year % 400 == 0) ||
+           (year % 4 == 0 && year % 100 != 0);
+}
+
+static int GetDaysInMonth(int month, int year)
+{
+    if (month < 1 || month > 12)
+        return 0;
+
+    if (month == 2)
+        return IsLeapYear(year) ? 29 : 28;
+
+    if (month == 4 || month == 6 || month == 9 || month == 11)
+        return 30;
+
+    return 31; // Cac thang 1, 3, 5, 7, 8, 10, 12
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniBlue,title=\textbf{Điểm Mạnh Kỹ Thuật Trong P1:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Hàm \texttt{IsLeapYear} trả về trực tiếp biểu thức \texttt{bool} 1 dòng thay vì viết rườm rà \texttt{if (...) return true; else return false;}.
+          \item Thứ tự ưu tiên toán tử: \texttt{\&\&} gắn kết chặt hơn \texttt{||}, tuy nhiên luôn dùng ngoặc đơn \texttt{(...)} cho đồng đội dễ đọc!
+          \item \texttt{GetDaysInMonth} phối hợp đẹp giữa Guard Clause, toán tử \texttt{?:} và nhánh mặc định \texttt{31}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 42: MINI-LAB - LỜI GIẢI MẪU (PHẦN 2: ISVALIDDATE & MAIN)
+\begin{frame}[fragile]{Mini-Lab -- Lời Giải Mẫu (P2): \texttt{IsValidDate} \& \texttt{Main()}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{\texttt{IsValidDate} (Guard Clauses) \& \texttt{Main()}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{5.8}{6.6}\selectfont]
+static bool IsValidDate(int day, int month, int year)
+{
+    if (year < 1 || month < 1 || month > 12 || day < 1)
+        return false; // Chan ngay loi o cua (Guard)
+    return day <= GetDaysInMonth(month, year);
+}
+
+static void Main()
+{
+    Console.Write("Nhap ngay, thang, nam: ");
+    if (!int.TryParse(Console.ReadLine(), out int d) ||
+        !int.TryParse(Console.ReadLine(), out int m) ||
+        !int.TryParse(Console.ReadLine(), out int y))
+    {
+        Console.WriteLine("Loi: Nhap so nguyen!");
+        return;
+    }
+    string loai = IsLeapYear(y) ? "Nhuan" : "Thuong";
+    if (IsValidDate(d, m, y))
+        Console.WriteLine($"{d:D2}/{m:D2}/{y}: HOP LE ({loai})");
+    else
+        Console.WriteLine($"{d:D2}/{m:D2}/{y}: KHONG HOP LE!");
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Kết Quả Chạy Kiểm Chứng:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[style=terminalStyle]
+> 29 / 2 / 2024 -> 29/02/2024 HOP LE (Nam nhuan)
+> 29 / 2 / 1900 -> 29/02/1900 KHONG HOP LE!
+> 29 / 2 / 2000 -> 29/02/2000 HOP LE (Nam nhuan)
+> 31 / 4 / 2026 -> 31/04/2026 KHONG HOP LE!
+\end{lstlisting}
+        \vspace{1mm}\scriptsize \textbf{Định dạng \texttt{\{d:D2\}}:} Tự động đệm thêm số \texttt{0} phía trước các ngày/tháng 1 chữ số (như \texttt{2} $\to$ \texttt{02}).
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 43: NGÂN HÀNG ĐỀ THI ĐỀ CƯƠNG (CLO3 20% + CLO2 + CLO5)
+\begin{frame}{Ngân Hàng Đề Thi (\texttt{CLO3 -- 20\% Điểm} \& \texttt{CLO2}/\texttt{CLO5})}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{5 Câu Hỏi Bắt Buộc Trong Ngân Hàng \texttt{CLO3} (Mục 8.2 Đề Cương):},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\scriptsize\setlength{\itemsep}{2pt}
+          \item \textbf{Câu 1 (2.0đ):} Sơ đồ khối (Flowchart) là gì? Vẽ và nêu tên + chức năng 5 ký hiệu cơ bản \textit{(Đã ôn ở Slide 06)}.
+          \item \textbf{Câu 2 (2.0đ):} Xây dựng sơ đồ khối kiểm tra số nguyên chẵn hay lẻ \textit{(Slide 08)}.
+          \item \textbf{Câu 3 (2.0đ):} Viết mã giả thuật toán tìm số lớn nhất trong 3 số nguyên $a, b, c$ \textit{(Slide 11)}.
+          \item \textbf{Câu 4 (2.0đ):} Nhập ĐTB, cho biết Đạt ($\ge 5$) hay Chưa đạt -- vẽ Flowchart VÀ viết Mã giả \textit{(Slide 09)}.
+          \item \textbf{Câu 5 (2.0đ):} Từ mã giả cho trước, cài đặt chương trình C\# \textit{(Slide 29, 33--34)}.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniBlue,title=\textbf{Câu Hỏi Liên Quan \texttt{CLO2} \& \texttt{CLO5}:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item \textbf{CLO2 -- Câu 4:} Ý tưởng thuật toán kiểm tra số nguyên dương chẵn hay không.
+          \item \textbf{CLO5 -- Câu 2 \& 3:} Phân biệt lỗi cú pháp / runtime / logic \& vai trò kiểm thử nhiều bộ dữ liệu (Test Cases biên!).
+        \end{itemize}
+      \end{tcolorbox}
+      \begin{block}{\textbf{Mẹo chấm tự luận ăn trọn 2.0/2.0đ:}}
+        \scriptsize Mỗi câu tự luận gồm \textbf{2 ý (1.0đ + 1.0đ)}: Ý 1 nêu khái niệm/mục đích rõ ràng; Ý 2 vẽ đúng ký hiệu + nhãn Đúng/Sai hoặc code C\# chuẩn!
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 44: BÀI TẬP VỀ NHÀ & CHECKLIST 4 CLOs BUỔI 08
+\begin{frame}{Bài Tập Về Nhà \& Checklist Tự Đánh Giá 4 CLOs Buổi 08}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniBlue,title=\textbf{3 Bài Tập Về Nhà (Vẽ Flowchart/Mã Giả + Code C\# .NET 8):},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\scriptsize\setlength{\itemsep}{3pt}
+          \item \textbf{Bài 1 (BMI WHO):} Thiết kế Lưu đồ + Mã giả + Hàm \texttt{ClassifyBMI(double kg, double m)} tính $BMI = kg / m^2$ và xếp loại 4 mức (\textit{Gầy, Bình thường, Thừa cân, Béo phì}).
+          \item \textbf{Bài 2 (Phí Gửi Xe Thông Minh):} Xe máy (\texttt{5,000đ/lượt}, qua đêm \texttt{+15,000đ}) vs Ô tô (\texttt{20,000đ/lượt}, qua đêm \texttt{+50,000đ}). Vẽ Flowchart rẽ nhánh lồng nhau!
+          \item \textbf{Bài 3 (Giải Biện Luận Phương Trình $ax + b = 0$):} Dùng \textit{Guard Clauses} tách rõ 3 trường hợp: $a = 0, b = 0$; $a = 0, b \ne 0$; và $a \ne 0$.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!10,colframe=UniGreen,title=\textbf{Checklist 4 CLOs Buổi 08 (Tự Đánh Giá):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\scriptsize\setlength{\itemsep}{3pt}
+          \item[$\checkmark$] \textbf{CLO 8.1:} Thuộc 5 đặc trưng thuật toán \& vẽ chuẩn 5 khối Flowchart.
+          \item[$\checkmark$] \textbf{CLO 8.2:} Viết Mã giả sạch bằng phương pháp \textit{Top-Down Stepwise}.
+          \item[$\checkmark$] \textbf{CLO 8.3:} Phân biệt lệnh đơn, lệnh rỗng \texttt{;}, khối \texttt{\{\}} \& 3 khối cấu trúc Bohm--Jacopini.
+          \item[$\checkmark$] \textbf{CLO 8.4:} Thành thạo 4 dạng \texttt{if}, \textit{Guard Clauses}, \texttt{?:}, né \textit{Dangling-else} \& sai thứ tự miền.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 45: TỔNG KẾT & CẦU NỐI SANG BUỔI 09
+\begin{frame}{Tổng Kết Buổi 08 \& Cầu Nối Sang Buổi 09 (\texttt{switch--case})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Thông Điệp Vàng Của Buổi 08:},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{"Think Before You Code":} Luôn phác thảo Lưu đồ / Mã giả trước khi chạm vào bàn phím!
+          \item \textbf{"Always Use Braces \texttt{\{\}}":} Một cặp ngoặc nhỏ giúp tiêu diệt hoàn toàn lỗi \textit{Dangling-else} và bẫy thụt lề!
+          \item \textbf{"Test The Edges":} Luôn kiểm tra giá trị âm, số \texttt{0}, điểm gãy và năm nhuận \texttt{1900}/\texttt{2000}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Đón Chờ Buổi 09 (Chương 4 -- Phần 2):},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Khi menu có \textbf{10--20 lựa chọn rời rạc} (như \texttt{1..12} tháng hoặc máy tính \texttt{+ - * /}), dùng 10 dòng \texttt{else if} khá dài dòng!
+          \item Buổi 09: Làm chủ cấu trúc lựa chọn \textbf{\texttt{switch--case}} kinh điển, quy tắc \texttt{break} chống trôi (\textit{No Fall-through}) và \textbf{Switch Expression C\# 8+} siêu gọn!
+          \item Chuẩn bị thực hành với \textbf{Tutor AI v7 (\texttt{BaiTapCShape.pdf} + \texttt{canvas.txt})}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{2mm}
+  \begin{center}
+    \normalsize \textbf{CẢM ƠN CÁC EM SINH VIÊN LỚP IT26M ĐÃ THAM GIA BUỔI 08!}\\
+    \footnotesize \color{gray} Hãy hoàn thành Mini-Lab \texttt{IsValidDate} với đủ 7 Test Cases và luyện 5 câu CLO3 trước Buổi 09!
+  \end{center}
+\end{frame}
+
+\end{document}

@@ -3901,6 +3901,429 @@ const QUIZ_BUOI_07 = [
   }
 ];
 
+const QUIZ_BUOI_08 = [
+  {
+    "id": 1,
+    "category": "CLO 8.1 • Thuật toán & 5 Đặc trưng",
+    "bloom": "Remember",
+    "question": "Theo giáo trình Deitel, thuật toán bắt buộc phải thỏa mãn đủ 5 đặc trưng nào sau đây?",
+    "options": [
+      "Tối ưu, Ngắn gọn, Có giao diện, Không tham số và Nhanh",
+      "Đầu vào (Input), Đầu ra (Output), Tính xác định, Tính hữu hạn và Tính hiệu quả",
+      "Đệ quy, Rẽ nhánh, Vòng lặp, Kiểu số thực và Mảng động",
+      "Bản vẽ UML, Mã máy, Trình biên dịch, Con trỏ và Lưu trữ đĩa"
+    ],
+    "correct": 1,
+    "explanation": "5 đặc trưng kinh điển của thuật toán là: Input, Output, Tính xác định (Definiteness - rõ ràng không mơ hồ), Tính hữu hạn (Finiteness - phải dừng sau hữu hạn bước) và Tính hiệu quả (Effectiveness)."
+  },
+  {
+    "id": 2,
+    "category": "CLO 8.1 • Ký hiệu Lưu đồ (Flowchart)",
+    "bloom": "Understand",
+    "question": "Trong chuẩn Lưu đồ thuật toán (ISO Flowchart), hình thoi (Diamond) được dùng để biểu diễn thao tác nào?",
+    "options": [
+      "Điểm Bắt đầu (Start) và Kết thúc (End) của chương trình",
+      "Lệnh nhập dữ liệu từ bàn phím hoặc xuất kết quả ra màn hình",
+      "Kiểm tra điều kiện rẽ nhánh với các luồng ra Đúng (True) / Sai (False)",
+      "Phép gán giá trị và tính toán các biểu thức số học tuần tự"
+    ],
+    "correct": 2,
+    "explanation": "Hình thoi (Decision/Diamond) biểu diễn điểm kiểm tra điều kiện Đúng/Sai; hình Oval là Start/End, hình bình hành là Nhập/Xuất, và hình chữ nhật là Xử lý/Tính toán."
+  },
+  {
+    "id": 3,
+    "category": "CLO 8.1 • Lỗi vẽ Lưu đồ CLO3",
+    "bloom": "Analyze",
+    "question": "Lỗi nào sau đây khiến bài vẽ Lưu đồ (Flowchart) trong đề thi CLO3 bị trừ nặng hoặc mất điểm luồng điều khiển?",
+    "options": [
+      "Đặt chữ BẮT ĐẦU bên trong hình bầu dục (Oval) ở trên cùng",
+      "Gắn mũi tên rẽ ra khỏi hình thoi mà không ghi rõ nhãn Đúng / Sai và để nhánh bị cụt",
+      "Dùng hình bình hành cho thao tác NHẬP số nguyên n từ người dùng",
+      "Gom hai nhánh xử lý Đúng và Sai quy tụ về chung một hình Oval KẾT THÚC"
+    ],
+    "correct": 1,
+    "explanation": "Mọi hình thoi kiểm tra điều kiện phải ghi rõ nhãn nhánh Đúng/Sai trên mũi tên thoát ra, và mọi nhánh xử lý bắt buộc đi tới điểm Kết thúc thay vì bỏ lửng."
+  },
+  {
+    "id": 4,
+    "category": "CLO 8.1 • UML Activity Diagram (Deitel)",
+    "bloom": "Understand",
+    "question": "Khi đối chiếu Flowchart truyền thống với UML Activity Diagram trong sách Deitel (Fig. 5.2–5.4), ký hiệu nào tương ứng với điểm Start?",
+    "options": [
+      "Chấm tròn đen đặc (Initial Node)",
+      "Chấm tròn đen có vòng bao bên ngoài (Final Node)",
+      "Hình chữ nhật bo góc (Action State)",
+      "Hình thoi trắng kèm biểu thức bảo vệ trong ngoặc vuông [condition]"
+    ],
+    "correct": 0,
+    "explanation": "Trong UML Activity Diagram của Deitel, Initial Node là chấm tròn đen đặc, Final Node là chấm đen có viền ngoài, Action State là hình chữ nhật bo góc và Decision/Merge là hình thoi trắng."
+  },
+  {
+    "id": 5,
+    "category": "CLO 8.1 • Mã giả (Pseudocode)",
+    "bloom": "Understand",
+    "question": "Phát biểu nào sau đây mô tả ĐÚNG nhất về bản chất và quy ước viết Mã giả (Pseudocode)?",
+    "options": [
+      "Phải viết đúng 100% cú pháp Console.WriteLine và dấu chấm phẩy của ngôn ngữ C#.",
+      "Có thể biên dịch thẳng thành tập tin thực thi .exe bằng lệnh dotnet run.",
+      "Là ngôn ngữ trung gian bán hình thức kết hợp tiếng Việt/Anh chuẩn hóa, tập trung hoàn toàn vào logic thuật toán.",
+      "Chỉ được phép chứa các câu lệnh gán tuần tự, tuyệt đối không có rẽ nhánh hay lặp."
+    ],
+    "correct": 2,
+    "explanation": "Mã giả độc lập với ngôn ngữ lập trình cụ thể, không cần khai báo kiểu phức tạp hay dấu ';' mà diễn đạt rõ cấu trúc BẮT ĐẦU, NHẬP, NẾU...THÌ, IN RA, KẾT THÚC."
+  },
+  {
+    "id": 6,
+    "category": "CLO 8.1 • Thuật toán Lính canh Max",
+    "bloom": "Apply",
+    "question": "Khi viết Mã giả tìm giá trị lớn nhất trong 3 số a, b, c bằng kỹ thuật biến lính canh (khởi tạo max <- a), cần tối thiểu bao nhiêu phép so sánh rời?",
+    "options": [
+      "2 phép so sánh: nếu b > max thì max <- b; nếu c > max thì max <- c",
+      "6 phép so sánh lồng nhau đủ mọi hoán vị của a, b, c",
+      "Chỉ 1 phép so sánh duy nhất a > b",
+      "4 phép so sánh kèm vòng lặp while vô hạn"
+    ],
+    "correct": 0,
+    "explanation": "Gán tạm max <- a, sau đó kiểm tra tuần tự độc lập 'NEU b > max THI max <- b' và 'NEU c > max THI max <- c' chỉ tốn đúng 2 phép so sánh và rất dễ mở rộng."
+  },
+  {
+    "id": 7,
+    "category": "CLO 8.1 • Định lý Bohm-Jacopini & Top-Down",
+    "bloom": "Remember",
+    "question": "Theo định lý cấu trúc Bohm–Jacopini (1966), MỌI thuật toán đều có thể biểu diễn bằng 3 cấu trúc điều khiển cơ bản nào?",
+    "options": [
+      "Con trỏ (Pointer), Hợp ngữ (Assembly) và Ngắt cứng (Interrupt)",
+      "Lớp (Class), Giao diện (Interface) và Đa hình (Polymorphism)",
+      "Goto nhảy cóc, Ngoại lệ (Exception) và Đa luồng (Thread)",
+      "Tuần tự (Sequence), Rẽ nhánh (Selection) và Lặp (Iteration)"
+    ],
+    "correct": 3,
+    "explanation": "Bất kỳ thuật toán có cấu trúc nào cũng được dựng nên từ 3 khối: Tuần tự (chạy từ trên xuống), Rẽ nhánh (if/switch) và Lặp (for/while/do-while), không cần goto."
+  },
+  {
+    "id": 8,
+    "category": "CLO 8.1 • Làm mịn từng bước (Stepwise Refinement)",
+    "bloom": "Understand",
+    "question": "Tư duy Top-Down, Stepwise Refinement trong Chương 5 sách Deitel có nghĩa là gì?",
+    "options": [
+      "Viết toàn bộ mã C# chi tiết nhất trong hàm Main() ngay từ phút đầu tiên.",
+      "Xuất phát từ mô tả tổng quát nhất rồi chia nhỏ, cụ thể hóa từng bước cho tới khi ánh xạ trực tiếp sang code.",
+      "Chỉ thiết kế phần giao diện Console trước rồi mới nghĩ ra đề bài sau.",
+      "Dịch ngược mã nhị phân sang lưu đồ sau khi đã hoàn thành dự án."
+    ],
+    "correct": 1,
+    "explanation": "Làm mịn từ trên xuống (Top-Down, Stepwise Refinement) giúp kiểm soát độ phức tạp bằng cách tách vấn đề lớn thành các bước nhỏ cụ thể dần."
+  },
+  {
+    "id": 9,
+    "category": "CLO 8.2 • Khối lệnh {} & Câu lệnh rỗng",
+    "bloom": "Analyze",
+    "question": "Đoạn code C# sau in ra màn hình kết quả gì khi chạy?\n```csharp\nint diem = 4;\nif (diem >= 5)\n    Console.WriteLine(\"Dau\");\n    Console.WriteLine(\"Chuc mung!\");\n```",
+    "options": [
+      "Không in gì cả vì biến diem = 4 nhỏ hơn 5",
+      "Chỉ in mỗi chữ Dau rồi dừng lại",
+      "Lỗi biên dịch CS1002 vì lệnh if thiếu ngoặc nhọn {}",
+      "In ra đúng 1 dòng: Chuc mung!"
+    ],
+    "correct": 3,
+    "explanation": "Không có {}, lệnh if (diem >= 5) chỉ bọc dòng liền kề đầu tiên (in Dau bị bỏ qua). Dòng 'Chuc mung!' dù thụt lề nhưng đứng ngoài if nên LUÔN chạy!"
+  },
+  {
+    "id": 10,
+    "category": "CLO 8.2 • Kiểu bool trong C#",
+    "bloom": "Remember",
+    "question": "Điều gì xảy ra nếu viết câu lệnh `int x = 1; if (x) Console.WriteLine(\"OK\");` trong C# (.NET 8)?",
+    "options": [
+      "Trình biên dịch báo lỗi kiểu (CS0029) vì biểu thức điều kiện trong if của C# bắt buộc phải là kiểu bool.",
+      "Chương trình tự động ép số 1 thành true và in ra OK giống như ngôn ngữ C.",
+      "Chương trình chỉ cảnh báo nhẹ ở lúc chạy RuntimeWarning rồi tiếp tục in OK.",
+      "Biến x tự đổi sang giá trị null."
+    ],
+    "correct": 0,
+    "explanation": "Khác với C/C++, C# chặt chẽ về kiểu dữ liệu: biểu thức bên trong if(...) bắt buộc phải trả về true/false (bool), không chấp nhận kiểu int."
+  },
+  {
+    "id": 11,
+    "category": "CLO 8.2 • Cơ chế Đoản mạch (Short-Circuit)",
+    "bloom": "Analyze",
+    "question": "Tại sao viết `if (b != 0 && a / b >= 2)` an toàn hơn hẳn `if (a / b >= 2 && b != 0)` khi b = 0?",
+    "options": [
+      "Vì toán tử && luôn đánh giá vế bên phải trước vế bên trái.",
+      "Vì khi b == 0, điều kiện b != 0 là false nên cơ chế Short-Circuit của && bỏ qua ngay vế a / b, tránh lỗi DivideByZeroException.",
+      "Vì phép chia hai số nguyên trong C# luôn trả về 0 khi chia cho 0.",
+      "Vì toán tử && tự động đổi mẫu số 0 thành 1 để tránh crash."
+    ],
+    "correct": 1,
+    "explanation": "Toán tử && thực hiện đánh giá ngắn mạch (Short-Circuit) từ trái sang phải: vế trái false thì vế phải KHÔNG được thực thi."
+  },
+  {
+    "id": 12,
+    "category": "CLO 8.2 • Phép phủ định & De Morgan",
+    "bloom": "Apply",
+    "question": "Điều kiện kiểm tra điểm x NẰM NGOÀI đoạn hợp lệ [0..10] nào sau đây viết ĐÚNG chuẩn logic C#?",
+    "options": [
+      "`x < 0 && x > 10`",
+      "`!(0 <= x <= 10)`",
+      "`x < 0 || x > 10`",
+      "`x >= 0 || x <= 10`"
+    ],
+    "correct": 2,
+    "explanation": "Một số nằm ngoài đoạn [0..10] khi nó nhỏ hơn 0 HOẶC lớn hơn 10 (`x < 0 || x > 10`). Không tồn tại số nào đồng thời vừa < 0 vừa > 10 (`&&`), còn `0 <= x <= 10` sai cú pháp C#."
+  },
+  {
+    "id": 13,
+    "category": "CLO 8.3 • Rẽ nhánh bậc thang if...else if",
+    "bloom": "Apply",
+    "question": "Đoạn code phân loại điểm sau cho kết quả gì khi `diem = 9.2`?\n```csharp\nif (diem >= 5.0) Console.Write(\"TB\");\nelse if (diem >= 8.5) Console.Write(\"Gioi\");\nelse Console.Write(\"Yeu\");\n```",
+    "options": [
+      "In ra Gioi",
+      "In ra cả TB và Gioi liên tiếp nhau",
+      "In ra Yeu",
+      "In ra TB do nhánh đầu tiên diem >= 5.0 đã thỏa và nuốt mất các nhánh sau"
+    ],
+    "correct": 3,
+    "explanation": "Với bậc thang if...else if từ cao xuống thấp, nhánh ngưỡng lớn (diem >= 8.5) phải đặt trên cùng; nếu đặt >= 5.0 lên đầu thì mọi điểm >= 8.5 đều dừng ngay ở nhánh TB!"
+  },
+  {
+    "id": 14,
+    "category": "CLO 8.3 • Lỗi dấu chấm phẩy sau if",
+    "bloom": "Analyze",
+    "question": "Quan sát đoạn code:\n```csharp\nint pin = 1234, input = 9999;\nif (input == pin);\n{\n    Console.WriteLine(\"MO KET!\");\n}\n```\nKết quả khi chạy là gì?",
+    "options": [
+      "Lỗi cú pháp tại dấu ngoặc nhọn mở { nên không biên dịch được.",
+      "Vẫn in ra MO KET! dù input khác hoàn toàn pin, vì dấu ; biến thân if thành câu lệnh rỗng.",
+      "Không in gì cả vì 9999 != 1234.",
+      "Chương trình yêu cầu nhập lại pin."
+    ],
+    "correct": 1,
+    "explanation": "Dấu chấm phẩy ';' ngay sau if (input == pin) chính là một Empty Statement. Khối { Console.WriteLine(\"MO KET!\"); } phía dưới trở thành khối lệnh độc lập luôn thực thi!"
+  },
+  {
+    "id": 15,
+    "category": "CLO 8.3 • Bẫy Dangling-Else (Deitel 5.6.2)",
+    "bloom": "Analyze",
+    "question": "Với x = 3, y = 10, đoạn code không dùng ngoặc nhọn sau xuất ra kết quả gì?\n```csharp\nif (x > 5)\n    if (y > 5)\n        Console.WriteLine(\"A\");\nelse\n    Console.WriteLine(\"B\");\n```",
+    "options": [
+      "Không in gì ra màn hình vì else được trình biên dịch ghép với if (y > 5) gần nhất.",
+      "In ra B vì else được viết thụt lề thẳng hàng với if (x > 5).",
+      "In ra cả A và B cùng lúc.",
+      "Báo lỗi biên dịch CS0165."
+    ],
+    "correct": 0,
+    "explanation": "Theo quy tắc Dangling-Else, trình biên dịch C# luôn ghép else với câu lệnh if gần nhất chưa có else (`if (y > 5)`). Khi x = 3, `x > 5` là false nên toàn bộ cụm trong (kể cả else) đều bị bỏ qua!"
+  },
+  {
+    "id": 16,
+    "category": "CLO 8.3 • Làm phẳng bằng Guard Clauses",
+    "bloom": "Understand",
+    "question": "Ưu điểm chính của kỹ thuật Guard Clauses (Return sớm khi gặp dữ liệu không hợp lệ) so với Nested if sâu nhiều cấp là gì?",
+    "options": [
+      "Cho phép bỏ qua toàn bộ việc kiểm tra dữ liệu đầu vào.",
+      "Bắt buộc dùng câu lệnh goto để nhảy thẳng ra cuối hàm.",
+      "Loại bỏ 'tháp nghiêng Hadouken', giữ phần logic chính ở mức lồng nông (độ sâu = 1) và dễ đọc từ trên xuống.",
+      "Giúp tăng tốc độ CPU gấp 100 lần nhờ bỏ qua câu lệnh if."
+    ],
+    "correct": 2,
+    "explanation": "Guard Clause xử lý và thoát sớm các ca lỗi ngay đầu hàm bằng return, nhờ đó logic nghiệp vụ chính không bị thụt lề lồng nhau quá sâu."
+  },
+  {
+    "id": 17,
+    "category": "CLO 8.3 • Nhầm phép gán = trên biến bool",
+    "bloom": "Analyze",
+    "question": "Lệnh `bool isAdmin = false; if (isAdmin = true) Console.Write(\"Admin\");` gây ra hậu quả gì?",
+    "options": [
+      "Báo lỗi biên dịch đỏ nên hoàn toàn vô hại.",
+      "Không in gì vì isAdmin ban đầu là false.",
+      "Làm chương trình lặp vô hạn.",
+      "Không báo lỗi biên dịch mà gán trực tiếp true cho isAdmin và LUÔN in ra Admin!"
+    ],
+    "correct": 3,
+    "explanation": "Với int thì `if (x = 5)` bị lỗi biên dịch CS0029, nhưng với biến bool thì phép gán `isAdmin = true` có giá trị trả về là true (kiểu bool) nên biên dịch lọt qua và tạo lỗ hổng nghiêm trọng! Hãy viết `if (isAdmin)` thay vì `== true`."
+  },
+  {
+    "id": 18,
+    "category": "CLO 8.3 • Toán tử 3 ngôi (?:)",
+    "bloom": "Apply",
+    "question": "Biểu thức nào dùng toán tử 3 ngôi ?: hợp lệ để gán `grade` là \"Passed\" nếu `score >= 60`, ngược lại là \"Failed\"?",
+    "options": [
+      "`string grade = score >= 60 ? \"Passed\" : \"Failed\";`",
+      "`string grade = score >= 60 : \"Passed\" ? \"Failed\";`",
+      "`score >= 60 ? string grade = \"Passed\" : string grade = \"Failed\";`",
+      "`string grade = if (score >= 60) \"Passed\" else \"Failed\";`"
+    ],
+    "correct": 0,
+    "explanation": "Cú pháp toán tử 3 ngôi trong C# là `condition ? valueIfTrue : valueIfFalse;` và hai biểu thức nhánh phải tương thích kiểu để trả về một giá trị gán cho biến."
+  },
+  {
+    "id": 19,
+    "category": "CLO 8.3 • Tinh gọn biểu thức bool",
+    "bloom": "Apply",
+    "question": "Đoạn code `if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) return true; else return false;` có thể rút gọn sạch đẹp nhất thành dòng nào?",
+    "options": [
+      "`return year % 4 == 0;`",
+      "`return (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);`",
+      "`return true && false;`",
+      "`return year % 100 != 0 ? true : true;`"
+    ],
+    "correct": 1,
+    "explanation": "Biểu thức điều kiện đã mang sẵn giá trị bool true/false nên hàm chỉ cần `return (điềuKiện);` trực tiếp, bỏ hẳn khối if/else dư thừa."
+  },
+  {
+    "id": 20,
+    "category": "CLO 8.2 • Số thực IEEE-754 & EPSILON",
+    "bloom": "Analyze",
+    "question": "Vì sao trong C#, biểu thức `(0.1 + 0.2) == 0.3` (trên kiểu `double`) thường đánh giá là `false` và ta nên xử lý ra sao?",
+    "options": [
+      "Vì C# không hỗ trợ phép cộng hai số thực âm.",
+      "Do lỗi tràn Stack khi tính 0.1 + 0.2.",
+      "Do sai số biểu diễn nhị phân dấu phẩy động IEEE-754; phải kiểm tra `Math.Abs(sum - 0.3) < 1e-9` hoặc dùng `decimal`.",
+      "Phải ép 0.1 và 0.2 về kiểu int trước khi cộng."
+    ],
+    "correct": 2,
+    "explanation": "0.1 và 0.2 không biểu diễn chính xác tuyệt đối trong hệ nhị phân base-2 nên 0.1 + 0.2 = 0.30000000000000004. Dùng sai số EPSILON (`Math.Abs(a - b) < 1e-9`) hoặc `decimal` cho tính toán tài chính."
+  },
+  {
+    "id": 21,
+    "category": "CLO 8.4 • Thuế TNCN Lũy tiến (Case Study 1)",
+    "bloom": "Apply",
+    "question": "Với biểu thuế lũy tiến từng phần: Bậc 1 (0–10tr: 5%), Bậc 2 (10–18tr: 10%), Bậc 3 (18–32tr: 15%). Thu nhập `income = 25_000_000m` chịu tổng số thuế là bao nhiêu?",
+    "options": [
+      "3.750.000 đ (tính bằng 25tr × 15%)",
+      "2.500.000 đ (tính bằng 25tr × 10%)",
+      "1.250.000 đ (tính bằng 25tr × 5%)",
+      "2.350.000 đ (10tr×5% + 8tr×10% + 7tr×15% = 500k + 800k + 1.050k)"
+    ],
+    "correct": 3,
+    "explanation": "Thuế lũy tiến từng phần chia thu nhập theo từng nấc bậc: 10tr đầu × 5% = 0.5tr, 8tr tiếp (10–18tr) × 10% = 0.8tr, 7tr vượt trên 18tr × 15% = 1.05tr -> Tổng 2.350.000 đ."
+  },
+  {
+    "id": 22,
+    "category": "CLO 8.4 • Kiểu decimal cho tiền tệ",
+    "bloom": "Remember",
+    "question": "Khi viết công thức tính thuế hoặc lương thưởng bằng tiền Việt Nam Đồng (VNĐ) trong C#, kiểu dữ liệu và hậu tố literal nào được khuyến nghị sử dụng?",
+    "options": [
+      "Kiểu `decimal` với hậu tố `m` (ví dụ `10_000_000m * 0.05m`)",
+      "Kiểu `float` với hậu tố `f` vì tiết kiệm RAM",
+      "Kiểu `byte` để giới hạn số âm",
+      "Kiểu `char` chứa mã tiền tệ"
+    ],
+    "correct": 0,
+    "explanation": "Kiểu `decimal` (128-bit thập phân) loại bỏ hoàn toàn sai số làm tròn nhị phân của float/double trong các bài toán tiền tệ, tài chính và thuế."
+  },
+  {
+    "id": 23,
+    "category": "CLO 8.4 • Phân loại Tam giác (Thứ tự điều kiện)",
+    "bloom": "Analyze",
+    "question": "Cho 3 cạnh a = 5.0, b = 5.0, c = 5.0 đã thỏa bất đẳng thức tam giác. Vì sao hàm `ClassifyTriangle` BẮT BUỘC kiểm tra Tam giác đều TRƯỚC Tam giác cân?",
+    "options": [
+      "Vì Tam giác cân luôn có cạnh huyền dài nhất.",
+      "Vì một tam giác đều có 3 cạnh bằng nhau nên cũng thỏa điều kiện 2 cạnh bằng nhau của tam giác cân; đặt Cân trước sẽ phân loại nhầm (5, 5, 5) thành Cân.",
+      "Vì kiểm tra Tam giác đều chạy ít phép tính hơn.",
+      "Vì C# không cho kiểm tra nhiều hơn 2 điều kiện trong một câu lệnh if."
+    ],
+    "correct": 1,
+    "explanation": "Thứ tự phân cấp từ điều kiện đặc biệt (chặt) đến tổng quát: Không hợp lệ -> Đều -> Vuông cân -> Cân hoặc Vuông -> Thường."
+  },
+  {
+    "id": 24,
+    "category": "CLO 8.4 • Kiểm thử Biên (Boundary Testing)",
+    "bloom": "Apply",
+    "question": "Để kiểm thử hàm tính thuế hoặc tính giá bậc thang có mốc ranh giới tại `10_000_000`, bộ giá trị biên nào dưới đây đầy đủ nhất?",
+    "options": [
+      "Chỉ cần thử 1 giá trị duy nhất là 5_000_000",
+      "Chỉ cần thử 2 giá trị là 1_000_000 và 50_000_000",
+      "Thử bộ ba sát biên: 9_999_999 (ngay dưới biên), 10_000_000 (đúng biên) và 10_000_001 (ngay trên biên) cùng biên âm (-1)",
+      "Thử ngẫu nhiên chuỗi chữ cái thay vì con số"
+    ],
+    "correct": 2,
+    "explanation": "Bug hay ẩn nấp nhất tại chính ranh giới `<` với `<=`. Kiểm thử 3 điểm sát mốc ranh giới (biên - 1, đúng biên, biên + 1) giúp bắt trọn lỗi Off-by-One."
+  },
+  {
+    "id": 25,
+    "category": "CLO 8.4 • Công thức Năm nhuận (IsLeapYear)",
+    "bloom": "Apply",
+    "question": "Theo dương lịch Gregorian, đánh giá bộ ba năm `(1900, 2000, 2024)` trong hàm `IsLeapYear(int year)`: năm nào LÀ năm nhuận?",
+    "options": [
+      "Cả 3 năm 1900, 2000 và 2024 đều là năm nhuận vì đều chia hết cho 4.",
+      "Chỉ có năm 1900 là năm nhuận.",
+      "Cả 3 năm đều không nhuận.",
+      "2000 và 2024 là năm nhuận; còn 1900 KHÔNG phải năm nhuận vì chia hết cho 100 nhưng không chia hết cho 400."
+    ],
+    "correct": 3,
+    "explanation": "Quy tắc năm nhuận: `(year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)`. Năm 1900 chia hết cho 100 mà không chia hết cho 400 nên tháng 2 năm 1900 chỉ có 28 ngày."
+  },
+  {
+    "id": 26,
+    "category": "CLO 8.4 • Mini-Lab IsValidDate",
+    "bloom": "Apply",
+    "question": "Trong Mini-Lab `IsValidDate(day, month, year)`, kết quả trả về cho ngày `31/04/2026` và `29/02/2023` lần lượt là gì?",
+    "options": [
+      "`false` và `false` (vì tháng 4 tối đa 30 ngày, còn năm 2023 không nhuận nên tháng 2 tối đa 28 ngày)",
+      "`true` và `false`",
+      "`false` và `true`",
+      "`true` và `true`"
+    ],
+    "correct": 0,
+    "explanation": "Tháng 4, 6, 9, 11 chỉ có 30 ngày nên ngày 31/04 không hợp lệ; năm 2023 không chia hết cho 4 nên tháng 2 chỉ có 28 ngày -> cả hai đều false."
+  },
+  {
+    "id": 27,
+    "category": "CLO 8.3 • Kiểm soát Đầu vào An toàn (TryParse)",
+    "bloom": "Apply",
+    "question": "Trong C#, kết hợp nào đúng chuẩn Guard Clause để đọc một số nguyên dương `year >= 1` từ người dùng mà không bị crash khi nhập chữ \"abc\"?",
+    "options": [
+      "`int year = int.Parse(Console.ReadLine());`",
+      "`if (!int.TryParse(Console.ReadLine(), out int year) || year < 1) { Console.WriteLine(\"Loi\"); return; }`",
+      "`if (int.TryParse(Console.ReadLine(), out int year) && year < 1) return;`",
+      "`int year = Convert.ToInt32(Console.ReadLine());`"
+    ],
+    "correct": 1,
+    "explanation": "`!int.TryParse(..., out int year) || year < 1` tận dụng Short-Circuit của `||`: nếu parse thất bại thì vế trái true và dừng ngay báo lỗi, không bao giờ gây FormatException."
+  },
+  {
+    "id": 28,
+    "category": "CLO 8.1 • Phân biệt Flowchart vs Pseudocode",
+    "bloom": "Understand",
+    "question": "Trong thực tế phát triển phần mềm và làm bài thi, khi nào nên ưu tiên chọn viết Mã giả (Pseudocode) thay vì vẽ Lưu đồ (Flowchart)?",
+    "options": [
+      "Khi cần vẽ biểu đồ cho học sinh tiểu học làm quen hình khối.",
+      "Khi bài toán chỉ gồm 1 phép cộng hai số nguyên.",
+      "Khi thuật toán dài, nhiều bước lồng nhau cần chỉnh sửa nhanh bằng bàn phím và dễ ánh xạ thẳng sang code C#.",
+      "Khi chương trình không có dữ liệu đầu vào."
+    ],
+    "correct": 2,
+    "explanation": "Flowchart trực quan với bài toán ngắn (nhưng vẽ cồng kềnh khi thuật toán dài); Pseudocode gõ bằng text nhanh, dễ sửa và dễ bước từng dòng sang hàm C#."
+  },
+  {
+    "id": 29,
+    "category": "CLO 8.4 • Tam giác Vuông Cân Số Thực",
+    "bloom": "Analyze",
+    "question": "Cho 3 cạnh `a = 1.0, b = 1.0, c = Math.Sqrt(2)`. Cách kiểm tra vuông `a*a + b*b == c*c` thất bại vì `Math.Sqrt(2) * Math.Sqrt(2)` bằng 2.0000000000000004. Cách viết nào nhận đúng tam giác vuông cân?",
+    "options": [
+      "Ép kiểu cả 3 cạnh về `int` trước khi kiểm tra",
+      "Dùng toán tử `===` của JavaScript",
+      "Không bao giờ cho phép nhập `Math.Sqrt(2)`",
+      "Kiểm tra `Math.Abs(a*a + b*b - c*c) < 1e-6 || ...` (với 3 hoán vị cạnh) kết hợp `AlmostEqual(a, b)`"
+    ],
+    "correct": 3,
+    "explanation": "So sánh bình phương cạnh trên số thực `double` phải dùng ngưỡng dung sai `EPSILON = 1e-6` qua `Math.Abs(...) < EPSILON` và xét đủ 3 hoán vị cạnh."
+  },
+  {
+    "id": 30,
+    "category": "CLO 8.2 • Chuẩn bị cho Switch-Case (Buổi 09)",
+    "bloom": "Remember",
+    "question": "Trong trường hợp nào chuỗi `if...else if...else` nên giữ nguyên chứ KHÔNG thay thế bằng `switch...case` ở Buổi 09?",
+    "options": [
+      "Khi điều kiện kiểm tra là miền giá trị liên tục / số thực có ngưỡng như `gpa >= 8.5` hoặc biểu thức nhiều biến `income > 18_000_000m && dependents > 0`.",
+      "Khi chỉ kiểm tra một biến nguyên `choice` nhận giá trị rời rạc 1, 2, 3, 4.",
+      "Khi kiểm tra ký tự `op` nhận '+', '-', '*', '/'.",
+      "Khi kiểm tra giá trị cố định của một `enum`."
+    ],
+    "correct": 0,
+    "explanation": "Rẽ nhánh `if...else if` tỏa sáng nhất với điều kiện khoảng giá trị liên tục, số thực và biểu thức logic kết hợp nhiều biến; ngược lại nhánh rời rạc cố định sẽ chuyển sang `switch` ở Buổi 09."
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.QUIZ_CHAPTER_01 = (typeof QUIZ_CHAPTER_01 !== 'undefined') ? QUIZ_CHAPTER_01 : [];
   window.QUIZ_CHAPTER_02 = (typeof QUIZ_CHAPTER_02 !== 'undefined') ? QUIZ_CHAPTER_02 : [];
@@ -3910,7 +4333,8 @@ if (typeof window !== 'undefined') {
   window.QUIZ_CHAPTER_05 = (typeof QUIZ_CHAPTER_05 !== 'undefined') ? QUIZ_CHAPTER_05 : [];
   window.QUIZ_BUOI_06 = (typeof QUIZ_BUOI_06 !== 'undefined') ? QUIZ_BUOI_06 : [];
   window.QUIZ_BUOI_07 = (typeof QUIZ_BUOI_07 !== 'undefined') ? QUIZ_BUOI_07 : [];
+  window.QUIZ_BUOI_08 = (typeof QUIZ_BUOI_08 !== 'undefined') ? QUIZ_BUOI_08 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06, QUIZ_BUOI_07 };
+  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06, QUIZ_BUOI_07, QUIZ_BUOI_08 };
 }

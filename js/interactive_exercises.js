@@ -1820,6 +1820,203 @@ PictureBox picMusic = new PictureBox() { SizeMode = PictureBoxSizeMode.StretchIm
         "standardAnswer": "Đệ quy gồm 2 điều kiện: (1) Base Case (điểm neo dừng thoát thẳng không gọi lại) và (2) Recursive Step (tự gọi lại với kích thước thu nhỏ tiến về Base Case). Thiếu Base Case hoặc thu nhỏ sai hướng đẩy Stack Frame vô hạn làm tràn vùng nhớ Call Stack (~1–4MB) dẫn đến StackOverflowException."
       }
     ]
+  },
+  "b8-sr1": {
+    "mode": "fill-blank",
+    "title": "Self-Review 8.1: Điền khuyết Lưu đồ, Short-Circuit, Dangling-Else & EPSILON",
+    "items": [
+      {
+        "id": "a",
+        "label": "a)",
+        "prefix": "Trong Lưu đồ thuật toán (Flowchart) chuẩn ISO, phép kiểm tra điều kiện rẽ nhánh Đúng/Sai luôn được vẽ bằng hình",
+        "suffix": "(khác với hình chữ nhật chỉ dùng cho phép gán/xử lý).",
+        "acceptable": [
+          "thoi",
+          "hinh thoi",
+          "hình thoi",
+          "diamond"
+        ],
+        "correctAnswer": "hình thoi (Diamond)",
+        "explanation": "Hình thoi (Diamond) dùng cho điểm rẽ nhánh Đúng/Sai; hình chữ nhật dùng cho Xử lý; hình bình hành cho Nhập/Xuất; hình bầu dục cho Start/End."
+      },
+      {
+        "id": "b",
+        "label": "b)",
+        "prefix": "Cơ chế cho phép biểu thức `b != 0 && a / b > 2` bỏ qua vế phải ngay khi `b != 0` sai gọi là cơ chế",
+        "suffix": "(giúp tránh lỗi chia cho 0).",
+        "acceptable": [
+          "doan mach",
+          "đoản mạch",
+          "ngan mach",
+          "ngắn mạch",
+          "short-circuit",
+          "short circuit"
+        ],
+        "correctAnswer": "Đoản mạch (Short-Circuit)",
+        "explanation": "Toán tử && và || chỉ đánh giá vế phải khi thực sự cần thiết để biết kết quả cuối cùng (Short-Circuit Evaluation)."
+      },
+      {
+        "id": "c",
+        "label": "c)",
+        "prefix": "Theo quy tắc Dangling-Else khi viết 2 câu `if` lồng nhau KHÔNG có ngoặc nhọn `{}` kèm 1 `else`, trình biên dịch C# luôn ghép `else` vào câu `if`",
+        "suffix": "bất kể cách bạn thụt lề code.",
+        "acceptable": [
+          "gan nhat",
+          "gần nhất",
+          "trong cung",
+          "trong cùng",
+          "inner"
+        ],
+        "correctAnswer": "gần nhất",
+        "explanation": "Compiler C# bỏ qua khoảng trắng/thụt lề và mặc định ghép else với câu lệnh if gần nhất phía trước chưa có else."
+      },
+      {
+        "id": "d",
+        "label": "d)",
+        "prefix": "Đặt nhầm dấu chấm phẩy `;` ngay sau `if (pin == 1234);` sẽ biến thân nhánh điều kiện thành một",
+        "suffix": "và khối lệnh `{}` bên dưới sẽ luôn chạy vô điều kiện.",
+        "acceptable": [
+          "cau lenh rong",
+          "câu lệnh rỗng",
+          "lenh rong",
+          "lệnh rỗng",
+          "empty statement"
+        ],
+        "correctAnswer": "Câu lệnh rỗng (Empty Statement)",
+        "explanation": "Dấu `;` đứng trơ trọi là Empty Statement. Nhánh if kết thúc ngay tại dấu `;` đó khiến khối `{}` phía sau tách ra chạy luôn mọi lúc."
+      },
+      {
+        "id": "e",
+        "label": "e)",
+        "prefix": "Do sai số dấu phẩy động IEEE-754 khiến `0.1 + 0.2 != 0.3` trên `double`, ta so sánh bằng ngưỡng dung sai `Math.Abs(a - b) <`",
+        "suffix": "(ví dụ 1e-9).",
+        "acceptable": [
+          "epsilon",
+          "EPSILON",
+          "eps",
+          "1e-9",
+          "1e-6"
+        ],
+        "correctAnswer": "EPSILON (1e-9 / 1e-6)",
+        "explanation": "Thay vì dùng `==` trực tiếp trên float/double, lập trình viên kiểm tra độ chênh lệch tuyệt đối nhỏ hơn một sai số rất nhỏ EPSILON (hoặc dùng `decimal` cho tiền)."
+      }
+    ]
+  },
+  "b8-sr2": {
+    "mode": "true-false",
+    "title": "Self-Review 8.2: Nhận định Đúng / Sai về If–Else, Guard Clauses & Số thực",
+    "items": [
+      {
+        "id": "a",
+        "label": "a)",
+        "statement": "Trong C#, hai dòng lệnh nằm ngay sau `if (diem >= 5)` đều tự động thuộc nhánh if miễn là bạn bấm phím Tab thụt lề thẳng hàng nhau, không cần dấu `{}`.",
+        "correct": false,
+        "explanation": "Sai (False). C# không dùng thụt lề để chia khối như Python; nếu thiếu `{}` thì chỉ duy nhất câu lệnh đầu tiên nằm trong nhánh if."
+      },
+      {
+        "id": "b",
+        "label": "b)",
+        "statement": "Câu lệnh `if (x = 5)` kiểm tra x có bằng 5 hay không hoàn toàn hợp lệ với biến `int x` trong C#.",
+        "correct": false,
+        "explanation": "Sai (False). Toán tử so sánh bằng là `==`, còn `=` là phép gán; `if (x = 5)` gây lỗi biên dịch CS0029 vì không ép `int` thành `bool` được."
+      },
+      {
+        "id": "c",
+        "label": "c)",
+        "statement": "Khi viết bậc thang xếp loại học lực `if (dtb >= 5.0)` rồi đến `else if (dtb >= 8.5)`, sinh viên có điểm 9.0 vẫn được xếp loại Giỏi.",
+        "correct": false,
+        "explanation": "Sai (False). 9.0 >= 5.0 đúng ngay ở điều kiện đầu tiên nên khối bậc thang dừng lập tức và xếp Trung bình, nuốt mất nhánh Giỏi!"
+      },
+      {
+        "id": "d",
+        "label": "d)",
+        "statement": "Kỹ thuật Guard Clauses đặt các kiểm tra điều kiện lỗi ở đầu hàm kèm `return` sớm giúp làm phẳng cấu trúc `if` lồng nhau sâu nhiều cấp.",
+        "correct": true,
+        "explanation": "Đúng (True). Thoát sớm các trường hợp bất hợp lệ giúp luồng nghiệp vụ chính bên dưới phẳng, rõ ràng và dễ bảo trì."
+      },
+      {
+        "id": "e",
+        "label": "e)",
+        "statement": "Trong tính toán tiền tệ (VND/USD), kiểu `double` luôn chính xác hơn `decimal` khi cộng trừ số lẻ thập phân.",
+        "correct": false,
+        "explanation": "Sai (False). `double` dùng nhị phân base-2 bị sai số làm tròn (0.1 + 0.2 != 0.3); tiền tệ và thuế trong C# phải dùng `decimal` (hậu tố `m`)."
+      }
+    ]
+  },
+  "b8-sr3": {
+    "mode": "concepts",
+    "title": "Self-Review 8.3: Tự luận Ngân hàng Đề thi Đề cương (CLO3 — 20% Điểm)",
+    "items": [
+      {
+        "id": "q1",
+        "label": "1. Trình bày 5 ký hiệu chuẩn của Lưu đồ thuật toán (Flowchart) và nêu ít nhất 3 lỗi hay mất điểm trong bài thi CLO3:",
+        "placeholder": "Liệt kê Oval, Hình bình hành, Hình chữ nhật, Hình thoi, Mũi tên và các lỗi vẽ lưu đồ...",
+        "keyConcepts": [
+          "oval",
+          "bau duc",
+          "bầu dục",
+          "start",
+          "binh hanh",
+          "bình hành",
+          "nhap",
+          "nhập",
+          "chu nhat",
+          "chữ nhật",
+          "xu ly",
+          "xử lý",
+          "hinh thoi",
+          "hình thoi",
+          "dieu kien",
+          "điều kiện",
+          "mui ten",
+          "mũi tên",
+          "nhan",
+          "nhãn"
+        ],
+        "standardAnswer": "5 ký hiệu chuẩn: (1) Hình bầu dục (Oval): Start/End; (2) Hình bình hành: Input/Output; (3) Hình chữ nhật: Xử lý/Tính toán; (4) Hình thoi (Diamond): Rẽ nhánh điều kiện Đúng/Sai; (5) Mũi tên: Hướng luồng thực thi. Lỗi hay mất điểm: dùng hình chữ nhật thay hình thoi; quên ghi nhãn Đúng/Sai ở hình thoi; để nhánh cụt không quy tụ về End; thiếu mũi tên chỉ hướng."
+      },
+      {
+        "id": "q2",
+        "label": "2. Phân tích bẫy Dangling-Else cùng kỹ thuật Guard Clauses giúp code If–Else sạch đẹp và dễ bảo trì:",
+        "placeholder": "Giải thích quy tắc ghép else của compiler, cách khắc phục bằng {} và lợi ích của return sớm...",
+        "keyConcepts": [
+          "gan nhat",
+          "gần nhất",
+          "thut le",
+          "thụt lề",
+          "{}",
+          "ngoac nhon",
+          "ngoặc nhọn",
+          "guard clause",
+          "return som",
+          "return sớm",
+          "nested",
+          "long nhau",
+          "lồng nhau"
+        ],
+        "standardAnswer": "Dangling-Else xảy ra khi 2 if lồng nhau thiếu {} kèm 1 else: compiler C# luôn ghép else với if gần nhất (bất chấp thụt lề). Khắc phục 100% bằng cách luôn bọc {} cho mọi if/else. Kỹ thuật Guard Clauses đặt điều kiện chặn lỗi & return sớm ngay đầu hàm giúp làm phẳng mã Nested if nhiều cấp (Hadouken Code)."
+      },
+      {
+        "id": "q3",
+        "label": "3. Nêu quy tắc ánh xạ Mã giả sang C# (.NET 8) và cách xử lý an toàn cho bài toán tiền tệ vs số thực đo lường:",
+        "placeholder": "Nêu NEU/THI -> if/else, TryParse chặn input sai, decimal (m) cho tiền tệ, EPSILON cho double...",
+        "keyConcepts": [
+          "tryparse",
+          "neu",
+          "nếu",
+          "if",
+          "decimal",
+          "tien te",
+          "tiền tệ",
+          "epsilon",
+          "math.abs",
+          "double",
+          "sai so",
+          "sai số"
+        ],
+        "standardAnswer": "Mỗi khối NEU...THI...NGUOC LAI trong Mã giả ánh xạ 1-1 sang if...else kèm bọc {}. Dữ liệu nhập từ Console kiểm tra bằng TryParse + Guard Clause trước khi xử lý. Với bài toán tiền tệ/thuế bắt buộc dùng kiểu decimal (hậu tố m); với bài toán hình học/đo lường dùng double cần so sánh qua ngưỡng sai số Math.Abs(a - b) < EPSILON và kiểm thử các điểm sát biên."
+      }
+    ]
   }
 };
 

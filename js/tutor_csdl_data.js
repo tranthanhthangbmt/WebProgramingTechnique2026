@@ -1,5 +1,5 @@
 // ============================================================================
-// CSDL BÀI TẬP TUTOR AI LẬP TRÌNH C# (.NET 8) — TỔ CHỨC THEO BUỔI (01–07)
+// CSDL BÀI TẬP TUTOR AI LẬP TRÌNH C# (.NET 8) — TỔ CHỨC THEO BUỔI (01–08)
 // Nguồn chuẩn hóa: Tutor AI lập trình/csdlTutor/CSDL_Tutor_AI_CShape.pdf
 // ============================================================================
 const TUTOR_CSDL_SESSIONS = [
@@ -704,6 +704,158 @@ const TUTOR_CSDL_SESSIONS = [
         "topic": "Đệ quy phân rã bài toán Tháp Hà Nội, ref đếm bước di chuyển, Menu tích hợp",
         "prompt": "Xây dựng ứng dụng menu AlgoExplorerApp tích hợp thuật toán Tháp Hà Nội: viết static void Hanoi(int n, char src, char aux, char dst, ref long steps) in từng bước di chuyển n đĩa từ cọc nguồn src sang cọc đích dst qua cọc trung gian aux, đồng thời đếm tổng số bước thực tế bằng biến ref steps để kiểm chứng công thức toán học 2^n - 1 (ví dụ n=3 là 7 bước, n=4 là 15 bước).",
         "testCases": "TC1: n=1 -> 1 bước (A -> C); TC2: n=3 -> 7 bước đúng thứ tự; TC3: n=4 -> 15 bước (2^4 - 1 = 15)."
+      }
+    ]
+  },
+  {
+    "session": 8,
+    "title": "Buổi 08: Chương 4 (Phần 1) — Lưu Đồ, Mã Giả, Khối Lệnh {} & Cấu Trúc Rẽ Nhánh If–Else",
+    "subtitle": "Đề cương Mục 4.1–4.4 & Deitel Ch. 5 (5.1–5.7): 5 ký hiệu Flowchart ISO, Mã giả Top-Down, Đoản mạch &&/||, Guard Clauses, 4 bẫy If–Else & Kiểm thử Biên",
+    "reference": "Slide & Thực hành Buổi 08 (BaiTapCShape.pdf tr. 57–76) | Deitel Ch. 5 | CLO 8.1–8.4",
+    "exercises": [
+      {
+        "code": "B8-01",
+        "name": "[Dễ 1] Chuyển Đổi Nhiệt Độ & Cảnh Báo Sốt Từ Mã Giả (Bài 1.3)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Ánh xạ Mã giả 1-1 sang C#, tránh bẫy chia nguyên 9/5 = 1",
+        "prompt": "Cài đặt chương trình C# (.NET 8) ánh xạ 1-1 đoạn mã giả: Nhập nhiệt độ độ C (double celsius bằng TryParse); tính độ F = celsius * 9.0 / 5.0 + 32; nếu celsius >= 37.5 in \"Canh bao: Co dau hieu sot!\", ngược lại in \"Nhiet do binh thuong\", kèm nhiệt độ F làm tròn 1 chữ số thập phân (:F1).",
+        "testCases": "celsius = 36.6 -> 97.9 F, \"Nhiet do binh thuong\"; celsius = 38.2 -> 100.8 F, \"Canh bao: Co dau hieu sot!\"."
+      },
+      {
+        "code": "B8-02",
+        "name": "[Dễ 2] Lính Canh Tìm Min 3 Số (FindMinOfThree) & Chia Hết Cho 3 Và 5 (Bài 1.4–1.5)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Mã giả kỹ thuật lính canh min = a, toán tử && và phép chia lấy dư %",
+        "prompt": "Viết 2 hàm static: (1) static int FindMinOfThree(int a, int b, int c) dùng biến lính canh min = a (chỉ 2 câu if rời); (2) static string CheckDiv3And5(int n) trả về \"Chia het cho 3 va 5\" nếu n % 3 == 0 && n % 5 == 0, ngược lại trả về \"Khong chia het cho ca 3 va 5\".",
+        "testCases": "FindMinOfThree(15, 7, 22)=7; FindMinOfThree(-5, -12, -5)=-12; CheckDiv3And5(30)='Chia het...'; CheckDiv3And5(10)='Khong chia het...'."
+      },
+      {
+        "code": "B8-03",
+        "name": "[Dễ 3] Kiểm Tra Tuổi Bầu Cử & Tính Lương Làm Thêm Giờ 1.5x (Bài 2.3–2.4)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Rẽ nhánh if/else đơn-đôi, kiểu decimal chính xác cho tiền lương",
+        "prompt": "Viết 2 hàm static: (1) CheckVotingAge(int age): chặn age < 0 báo lỗi, >= 18 in \"Du 18 tuoi: Co quyen bau cu va thi bang lai A1!\", ngược lại in số năm còn thiếu (18 - age); (2) static decimal CalcWeeklySalary(double hours, decimal hourlyRate): <= 40h trả (decimal)hours * hourlyRate, > 40h phần vượt nhân hệ số 1.5m.",
+        "testCases": "CheckVotingAge(16) -> con thieu 2 nam; CalcWeeklySalary(38, 50000m) = 1,900,000đ; CalcWeeklySalary(45, 50000m) = 2,375,000đ."
+      },
+      {
+        "code": "B8-04",
+        "name": "[Dễ 4] Thực Hành Toán Tử 3 Ngôi (? :) Trong Chuỗi Nội Suy (Bài 2.5)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Conditional operator ? :, bọc ngoặc tròn (?:) trong chuỗi nội suy $\"...\"",
+        "prompt": "KHÔNG dùng từ khóa if, chỉ dùng toán tử 3 ngôi (? :) viết 3 yêu cầu: (1) static int MyAbs(int n) => ... trả trị tuyệt đối của n; (2) static int MaxTwo(int a, int b) => ... trả số lớn hơn giữa a và b; (3) In thông báo đúng ngữ pháp số ít/nhiều tiếng Anh dạng $\"Ban co {files} {(files <= 1 ? \"file\" : \"files\")}\".",
+        "testCases": "MyAbs(-17)=17, MyAbs(9)=9; MaxTwo(12, 25)=25; files=1 -> \"Ban co 1 file\"; files=5 -> \"Ban co 5 files\"."
+      },
+      {
+        "code": "B8-05",
+        "name": "[Dễ 5] Phân Loại Thời Tiết Theo Nhiệt Độ Bậc Thang (Bài 3.3)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Chuỗi bậc thang if...else if...else giảm dần đúng thứ tự không nuốt nhánh",
+        "prompt": "Viết hàm static string ClassifyTemperature(double tempC) phân loại cảm giác thời tiết theo các mốc giảm dần: >= 37 -> \"Nang nong gay gat\"; >= 28 -> \"Nong am\"; >= 20 -> \"Mat me ly tuong\"; >= 12 -> \"Se lanh\"; < 12 -> \"Ret dam / Lanh gia\". Kiểm thử đầy đủ các điểm biên 11.9, 12, 20, 28, 37.",
+        "testCases": "ClassifyTemperature(38)=\"Nang nong gay gat\"; (28)=\"Nong am\"; (22)=\"Mat me ly tuong\"; (12)=\"Se lanh\"; (9)=\"Ret dam / Lanh gia\"."
+      },
+      {
+        "code": "B8-06",
+        "name": "[Dễ 6] Săn & Sửa 3 Bẫy Lỗi If–Else Trong CheckSpeed (Bài 3.4)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Câu lệnh rỗng ';', bẫy Dangling-Else thiếu {} và xếp ngược thứ tự bậc thang",
+        "prompt": "Chép và sửa lại hàm CheckSpeed(int speed) đang gài 3 lỗi: (1) có dấu ';' ngay sau if (speed < 0); (2) 2 lệnh if lồng thiếu {} dẫn tới Dangling-Else; (3) nhánh speed >= 65 đặt trước speed >= 80 khiến xe chạy 95 km/h bị nuốt nhánh. Viết bản sửa sạch dùng {} và đúng thứ tự ngưỡng từ cao xuống thấp.",
+        "testCases": "CheckSpeed(-5)=\"Loi am\"; CheckSpeed(30)=\"Di cham <= 40\"; CheckSpeed(55)=\"Binh thuong\"; CheckSpeed(72)=\"Vuot nhe\"; CheckSpeed(95)=\"Phat nguoi!\"."
+      },
+      {
+        "code": "B8-07",
+        "name": "[Dễ 7] Làm Phẳng Nested If Bằng Guard Clauses: EvaluateScholarship (Bài 3.5)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Kỹ thuật Clean Code Guard Clauses (return sớm), kiểm tra biên dữ liệu [0..10] / [0..100]",
+        "prompt": "Viết hàm static string EvaluateScholarship(double gpa, int drl, bool noRetake) sử dụng Guard Clauses phẳng (không lồng if sâu): kiểm tra ngoài biên gpa ngoài [0..10] hoặc drl ngoài [0..100] trước, rồi kiểm tra lần lượt noRetake == false, gpa < 8.0, drl < 80 để thông báo rõ lý do trượt, đạt hết mới trả về \"Dat Hoc Bong!\".",
+        "testCases": "(-1, 90, true)->\"Loi: GPA ngoai [0..10]\"; (8.5, 90, false)->\"Truot: Co mon thi lai\"; (7.8, 90, true)->\"Truot: GPA < 8.0\"; (8.6, 85, true)->\"Dat Hoc Bong!\"."
+      },
+      {
+        "code": "B8-08",
+        "name": "[Dễ 8] Tính Cước Taxi Lũy Tiến & Tiền Điện Sinh Hoạt (decimal) (Bài 4.3)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Ánh xạ mã giả tính tiền bậc thang, kiểu decimal hậu tố m",
+        "prompt": "Từ mã giả tính cước Taxi bậc thang, cài đặt hàm static decimal CalcTaxiFare(double km): chặn km <= 0 trả về -1m; nếu km <= 1.0 cước = 15,000m; nếu <= 10.0 cước = 15,000m + ((decimal)km - 1m) * 12,000m; nếu > 10.0 cước = 15,000m + 9m * 12,000m + ((decimal)km - 10m) * 10,000m.",
+        "testCases": "CalcTaxiFare(0.8)=15,000đ; CalcTaxiFare(5.0)=63,000đ; CalcTaxiFare(15.0)=173,000đ; CalcTaxiFare(-2)=-1m."
+      },
+      {
+        "code": "B8-09",
+        "name": "[Dễ 9] Phạt Sách Thư Viện & Viết Helper Kiểm Thử AssertTest (Bài 4.4–4.5)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Kiểm thử biên tự động (PASS/FAIL), tham số out decimal + bậc thang điều kiện",
+        "prompt": "(1) Viết hàm static string ClassifyGrade(double gpa) (A+:>=9.0, A:>=8.0, B:>=6.5, C:>=5.0, F:<5.0, ngoài [0..10] báo \"Loi\"); (2) Viết helper AssertTest(string tcName, double gpa, string expected) in [PASS]/[FAIL]; (3) Viết static string CalcLibraryFine(int lateDays, out decimal fine): 1..5 ngày 2k/ngày, 6..14 ngày thêm 5k/ngày vượt, >=15 ngày cộng phạt khóa thẻ 50,000đ.",
+        "testCases": "AssertTest cho 6 mốc biên (-0.5, 0, 4.99, 5.0, 8.0, 9.0); CalcLibraryFine(10) -> fine=35,000đ; (16) -> fine=5*2k + 11*5k + 50k = 115,000đ."
+      },
+      {
+        "code": "B8-10",
+        "name": "[Trung bình 1] Flowchart + Mã Giả + Hàm Kiểm Tra Năm Nhuận IsLeapYear (Bài 1.6)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "Biểu thức bool phức hợp (400 / 4 / 100), kiểm tra năm thế kỷ 1900 vs 2000",
+        "prompt": "Xây dựng hàm static bool IsLeapYear(int year) theo quy tắc lịch Dương lịch: trả về true khi (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0). Trong Main(), đọc năm bằng int.TryParse và dùng Guard Clause chặn year <= 0 trước khi gọi IsLeapYear.",
+        "testCases": "TC1: 2024 -> True; TC2: 2000 -> True; TC3: 1900 -> False (bẫy chia hết 100!); TC4: 2026 -> False; TC5: -400 -> Báo lỗi year <= 0."
+      },
+      {
+        "code": "B8-11",
+        "name": "[Trung bình 2] Bảo Vệ Đầu Vào Với Đoản Mạch && / || (Null & Chia 0) (Bài 2.6)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "Short-Circuit Evaluation tránh NullReferenceException và DivideByZeroException",
+        "prompt": "Viết 2 hàm BẮT BUỘC tận dụng Short-Circuit Evaluation để không bao giờ phát sinh Exception: (1) static bool IsValidPinCode(string pin) trả true khi pin != null && pin.Length == 6 && pin[0] != '0'; (2) static bool IsRatioAbove(int a, int b, double threshold) trả true khi b != 0 && ((double)a / b >= threshold).",
+        "testCases": "IsValidPinCode(null)=False (không crash NullReferenceException!); (\"123456\")=True; (\"012345\")=False; IsRatioAbove(10, 0, 2.0)=False."
+      },
+      {
+        "code": "B8-12",
+        "name": "[Trung bình 3] Đánh Giá BMI Chuẩn WHO & Phí Gửi Xe Thông Minh (Bài 3.6 & 4.6)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "Guard Clauses chia 0, bậc thang điểm gãy WHO, Nested Conditions + Vé tháng",
+        "prompt": "(1) Viết ClassifyBMI(double weightKg, double heightM) chặn weightKg <= 0 || heightM <= 0, phân loại BMI < 18.5 (Gay), < 25.0 (Binh thuong), < 30.0 (Thua can), >= 30.0 (Beo phi); (2) Viết CalcParkingFee(int vehicleType, bool isOvernight, bool hasMonthlyPass): Xe máy (1): 5k + 15k qua đêm; Ô tô (2): 20k + 50k qua đêm; Thẻ tháng giảm 50% tổng phí; khác 1/2 trả -1m.",
+        "testCases": "BMI(72.25, 1.70)=25.00->\"Thua can\"; BMI(60, 0)->\"Bao loi\"; CalcParkingFee(1, true, false)=20,000đ; CalcParkingFee(2, true, true)=35,000đ; (9,false,false)=-1m."
+      },
+      {
+        "code": "B8-13",
+        "name": "[Trung bình 4] Mini-Lab Trọng Tâm: Hệ Thống Kiểm Tra Ngày Hợp Lệ IsValidDate (Bài 5.2)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "Kiến trúc Boss–Worker 3 hàm, toán tử 3 ngôi trong tháng 2, 7 Edge Cases",
+        "prompt": "Hoàn thành Mini-Lab tách đúng 3 hàm static: (1) IsLeapYear(int year); (2) GetDaysInMonth(int month, int year) dùng (IsLeapYear(year) ? 29 : 28) cho tháng 2, nhóm 30 ngày (4,6,9,11) và 31 ngày còn lại (ngoài 1..12 trả 0); (3) IsValidDate(int d, int m, int y) dùng Guard Clauses. Kiểm thử đủ 7 test cases trong Main().",
+        "testCases": "29/02/2024->Hop le; 29/02/2023->Khong hop le; 29/02/1900->Khong hop le; 29/02/2000->Hop le; 31/04/2026->Khong hop le; 00/05/2026->Khong hop le; 15/13/2026->Khong hop le."
+      },
+      {
+        "code": "B8-14",
+        "name": "[Khó 1] Biện Luận PT Bậc Nhất (-0.00) & Giao Dịch ATM An Toàn Đa Điều Kiện (Bài 1.7 & 2.7)",
+        "level": "Khó (Cấp 3/3)",
+        "difficulty": "hard",
+        "topic": "Top-Down ax + b = 0 xử lý chuẩn IEEE-754 '-0.00', kết hợp ref + out + decimal",
+        "prompt": "(1) Viết static string SolveLinearEquation(double a, double b) xét đủ 3 nhánh toán học và xử lý if (Math.Abs(x) < 1e-9) x = 0; để không in ra '-0.00'; (2) Viết static bool WithdrawATM(ref decimal balance, decimal amount, out string message): số rút > 0 và chia hết 50,000đ, tối đa 5,000,000đ/lần và balance - amount >= 50,000đ duy trì tài khoản.",
+        "testCases": "SolveLinear(0, 0)->Vo so nghiem; (0, 5)->Vo nghiem; (2, 0)->x = 0.00; WithdrawATM(balance=1,000,000, 960,000)->False (lệch bội 50k/thiếu số dư tối thiểu); (1,000,000, 500,000)->True, balance=500,000."
+      },
+      {
+        "code": "B8-15",
+        "name": "[Khó 2] Tam Giác Với EPSILON 1e-4 & Đánh Giá Tín Dụng Ngân Hàng AssessCreditRisk (Bài 3.7 & 4.7)",
+        "level": "Khó (Cấp 3/3)",
+        "difficulty": "hard",
+        "topic": "Thứ tự Đều -> Vuông Cân -> Vuông/Cân với Math.Abs < 1e-4, Guard Clauses ngân hàng",
+        "prompt": "(1) Viết ClassifyTriangle(double a, double b, double c) dùng Eq(x,y) => Math.Abs(x-y) < 1e-4 nhận diện đúng (1, 1, 1.414214) là \"Tam giac Vuong Can\" và (5, 5, 5) là \"Tam giac Deu\"; (2) Viết AssessCreditRisk(int age, decimal income, double dtiRatio, bool hasBadDebt) chặn tuổi <18 hoặc >70, nợ xấu, income < 5tr, dtiRatio > 0.6 trước khi phân Hạng A/B/C.",
+        "testCases": "ClassifyTriangle(1,1,Math.Sqrt(2))->Vuong Can; (1,2,3)->Khong phai tam giac; AssessCreditRisk(28, 30000000m, 0.2, false)->HANG A; hasBadDebt=true->TU CHOI."
+      },
+      {
+        "code": "B8-16",
+        "name": "[Khó 3] Capstone Buổi 08: Hệ Thống Điều Phối Nghiệp Vụ DecisionStudioApp (Bài 5.3)",
+        "level": "Khó (Cấp 3/3)",
+        "difficulty": "hard",
+        "topic": "Ứng dụng Menu tích hợp 4 module (Thuế/Điện decimal, Tam giác EPSILON, IsValidDate, Tín dụng)",
+        "prompt": "Xây dựng ứng dụng Console DecisionStudioApp với Menu chọn 1..4 (dùng TryParse an toàn): [1] Tính Thuế TNCN / Tiền điện bậc thang (decimal); [2] Phân tích & Phân loại Tam giác (double + EPSILON 1e-4); [3] Kiểm tra Ngày hợp lệ (IsValidDate) + Auto-Test 7 Edge Cases; [4] Đánh giá Rủi ro Tín dụng & Phí Gửi Xe (Guard Clauses). Yêu cầu nộp kèm Flowchart/Mã giả cho tối thiểu 2 chức năng.",
+        "testCases": "Auto-Test đạt 100% các biên: 29/02/1900=False, 29/02/2000=True; Thuế 25tr = 2,350,000đ; Tam giác (1,1,1.414214)=Vuong Can; Nhập chữ ở Menu không bị crash."
       }
     ]
   }

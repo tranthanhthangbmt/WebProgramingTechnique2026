@@ -1176,6 +1176,141 @@ const EXERCISES_BUOI_07 = [
   }
 ];
 
+const EXERCISES_BUOI_08 = [
+  {
+    "id": "b8-sr1",
+    "type": "self-review",
+    "category": "CLO 8.1–8.4 • Điền khuyết",
+    "number": "Self-Review 8.1",
+    "title": "Điền Vào Chỗ Trống: Lưu Đồ, Short-Circuit, Dangling-Else & EPSILON",
+    "description": "Củng cố từ khóa chuẩn về ký hiệu Lưu đồ ISO, cơ chế đoản mạch &&/||, quy tắc gắn nhánh else gần nhất và sai số so sánh double.",
+    "question": "Hoàn thành 5 phát biểu nền tảng ngay trong khung tương tác bên dưới rồi nhấn 'Kiểm tra đáp án'.",
+    "hint": "Xem lại Slide 6, 18, 26, 28 (Hình thoi/Diamond, Short-Circuit, Dangling-Else, 1e-9 / EPSILON).",
+    "solution": "a) Hình thoi (Diamond) | b) Đoản mạch (Short-Circuit) | c) gần nhất | d) Câu lệnh rỗng (Empty Statement) | e) EPSILON (Math.Abs(a - b) < 1e-9)"
+  },
+  {
+    "id": "b8-sr2",
+    "type": "self-review",
+    "category": "CLO 8.1–8.4 • Đúng / Sai",
+    "number": "Self-Review 8.2",
+    "title": "Nhận Định Đúng / Sai: Bẫy If–Else, Thụt Lề, Guard Clauses & IEEE-754",
+    "description": "Phát hiện nhanh những ngộ nhận phổ biến gây mất điểm khi lập trình cấu trúc rẽ nhánh C#.",
+    "question": "Chọn Đúng (True) hoặc Sai (False) cho từng nhận định bên dưới và xem giải thích chi tiết từng câu.",
+    "hint": "Cẩn thận với: khối thiếu {} chỉ bọc 1 lệnh, if (x = 5), bậc thang từ thấp lên cao, 0.1 + 0.2 == 0.3 và Guard Clause.",
+    "solution": "a) False (thiếu {} chỉ bọc 1 lệnh sau if) | b) False (gây lỗi CS0029 hoặc bẫy gán trên bool) | c) False (xếp ngưỡng thấp trước sẽ nuốt nhánh cao) | d) True (Guard Clause làm phẳng nesting) | e) False (sai số dấu phẩy động IEEE-754)."
+  },
+  {
+    "id": "b8-sr3",
+    "type": "self-review",
+    "category": "CLO 8.1–8.4 • Ôn thi Đề cương",
+    "number": "Self-Review 8.3",
+    "title": "Tự Luận Ngân Hàng Đề Thi CLO3 (Lưu Đồ, Mã Giả & Clean If–Else)",
+    "description": "Luyện trả lời đúng trọng tâm 3 câu hỏi tự luận hay ra trong Ngân hàng đề thi cuối kỳ Mục 8.2 (chiếm 20% CLO3).",
+    "question": "Nhập câu trả lời bằng tiếng Việt của bạn vào từng ô bên dưới và bấm 'Chấm điểm & Đối chiếu Đáp án chuẩn'.",
+    "hint": "Nêu đủ: (1) 5 ký hiệu chuẩn Flowchart + 4 lỗi mất điểm; (2) Guard Clause vs Nested If & bọc {} chống Dangling-Else; (3) quy ước Mã giả, chuyển sang TryParse + if/else, decimal cho tiền tệ & EPSILON cho double.",
+    "solution": "Xem đáp án chuẩn chi tiết ngay khi bấm Kiểm tra trong khung tương tác."
+  },
+  {
+    "id": "b8-ex1",
+    "type": "exercises",
+    "category": "Phần I • ★☆☆–★★☆ Lưu đồ & Mã giả",
+    "number": "Bài 1.3–1.6 (Dễ -> TB)",
+    "title": "Thiết Kế Lưu Đồ (Flowchart) & Mã Giả Chuẩn CLO3 Trước Khi Code",
+    "description": "Rèn kỹ năng vẽ đúng 5 ký hiệu chuẩn ISO và viết Mã giả không phụ thuộc cú pháp C# trước khi mở Visual Studio (giáo trình Lab 08 Phần I).",
+    "question": "Thực hiện bản vẽ Lưu đồ hoặc viết Mã giả hoàn chỉnh cho 3 bài toán:\n1) (★☆☆) Nhập số nguyên n: kiểm tra n là Số Âm, Số 0 hay Số Dương.\n2) (★☆☆) Đọc hai số thực a, b: giải phương trình bậc nhất ax + b = 0 (xét đủ a == 0 && b == 0, a == 0 && b != 0, và có nghiệm duy nhất).\n3) (★★☆) Viết Mã giả hàm ClampToRange(x, minVal, maxVal) dùng biến trung gian hoặc rẽ nhánh trực tiếp trả về minVal nếu x < minVal, maxVal nếu x > maxVal.",
+    "hint": "Mỗi hình thoi chỉ kiểm tra 1 điều kiện rõ ràng có hai mũi tên gắn chữ Đúng/Sai; với ax + b = 0 cần 2 hình thoi lồng ở nhánh a == 0.",
+    "solution": "```text\nBAT DAU\n  NHAP a, b\n  NEU a == 0 THI\n    NEU b == 0 THI\n      IN RA \"Phuong trinh vo so nghiem\"\n    NGUOC LAI\n      IN RA \"Phuong trinh vo nghiem\"\n    KET THUC NEU\n  NGUOC LAI\n    x <- -b / a\n    IN RA \"Nghiem duy nhat x = \", x\n  KET THUC NEU\nKET THUC\n```"
+  },
+  {
+    "id": "b8-ex2",
+    "type": "exercises",
+    "category": "Phần II • ★☆☆–★★★ Logic & Short-Circuit",
+    "number": "Bài 2.3–2.5 (Dễ -> Khó)",
+    "title": "Biểu Thức Bool An Toàn, Đoản Mạch &&/|| & Kiểm Tra Năm Nhuận",
+    "description": "Viết điều kiện logic ghép nhiều vế mà không gây lỗi chia cho 0 hoặc ngoại lệ truy cập biên.",
+    "question": "Viết 3 hàm static C# sau và chạy kiểm thử với ít nhất 4 test cases mỗi hàm:\n1) (★☆☆) `static bool IsValidTime(int hour, int minute, int second)` kiểm tra giờ [0..23], phút [0..59], giây [0..59].\n2) (★★☆) `static bool SafeRatioGreater(int a, int b, double target)` kiểm tra `a / (double)b > target` AN TOÀN khi `b == 0` nhờ Short-Circuit `b != 0 && ...`.\n3) (★★★) `static bool IsWorkingDayAndHour(int dayOfWeek, int hour)` trả về `true` nếu Thứ 2..Thứ 6 (`2..6`) trong khung [8..17], HOẶC Thứ 7 (`7`) buổi sáng [8..11], còn Chủ nhật (`8` hoặc `1`) luôn `false`.",
+    "hint": "Ưu tiên return thẳng biểu thức bool thay vì viết if (...) return true; else return false;.",
+    "solution": "```csharp\nstatic bool IsValidTime(int h, int m, int s)\n    => h >= 0 && h <= 23 && m >= 0 && m <= 59 && s >= 0 && s <= 59;\n\nstatic bool SafeRatioGreater(int a, int b, double target)\n    => b != 0 && ((double)a / b > target);\n\nstatic bool IsWorkingDayAndHour(int day, int hour)\n    => (day >= 2 && day <= 6 && hour >= 8 && hour <= 17)\n    || (day == 7 && hour >= 8 && hour <= 11);\n```"
+  },
+  {
+    "id": "b8-ex3",
+    "type": "exercises",
+    "category": "Phần III • ★☆☆–★★☆ If–Else & Guard Clauses",
+    "number": "Bài 3.3–3.6 (Dễ -> TB)",
+    "title": "Làm Phẳng Code Hadouken Bằng Guard Clauses & Phân Loại Bậc Thang",
+    "description": "Chuyển đổi code lồng nhau sâu rối mắt sang kiến trúc Guard Clauses phẳng sạch theo tiêu chuẩn Clean Code.",
+    "question": "Thực hiện 2 nhiệm vụ sau:\n1) (★☆☆) Viết hàm `ClassifyBMI(double weightKg, double heightM)` kiểm tra `weightKg <= 0 || heightM <= 0` bằng Guard Clause trả về \"Du lieu khong hop le\", sau đó tính `bmi = weightKg / (heightM * heightM)` và phân loại: Thiếu cân (< 18.5), Bình thường (< 25.0), Thừa cân (< 30.0), Béo phì (>= 30.0).\n2) (★★☆) Viết lại hàm `CanRegisterCourse(bool isActive, int credits, bool hasDebt, double gpa)` đang bị lồng 4 tầng if thành 4 Guard Clauses nối tiếp từ trên xuống (yêu cầu isActive == true, credits <= 24, !hasDebt, và gpa >= 2.0).",
+    "hint": "Trong Guard Clause, kiểm tra điều kiện phủ định (!isActive, credits > 24, hasDebt, gpa < 2.0) để return thông báo lý do cụ thể ngay lập tức.",
+    "solution": "```csharp\nstatic string CanRegisterCourse(bool isActive, int credits, bool hasDebt, double gpa)\n{\n    if (!isActive) return \"Tu choi: Tai khoan dang bi khoa.\";\n    if (hasDebt) return \"Tu choi: Sinh vien con no hoc phi.\";\n    if (credits > 24) return \"Tu choi: Vuot qua 24 tin chi toi da.\";\n    if (gpa < 2.0) return \"Canh bao: GPA < 2.0 chi duoc hoc cai thien.\";\n    return \"Du dieu kien dang ky hoc phan!\";\n}\n```"
+  },
+  {
+    "id": "b8-ex4",
+    "type": "exercises",
+    "category": "Phần III • ★★★ Săn Bug Bẫy Tử Huyệt",
+    "number": "Bài 3.7 (Khó — Checkpoint Tiết 2)",
+    "title": "Truy Tìm & Sửa 4 Bẫy Tử Huyệt Của Câu Lệnh If–Else",
+    "description": "Đoạn mã giả lập kiểm tra giao dịch ATM và tốc độ xe dưới đây đang chứa đồng thời 4 bẫy kinh điển của Buổi 08.",
+    "question": "Tìm đúng 4 lỗi trong đoạn mã sau, giải thích nguyên nhân từng lỗi và viết lại bản sửa hoàn chỉnh:\n```csharp\nstatic string ProcessOrder(double total, bool isVip)\n{\n    if (total < 0);\n        return \"Loi tong tien am\";\n    if (isVip = true)\n        if (total >= 100)\n            Console.WriteLine(\"Tang qua VIP\");\n    else\n        return \"Don thuong\";\n    if (total >= 50) return \"Giam 5%\";\n    else if (total >= 500) return \"Giam 20%\";\n    return \"Khong giam\";\n}\n```",
+    "hint": "Kiểm tra theo thứ tự: (1) dấu `;` sau `if (total < 0)`, (2) gán `isVip = true`, (3) Dangling-Else không `{}`, (4) nhánh `>= 50` đứng trước `>= 500`.",
+    "solution": "```csharp\nstatic string ProcessOrder(double total, bool isVip)\n{\n    if (total < 0) return \"Loi tong tien am\";\n    if (isVip)\n    {\n        if (total >= 100) Console.WriteLine(\"Tang qua VIP\");\n    }\n    else\n    {\n        return \"Don thuong\";\n    }\n    if (total >= 500) return \"Giam 20%\";\n    if (total >= 50) return \"Giam 5%\";\n    return \"Khong giam\";\n}\n```"
+  },
+  {
+    "id": "b8-ex5",
+    "type": "exercises",
+    "category": "Phần IV • ★★☆ Case Study Tài chính",
+    "number": "Bài 4.3–4.4 (Thuế & Tiền Điện Bậc Thang)",
+    "title": "Tính Thuế TNCN & Tiền Điện Sinh Hoạt Lũy Tiến Từng Phần (decimal)",
+    "description": "Áp dụng rẽ nhánh bậc thang cộng dồn từng khúc cho bài toán tài chính thực tế bằng kiểu decimal chính xác tuyệt đối.",
+    "question": "1) Cài đặt hàm `static decimal CalculateElectricityBill(int kwh)` theo 4 bậc lũy tiến: 0–50 kWh (1.800đ), 51–100 kWh (2.000đ), 101–200 kWh (2.500đ), >200 kWh (3.000đ). Nếu `kwh < 0` trả về `-1m`.\n2) Viết 4 test case quanh mốc biên `50, 51, 100, 200` để kiểm chứng công thức cộng dồn bậc trước.",
+    "hint": "Ví dụ với 120 kWh: 50*1800 + 50*2000 + (120-100)*2500 = 90.000 + 100.000 + 50.000 = 240.000 đ.",
+    "solution": "```csharp\nstatic decimal CalculateElectricityBill(int kwh)\n{\n    if (kwh < 0) return -1m;\n    if (kwh <= 50)  return kwh * 1800m;\n    if (kwh <= 100) return 50m * 1800m + (kwh - 50) * 2000m;\n    if (kwh <= 200) return 50m * 1800m + 50m * 2000m + (kwh - 100) * 2500m;\n    return 50m * 1800m + 50m * 2000m + 100m * 2500m + (kwh - 200) * 3000m;\n}\n```"
+  },
+  {
+    "id": "b8-ex6",
+    "type": "exercises",
+    "category": "Phần IV • ★★★ Case Study Hình học EPSILON",
+    "number": "Bài 4.5 (Phân loại Tam giác & Giải PT Bậc 2)",
+    "title": "Kiểm Tra & Phân Loại Tam Giác Với Sai Số EPSILON = 1e-6",
+    "description": "Kết hợp kiểm tra bất đẳng thức tam giác, phân cấp thứ tự điều kiện (Đều -> Vuông cân -> Cân/Vuông -> Thường) và so sánh số thực theo chuẩn IEEE-754.",
+    "question": "Hoàn thiện hàm `static string ClassifyTriangle(double a, double b, double c)` (dùng `const double EPS = 1e-6`) sao cho phân loại chính xác bộ 3 cạnh `(1, 1, Math.Sqrt(2))` là \"Tam giac vuong can\" và `(5, 5, 5)` là \"Tam giac deu\".",
+    "hint": "Tạo helper `AlmostEqual(x, y) => Math.Abs(x - y) < 1e-6`; kiểm tra isEquilateral trước isRight && isIso, sau đó mới tới isRight hoặc isIso.",
+    "solution": "```csharp\nstatic bool AlmostEqual(double x, double y) => Math.Abs(x - y) < 1e-6;\n\nstatic string ClassifyTriangle(double a, double b, double c)\n{\n    if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a)\n        return \"Khong phai tam giac\";\n    bool eqAB = AlmostEqual(a, b), eqBC = AlmostEqual(b, c), eqAC = AlmostEqual(a, c);\n    if (eqAB && eqBC) return \"Tam giac deu\";\n    bool isRight = AlmostEqual(a*a + b*b, c*c) || AlmostEqual(a*a + c*c, b*b) || AlmostEqual(b*b + c*c, a*a);\n    bool isIso = eqAB || eqBC || eqAC;\n    if (isRight && isIso) return \"Tam giac vuong can\";\n    if (isRight) return \"Tam giac vuong\";\n    if (isIso) return \"Tam giac can\";\n    return \"Tam giac thuong\";\n}\n```"
+  },
+  {
+    "id": "b8-ex7",
+    "type": "making-a-difference",
+    "category": "Mini-Lab 5.1 • Trọng tâm Slide 38–42",
+    "number": "Mini-Lab 5.1 (IsValidDate)",
+    "title": "Hệ Thống Kiểm Tra Ngày Hợp Lệ Boss–Worker (IsValidDate)",
+    "description": "Bài thực hành trọng tâm cuối Buổi 08 tổng hợp tách hàm (Buổi 6–7) với kiểm soát Guard Clauses và logic năm nhuận Gregorian.",
+    "question": "Xây dựng chương trình Console hoàn chỉnh gồm 3 hàm static:\n1) `IsLeapYear(int year)`: năm chia hết 400 HOẶC (chia hết 4 và không chia hết 100).\n2) `GetDaysInMonth(int month, int year)`: trả về 28/29/30/31 ngày (nếu month ngoài 1..12 trả về 0).\n3) `IsValidDate(int day, int month, int year)`: áp dụng Guard Clauses kiểm tra hợp lệ và test đủ 7 test cases (bao gồm 29/02/1900, 29/02/2000, 29/02/2024, 29/02/2023, 31/04/2026).",
+    "hint": "Dùng `!int.TryParse(..., out int val)` trong Main() để chặn mọi input chữ cái/rỗng trước khi gọi IsValidDate.",
+    "solution": "```csharp\nstatic bool IsLeapYear(int y) => (y % 400 == 0) || (y % 4 == 0 && y % 100 != 0);\n\nstatic int GetDaysInMonth(int m, int y)\n{\n    if (m < 1 || m > 12) return 0;\n    if (m == 2) return IsLeapYear(y) ? 29 : 28;\n    if (m == 4 || m == 6 || m == 9 || m == 11) return 30;\n    return 31;\n}\n\nstatic bool IsValidDate(int d, int m, int y)\n{\n    if (y < 1 || m < 1 || m > 12 || d < 1) return false;\n    return d <= GetDaysInMonth(m, y);\n}\n```"
+  },
+  {
+    "id": "b8-ex8",
+    "type": "making-a-difference",
+    "category": "Tổng hợp 5.2 • BTVN 1 & 2",
+    "number": "Tổng hợp 5.2 (Bãi Xe & Tín Dụng)",
+    "title": "Phí Giữ Xe Bậc Thang & Hệ Thống Đánh Giá Tín Dụng (Guard + Nested)",
+    "description": "Hai bài toán nghiệp vụ BTVN Buổi 08 kết hợp làm tròn giờ gửi xe và kiểm tra đa điều kiện tài chính ngân hàng.",
+    "question": "Thực hiện 2 bài BTVN:\n1) `CalcParkingFee(double hours, bool isOvernight)`: 2 giờ đầu 10.000đ, giờ thứ 3–5 mỗi giờ 7.000đ, từ giờ 6 trở đi mỗi giờ 5.000đ (giờ lẻ làm tròn lên bằng `Math.Ceiling`); nếu qua đêm (`isOvernight`) cộng phụ thu 30.000đ.\n2) `AssessCreditRisk(int age, decimal monthlyIncome, int creditScore, bool hasDefault)`: Tuổi [21..65], không có nợ xấu (!hasDefault); hạn mức duyệt theo điểm tín dụng (>= 750 -> Hạng A vay tối đa 12× thu nhập; >= 650 -> Hạng B tối đa 6× thu nhập; < 650 -> Từ chối).",
+    "hint": "Với `CalcParkingFee`, chặn `hours <= 0` trả `0m`, dùng `(int)Math.Ceiling(hours)` để đổi số giờ thực sang giờ nguyên làm tròn lên trước khi xét bậc.",
+    "solution": "```csharp\nstatic decimal CalcParkingFee(double hours, bool isOvernight)\n{\n    if (hours <= 0) return 0m;\n    int billHours = (int)Math.Ceiling(hours);\n    decimal fee = 0m;\n    if (billHours <= 2) fee = 10000m;\n    else if (billHours <= 5) fee = 10000m + (billHours - 2) * 7000m;\n    else fee = 10000m + 3m * 7000m + (billHours - 5) * 5000m;\n    return isOvernight ? fee + 30000m : fee;\n}\n```"
+  },
+  {
+    "id": "b8-ex9",
+    "type": "making-a-difference",
+    "category": "Đồ án Mini 5.3 • Capstone Lab 08",
+    "number": "Capstone 5.3 (Rubric 10đ)",
+    "title": "Đồ Án Mini Cuối Buổi: DecisionStudioApp (Menu 4 Công Cụ Ra Quyết Định)",
+    "description": "Đóng gói toàn bộ Case Study và Mini-Lab của Buổi 08 thành một ứng dụng Console chuẩn mực có Menu điều phối, TryParse an toàn và Boundary Test tự động.",
+    "question": "Xây dựng ứng dụng `DecisionStudioApp` hỗ trợ 4 chức năng (chọn `1..4` hoặc `0` thoát bằng `if...else if` + `int.TryParse`):\n1) Tính Thuế TNCN Lũy Tiến 4 bậc (decimal)\n2) Kiểm Tra & Phân Loại Tam Giác (double + EPSILON)\n3) Kiểm Tra Ngày Hợp Lệ & Năm Nhuận (`IsValidDate`)\n4) Chạy Bộ 7 Test Cases Tự Động Kiểm Chứng Mọi Biên (Boundary Suite).\n(Chấm theo Rubric 10đ trong Tài liệu Thực hành Buổi 08).",
+    "hint": "Tách mỗi chức năng thành hàm Worker riêng (CalcTax, ClassifyTriangle, IsValidDate, RunBoundaryTests); hàm Main() chỉ hiển thị Menu và điều phối bằng if/else if.",
+    "solution": "```csharp\nstatic void RunBoundaryTests()\n{\n    Console.WriteLine($\"Thue 25tr = {CalculateTax(25_000_000m):N0} d\");\n    Console.WriteLine($\"(1,1,sqrt2) = {ClassifyTriangle(1, 1, Math.Sqrt(2))}\");\n    Console.WriteLine($\"29/02/1900 valid? {IsValidDate(29, 2, 1900)}\");\n    Console.WriteLine($\"29/02/2000 valid? {IsValidDate(29, 2, 2000)}\");\n}\n```"
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.EXERCISES_CHAPTER_01 = (typeof EXERCISES_CHAPTER_01 !== 'undefined') ? EXERCISES_CHAPTER_01 : [];
   window.EXERCISES_CHAPTER_02 = (typeof EXERCISES_CHAPTER_02 !== 'undefined') ? EXERCISES_CHAPTER_02 : [];
@@ -1185,7 +1320,8 @@ if (typeof window !== 'undefined') {
   window.EXERCISES_CHAPTER_05 = (typeof EXERCISES_CHAPTER_05 !== 'undefined') ? EXERCISES_CHAPTER_05 : [];
   window.EXERCISES_BUOI_06 = (typeof EXERCISES_BUOI_06 !== 'undefined') ? EXERCISES_BUOI_06 : [];
   window.EXERCISES_BUOI_07 = (typeof EXERCISES_BUOI_07 !== 'undefined') ? EXERCISES_BUOI_07 : [];
+  window.EXERCISES_BUOI_08 = (typeof EXERCISES_BUOI_08 !== 'undefined') ? EXERCISES_BUOI_08 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06, EXERCISES_BUOI_07 };
+  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06, EXERCISES_BUOI_07, EXERCISES_BUOI_08 };
 }

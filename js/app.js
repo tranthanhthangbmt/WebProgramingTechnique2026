@@ -6,7 +6,7 @@
 
 // State Management
 const savedChapter = parseInt(localStorage.getItem('activeChapter'), 10);
-const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 19];
+const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 19];
 const AppState = {
   currentTab: localStorage.getItem('activeTab') || 'overview',
   currentChapter: VALID_CHAPTERS.includes(savedChapter) ? savedChapter : 1,
@@ -34,6 +34,9 @@ function getCurrentQuiz() {
   if (AppState.currentChapter === 19) {
     return (typeof QUIZ_CHAPTER_04 !== 'undefined') ? QUIZ_CHAPTER_04 : [];
   }
+  if (AppState.currentChapter === 8) {
+    return (typeof QUIZ_BUOI_08 !== 'undefined') ? QUIZ_BUOI_08 : [];
+  }
   if (AppState.currentChapter === 7) {
     return (typeof QUIZ_BUOI_07 !== 'undefined') ? QUIZ_BUOI_07 : [];
   }
@@ -59,6 +62,9 @@ function getCurrentExercises() {
   if (AppState.currentChapter === 19) {
     return (typeof EXERCISES_CHAPTER_04 !== 'undefined') ? EXERCISES_CHAPTER_04 : [];
   }
+  if (AppState.currentChapter === 8) {
+    return (typeof EXERCISES_BUOI_08 !== 'undefined') ? EXERCISES_BUOI_08 : [];
+  }
   if (AppState.currentChapter === 7) {
     return (typeof EXERCISES_BUOI_07 !== 'undefined') ? EXERCISES_BUOI_07 : [];
   }
@@ -83,6 +89,9 @@ function getCurrentExercises() {
 function getCurrentTranscripts() {
   if (AppState.currentChapter === 19) {
     return (typeof SLIDE_TRANSCRIPTS_CHAPTER_04 !== 'undefined') ? SLIDE_TRANSCRIPTS_CHAPTER_04 : {};
+  }
+  if (AppState.currentChapter === 8) {
+    return (typeof SLIDE_TRANSCRIPTS_BUOI_08 !== 'undefined') ? SLIDE_TRANSCRIPTS_BUOI_08 : {};
   }
   if (AppState.currentChapter === 7) {
     return (typeof SLIDE_TRANSCRIPTS_BUOI_07 !== 'undefined') ? SLIDE_TRANSCRIPTS_BUOI_07 : {};
@@ -462,8 +471,8 @@ function switchChapter(ch) {
   if (searchInput) searchInput.value = '';
   renderExerciseList();
 
-  // Đồng bộ Buổi học ở mục Tutor AI nếu nằm trong Buổi 1..7 và không ở chế độ 'all'
-  if (chapterNum >= 1 && chapterNum <= 7 && AppState.tutorSession !== 'all') {
+  // Đồng bộ Buổi học ở mục Tutor AI nếu nằm trong Buổi 1..8 và không ở chế độ 'all'
+  if (chapterNum >= 1 && chapterNum <= 8 && AppState.tutorSession !== 'all') {
     AppState.tutorSession = chapterNum;
     if (typeof renderTutorSessionTabs === 'function') renderTutorSessionTabs();
     if (typeof renderTutorExerciseList === 'function') renderTutorExerciseList();
@@ -1680,7 +1689,7 @@ function initTutorBank() {
     });
   });
 
-  if (AppState.currentChapter >= 1 && AppState.currentChapter <= 7) {
+  if (AppState.currentChapter >= 1 && AppState.currentChapter <= 8) {
     AppState.tutorSession = AppState.currentChapter;
   } else {
     AppState.tutorSession = 1;
@@ -1782,7 +1791,8 @@ function renderTutorExerciseList() {
 
   if (metaBar) {
     if (AppState.tutorSession === 'all') {
-      metaBar.innerHTML = `<div><strong>Tất cả Buổi 01 → Buổi 07</strong> • Tổng hợp toàn bộ kho bài tập CSDL PDF</div><div>Hiển thị: <strong>${filtered.length}</strong> bài</div>`;
+      const lastSess = TUTOR_CSDL_SESSIONS.length ? TUTOR_CSDL_SESSIONS[TUTOR_CSDL_SESSIONS.length - 1].session : 8;
+      metaBar.innerHTML = `<div><strong>Tất cả Buổi 01 → Buổi ${String(lastSess).padStart(2, '0')}</strong> • Tổng hợp toàn bộ kho bài tập CSDL PDF</div><div>Hiển thị: <strong>${filtered.length}</strong> bài</div>`;
     } else if (targetSessions.length === 1) {
       const s = targetSessions[0];
       metaBar.innerHTML = `<div><strong>Buổi ${String(s.session).padStart(2, '0')}:</strong> ${escapeHtml(s.title)} <span style="opacity:0.75;">(${escapeHtml(s.reference)})</span></div><div>Hiển thị: <strong>${filtered.length}/${s.exercises.length}</strong> bài</div>`;
