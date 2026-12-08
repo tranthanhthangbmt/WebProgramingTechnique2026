@@ -1702,22 +1702,22 @@ function initTutorBank() {
   }
 
   const previewPre = document.getElementById('tutorInstructionPreview');
-  if (previewPre && typeof TUTOR_INSTRUCTION_V6_TEXT === 'string') {
-    previewPre.textContent = TUTOR_INSTRUCTION_V6_TEXT;
+  if (previewPre && typeof TUTOR_INSTRUCTION_V7_TEXT === 'string') {
+    previewPre.textContent = TUTOR_INSTRUCTION_V7_TEXT;
   }
 
   renderTutorSessionTabs();
   renderTutorExerciseList();
 }
 
-window.copyTutorInstructionV6 = function(btn) {
-  if (typeof TUTOR_INSTRUCTION_V6_TEXT !== 'string' || !TUTOR_INSTRUCTION_V6_TEXT) return;
-  window.copyCode(btn, TUTOR_INSTRUCTION_V6_TEXT);
+window.copyTutorInstructionV7 = function(btn) {
+  if (typeof TUTOR_INSTRUCTION_V7_TEXT !== 'string' || !TUTOR_INSTRUCTION_V7_TEXT) return;
+  window.copyCode(btn, TUTOR_INSTRUCTION_V7_TEXT);
 };
 
-window.copyTutorCanvas5 = function(btn) {
-  if (typeof TUTOR_CANVAS5_TEXT !== 'string' || !TUTOR_CANVAS5_TEXT) return;
-  window.copyCode(btn, TUTOR_CANVAS5_TEXT);
+window.copyTutorCanvasV7 = function(btn) {
+  if (typeof TUTOR_CANVAS_V7_TEXT !== 'string' || !TUTOR_CANVAS_V7_TEXT) return;
+  window.copyCode(btn, TUTOR_CANVAS_V7_TEXT);
 };
 
 function renderTutorSessionTabs() {
@@ -1840,7 +1840,7 @@ window.copyTutorPrompt = function(btn, code, mode) {
     const chosenMode = (AppState.tutorCoachMode && AppState.tutorCoachMode !== 'default')
       ? AppState.tutorCoachMode
       : ex.level;
-    text = `Mở Canvas và hướng dẫn mình làm bài ${ex.code} (Buổi ${String(ex.session).padStart(2, '0')} — Cấp độ hướng dẫn: ${chosenMode}).\n[Tên bài]: ${ex.name}\n[Đề bài]: ${ex.prompt}\n[Test Cases chuẩn]: ${ex.testCases}`;
+    text = `Mình chọn làm bài ${ex.code} (Buổi ${String(ex.session).padStart(2, '0')} — Cấp độ hướng dẫn: ${chosenMode}). Hãy bật giao diện canvas từ file canvas.txt để mình gõ code và chat với bạn nhé.\n[Tên bài]: ${ex.name}\n[Đề bài]: ${ex.prompt}\n[Test Cases chuẩn]: ${ex.testCases}`;
   }
   window.copyCode(btn, text);
 };

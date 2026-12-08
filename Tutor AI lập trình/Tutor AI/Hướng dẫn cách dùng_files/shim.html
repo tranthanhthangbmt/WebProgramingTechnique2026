@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<!-- saved from url=(0133)blob:https://2cmkl0hprcy0j7zc6h4duar5tzzqghvjvlpfpbiolsg2ww7c10-h1033611866.scf.usercontent.goog/f4c21586-6cb2-42f4-9f5c-2433b52de182 -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNDYyMjc0MTU0MjYwNDkyNzgwOCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzQ4NTVhNjhjOTEwNDVhMGFfY2FudmFzLWI0LTAyLmh0bWwtMjc2In0sImV4cCI6MTc5NjcwNDkzOCwiaWF0IjoxNzk2NzAxMzM4LCJhbGciOiJSUzI1NiJ9.eSARj3wDgMXvgSXG7J_aYidFBubvACdKJOpMnPKm16Kxvkzsifuci09U1n90IaUKceNapHdibhPML_1gxhk9Y2srRHhPbyl_qdrL0n1wxpsFbP7JvGWkW92iZs4z0SjPCAH_41nEoEmPmV5Pe5jQZx4dRbxETL4iOd_UU1zdqgVxf-YPHJ2zs9-Pf5EIaivdbeIpz-SAdTT_BzilHOBxmif7331CSaEjsN1zrtJe-L7zg02GDTd5Oa8kqnpDTmBdVN107bbWlEE11Anwjlj-svCXXtGZEIZea6TGM7-6XWTQZAvyf-PmgpYWC7M1H-MYnJVSdhF_8TDTWndiIddq3w","c_4855a68c91045a0a_canvas-b4-02.html-276")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main.cs — C# Minimal IDE (B4-02)</title>
+    <style>
+        :root {
+            --bg-topbar: #181c28;
+            --bg-editor: #1c2130;
+            --bg-console: #151924;
+            --bg-btn: #252b3b;
+            --bg-btn-hover: #2f374b;
+            --border: #2a3142;
+            --border-btn: #3b4358;
+            --text-main: #f1f5f9;
+            --text-muted: #8b95ad;
+            --gutter-text: #5c677d;
+            --active-line: rgba(255, 255, 255, 0.045);
+            --blue-run: #1a73e8;
+            --blue-run-hover: #1565c0;
+            --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-code: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-editor);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout */
+        .app {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* Top Bar (46px) */
+        .topbar {
+            height: 46px;
+            min-height: 46px;
+            background: var(--bg-topbar);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            user-select: none;
+            z-index: 20;
+        }
+
+        .tab-group {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .tab-active {
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            background: var(--bg-editor);
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            border-right: 1px solid var(--border);
+            position: relative;
+        }
+
+        /* Seamless merge with editor */
+        .tab-active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: var(--bg-editor);
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+        }
+
+        .btn {
+            height: 32px;
+            padding: 0 13px;
+            border-radius: 5px;
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--border-btn);
+            background: var(--bg-btn);
+            color: #e2e8f0;
+            transition: background 0.12s ease, border-color 0.12s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: var(--bg-btn-hover);
+            border-color: #4b556f;
+        }
+
+        .btn:active {
+            transform: translateY(0.5px);
+        }
+
+        .btn-subtle {
+            background: transparent;
+            border-color: var(--border);
+            color: #cbd5e1;
+        }
+
+        .btn-subtle:hover, .btn-subtle.active {
+            background: var(--bg-btn);
+            border-color: var(--border-btn);
+            color: #ffffff;
+        }
+
+        .btn-run {
+            background: var(--blue-run);
+            border-color: var(--blue-run);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 0 16px;
+        }
+
+        .btn-run:hover {
+            background: var(--blue-run-hover);
+            border-color: var(--blue-run-hover);
+        }
+
+        .copy-badge {
+            font-size: 11px;
+            color: #4ec9b0;
+            display: none;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        /* Main Editor Area */
+        .editor-wrapper {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            position: relative;
+            background: var(--bg-editor);
+            overflow: hidden;
+        }
+
+        /* Line Numbers Gutter */
+        .gutter {
+            width: 52px;
+            min-width: 52px;
+            background: var(--bg-editor);
+            border-right: 1px solid rgba(42, 49, 66, 0.55);
+            padding: 12px 10px 12px 0;
+            font-family: var(--font-code);
+            font-size: 15px;
+            line-height: 1.65;
+            text-align: right;
+            color: var(--gutter-text);
+            user-select: none;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gutter-line {
+            height: 24.75px; /* 15px * 1.65 */
+            padding-right: 2px;
+        }
+
+        .gutter-line.active {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* Layered Code Container */
+        .code-stage {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .active-line-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 24.75px;
+            background: var(--active-line);
+            pointer-events: none;
+            z-index: 1;
+            transform: translateY(12px);
+        }
+
+        #highlight-layer,
+        #code-editor {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 12px 16px;
+            border: 0;
+            font-family: var(--font-code);
+            font-size: 15px;
+            line-height: 1.65;
+            tab-size: 4;
+            -moz-tab-size: 4;
+            white-space: pre;
+            word-wrap: normal;
+            overflow: auto;
+            letter-spacing: 0;
+        }
+
+        #highlight-layer {
+            z-index: 2;
+            pointer-events: none;
+            color: #e2e8f0;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        #highlight-layer code {
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+        #code-editor {
+            z-index: 3;
+            background: transparent;
+            color: transparent;
+            caret-color: #f8fafc;
+            resize: none;
+            outline: none;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #code-editor::selection {
+            background: rgba(56, 139, 253, 0.35);
+            color: transparent;
+        }
+
+        /* C# Syntax Highlighting Tokens */
+        .tok-comment { color: #5c677d; font-style: italic; }
+        .tok-string  { color: #a6e22e; }
+        .tok-keyword { color: #c792ea; }
+        .tok-type    { color: #4ec9b0; }
+        .tok-number  { color: #f78c6c; }
+        .tok-class   { color: #e5c07b; }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: var(--bg-editor); }
+        ::-webkit-scrollbar-thumb { background: #2c3448; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3e4863; }
+
+        /* Compact Slide-Up Output Console (Hidden by default) */
+        .console-panel {
+            display: none;
+            flex-direction: column;
+            height: 205px;
+            min-height: 150px;
+            background: var(--bg-console);
+            border-top: 1px solid var(--border);
+            z-index: 15;
+        }
+
+        .console-panel.open {
+            display: flex;
+        }
+
+        .console-header {
+            height: 38px;
+            min-height: 38px;
+            background: var(--bg-topbar);
+            border-bottom: 1px solid var(--border);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .console-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ec9b0;
+        }
+
+        .console-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: flex-end;
+            max-width: 560px;
+        }
+
+        .input-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .console-input {
+            flex: 1;
+            min-width: 110px;
+            max-width: 240px;
+            height: 26px;
+            background: var(--bg-editor);
+            border: 1px solid var(--border-btn);
+            border-radius: 4px;
+            padding: 0 8px;
+            color: #f1f5f9;
+            font-family: var(--font-code);
+            font-size: 12px;
+            outline: none;
+        }
+
+        .console-input:focus {
+            border-color: var(--blue-run);
+        }
+
+        .btn-sm {
+            height: 26px;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+
+        .console-output {
+            flex: 1;
+            padding: 10px 14px;
+            font-family: var(--font-code);
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #e2e8f0;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+
+        .console-output.error {
+            color: #f87171;
+        }
+
+        /* Floating Problem Reference Popover */
+        .popover {
+            display: none;
+            position: fixed;
+            top: 54px;
+            right: 12px;
+            width: min(440px, calc(100vw - 24px));
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+            background: #1b2030;
+            border: 1px solid var(--border-btn);
+            border-radius: 8px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            padding: 14px 16px;
+            z-index: 50;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+
+        .popover.open {
+            display: block;
+        }
+
+        .popover-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .popover-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .popover-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .popover-close:hover {
+            background: var(--bg-btn);
+            color: #fff;
+        }
+
+        .popover code {
+            font-family: var(--font-code);
+            font-size: 12px;
+            background: #121622;
+            color: #4ec9b0;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .popover ul {
+            margin: 6px 0 10px 18px;
+        }
+
+        .popover li {
+            margin-bottom: 3px;
+        }
+
+        .tc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-family: var(--font-code);
+            font-size: 12px;
+        }
+
+        .tc-table th, .tc-table td {
+            border: 1px solid var(--border);
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .tc-table th {
+            background: #151924;
+            color: #94a3b8;
+            font-family: var(--font-ui);
+            font-weight: 600;
+        }
+
+        .tc-table td:last-child {
+            color: #a6e22e;
+        }
+
+        @media (max-width: 640px) {
+            .input-label { display: none; }
+            .btn { padding: 0 9px; font-size: 12px; }
+            .tab-active { padding: 0 14px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="tab-group">
+                <div class="tab-active">Main.cs</div>
+            </div>
+            <div class="actions">
+                <span id="copy-badge" class="copy-badge" style="display: none;">✓ Đã chép</span>
+                <button id="btn-problem" class="btn btn-subtle" type="button" title="Xem đề bài B4-02">Đề B4-02</button>
+                <button id="btn-copy" class="btn btn-subtle" type="button" title="Sao chép code">Copy</button>
+                <button id="btn-clear" class="btn" type="button" title="Xóa / khôi phục khung mẫu">Clear</button>
+                <button id="btn-run" class="btn btn-run" type="button" title="Chạy thử (Ctrl+Enter)">Run ▶</button>
+            </div>
+        </header>
+
+        <!-- Main Editor Area -->
+        <main class="editor-wrapper">
+            <div id="gutter" class="gutter" aria-hidden="true"><div class="gutter-line">1</div><div class="gutter-line">2</div><div class="gutter-line">3</div><div class="gutter-line">4</div><div class="gutter-line">5</div><div class="gutter-line">6</div><div class="gutter-line">7</div><div class="gutter-line">8</div><div class="gutter-line">9</div><div class="gutter-line">10</div><div class="gutter-line">11</div><div class="gutter-line">12</div><div class="gutter-line">13</div><div class="gutter-line">14</div><div class="gutter-line">15</div><div class="gutter-line">16</div><div class="gutter-line">17</div><div class="gutter-line">18</div><div class="gutter-line active">19</div></div>
+            <div class="code-stage">
+                <div id="active-line-bar" class="active-line-bar" style="transform: translateY(457.5px);"></div>
+                <pre id="highlight-layer" aria-hidden="true"><code id="highlight-code"><span class="tok-comment">// Bai B4-02: Nhap diem 3 mon Toan - Ly - Hoa an toan &amp; Xep loai</span>
+<span class="tok-comment">// Nhan Ctrl+Enter hoac nut Run de chay thu</span>
+
+<span class="tok-keyword">using</span> System;
+
+<span class="tok-keyword">class</span> <span class="tok-class">Program</span>
+{
+    <span class="tok-keyword">static</span> <span class="tok-keyword">void</span> Main()
+    {
+        <span class="tok-comment">// TODO 1: Nhap an toan diem Toan, Ly, Hoa trong doan [0..10] bang double.TryParse</span>
+        <span class="tok-comment">// Neu sai dinh dang hoac ngoai [0..10], in thong bao loi va return;</span>
+
+        <span class="tok-comment">// TODO 2: Tinh diem trung binh (Toan he so 2, Ly he so 1, Hoa he so 1)</span>
+
+        <span class="tok-comment">// TODO 3: Xep loai (Gioi &gt;= 8.0, Kha &gt;= 6.5, Trung binh &gt;= 5.0, Yeu &lt; 5.0)</span>
+
+        <span class="tok-comment">// TODO 4: In ket qua DTB (2 chu so thap phan :F2) va Xep loai</span>
+    }
+}</code></pre>
+                <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="C# Code Editor"></textarea>
+            </div>
+        </main>
+
+        <!-- Compact Slide-Up Output Console (Hidden by default) -->
+        <section id="console-panel" class="console-panel" aria-label="Output Console">
+            <div class="console-header">
+                <div class="console-title">
+                    <span class="status-dot"></span>
+                    <span>Output</span>
+                </div>
+                <div class="console-controls">
+                    <label for="console-input" class="input-label">Input (cách nhau bởi ;):</label>
+                    <input id="console-input" class="console-input" type="text" value="8.5; 7.5; 9.0" placeholder="VD: 8.5; 7.5; 9.0">
+                    <button id="btn-console-run" class="btn btn-run btn-sm" type="button">Run</button>
+                    <button id="btn-console-close" class="btn btn-subtle btn-sm" type="button" title="Đóng Output">✕</button>
+                </div>
+            </div>
+            <pre id="console-output" class="console-output"></pre>
+        </section>
+    </div>
+
+    <!-- Floating Problem Reference Popover -->
+    <aside id="problem-popover" class="popover" role="dialog" aria-label="Đề bài B4-02">
+        <div class="popover-header">
+            <div class="popover-title">Đề B4-02 — Điểm 3 Môn &amp; Xếp Loại</div>
+            <button id="btn-popover-close" class="popover-close" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <p>Nhập 3 điểm <strong>Toán</strong>, <strong>Lý</strong>, <strong>Hóa</strong> ∈ <code>[0..10]</code> bằng <code>double.TryParse</code>. Nếu sai định dạng hoặc ngoài <code>[0..10]</code> thì báo lỗi và dừng sớm (<code>return;</code>).</p>
+        <ul>
+            <li><strong>ĐTB</strong> = <code>(Toán * 2 + Lý + Hóa) / 4.0</code> (in <code>:F2</code>)</li>
+            <li><strong>Xếp loại:</strong> Giỏi (≥ 8.0), Khá (≥ 6.5), Trung bình (≥ 5.0), Yếu (&lt; 5.0).</li>
+        </ul>
+        <table class="tc-table">
+            <thead>
+                <tr>
+                    <th>Input (Toán; Lý; Hóa)</th>
+                    <th>Kết quả mong đợi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>8.5; 7.5; 9.0</td>
+                    <td>8.38 - Giỏi</td>
+                </tr>
+                <tr>
+                    <td>6.0; 7.0; 7.0</td>
+                    <td>6.50 - Khá</td>
+                </tr>
+                <tr>
+                    <td>11; 7; 8</td>
+                    <td style="color:#f78c6c;">Lỗi điểm không hợp lệ</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+
+    <script>
+        const STARTER_CODE = `// Bai B4-02: Nhap diem 3 mon Toan - Ly - Hoa an toan & Xep loai
+// Nhan Ctrl+Enter hoac nut Run de chay thu
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // TODO 1: Nhap an toan diem Toan, Ly, Hoa trong doan [0..10] bang double.TryParse
+        // Neu sai dinh dang hoac ngoai [0..10], in thong bao loi va return;
+
+        // TODO 2: Tinh diem trung binh (Toan he so 2, Ly he so 1, Hoa he so 1)
+
+        // TODO 3: Xep loai (Gioi >= 8.0, Kha >= 6.5, Trung binh >= 5.0, Yeu < 5.0)
+
+        // TODO 4: In ket qua DTB (2 chu so thap phan :F2) va Xep loai
+    }
+}`;
+
+        const editor = document.getElementById('code-editor');
+        const highlightLayer = document.getElementById('highlight-layer');
+        const highlightCode = document.getElementById('highlight-code');
+        const gutter = document.getElementById('gutter');
+        const activeLineBar = document.getElementById('active-line-bar');
+        const consolePanel = document.getElementById('console-panel');
+        const consoleInput = document.getElementById('console-input');
+        const consoleOutput = document.getElementById('console-output');
+        const problemPopover = document.getElementById('problem-popover');
+        const btnProblem = document.getElementById('btn-problem');
+        const copyBadge = document.getElementById('copy-badge');
+
+        const LINE_HEIGHT = 24.75; // 15px * 1.65
+        const PAD_TOP = 12;
+
+        // Fast single-pass C# syntax highlighter
+        const TOKEN_REGEX = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|\$?"(?:\\.|[^"\\])*"|\b(?:using|public|private|static|class|void|if|else|return|for|while|out|var|new|true|false)\b|\b(?:string|double|int|float|bool|char|decimal)\b|\b(?:Program|Console)\b|\b\d+(?:\.\d+)?[fFdDmMlL]?\b)/g;
+        const KEYWORDS = new Set(['using', 'public', 'private', 'static', 'class', 'void', 'if', 'else', 'return', 'for', 'while', 'out', 'var', 'new', 'true', 'false']);
+        const TYPES = new Set(['string', 'double', 'int', 'float', 'bool', 'char', 'decimal']);
+        const CLASSES = new Set(['Program', 'Console']);
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function highlightCSharp(code) {
+            let result = '';
+            let lastIndex = 0;
+            let match;
+            TOKEN_REGEX.lastIndex = 0;
+
+            while ((match = TOKEN_REGEX.exec(code)) !== null) {
+                if (match.index > lastIndex) {
+                    result += escapeHtml(code.slice(lastIndex, match.index));
+                }
+                const tok = match[0];
+                const safe = escapeHtml(tok);
+
+                if (tok.startsWith('//') || tok.startsWith('/*')) {
+                    result += `<span class="tok-comment">${safe}</span>`;
+                } else if (tok.startsWith('"') || tok.startsWith('$"')) {
+                    result += `<span class="tok-string">${safe}</span>`;
+                } else if (KEYWORDS.has(tok)) {
+                    result += `<span class="tok-keyword">${safe}</span>`;
+                } else if (TYPES.has(tok)) {
+                    result += `<span class="tok-type">${safe}</span>`;
+                } else if (CLASSES.has(tok)) {
+                    result += `<span class="tok-class">${safe}</span>`;
+                } else {
+                    result += `<span class="tok-number">${safe}</span>`;
+                }
+                lastIndex = TOKEN_REGEX.lastIndex;
+            }
+
+            if (lastIndex < code.length) {
+                result += escapeHtml(code.slice(lastIndex));
+            }
+            // Trailing newline prevents height mismatch on last empty line
+            return result + (code.endsWith('\n') ? ' ' : '');
+        }
+
+        let lastLineCount = 0;
+        let lastActiveLine = -1;
+
+        function getActiveLineIndex() {
+            const before = editor.value.slice(0, editor.selectionStart);
+            return before.split('\n').length - 1;
+        }
+
+        function updateEditorView() {
+            const val = editor.value;
+            highlightCode.innerHTML = highlightCSharp(val);
+
+            const lineCount = val.split('\n').length;
+            const activeLine = getActiveLineIndex();
+
+            if (lineCount !== lastLineCount) {
+                let html = '';
+                for (let i = 0; i < lineCount; i++) {
+                    html += `<div class="gutter-line${i === activeLine ? ' active' : ''}">${i + 1}</div>`;
+                }
+                gutter.innerHTML = html;
+                lastLineCount = lineCount;
+                lastActiveLine = activeLine;
+            } else if (activeLine !== lastActiveLine) {
+                const prev = gutter.children[lastActiveLine];
+                const curr = gutter.children[activeLine];
+                if (prev) prev.classList.remove('active');
+                if (curr) curr.classList.add('active');
+                lastActiveLine = activeLine;
+            }
+
+            updateActiveLineBar();
+            syncScroll();
+        }
+
+        function updateActiveLineBar() {
+            const activeLine = getActiveLineIndex();
+            const top = PAD_TOP + activeLine * LINE_HEIGHT - editor.scrollTop;
+            activeLineBar.style.transform = `translateY(${top}px)`;
+        }
+
+        function syncScroll() {
+            highlightLayer.scrollTop = editor.scrollTop;
+            highlightLayer.scrollLeft = editor.scrollLeft;
+            gutter.scrollTop = editor.scrollTop;
+            updateActiveLineBar();
+        }
+
+        // Helper to replace selection and set cursor
+        function replaceRange(start, end, text, cursorPos) {
+            editor.value = editor.value.slice(0, start) + text + editor.value.slice(end);
+            editor.selectionStart = editor.selectionEnd = cursorPos;
+            updateEditorView();
+        }
+
+        // Smart Auto-Indent, Auto-Dedent, Tab/Shift+Tab, Auto-Close Pairs
+        editor.addEventListener('keydown', (e) => {
+            // Ctrl+Enter -> Run
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                runCode();
+                return;
+            }
+
+            const val = editor.value;
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+
+            // 1. Smart Enter
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const beforeCursor = val.slice(lineStart, start);
+                const afterCursor = val.slice(end);
+                const indentMatch = beforeCursor.match(/^[ \t]*/);
+                const baseIndent = indentMatch ? indentMatch[0] : '';
+                const trimmedBefore = beforeCursor.trimEnd();
+
+                // Cursor directly between { and } -> expand block
+                if (trimmedBefore.endsWith('{') && afterCursor.startsWith('}')) {
+                    const innerIndent = baseIndent + '    ';
+                    const insert = '\n' + innerIndent + '\n' + baseIndent;
+                    replaceRange(start, end, insert, start + 1 + innerIndent.length);
+                    return;
+                }
+
+                // Line ends with { -> indent +4 spaces
+                if (trimmedBefore.endsWith('{')) {
+                    const nextIndent = baseIndent + '    ';
+                    replaceRange(start, end, '\n' + nextIndent, start + 1 + nextIndent.length);
+                    return;
+                }
+
+                // Otherwise preserve current indentation
+                replaceRange(start, end, '\n' + baseIndent, start + 1 + baseIndent.length);
+                return;
+            }
+
+            // 2. Smart closing brace '}' auto-dedent
+            if (e.key === '}' && start === end) {
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const beforeCursor = val.slice(lineStart, start);
+
+                // Skip over existing '}' if already present
+                if (val[start] === '}') {
+                    e.preventDefault();
+                    editor.selectionStart = editor.selectionEnd = start + 1;
+                    updateEditorView();
+                    return;
+                }
+
+                // If only spaces before cursor and >= 4 spaces, dedent 4 spaces
+                if (/^[ ]{4,}$/.test(beforeCursor)) {
+                    e.preventDefault();
+                    replaceRange(start - 4, end, '}', start - 3);
+                    return;
+                }
+            }
+
+            // 3. Tab & Shift+Tab
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                if (e.shiftKey) {
+                    const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                    const linePrefix = val.slice(lineStart, lineStart + 4);
+                    const spaces = linePrefix.match(/^ {1,4}/);
+                    if (spaces) {
+                        const removeLen = spaces[0].length;
+                        const newStart = Math.max(lineStart, start - removeLen);
+                        replaceRange(lineStart, lineStart + removeLen, '', newStart);
+                    }
+                } else {
+                    replaceRange(start, end, '    ', start + 4);
+                }
+                return;
+            }
+
+            // 4. Auto-closing pairs: {, (, "
+            const pairs = { '{': '}', '(': ')', '"': '"' };
+            if (pairs[e.key] && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                // Skip over closing quote if cursor is right before it
+                if (e.key === '"' && start === end && val[start] === '"') {
+                    e.preventDefault();
+                    editor.selectionStart = editor.selectionEnd = start + 1;
+                    updateEditorView();
+                    return;
+                }
+                e.preventDefault();
+                const selected = val.slice(start, end);
+                const closeChar = pairs[e.key];
+                replaceRange(start, end, e.key + selected + closeChar, start + 1 + selected.length);
+                return;
+            }
+
+            // Skip over closing ')' if typed directly before ')'
+            if (e.key === ')' && start === end && val[start] === ')') {
+                e.preventDefault();
+                editor.selectionStart = editor.selectionEnd = start + 1;
+                updateEditorView();
+                return;
+            }
+        });
+
+        editor.addEventListener('input', updateEditorView);
+        editor.addEventListener('scroll', syncScroll);
+        editor.addEventListener('click', updateEditorView);
+        editor.addEventListener('keyup', (e) => {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+                updateEditorView();
+            }
+        });
+
+        // Lightweight C# Simulator for B4-02
+        function simulateCSharp(code, inputs) {
+            const clean = code.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+            const noStr = clean.replace(/"(?:\\.|[^"\\])*"/g, '""');
+            const openBraces = (noStr.match(/\{/g) || []).length;
+            const closeBraces = (noStr.match(/\}/g) || []).length;
+            if (openBraces !== closeBraces) {
+                throw new Error(`Lỗi cú pháp: Số ngoặc nhọn '{' (${openBraces}) và '}' (${closeBraces}) không khớp.`);
+            }
+
+            const inlineOutVars = new Set();
+            let js = clean;
+
+            // double.TryParse(expr, out double x) / double.TryParse(expr, out x)
+            js = js.replace(/\b(?:double|float|decimal)\.TryParse\s*\(([^,]+),\s*out\s+(?:(?:double|float|decimal|var)\s+)?([A-Za-z_]\w*)\s*\)/g,
+                (_, expr, varName) => {
+                    inlineOutVars.add(varName);
+                    return `__tryParseFloat(${expr}, (v) => { ${varName} = v; })`;
+                });
+
+            // int.TryParse(expr, out int x) / int.TryParse(expr, out x)
+            js = js.replace(/\b(?:int|long|Int32|Int64)\.TryParse\s*\(([^,]+),\s*out\s+(?:(?:int|long|var)\s+)?([A-Za-z_]\w*)\s*\)/g,
+                (_, expr, varName) => {
+                    inlineOutVars.add(varName);
+                    return `__tryParseInt(${expr}, (v) => { ${varName} = v; })`;
+                });
+
+            js = js.replace(/^\s*using\s+[\w.]+;\s*$/gm, '');
+            js = js.replace(/\b(?:public|private|internal)?\s*class\s+\w+\s*\{([\s\S]*)\}\s*$/m, '$1');
+            js = js.replace(/\b(?:public|private|internal)?\s*static\s+(?:async\s+)?[\w<>\[\]?]+\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*\{/g,
+                (_, name, params) => {
+                    const p = params.trim() ? params.split(',').map(x => x.trim().split(/\s+/).pop()).join(', ') : '';
+                    return `function ${name}(${p}) {`;
+                });
+
+            // String interpolation $"..." with optional :F2 formatting
+            js = js.replace(/\$"((?:[^"\\]|\\.)*)"/g, (_, content) => {
+                const tpl = content
+                    .replace(/\{([^}:]+):F(\d+)\}/gi, '${Number($1).toFixed($2)}')
+                    .replace(/\{([^}:]+)(?::[^}]+)?\}/g, '${$1}');
+                return '`' + tpl + '`';
+            });
+
+            js = js.replace(/Console\.ReadLine\s*\(\s*\)/g, '__readLine()');
+            js = js.replace(/\b(?:int|long|Int32|Int64)\.Parse\s*\(/g, '__parseInt(');
+            js = js.replace(/\b(?:double|float|decimal)\.Parse\s*\(/g, '__parseFloat(');
+            js = js.replace(/Console\.WriteLine\s*\(/g, '__writeLine(');
+            js = js.replace(/Console\.Write\s*\(/g, '__write(');
+            js = js.replace(/\b(?:int|long|double|float|decimal|string|bool|char|var)\s+(?=[a-zA-Z_]\w*\s*(?:=|;|,))/g, 'let ');
+            js = js.replace(/\b(\d+(?:\.\d+)?)[fFdDmMlL]\b/g, '$1');
+
+            const preDecls = Array.from(inlineOutVars).map(v => `var ${v};`).join(' ');
+            const fullJs = `${preDecls}\n${js}\nif (typeof Main === 'function') Main();`;
+
+            const queue = inputs.slice();
+            const output = [];
+
+            const runner = new Function(
+                '__readLine', '__writeLine', '__write', '__parseInt', '__parseFloat', '__tryParseFloat', '__tryParseInt',
+                fullJs
+            );
+
+            runner(
+                () => (queue.length ? String(queue.shift()) : ''),
+                (v = '') => output.push(String(v) + '\n'),
+                (v = '') => output.push(String(v)),
+                (v) => {
+                    const n = parseInt(String(v).trim(), 10);
+                    if (isNaN(n)) throw new Error(`FormatException: Không thể chuyển "${v}" sang int.`);
+                    return n;
+                },
+                (v) => {
+                    const n = parseFloat(String(v).trim());
+                    if (isNaN(n)) throw new Error(`FormatException: Không thể chuyển "${v}" sang double.`);
+                    return n;
+                },
+                (v, setter) => {
+                    const s = String(v ?? '').trim();
+                    if (s === '' || isNaN(Number(s))) { setter(0); return false; }
+                    setter(Number(s));
+                    return true;
+                },
+                (v, setter) => {
+                    const s = String(v ?? '').trim();
+                    if (!/^-?\d+$/.test(s)) { setter(0); return false; }
+                    setter(parseInt(s, 10));
+                    return true;
+                }
+            );
+
+            return output.join('').trimEnd();
+        }
+
+        function runCode() {
+            consolePanel.classList.add('open');
+            const rawInput = consoleInput.value.trim();
+            const inputs = rawInput ? rawInput.split(/[;\n]/).map(s => s.trim()) : [];
+
+            try {
+                const res = simulateCSharp(editor.value, inputs);
+                consoleOutput.classList.remove('error');
+                consoleOutput.textContent = res || '(Chương trình chạy xong nhưng chưa có lệnh Console.WriteLine nào được in ra)';
+            } catch (err) {
+                consoleOutput.classList.add('error');
+                consoleOutput.textContent = `Lỗi khi chạy:\n${err.message}`;
+            }
+        }
+
+        // Button Actions
+        document.getElementById('btn-run').addEventListener('click', runCode);
+        document.getElementById('btn-console-run').addEventListener('click', runCode);
+        document.getElementById('btn-console-close').addEventListener('click', () => {
+            consolePanel.classList.remove('open');
+            editor.focus();
+        });
+
+        document.getElementById('btn-clear').addEventListener('click', () => {
+            editor.value = STARTER_CODE;
+            updateEditorView();
+            editor.focus();
+        });
+
+        document.getElementById('btn-copy').addEventListener('click', () => {
+            const tmp = document.createElement('textarea');
+            tmp.value = editor.value;
+            tmp.style.position = 'fixed';
+            tmp.style.left = '-9999px';
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+                document.execCommand('copy');
+                copyBadge.style.display = 'inline';
+                setTimeout(() => { copyBadge.style.display = 'none'; }, 1800);
+            } catch (e) {}
+            document.body.removeChild(tmp);
+            editor.focus();
+        });
+
+        btnProblem.addEventListener('click', () => {
+            const open = problemPopover.classList.toggle('open');
+            btnProblem.classList.toggle('active', open);
+        });
+
+        document.getElementById('btn-popover-close').addEventListener('click', () => {
+            problemPopover.classList.remove('open');
+            btnProblem.classList.remove('active');
+        });
+
+        // Init immediately
+        editor.value = STARTER_CODE;
+        updateEditorView();
+        editor.focus();
+    </script>
+
+</body></html>

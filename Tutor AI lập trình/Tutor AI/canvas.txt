@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main.cs — C# Minimal IDE (B4-02)</title>
+    <style>
+        :root {
+            --bg-topbar: #181c28;
+            --bg-editor: #1c2130;
+            --bg-console: #151924;
+            --bg-btn: #252b3b;
+            --bg-btn-hover: #2f374b;
+            --border: #2a3142;
+            --border-btn: #3b4358;
+            --text-main: #f1f5f9;
+            --text-muted: #8b95ad;
+            --gutter-text: #5c677d;
+            --active-line: rgba(255, 255, 255, 0.045);
+            --blue-run: #1a73e8;
+            --blue-run-hover: #1565c0;
+            --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-code: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-editor);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout */
+        .app {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* Top Bar (46px) */
+        .topbar {
+            height: 46px;
+            min-height: 46px;
+            background: var(--bg-topbar);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            user-select: none;
+            z-index: 20;
+        }
+
+        .tab-group {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .tab-active {
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            background: var(--bg-editor);
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            border-right: 1px solid var(--border);
+            position: relative;
+        }
+
+        /* Seamless merge with editor */
+        .tab-active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: var(--bg-editor);
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+        }
+
+        .btn {
+            height: 32px;
+            padding: 0 13px;
+            border-radius: 5px;
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--border-btn);
+            background: var(--bg-btn);
+            color: #e2e8f0;
+            transition: background 0.12s ease, border-color 0.12s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: var(--bg-btn-hover);
+            border-color: #4b556f;
+        }
+
+        .btn:active {
+            transform: translateY(0.5px);
+        }
+
+        .btn-subtle {
+            background: transparent;
+            border-color: var(--border);
+            color: #cbd5e1;
+        }
+
+        .btn-subtle:hover, .btn-subtle.active {
+            background: var(--bg-btn);
+            border-color: var(--border-btn);
+            color: #ffffff;
+        }
+
+        .btn-run {
+            background: var(--blue-run);
+            border-color: var(--blue-run);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 0 16px;
+        }
+
+        .btn-run:hover {
+            background: var(--blue-run-hover);
+            border-color: var(--blue-run-hover);
+        }
+
+        .copy-badge {
+            font-size: 11px;
+            color: #4ec9b0;
+            display: none;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        /* Main Editor Area */
+        .editor-wrapper {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            position: relative;
+            background: var(--bg-editor);
+            overflow: hidden;
+        }
+
+        /* Line Numbers Gutter */
+        .gutter {
+            width: 52px;
+            min-width: 52px;
+            background: var(--bg-editor);
+            border-right: 1px solid rgba(42, 49, 66, 0.55);
+            padding: 12px 10px 12px 0;
+            font-family: var(--font-code);
+            font-size: 15px;
+            line-height: 1.65;
+            text-align: right;
+            color: var(--gutter-text);
+            user-select: none;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gutter-line {
+            height: 24.75px; /* 15px * 1.65 */
+            padding-right: 2px;
+        }
+
+        .gutter-line.active {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* Layered Code Container */
+        .code-stage {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .active-line-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 24.75px;
+            background: var(--active-line);
+            pointer-events: none;
+            z-index: 1;
+            transform: translateY(12px);
+        }
+
+        #highlight-layer,
+        #code-editor {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 12px 16px;
+            border: 0;
+            font-family: var(--font-code);
+            font-size: 15px;
+            line-height: 1.65;
+            tab-size: 4;
+            -moz-tab-size: 4;
+            white-space: pre;
+            word-wrap: normal;
+            overflow: auto;
+            letter-spacing: 0;
+        }
+
+        #highlight-layer {
+            z-index: 2;
+            pointer-events: none;
+            color: #e2e8f0;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        #highlight-layer code {
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+        }
+
+        #code-editor {
+            z-index: 3;
+            background: transparent;
+            color: transparent;
+            caret-color: #f8fafc;
+            resize: none;
+            outline: none;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #code-editor::selection {
+            background: rgba(56, 139, 253, 0.35);
+            color: transparent;
+        }
+
+        /* C# Syntax Highlighting Tokens */
+        .tok-comment { color: #5c677d; font-style: italic; }
+        .tok-string  { color: #a6e22e; }
+        .tok-keyword { color: #c792ea; }
+        .tok-type    { color: #4ec9b0; }
+        .tok-number  { color: #f78c6c; }
+        .tok-class   { color: #e5c07b; }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: var(--bg-editor); }
+        ::-webkit-scrollbar-thumb { background: #2c3448; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3e4863; }
+
+        /* Compact Slide-Up Output Console (Hidden by default) */
+        .console-panel {
+            display: none;
+            flex-direction: column;
+            height: 205px;
+            min-height: 150px;
+            background: var(--bg-console);
+            border-top: 1px solid var(--border);
+            z-index: 15;
+        }
+
+        .console-panel.open {
+            display: flex;
+        }
+
+        .console-header {
+            height: 38px;
+            min-height: 38px;
+            background: var(--bg-topbar);
+            border-bottom: 1px solid var(--border);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .console-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ec9b0;
+        }
+
+        .console-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: flex-end;
+            max-width: 560px;
+        }
+
+        .input-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .console-input {
+            flex: 1;
+            min-width: 110px;
+            max-width: 240px;
+            height: 26px;
+            background: var(--bg-editor);
+            border: 1px solid var(--border-btn);
+            border-radius: 4px;
+            padding: 0 8px;
+            color: #f1f5f9;
+            font-family: var(--font-code);
+            font-size: 12px;
+            outline: none;
+        }
+
+        .console-input:focus {
+            border-color: var(--blue-run);
+        }
+
+        .btn-sm {
+            height: 26px;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+
+        .console-output {
+            flex: 1;
+            padding: 10px 14px;
+            font-family: var(--font-code);
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #e2e8f0;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+
+        .console-output.error {
+            color: #f87171;
+        }
+
+        /* Floating Problem Reference Popover */
+        .popover {
+            display: none;
+            position: fixed;
+            top: 54px;
+            right: 12px;
+            width: min(440px, calc(100vw - 24px));
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+            background: #1b2030;
+            border: 1px solid var(--border-btn);
+            border-radius: 8px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            padding: 14px 16px;
+            z-index: 50;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+
+        .popover.open {
+            display: block;
+        }
+
+        .popover-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .popover-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .popover-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .popover-close:hover {
+            background: var(--bg-btn);
+            color: #fff;
+        }
+
+        .popover code {
+            font-family: var(--font-code);
+            font-size: 12px;
+            background: #121622;
+            color: #4ec9b0;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .popover ul {
+            margin: 6px 0 10px 18px;
+        }
+
+        .popover li {
+            margin-bottom: 3px;
+        }
+
+        .tc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-family: var(--font-code);
+            font-size: 12px;
+        }
+
+        .tc-table th, .tc-table td {
+            border: 1px solid var(--border);
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .tc-table th {
+            background: #151924;
+            color: #94a3b8;
+            font-family: var(--font-ui);
+            font-weight: 600;
+        }
+
+        .tc-table td:last-child {
+            color: #a6e22e;
+        }
+
+        @media (max-width: 640px) {
+            .input-label { display: none; }
+            .btn { padding: 0 9px; font-size: 12px; }
+            .tab-active { padding: 0 14px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="tab-group">
+                <div class="tab-active">Main.cs</div>
+            </div>
+            <div class="actions">
+                <span id="copy-badge" class="copy-badge">✓ Đã chép</span>
+                <button id="btn-problem" class="btn btn-subtle" type="button" title="Xem đề bài B4-02">Đề B4-02</button>
+                <button id="btn-copy" class="btn btn-subtle" type="button" title="Sao chép code">Copy</button>
+                <button id="btn-clear" class="btn" type="button" title="Xóa / khôi phục khung mẫu">Clear</button>
+                <button id="btn-run" class="btn btn-run" type="button" title="Chạy thử (Ctrl+Enter)">Run ▶</button>
+            </div>
+        </header>
+
+        <!-- Main Editor Area -->
+        <main class="editor-wrapper">
+            <div id="gutter" class="gutter" aria-hidden="true"></div>
+            <div class="code-stage">
+                <div id="active-line-bar" class="active-line-bar"></div>
+                <pre id="highlight-layer" aria-hidden="true"><code id="highlight-code"></code></pre>
+                <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="C# Code Editor"></textarea>
+            </div>
+        </main>
+
+        <!-- Compact Slide-Up Output Console (Hidden by default) -->
+        <section id="console-panel" class="console-panel" aria-label="Output Console">
+            <div class="console-header">
+                <div class="console-title">
+                    <span class="status-dot"></span>
+                    <span>Output</span>
+                </div>
+                <div class="console-controls">
+                    <label for="console-input" class="input-label">Input (cách nhau bởi ;):</label>
+                    <input id="console-input" class="console-input" type="text" value="8.5; 7.5; 9.0" placeholder="VD: 8.5; 7.5; 9.0">
+                    <button id="btn-console-run" class="btn btn-run btn-sm" type="button">Run</button>
+                    <button id="btn-console-close" class="btn btn-subtle btn-sm" type="button" title="Đóng Output">✕</button>
+                </div>
+            </div>
+            <pre id="console-output" class="console-output"></pre>
+        </section>
+    </div>
+
+    <!-- Floating Problem Reference Popover -->
+    <aside id="problem-popover" class="popover" role="dialog" aria-label="Đề bài B4-02">
+        <div class="popover-header">
+            <div class="popover-title">Đề B4-02 — Điểm 3 Môn &amp; Xếp Loại</div>
+            <button id="btn-popover-close" class="popover-close" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <p>Nhập 3 điểm <strong>Toán</strong>, <strong>Lý</strong>, <strong>Hóa</strong> ∈ <code>[0..10]</code> bằng <code>double.TryParse</code>. Nếu sai định dạng hoặc ngoài <code>[0..10]</code> thì báo lỗi và dừng sớm (<code>return;</code>).</p>
+        <ul>
+            <li><strong>ĐTB</strong> = <code>(Toán * 2 + Lý + Hóa) / 4.0</code> (in <code>:F2</code>)</li>
+            <li><strong>Xếp loại:</strong> Giỏi (≥ 8.0), Khá (≥ 6.5), Trung bình (≥ 5.0), Yếu (&lt; 5.0).</li>
+        </ul>
+        <table class="tc-table">
+            <thead>
+                <tr>
+                    <th>Input (Toán; Lý; Hóa)</th>
+                    <th>Kết quả mong đợi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>8.5; 7.5; 9.0</td>
+                    <td>8.38 - Giỏi</td>
+                </tr>
+                <tr>
+                    <td>6.0; 7.0; 7.0</td>
+                    <td>6.50 - Khá</td>
+                </tr>
+                <tr>
+                    <td>11; 7; 8</td>
+                    <td style="color:#f78c6c;">Lỗi điểm không hợp lệ</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+
+    <script>
+        const STARTER_CODE = `// Bai B4-02: Nhap diem 3 mon Toan - Ly - Hoa an toan & Xep loai
+// Nhan Ctrl+Enter hoac nut Run de chay thu
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // TODO 1: Nhap an toan diem Toan, Ly, Hoa trong doan [0..10] bang double.TryParse
+        // Neu sai dinh dang hoac ngoai [0..10], in thong bao loi va return;
+
+        // TODO 2: Tinh diem trung binh (Toan he so 2, Ly he so 1, Hoa he so 1)
+
+        // TODO 3: Xep loai (Gioi >= 8.0, Kha >= 6.5, Trung binh >= 5.0, Yeu < 5.0)
+
+        // TODO 4: In ket qua DTB (2 chu so thap phan :F2) va Xep loai
+    }
+}`;
+
+        const editor = document.getElementById('code-editor');
+        const highlightLayer = document.getElementById('highlight-layer');
+        const highlightCode = document.getElementById('highlight-code');
+        const gutter = document.getElementById('gutter');
+        const activeLineBar = document.getElementById('active-line-bar');
+        const consolePanel = document.getElementById('console-panel');
+        const consoleInput = document.getElementById('console-input');
+        const consoleOutput = document.getElementById('console-output');
+        const problemPopover = document.getElementById('problem-popover');
+        const btnProblem = document.getElementById('btn-problem');
+        const copyBadge = document.getElementById('copy-badge');
+
+        const LINE_HEIGHT = 24.75; // 15px * 1.65
+        const PAD_TOP = 12;
+
+        // Fast single-pass C# syntax highlighter
+        const TOKEN_REGEX = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|\$?"(?:\\.|[^"\\])*"|\b(?:using|public|private|static|class|void|if|else|return|for|while|out|var|new|true|false)\b|\b(?:string|double|int|float|bool|char|decimal)\b|\b(?:Program|Console)\b|\b\d+(?:\.\d+)?[fFdDmMlL]?\b)/g;
+        const KEYWORDS = new Set(['using', 'public', 'private', 'static', 'class', 'void', 'if', 'else', 'return', 'for', 'while', 'out', 'var', 'new', 'true', 'false']);
+        const TYPES = new Set(['string', 'double', 'int', 'float', 'bool', 'char', 'decimal']);
+        const CLASSES = new Set(['Program', 'Console']);
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function highlightCSharp(code) {
+            let result = '';
+            let lastIndex = 0;
+            let match;
+            TOKEN_REGEX.lastIndex = 0;
+
+            while ((match = TOKEN_REGEX.exec(code)) !== null) {
+                if (match.index > lastIndex) {
+                    result += escapeHtml(code.slice(lastIndex, match.index));
+                }
+                const tok = match[0];
+                const safe = escapeHtml(tok);
+
+                if (tok.startsWith('//') || tok.startsWith('/*')) {
+                    result += `<span class="tok-comment">${safe}</span>`;
+                } else if (tok.startsWith('"') || tok.startsWith('$"')) {
+                    result += `<span class="tok-string">${safe}</span>`;
+                } else if (KEYWORDS.has(tok)) {
+                    result += `<span class="tok-keyword">${safe}</span>`;
+                } else if (TYPES.has(tok)) {
+                    result += `<span class="tok-type">${safe}</span>`;
+                } else if (CLASSES.has(tok)) {
+                    result += `<span class="tok-class">${safe}</span>`;
+                } else {
+                    result += `<span class="tok-number">${safe}</span>`;
+                }
+                lastIndex = TOKEN_REGEX.lastIndex;
+            }
+
+            if (lastIndex < code.length) {
+                result += escapeHtml(code.slice(lastIndex));
+            }
+            // Trailing newline prevents height mismatch on last empty line
+            return result + (code.endsWith('\n') ? ' ' : '');
+        }
+
+        let lastLineCount = 0;
+        let lastActiveLine = -1;
+
+        function getActiveLineIndex() {
+            const before = editor.value.slice(0, editor.selectionStart);
+            return before.split('\n').length - 1;
+        }
+
+        function updateEditorView() {
+            const val = editor.value;
+            highlightCode.innerHTML = highlightCSharp(val);
+
+            const lineCount = val.split('\n').length;
+            const activeLine = getActiveLineIndex();
+
+            if (lineCount !== lastLineCount) {
+                let html = '';
+                for (let i = 0; i < lineCount; i++) {
+                    html += `<div class="gutter-line${i === activeLine ? ' active' : ''}">${i + 1}</div>`;
+                }
+                gutter.innerHTML = html;
+                lastLineCount = lineCount;
+                lastActiveLine = activeLine;
+            } else if (activeLine !== lastActiveLine) {
+                const prev = gutter.children[lastActiveLine];
+                const curr = gutter.children[activeLine];
+                if (prev) prev.classList.remove('active');
+                if (curr) curr.classList.add('active');
+                lastActiveLine = activeLine;
+            }
+
+            updateActiveLineBar();
+            syncScroll();
+        }
+
+        function updateActiveLineBar() {
+            const activeLine = getActiveLineIndex();
+            const top = PAD_TOP + activeLine * LINE_HEIGHT - editor.scrollTop;
+            activeLineBar.style.transform = `translateY(${top}px)`;
+        }
+
+        function syncScroll() {
+            highlightLayer.scrollTop = editor.scrollTop;
+            highlightLayer.scrollLeft = editor.scrollLeft;
+            gutter.scrollTop = editor.scrollTop;
+            updateActiveLineBar();
+        }
+
+        // Helper to replace selection and set cursor
+        function replaceRange(start, end, text, cursorPos) {
+            editor.value = editor.value.slice(0, start) + text + editor.value.slice(end);
+            editor.selectionStart = editor.selectionEnd = cursorPos;
+            updateEditorView();
+        }
+
+        // Smart Auto-Indent, Auto-Dedent, Tab/Shift+Tab, Auto-Close Pairs
+        editor.addEventListener('keydown', (e) => {
+            // Ctrl+Enter -> Run
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                runCode();
+                return;
+            }
+
+            const val = editor.value;
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+
+            // 1. Smart Enter
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const beforeCursor = val.slice(lineStart, start);
+                const afterCursor = val.slice(end);
+                const indentMatch = beforeCursor.match(/^[ \t]*/);
+                const baseIndent = indentMatch ? indentMatch[0] : '';
+                const trimmedBefore = beforeCursor.trimEnd();
+
+                // Cursor directly between { and } -> expand block
+                if (trimmedBefore.endsWith('{') && afterCursor.startsWith('}')) {
+                    const innerIndent = baseIndent + '    ';
+                    const insert = '\n' + innerIndent + '\n' + baseIndent;
+                    replaceRange(start, end, insert, start + 1 + innerIndent.length);
+                    return;
+                }
+
+                // Line ends with { -> indent +4 spaces
+                if (trimmedBefore.endsWith('{')) {
+                    const nextIndent = baseIndent + '    ';
+                    replaceRange(start, end, '\n' + nextIndent, start + 1 + nextIndent.length);
+                    return;
+                }
+
+                // Otherwise preserve current indentation
+                replaceRange(start, end, '\n' + baseIndent, start + 1 + baseIndent.length);
+                return;
+            }
+
+            // 2. Smart closing brace '}' auto-dedent
+            if (e.key === '}' && start === end) {
+                const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                const beforeCursor = val.slice(lineStart, start);
+
+                // Skip over existing '}' if already present
+                if (val[start] === '}') {
+                    e.preventDefault();
+                    editor.selectionStart = editor.selectionEnd = start + 1;
+                    updateEditorView();
+                    return;
+                }
+
+                // If only spaces before cursor and >= 4 spaces, dedent 4 spaces
+                if (/^[ ]{4,}$/.test(beforeCursor)) {
+                    e.preventDefault();
+                    replaceRange(start - 4, end, '}', start - 3);
+                    return;
+                }
+            }
+
+            // 3. Tab & Shift+Tab
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                if (e.shiftKey) {
+                    const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+                    const linePrefix = val.slice(lineStart, lineStart + 4);
+                    const spaces = linePrefix.match(/^ {1,4}/);
+                    if (spaces) {
+                        const removeLen = spaces[0].length;
+                        const newStart = Math.max(lineStart, start - removeLen);
+                        replaceRange(lineStart, lineStart + removeLen, '', newStart);
+                    }
+                } else {
+                    replaceRange(start, end, '    ', start + 4);
+                }
+                return;
+            }
+
+            // 4. Auto-closing pairs: {, (, "
+            const pairs = { '{': '}', '(': ')', '"': '"' };
+            if (pairs[e.key] && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                // Skip over closing quote if cursor is right before it
+                if (e.key === '"' && start === end && val[start] === '"') {
+                    e.preventDefault();
+                    editor.selectionStart = editor.selectionEnd = start + 1;
+                    updateEditorView();
+                    return;
+                }
+                e.preventDefault();
+                const selected = val.slice(start, end);
+                const closeChar = pairs[e.key];
+                replaceRange(start, end, e.key + selected + closeChar, start + 1 + selected.length);
+                return;
+            }
+
+            // Skip over closing ')' if typed directly before ')'
+            if (e.key === ')' && start === end && val[start] === ')') {
+                e.preventDefault();
+                editor.selectionStart = editor.selectionEnd = start + 1;
+                updateEditorView();
+                return;
+            }
+        });
+
+        editor.addEventListener('input', updateEditorView);
+        editor.addEventListener('scroll', syncScroll);
+        editor.addEventListener('click', updateEditorView);
+        editor.addEventListener('keyup', (e) => {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+                updateEditorView();
+            }
+        });
+
+        // Lightweight C# Simulator for B4-02
+        function simulateCSharp(code, inputs) {
+            const clean = code.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+            const noStr = clean.replace(/"(?:\\.|[^"\\])*"/g, '""');
+            const openBraces = (noStr.match(/\{/g) || []).length;
+            const closeBraces = (noStr.match(/\}/g) || []).length;
+            if (openBraces !== closeBraces) {
+                throw new Error(`Lỗi cú pháp: Số ngoặc nhọn '{' (${openBraces}) và '}' (${closeBraces}) không khớp.`);
+            }
+
+            const inlineOutVars = new Set();
+            let js = clean;
+
+            // double.TryParse(expr, out double x) / double.TryParse(expr, out x)
+            js = js.replace(/\b(?:double|float|decimal)\.TryParse\s*\(([^,]+),\s*out\s+(?:(?:double|float|decimal|var)\s+)?([A-Za-z_]\w*)\s*\)/g,
+                (_, expr, varName) => {
+                    inlineOutVars.add(varName);
+                    return `__tryParseFloat(${expr}, (v) => { ${varName} = v; })`;
+                });
+
+            // int.TryParse(expr, out int x) / int.TryParse(expr, out x)
+            js = js.replace(/\b(?:int|long|Int32|Int64)\.TryParse\s*\(([^,]+),\s*out\s+(?:(?:int|long|var)\s+)?([A-Za-z_]\w*)\s*\)/g,
+                (_, expr, varName) => {
+                    inlineOutVars.add(varName);
+                    return `__tryParseInt(${expr}, (v) => { ${varName} = v; })`;
+                });
+
+            js = js.replace(/^\s*using\s+[\w.]+;\s*$/gm, '');
+            js = js.replace(/\b(?:public|private|internal)?\s*class\s+\w+\s*\{([\s\S]*)\}\s*$/m, '$1');
+            js = js.replace(/\b(?:public|private|internal)?\s*static\s+(?:async\s+)?[\w<>\[\]?]+\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*\{/g,
+                (_, name, params) => {
+                    const p = params.trim() ? params.split(',').map(x => x.trim().split(/\s+/).pop()).join(', ') : '';
+                    return `function ${name}(${p}) {`;
+                });
+
+            // String interpolation $"..." with optional :F2 formatting
+            js = js.replace(/\$"((?:[^"\\]|\\.)*)"/g, (_, content) => {
+                const tpl = content
+                    .replace(/\{([^}:]+):F(\d+)\}/gi, '${Number($1).toFixed($2)}')
+                    .replace(/\{([^}:]+)(?::[^}]+)?\}/g, '${$1}');
+                return '`' + tpl + '`';
+            });
+
+            js = js.replace(/Console\.ReadLine\s*\(\s*\)/g, '__readLine()');
+            js = js.replace(/\b(?:int|long|Int32|Int64)\.Parse\s*\(/g, '__parseInt(');
+            js = js.replace(/\b(?:double|float|decimal)\.Parse\s*\(/g, '__parseFloat(');
+            js = js.replace(/Console\.WriteLine\s*\(/g, '__writeLine(');
+            js = js.replace(/Console\.Write\s*\(/g, '__write(');
+            js = js.replace(/\b(?:int|long|double|float|decimal|string|bool|char|var)\s+(?=[a-zA-Z_]\w*\s*(?:=|;|,))/g, 'let ');
+            js = js.replace(/\b(\d+(?:\.\d+)?)[fFdDmMlL]\b/g, '$1');
+
+            const preDecls = Array.from(inlineOutVars).map(v => `var ${v};`).join(' ');
+            const fullJs = `${preDecls}\n${js}\nif (typeof Main === 'function') Main();`;
+
+            const queue = inputs.slice();
+            const output = [];
+
+            const runner = new Function(
+                '__readLine', '__writeLine', '__write', '__parseInt', '__parseFloat', '__tryParseFloat', '__tryParseInt',
+                fullJs
+            );
+
+            runner(
+                () => (queue.length ? String(queue.shift()) : ''),
+                (v = '') => output.push(String(v) + '\n'),
+                (v = '') => output.push(String(v)),
+                (v) => {
+                    const n = parseInt(String(v).trim(), 10);
+                    if (isNaN(n)) throw new Error(`FormatException: Không thể chuyển "${v}" sang int.`);
+                    return n;
+                },
+                (v) => {
+                    const n = parseFloat(String(v).trim());
+                    if (isNaN(n)) throw new Error(`FormatException: Không thể chuyển "${v}" sang double.`);
+                    return n;
+                },
+                (v, setter) => {
+                    const s = String(v ?? '').trim();
+                    if (s === '' || isNaN(Number(s))) { setter(0); return false; }
+                    setter(Number(s));
+                    return true;
+                },
+                (v, setter) => {
+                    const s = String(v ?? '').trim();
+                    if (!/^-?\d+$/.test(s)) { setter(0); return false; }
+                    setter(parseInt(s, 10));
+                    return true;
+                }
+            );
+
+            return output.join('').trimEnd();
+        }
+
+        function runCode() {
+            consolePanel.classList.add('open');
+            const rawInput = consoleInput.value.trim();
+            const inputs = rawInput ? rawInput.split(/[;\n]/).map(s => s.trim()) : [];
+
+            try {
+                const res = simulateCSharp(editor.value, inputs);
+                consoleOutput.classList.remove('error');
+                consoleOutput.textContent = res || '(Chương trình chạy xong nhưng chưa có lệnh Console.WriteLine nào được in ra)';
+            } catch (err) {
+                consoleOutput.classList.add('error');
+                consoleOutput.textContent = `Lỗi khi chạy:\n${err.message}`;
+            }
+        }
+
+        // Button Actions
+        document.getElementById('btn-run').addEventListener('click', runCode);
+        document.getElementById('btn-console-run').addEventListener('click', runCode);
+        document.getElementById('btn-console-close').addEventListener('click', () => {
+            consolePanel.classList.remove('open');
+            editor.focus();
+        });
+
+        document.getElementById('btn-clear').addEventListener('click', () => {
+            editor.value = STARTER_CODE;
+            updateEditorView();
+            editor.focus();
+        });
+
+        document.getElementById('btn-copy').addEventListener('click', () => {
+            const tmp = document.createElement('textarea');
+            tmp.value = editor.value;
+            tmp.style.position = 'fixed';
+            tmp.style.left = '-9999px';
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+                document.execCommand('copy');
+                copyBadge.style.display = 'inline';
+                setTimeout(() => { copyBadge.style.display = 'none'; }, 1800);
+            } catch (e) {}
+            document.body.removeChild(tmp);
+            editor.focus();
+        });
+
+        btnProblem.addEventListener('click', () => {
+            const open = problemPopover.classList.toggle('open');
+            btnProblem.classList.toggle('active', open);
+        });
+
+        document.getElementById('btn-popover-close').addEventListener('click', () => {
+            problemPopover.classList.remove('open');
+            btnProblem.classList.remove('active');
+        });
+
+        // Init immediately
+        editor.value = STARTER_CODE;
+        updateEditorView();
+        editor.focus();
+    </script>
+</body>
+</html>
