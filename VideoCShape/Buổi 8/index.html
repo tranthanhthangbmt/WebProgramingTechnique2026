@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Buổi 8: Lưu đồ, Mã giả &amp; Rẽ nhánh If–Else — Slide Player</title>
+  <title>Trình phát Bài giảng — Auto‑Scroll Bật Sẵn</title>
   <style>
     :root {
       --bar-bg: rgba(0, 0, 0, 0.7);
@@ -467,34 +467,55 @@
         return promise;
       }
 
-      // Tải audio tùy chọn (không chặn hiển thị slide nếu chưa có file mp3)
+      // Tải audio có retry
       loadAudio(index) {
         const key = this.getKey('audio', index);
         if (this.cache.has(key)) return this.cache.get(key);
 
         const src = `${AUDIO_PREFIX}${index}${AUD_EXT}`;
-        const promise = new Promise((resolve) => {
-          const audio = new Audio();
-          audio.preload = 'metadata';
-          audio.src = src;
-          const cleanup = () => {
-            audio.removeEventListener('canplaythrough', onSuccess);
-            audio.removeEventListener('loadedmetadata', onSuccess);
-            audio.removeEventListener('error', onError);
+        const promise = new Promise((resolve, reject) => {
+          let attempts = 0;
+
+          const tryLoad = () => {
+            attempts++;
+            // Dùng fetch để kiểm tra chắc chắn file tồn tại và tải về buffer dòng chảy nếu cần
+            // Tuy nhiên để đơn giản và tận dụng browser cache, ta dùng Audio object
+            const audio = new Audio();
+            audio.preload = 'auto';
+            audio.src = src;
+
+            // Xử lý sự kiện load
+            const onSuccess = () => {
+              cleanup();
+              resolve(src);
+            };
+            const onError = () => {
+              cleanup();
+              console.warn(`[Audio] Lỗi tải audio ${index} (Lần ${attempts})`);
+              if (attempts < this.maxRetries) {
+                setTimeout(tryLoad, this.retryDelay * attempts);
+              } else {
+                reject(new Error(`Không thể tải audio slide ${index}`));
+              }
+            };
+
+            const cleanup = () => {
+              audio.removeEventListener('canplaythrough', onSuccess);
+              audio.removeEventListener('error', onError);
+            };
+
+            audio.addEventListener('canplaythrough', onSuccess); // Đủ dữ liệu để phát
+            audio.addEventListener('error', onError);
+            audio.load();
           };
-          const onSuccess = () => { cleanup(); resolve({ ok: true, src }); };
-          const onError = () => { cleanup(); resolve({ ok: false, src: null }); };
-          audio.addEventListener('canplaythrough', onSuccess);
-          audio.addEventListener('loadedmetadata', onSuccess);
-          audio.addEventListener('error', onError);
-          audio.load();
+          tryLoad();
         });
 
         this.cache.set(key, promise);
         return promise;
       }
 
-      // Tải ảnh bắt buộc + kiểm tra audio tùy chọn
+      // Tải cả bộ cho 1 slide
       loadSlide(index) {
         return Promise.all([
           this.loadImage(index),
@@ -755,32 +776,24 @@
       slideCounter.textContent = `${index} / ${TOTAL_SLIDES}`;
 
       try {
-        // 1. Tải resources của slide hiện tại (ảnh bắt buộc, audio tùy chọn)
-        const [, audioInfo] = await resourceManager.loadSlide(index);
+        // 1. Tải resources của slide hiện tại (hoặc lấy từ cache)
+        await resourceManager.loadSlide(index);
 
-        // 2. Gán source slide ảnh
+        // 2. Gán source (lúc này đã nằm trong cache trình duyệt)
         slideImage.src = `${IMAGE_PREFIX}${index}${IMG_EXT}`;
+        slideAudio.src = `${AUDIO_PREFIX}${index}${AUD_EXT}`;
 
         // 3. Reset view
         slideViewer.scrollTop = 0;
         showLoading(false);
 
-        // 4. Phát audio nếu có file thuyết minh mp3
-        if (audioInfo && audioInfo.ok && audioInfo.src) {
-          slideAudio.src = audioInfo.src;
-          try {
-            await slideAudio.play();
-            startAutoScrollIfNeeded();
-          } catch (err) {
-            console.log("Autoplay blocked or waiting for interaction", err);
-            playPauseBtn.innerHTML = '▶️';
-          }
-        } else {
-          slideAudio.removeAttribute('src');
-          playPauseBtn.innerHTML = '🔇';
-          currentTimeEl.textContent = '00:00';
-          totalDurationEl.textContent = 'Slide';
-          progressBar.style.width = '0%';
+        // 4. Phát audio & Auto-scroll
+        try {
+          await slideAudio.play();
+          startAutoScrollIfNeeded();
+        } catch (err) {
+          console.log("Autoplay blocked or waiting for interaction", err);
+          playPauseBtn.innerHTML = '▶️'; // Hiển thị nút play
         }
 
         // 5. Preload các slide tiếp theo (Chiến lược thông minh)
@@ -876,8 +889,7 @@
 
     // Buttons
     playPauseBtn.addEventListener('click', () => {
-      if (!slideAudio.getAttribute('src')) return;
-      if (slideAudio.paused) slideAudio.play().catch(() => {});
+      if (slideAudio.paused) slideAudio.play();
       else slideAudio.pause();
     });
 
