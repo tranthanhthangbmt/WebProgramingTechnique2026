@@ -1,0 +1,1657 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% 1. FONT & LANGUAGE SETUP FOR XELATEX
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% 2. PACKAGES
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{./images/}{./Slides_CShape/images/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,shapes.geometric,arrows,arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage[skins,breakable,listings]{tcolorbox}
+\tcbset{boxsep=2pt, top=3pt, bottom=3pt, left=5pt, right=5pt}
+
+% 3. UNIVERSITY & C# THEME COLORS
+\definecolor{UniNavy}{RGB}{15, 44, 89}
+\definecolor{UniBlue}{RGB}{29, 93, 155}
+\definecolor{CSharpPurple}{RGB}{104, 33, 122}
+\definecolor{UniLightBlue}{RGB}{232, 241, 252}
+\definecolor{UniOrange}{RGB}{225, 112, 18}
+\definecolor{UniGreen}{RGB}{30, 132, 73}
+\definecolor{UniDark}{RGB}{33, 37, 41}
+\definecolor{CodeBg}{RGB}{248, 249, 250}
+\definecolor{CSharpKeyword}{RGB}{0, 0, 255}
+\definecolor{CSharpString}{RGB}{163, 21, 21}
+\definecolor{CSharpComment}{RGB}{0, 128, 0}
+\definecolor{AlertRed}{RGB}{192, 57, 43}
+
+% 4. BEAMER THEME CONFIGURATION
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamercolor{structure}{fg=UniNavy}
+\setbeamercolor{palette primary}{bg=UniNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=UniBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=UniDark,fg=white}
+\setbeamercolor{frametitle}{bg=UniNavy,fg=white}
+\setbeamercolor{title}{bg=UniNavy,fg=white}
+\setbeamercolor{block title}{bg=UniBlue,fg=white}
+\setbeamercolor{block body}{bg=UniLightBlue!45,fg=UniDark}
+\setbeamercolor{block title alerted}{bg=AlertRed,fg=white}
+\setbeamercolor{block body alerted}{bg=AlertRed!10,fg=UniDark}
+\setbeamercolor{block title example}{bg=UniGreen,fg=white}
+\setbeamercolor{block body example}{bg=UniGreen!10,fg=UniDark}
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.4ex,dp=1ex,left]{author in head/foot}%
+      \hspace*{1em}\tiny\textbf{Kỹ Thuật Lập Trình (C\#) -- IT26M}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.47\paperwidth,ht=2.4ex,dp=1ex,center]{title in head/foot}%
+      \tiny Chương 4 (Buổi 09): Cấu Trúc \texttt{Switch--Case} \& Pattern Matching
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.4ex,dp=1ex,right]{date in head/foot}%
+      \tiny Slide \insertframenumber{} / \inserttotalframenumber\hspace*{1em}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% 5. LISTINGS CONFIGURATION (STRICT ASCII INSIDE CODE BLOCKS)
+\lstdefinelanguage{CSharpCustom}{
+  language=[Sharp]C,
+  morekeywords={var,dynamic,partial,where,yield,async,await,out,ref,in,params,is,as,nameof,checked,unchecked,decimal,byte,sbyte,short,ushort,uint,long,ulong,float,double,bool,char,string,static,void,const,readonly,true,false,null,enum,return,if,else,switch,case,default,for,foreach,while,do,break,continue,goto,when,and,or,not,new,using,namespace,class},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\lstset{
+  language=CSharpCustom,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{CSharpKeyword}\bfseries,
+  commentstyle=\color{CSharpComment}\itshape,
+  stringstyle=\color{CSharpString},
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{UniBlue!40},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  columns=flexible,
+  keepspaces=true,
+  xleftmargin=12pt,
+  framexleftmargin=10pt,
+  aboveskip=2pt,
+  belowskip=2pt
+}
+
+\lstdefinestyle{terminalStyle}{
+  basicstyle=\ttfamily\scriptsize\color{white},
+  backgroundcolor=\color{UniDark},
+  frame=single,
+  rulecolor=\color{UniDark},
+  numbers=none,
+  keywordstyle=\color{white},
+  stringstyle=\color{green!50!white},
+  commentstyle=\color{yellow!60!white},
+  xleftmargin=4pt,
+  framexleftmargin=4pt,
+  aboveskip=2pt,
+  belowskip=2pt
+}
+
+% 6. METADATA
+\title[KTLT C\# -- Buổi 09]{\textbf{CHƯƠNG 4: CẤU TRÚC ĐIỀU KHIỂN (PHẦN 2)}}
+\subtitle{Cấu Trúc Lựa Chọn Đa Nhánh \texttt{Switch--Case}, So Sánh \texttt{If--Else} vs \texttt{Switch} \& Pattern Matching}
+\author[Khoa CNTT -- ĐH Đông Á]{Giảng viên: Khoa Công Nghệ Thông Tin -- ĐH Đông Á (UDA)}
+\institute[IT26M -- Khóa 2026]{Học phần: Kỹ Thuật Lập Trình (4 Tín chỉ -- Thời lượng: 135 phút)\\Căn cứ Đề cương: Bài 8 (Mục 4.5--4.6) | Tham chiếu: Deitel \textit{Visual C\# How to Program}, Ch. 6 (6.8--6.9)}
+\date[Buổi 09/20]{Lớp IT26M -- Học kỳ năm học 2026--2027}
+
+\begin{document}
+
+
+% ==============================================================================
+% PHẦN 1 (SLIDES 01 - 15): CÚ PHÁP, SƠ ĐỒ & QUY TẮC HOẠT ĐỘNG CỦA SWITCH–CASE
+% ==============================================================================
+
+% SLIDE 01: TITLE PAGE
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% SLIDE 02: BÀI TOÁN MỞ ĐẦU — KHI IF-ELSE IF QUÁ DÀI DÒNG
+\begin{frame}[fragile]{Bài Toán Mở Đầu: "Cơn Ác Mộng" Menu 10 Lựa Chọn Bằng \texttt{if...else if}}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{Khi Dùng \texttt{if...else if} Cho Giá Trị Rời Rạc:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+if (month == 1)      Console.Write("Thang 1: 31 ngay");
+else if (month == 2) Console.Write("Thang 2: 28/29");
+else if (month == 3) Console.Write("Thang 3: 31 ngay");
+else if (month == 4) Console.Write("Thang 4: 30 ngay");
+// ... lap lai "else if (month == ...)" 12 lan!
+else if (month == 12) Console.Write("Thang 12: 31");
+else Console.Write("Thang khong hop le");
+\end{lstlisting}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Lặp lại nhàm chán cùng một phép so sánh \texttt{month == ...}.
+          \item Khi Menu có \textbf{10--20 mã lệnh} hoặc \textbf{7 nhóm tháng 31 ngày}, chuỗi \texttt{if...else if} rối mắt, dễ gõ nhầm và chậm khi quét tuần tự!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!7,colframe=UniGreen,title=\textbf{Giải Pháp Buổi 09: Cấu Trúc \texttt{switch--case}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+switch (month)
+{
+    case 1: case 3: case 5: case 7:
+    case 8: case 10: case 12:
+        return 31;
+    case 4: case 6: case 9: case 11:
+        return 30;
+    case 2:
+        return isLeap ? 29 : 28;
+    default:
+        return -1;
+}
+\end{lstlisting}
+        \scriptsize \textbf{Đọc 1 lần là hiểu ngay!} Khối \texttt{switch} nhóm các giá trị rời rạc rõ ràng như một bảng tra cứu chức năng.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 03: MỤC TIÊU BÀI HỌC & 4 CLOs + ĐIỂM NHẤN ĐỀ CƯƠNG
+\begin{frame}{Mục Tiêu Bài Học \& 4 Chuẩn Đầu Ra Buổi 09 (CLOs)}
+  \begin{block}{\textbf{Bám sát Đề cương \texttt{CNTT.2026.27} -- Bài 8 (Mục 4.5 -- 4.6) \& Deitel Ch. 6 (6.8--6.9):}}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+      \item \textbf{CLO 9.1 (Understand -- CLO2, CLO3):} Trình bày chính xác cú pháp, sơ đồ hoạt động UML (\texttt{Fig. 6.10}) và cơ chế điều phối của cấu trúc \textbf{\texttt{switch--case--break--default}} trong C\#.
+      \item \textbf{CLO 9.2 (Apply -- CLO2, CLO5):} Sử dụng thành thạo \texttt{switch} với \texttt{int}, \texttt{char}, \texttt{string}, \texttt{enum}; kỹ thuật \textit{Case Stacking} và nắm luật an toàn \textbf{No Implicit Fall-Through} (\texttt{CS0163}).
+      \item \textbf{CLO 9.3 (Analyze -- CLO2):} Phân tích, so sánh ưu/nhược điểm giữa \textbf{\texttt{if--else if}} và \textbf{\texttt{switch}} theo 6 tiêu chí thực tế (miền liên tục vs rời rạc, số biến, Jump Table $O(1)$).
+      \item \textbf{CLO 9.4 (Apply -- CLO2, CLO6):} Xây dựng ứng dụng điều hướng Menu kết hợp hàm \texttt{static} và biểu thức \texttt{switch} C\# hiện đại (\texttt{=>}, \texttt{or}, Relational Patterns, \texttt{when}).
+    \end{itemize}
+  \end{block}
+
+  \begin{alertblock}{\textbf{Trọng Tâm Ngân Hàng Đề Thi Cuối Kỳ (Đề cương Trang 9 -- CLO2 \#1):}}
+    \footnotesize Câu hỏi tự luận kinh điển: \textit{"So sánh cấu trúc \texttt{if--else} và \texttt{switch}? Cho ví dụ minh họa khi nào chọn \texttt{if--else} và khi nào chọn \texttt{switch}."} -- Chúng ta sẽ chuẩn hóa bảng đáp án 6 tiêu chí ở Tiết 2!
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 04: TIẾN TRÌNH 3 TIẾT TÍCH HỢP (135 PHÚT)
+\begin{frame}{Tiến Trình Giảng Dạy 3 Tiết Tích Hợp (135 Phút = 3 $\times$ 45')}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!40,colframe=UniBlue,title=\textbf{TIẾT 1 (00' -- 45')},fonttitle=\small\bfseries]
+        \centering\scriptsize\textbf{Mục 4.5: Cú pháp \& Quy tắc \texttt{switch}}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item Động lực thay thế \texttt{else if} dài
+          \item Giải phẫu \texttt{switch / case / break / default}
+          \item Sơ đồ UML \texttt{Fig. 6.10} \& Flowchart
+          \item \textbf{Tiết 1:} Selector \& Hằng \texttt{const} (\texttt{CS0152})
+          \item Luật \textbf{No Fall-Through} (\texttt{CS0163})
+          \item \textit{Case Stacking} \& \texttt{LetterGrades} (\texttt{Fig. 6.9})
+          \item \textbf{[CHECKPOINT 1]:} \texttt{GetDaysInMonth}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!12,colframe=UniOrange,title=\textbf{TIẾT 2 (45' -- 90')},fonttitle=\small\bfseries]
+        \centering\scriptsize\textbf{Đa kiểu, Pattern \& Mục 4.6}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item \texttt{switch} với \texttt{char}, \texttt{string} (\texttt{AutoPolicy})
+          \item Chuẩn hóa \texttt{.Trim().ToUpper()} \& \texttt{enum}
+          \item C\# 8--12: \texttt{switch} Expression (\texttt{=>}, \texttt{\_})
+          \item \texttt{or}, Relational Pattern (\texttt{>= 8.5}), \texttt{when}
+          \item \textbf{[ĐỀ THI CLO2]} Đối chiếu 6 tiêu chí
+          \item Jump Table $O(1)$ vs $O(n)$ \& 4 Bẫy lỗi
+          \item \textbf{[CHECKPOINT 2]:} Thảo luận \& Code
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!10,colframe=UniGreen,title=\textbf{TIẾT 3 (90' -- 135')},fonttitle=\small\bfseries]
+        \centering\scriptsize\textbf{Menu App \& Mini-Lab 20'}
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item Kiến trúc \textit{Menu-Driven} + Flowchart
+          \item Case Study 1: Công cụ Toán \& Tiền tệ
+          \item Case Study 2: Thu phí BOT \texttt{GetTollFee}
+          \item Thiết kế \texttt{switch} sạch (tránh lồng sâu)
+          \item \textbf{[MINI-LAB 20']:} Quầy Order Đồ Uống IT26M (5 món, Size S/M/L, 6 Test Cases)
+          \item Đề thi CLO2/3, BTVN \& Cầu nối \textbf{Buổi 10}
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  \begin{center}
+    \scriptsize \textit{Lưu ý lộ trình IT26M: Vòng lặp \texttt{while}/\texttt{for} để chạy lại Menu nhiều lần sẽ học chuyên sâu ở Buổi 10!}
+  \end{center}
+\end{frame}
+
+% SLIDE 05: MỤC 4.5 — GIẢI PHẪU CÚ PHÁP SWITCH-CASE
+\begin{frame}[fragile]{Mục 4.5 -- Giải Phẫu Cú Pháp Cấu Trúc \texttt{switch--case--break--default}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{Cú Pháp Chuẩn Trong C\# (Statement):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+switch (selectorExpression)
+{
+    case constantValue1:
+        // Cac cau lenh xu ly nhanh 1
+        // (Khong can ngoac {} bao quanh!)
+        break; // Bat buoc ket thuc nhanh
+
+    case constantValue2:
+        // Cac cau lenh xu ly nhanh 2
+        break;
+
+    default: // Tuy chon (nen dat cuoi cung)
+        // Xu ly khi khong khop case nao
+        break;
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{4 Thành Phần Cốt Lõi Cần Nhớ:},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{\texttt{switch (biểuThức)}:} Chỉ tính giá trị \textbf{đúng 1 lần} ở đầu khối rồi đem so khớp bằng (\texttt{==}) với các nhãn \texttt{case}.
+          \item \textbf{\texttt{case hằngSố:}} Nhãn kiểm tra khớp giá trị kết thúc bằng \textbf{dấu hai chấm \texttt{:}} (không phải \texttt{;}).
+          \item \textbf{Thân \texttt{case} không bắt buộc \texttt{\{\}}:} Có thể viết nhiều lệnh liền nhau; tuy nhiên cần đóng bằng \texttt{break;} hoặc \texttt{return;}.
+          \item \textbf{\texttt{default:}} Nhánh dự phòng khi mọi \texttt{case} phía trên đều trượt (tương đương nhánh \texttt{else} cuối).
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 06: SƠ ĐỒ HOẠT ĐỘNG UML (FIG. 6.10) & FLOWCHART
+\begin{frame}{Sơ Đồ Hoạt Động UML (\texttt{Fig. 6.10}) \& Flowchart Chuẩn Cho \texttt{switch}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniBlue,title=\textbf{UML Activity Diagram -- Deitel Fig. 6.10:},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=0.95\textwidth,height=0.58\textheight,keepaspectratio]{fig6_10_switch_uml.png}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Cơ Chế Luồng Điều Khiển (Control Flow):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Khớp nhãn \texttt{case a} $\to$ chạy hành động \texttt{a} $\to$ gặp \textbf{\texttt{break}} nhảy thẳng ra \textbf{điểm hợp nhất cuối \texttt{switch}}.
+          \item Nếu trượt tất cả $\to$ rẽ vào \texttt{default} $\to$ gặp \texttt{break} rồi thoát.
+          \item \textbf{Single-Entry / Single-Exit:} Toàn khối vẫn chỉ có 1 lối vào trên cùng và 1 lối ra dưới đáy!
+        \end{itemize}
+      \end{tcolorbox}
+      \begin{alertblock}{\textbf{Khi Vẽ Lưu Đồ Thi Viết (CLO3):}}
+        \scriptsize Dùng chuỗi các hình thoi kiểm tra \texttt{<x == c1?>}, \texttt{<x == c2?>} nối nhau theo trục dọc nhánh \textit{Sai} và gom mọi nhánh \textit{Đúng} về điểm \texttt{End}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 07: CÁC KIỂU DỮ LIỆU HỢP LỆ CHO SELECTOR
+\begin{frame}[fragile]{Kiểu Dữ Liệu Của Biểu Thức \texttt{switch (selector)}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Các Kiểu Dùng Chuẩn Trong \texttt{switch}:},fonttitle=\footnotesize\bfseries]
+        \scriptsize\renewcommand{\arraystretch}{0.88}
+        \begin{tabularx}{\textwidth}{lX}
+          \toprule
+          \textbf{Kiểu dữ liệu} & \textbf{Ví dụ thực tế} \\
+          \midrule
+          Số nguyên (\texttt{int}, \texttt{byte}, \texttt{long}...) & \texttt{switch (choice)}, \texttt{switch (month)} \\
+          Ký tự (\texttt{char}) & \texttt{switch (op)} với \texttt{'+'}, \texttt{'-'}, \texttt{'S'} \\
+          Chuỗi (\texttt{string}) & \texttt{switch (code)} với \texttt{"TS01"}, \texttt{"VN"} \\
+          Kiểu liệt kê (\texttt{enum}) & \texttt{switch (status)} với \texttt{OrderStatus.Paid} \\
+          Boolean (\texttt{bool}) & Ít dùng (\texttt{if-else} gọn hơn nhiều) \\
+          \bottomrule
+        \end{tabularx}
+      \end{tcolorbox}
+      \begin{alertblock}{\textbf{Bẫy Số Thực (\texttt{double} / \texttt{float} / \texttt{decimal}):}}
+        \scriptsize Trong \texttt{switch--case} cổ điển, \textbf{KHÔNG NÊN} so khớp bằng \texttt{double} do sai số IEEE-754! Chỉ C\# 9+ mới dùng \textit{Relational Pattern} (\texttt{>= 8.0}).
+      \end{alertblock}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{Minh Họa Sai vs Đúng Khi Chọn Kiểu:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+double gpa = 0.1 + 0.2;
+// KHONG NEN so sanh bang tren double:
+// switch (gpa) { case 0.3: ... } -> FALSE!
+
+// DUNG: Dung int / char / string / enum
+char grade = 'A';
+switch (grade)
+{
+    case 'A': Console.Write("Xuat sac"); break;
+    case 'B': Console.Write("Kha gioi"); break;
+    default:  Console.Write("Khac");     break;
+}
+\end{lstlisting}
+        \scriptsize Ghi nhớ Deitel 6.8.3: \texttt{char} thực chất đối chiếu theo mã số Unicode/ASCII bên dưới.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 08: NHÃN CASE BẮT BUỘC LÀ HẰNG BIÊN DỊCH & LỖI CS0152
+\begin{frame}[fragile]{Quy Tắc Nhãn \texttt{case}: Bắt Buộc Hằng Biên Dịch (\texttt{CS0150}) \& Không Trùng (\texttt{CS0152})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{2 Lỗi Biên Dịch Về Nhãn \texttt{case}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+int threshold = 10;
+int score = 10;
+switch (score)
+{
+    case threshold: // LOI CS0150!
+        Console.WriteLine("Khong duoc dung bien!");
+        break;
+    case 5:
+        Console.WriteLine("Muc 5");
+        break;
+    case 2 + 3:     // LOI CS0152: Trung nhan 5!
+        Console.WriteLine("Trung nhau!");
+        break;
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Giải Pháp Đúng Chuẩn Compiler:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+const int PASS_SCORE = 5; // Hang bien dich const
+const int MAX_SCORE  = 10;
+
+switch (score)
+{
+    case PASS_SCORE:      // Hop le 100%!
+        Console.WriteLine("Vua du diem dau");
+        break;
+    case MAX_SCORE:
+        Console.WriteLine("Diem toi da");
+        break;
+}
+\end{lstlisting}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Mọi giá trị sau \texttt{case} phải tính ra hằng ngay lúc \textbf{Build} (\texttt{literal} hoặc \texttt{const}, \texttt{enum}).
+          \item Không được có 2 nhãn \texttt{case} quy về cùng một giá trị (\texttt{CS0152}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 09: QUY TẮC SẮT "NO IMPLICIT FALL-THROUGH" (CS0163)
+\begin{frame}[fragile]{Quy Tắc Sắt C\#: "No Implicit Fall-Through" (\texttt{CS0163})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{C/C++ Cho Phép Rơi Xuyên -- C\# CẤM TIỆT!},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+int cmd = 1;
+switch (cmd)
+{
+    case 1:
+        Console.WriteLine("Luu file");
+        // QUEN break; -> C/C++ chay xuong case 2!
+        // C# CHAN DUNG ngay luc Build: LOI CS0163!
+    case 2:
+        Console.WriteLine("Xoa toan bo file!");
+        break;
+}
+\end{lstlisting}
+        \scriptsize \textbf{Ý nghĩa an toàn:} Trong C/C++, quên 1 chữ \texttt{break;} khi \texttt{cmd = 1} sẽ vô tình chạy luôn lệnh nguy hiểm của \texttt{case 2}. Nhờ kiểm soát chặt lúc biên dịch (\texttt{CS0163}), C\# triệt tiêu lỗi logic chết người này!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Mọi \texttt{case} Có Thân Lệnh Phải Kết Thúc Bằng:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{\texttt{break;}} -- Phổ biến nhất: thoát ngay ra khỏi khối \texttt{switch}.
+          \item \textbf{\texttt{return ...;}} -- Nếu \texttt{switch} nằm trong hàm, thoát luôn cả hàm (trả kết quả về ngay).
+          \item \textbf{\texttt{throw ...;}} -- Ném ngoại lệ khi dữ liệu sai nghiêm trọng (học ở Buổi 14).
+          \item \textbf{\texttt{goto case label;}} hoặc \texttt{goto default;} -- Chỉ định nhảy tường minh (hiếm dùng).
+        \end{itemize}
+        \vspace{1mm}
+        \scriptsize \textbf{Ngoại lệ DUY NHẤT không cần \texttt{break;}:} Khi nhãn \texttt{case} hoàn toàn \textbf{RỖNG} không chứa câu lệnh nào!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 10: KỸ THUẬT CASE STACKING (XẾP CHỒNG CASE RỖNG)
+\begin{frame}[fragile]{Kỹ Thuật Hay: Xếp Chồng Nhãn Rỗng (\textit{Case Stacking})}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!7,colframe=UniGreen,title=\textbf{Đếm Số Ngày Trong Tháng Bằng Case Stacking:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3pt}{7.4pt}\selectfont]
+static int GetDaysInMonth(int month, int year)
+{
+    switch (month)
+    {
+        case 1: case 3: case 5: case 7:
+        case 8: case 10: case 12:
+            return 31; // Gom 7 nhan rong -> 1 xu ly!
+        case 4: case 6: case 9: case 11:
+            return 30; // Gom 4 nhan rong -> 1 xu ly!
+        case 2:
+            bool leap = (year % 400 == 0)
+                     || (year % 4 == 0 && year % 100 != 0);
+            return leap ? 29 : 28;
+        default:
+            return -1; // Bao thang ngoai [1..12]
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Vì Sao Cách Này Hợp Lệ Trong C\#?},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Các nhãn \texttt{case 1:}, \texttt{case 3:}, ... ở trên đều \textbf{không có bất kỳ câu lệnh nào} (kể cả dấu \texttt{;} rỗng!).
+          \item Vì rỗng nên C\# cho phép các nhãn dùng chung một khối thân lệnh ngay bên dưới (\textit{Consecutive Case Labels}).
+          \item \textbf{Chú ý:} Nếu lỡ chèn một lệnh như \texttt{x++;} vào giữa \texttt{case 1:} và \texttt{case 3:} mà thiếu \texttt{break;}, lỗi \texttt{CS0163} lập tức quay lại!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 11: VAI TRÒ CỦA NHÁNH DEFAULT & GOOD PRACTICE 6.1
+\begin{frame}[fragile]{Vai Trò Nhánh \texttt{default:} \& Lập Trình Phòng Thủ (\textit{Deitel Practice 6.1})}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Minh Họa Có \texttt{default:} vs Quên \texttt{default:}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+int day = 9; // Nguoi dung nhap nham ngay thu 9!
+switch (day)
+{
+    case 2: case 3: case 4: case 5: case 6:
+        Console.WriteLine("Ngay di hoc");
+        break;
+    case 7: case 8:
+        Console.WriteLine("Cuoi tuan");
+        break;
+    default: // BAT BUOC NEN CO!
+        Console.WriteLine("Loi: Thu chi tu 2..8!");
+        break;
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Deitel Good Programming Practice 6.1:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Dù C\# không bắt buộc có \texttt{default:} và cho phép đặt ở giữa, hãy \textbf{LUÔN đặt \texttt{default:} ở vị trí cuối cùng} để rõ nghĩa.
+          \item Tuyệt đối \textbf{không bỏ trống \texttt{default:}} nếu giá trị đầu vào đến từ bàn phím: dùng nó báo lỗi hoặc trả giá trị an toàn (\texttt{-1}, \texttt{"Khong hop le"}).
+          \item \textbf{Chú ý C\#:} Nhánh \texttt{default:} cuối cùng \textbf{VẪN BẮT BUỘC} kết thúc bằng \texttt{break;} hoặc \texttt{return;} (tránh lỗi \texttt{CS0163})!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 12: TÁC DỤNG CỦA RETURN, BREAK VÀ GOTO CASE TRONG HÀM
+\begin{frame}[fragile]{So Sánh \texttt{break;} vs \texttt{return;} \& Ngoại Lệ Tường Minh \texttt{goto case}}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniBlue,title=\textbf{Dùng \texttt{break;} (Còn Lệnh Phía Sau):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+string rank = "";
+switch (tier)
+{
+    case 1: rank = "Dong"; break; // Thoat switch
+    case 2: rank = "Bac";  break;
+    case 3: rank = "Vang"; break;
+    default: rank = "Thuong"; break;
+}
+// Tiep tuc xu ly them ben duoi switch!
+Console.WriteLine($"Hang thanh vien: {rank}");
+\end{lstlisting}
+        \scriptsize Dùng \texttt{break;} khi sau khối \texttt{switch} vẫn còn các lệnh chung cần chạy tiếp.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!7,colframe=UniGreen,title=\textbf{Dùng \texttt{return;} (Thoát Hàm Ngay) \& \texttt{goto case}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static string GetRank(int tier)
+{
+    switch (tier)
+    {
+        case 1: return "Dong"; // Khong can break!
+        case 2: return "Bac";
+        case 3: return "Vang";
+        default: return "Thuong";
+    }
+}
+// Neu muon chay noi 2 case co lenh khac nhau:
+// case 1: Console.Write("VIP + "); goto case 2;
+\end{lstlisting}
+        \scriptsize \texttt{return} vừa đóng vai trò chấm dứt nhánh hợp lệ vừa trả giá trị hàm rất gọn! \texttt{goto case} chỉ dùng khi thật sự cần nhảy có kiểm soát.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 13: CASE STUDY GIÁO TRÌNH — FIG. 6.9 LETTERGRADES.CS
+\begin{frame}[fragile]{Case Study Giáo Trình (\texttt{Fig. 6.9}): Mẹo Chia Nguyên \texttt{grade / 10}}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniBlue,title=\textbf{Trích Đoạn Code Chuẩn Deitel Fig. 6.9:},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=0.98\textwidth,height=0.58\textheight,keepaspectratio]{fig6_09_lettergrades.png}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Phân Tích Tư Duy Kỹ Thuật Rất Hay:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+          \item Bài toán phân loại điểm số nguyên \texttt{0..100} thành chữ \texttt{A, B, C, D, F}.
+          \item Nếu viết \texttt{switch (grade)} thẳng thì phải liệt kê \textbf{101 nhãn \texttt{case}}!
+          \item \textbf{Mẹo thông minh:} Dùng phép chia nguyên \textbf{\texttt{switch (grade / 10)}} để nén \texttt{0..100} xuống còn đúng vài đầu chục \texttt{10, 9, 8, 7, 6}!
+          \item Nhờ đó \texttt{case 9:} (90--99) và \texttt{case 10:} (100) dùng chung xử lý điểm A cực gọn!
+        \end{itemize}
+      \end{tcolorbox}
+      \begin{alertblock}{\textbf{Ràng Buộc Bắt Buộc:}}
+        \scriptsize Phải chặn \texttt{if (grade < 0 || grade > 100)} trước khi vào \texttt{switch}, nếu không điểm \texttt{105 / 10 == 10} sẽ bị chấm nhầm thành A!
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 14: CHECKPOINT TIẾT 1 (10 PHÚT)
+\begin{frame}[fragile]{Checkpoint Tiết 1 (10 Phút): Truy Tìm Lỗi \& Viết \texttt{GetSeason}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{Bài 1: Chỉ Ra 3 Lỗi Biên Dịch Trong Đoạn Code Sau:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+int bonus = 2;
+switch (level)
+{
+    case 1:
+        Console.WriteLine("Cap 1");
+    case bonus:
+        Console.WriteLine("Cap bonus");
+        break;
+    case 1:
+        Console.WriteLine("Lap nhan");
+        break;
+}
+\end{lstlisting}
+        \scriptsize \textbf{Đáp án nhanh:} (1) \texttt{case 1} thiếu \texttt{break} (\texttt{CS0163}); (2) \texttt{case bonus} dùng biến thường (\texttt{CS0150}); (3) Trùng nhãn \texttt{case 1} (\texttt{CS0152})!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Bài 2 (Thực hành): Viết Hàm \texttt{GetSeason(int month)}},fonttitle=\footnotesize\bfseries]
+        \footnotesize
+        \textbf{Yêu cầu:} Dùng \texttt{switch} + \textit{Case Stacking} nhận vào \texttt{month}:
+        \begin{itemize}\scriptsize\setlength{\itemsep}{1pt}
+          \item Tháng 1, 2, 3 $\to$ \texttt{"Mua Xuan"}
+          \item Tháng 4, 5, 6 $\to$ \texttt{"Mua Ha"}
+          \item Tháng 7, 8, 9 $\to$ \texttt{"Mua Thu"}
+          \item Tháng 10, 11, 12 $\to$ \texttt{"Mua Dong"}
+          \item Ngoài \texttt{[1..12]} $\to$ \texttt{"Thang khong hop le"}
+        \end{itemize}
+        \vspace{1mm}
+        \scriptsize \textit{Thử kiểm chứng trong \texttt{Main()} với các biên 0, 1, 3, 6, 12, 13.}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 15: TỔNG KẾT TIẾT 1 & CÂU HỎI MỞ SANG TIẾT 2
+\begin{frame}[fragile]{Tổng Kết Tiết 1 \& Câu Hỏi Mở Sang Tiết 2}
+  \begin{block}{\textbf{3 Điểm Chốt Của Mục 4.5 (\texttt{switch--case} Cơ Bản):}}
+    \begin{itemize}\footnotesize\setlength{\itemsep}{2pt}
+      \item \textbf{Cú pháp \& UML (\texttt{Fig. 6.10}):} \texttt{switch} tính biểu thức 1 lần, nhảy vào đúng nhãn \texttt{const}, cuối cùng \texttt{default:} đóng vai trò phòng thủ.
+      \item \textbf{Luật C\#:} Không cho phép rơi xuyên tự do khi \texttt{case} có thân lệnh (\texttt{CS0163}) -- bắt buộc \texttt{break;}, \texttt{return;} hoặc \texttt{throw;}.
+      \item \textbf{Kỹ thuật Case Stacking:} Gom nhiều nhãn rỗng liền kề để chia sẻ cùng một khối xử lý (như nhóm 7 tháng 31 ngày).
+    \end{itemize}
+  \end{block}
+
+  \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Thử Thách Bước Sang Tiết 2:},fonttitle=\footnotesize\bfseries]
+    \footnotesize Nếu người dùng nhập mã tỉnh thành dạng chuỗi như \texttt{"dn "} (chữ thường, dính khoảng trắng) hay trạng thái đơn hàng (\texttt{enum OrderStatus}), \texttt{switch} xử lý thế nào? Và làm sao rút gọn 20 dòng \texttt{switch--case} thành \textbf{6 dòng} với C\# 8--12?
+  \end{tcolorbox}
+\end{frame}
+
+
+% ==============================================================================
+% PHẦN 2 (SLIDES 16 - 30): STRING, ENUM, PATTERN MATCHING & SO SÁNH IF–ELSE VS SWITCH
+% ==============================================================================
+
+% SLIDE 16: MỞ TIẾT 2 — SWITCH ĐA KIỂU DỮ LIỆU & C# HIỆN ĐẠI
+\begin{frame}{Mở Đầu Tiết 2: \texttt{switch} Không Chỉ Dành Cho Số Nguyên \texttt{int}!}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Năng Lực Thực Sự Của \texttt{switch} Trong C\# (.NET 8):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Không giống C cổ điển (chỉ chấp nhận số nguyên / ký tự ASCII), C\# hỗ trợ \texttt{switch} trực tiếp trên:
+          \begin{itemize}\scriptsize
+            \item \textbf{\texttt{char}}: Toán tử máy tính \texttt{'+'}, \texttt{'-'}, \texttt{'*'}, \texttt{'/'}, Size \texttt{'S'/'M'/'L'}.
+            \item \textbf{\texttt{string}}: Mã sản phẩm \texttt{"TS01"}, mã vùng \texttt{"HCM"}, lệnh Console.
+            \item \textbf{\texttt{enum}}: Kiểu liệt kê tự định nghĩa cực kỳ an toàn kiểu.
+          \end{itemize}
+          \item \textbf{Từ C\# 8 $\to$ C\# 12:} Bổ sung thêm \textbf{\texttt{switch} Expression} (\texttt{=>}), toán tử kết hợp \textbf{\texttt{or}}, \textbf{Relational Patterns} (\texttt{>= 8.5}) và \textbf{\texttt{when} Guard}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Mục Tiêu Cốt Lõi Tiết 2 (Đề cương Mục 4.6):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Thành thạo xử lý chuỗi trong \texttt{switch} (Deitel \texttt{Fig. 6.11--6.12}) + chuẩn hóa dữ liệu tránh trượt case vì chữ hoa/thường.
+          \item Thiết kế sạch đẹp với \texttt{enum} và \texttt{switch} Expression.
+          \item Làm chủ hoàn toàn \textbf{Bảng đối chiếu 6 tiêu chí \texttt{if--else if} vs \texttt{switch}} -- đáp án chuẩn cho \textbf{Câu 1 Ngân hàng Đề thi CLO2}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 17: SWITCH VỚI CHAR — MÁY TÍNH 4 PHÉP TOÁN
+\begin{frame}[fragile]{\texttt{switch} Với Ký Tự \texttt{char}: Máy Tính 4 Phép Toán An Toàn}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Hàm Tính Toán Chuẩn Kết Hợp \texttt{out} (Buổi 07 + 09):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3pt}{7.4pt}\selectfont]
+static bool CalcSwitch(double a, double b, char op,
+                       out double res, out string err)
+{
+    err = "";
+    switch (op)
+    {
+        case '+': res = a + b; return true;
+        case '-': res = a - b; return true;
+        case '*': res = a * b; return true;
+        case '/':
+            if (Math.Abs(b) < 1e-12)
+            {
+                res = double.NaN; err = "Chia cho 0!";
+                return false;
+            }
+            res = a / b; return true;
+        default:
+            res = double.NaN; err = "Phep toan sai!";
+            return false;
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Điểm Cần Chú Ý Về Ký Tự \texttt{char}:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Hằng ký tự luôn đặt trong \textbf{nháy đơn \texttt{'+'}}, khác với chuỗi đặt trong nháy kép \texttt{"+"}.
+          \item Khi đọc chữ cái (như chọn Size \texttt{'s'} vs \texttt{'S'}), nên chuẩn hóa trước bằng \textbf{\texttt{char.ToUpper(size)}} để người dùng gõ thường hay hoa đều khớp!
+          \item Trong nhánh \texttt{'/'}, vẫn kết hợp \texttt{if} bảo vệ mẫu số \texttt{b == 0} theo chuẩn Buổi 08.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 18: SWITCH VỚI STRING — DEITEL AUTO POLICY (FIG. 6.11 - 6.12)
+\begin{frame}{Case Study \texttt{string} Trong \texttt{switch}: \texttt{AutoPolicy} (\textit{Deitel Fig. 6.11--6.12})}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniBlue,title=\textbf{Trích Giáo Trình: Thuộc Tính \texttt{IsNoFaultState} (Fig. 6.11):},fonttitle=\footnotesize\bfseries]
+        \centering
+        \includegraphics[width=0.98\textwidth,height=0.58\textheight,keepaspectratio]{fig6_11_autopolicy_switch.png}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Phân Tích Mục 6.9 Giáo Trình:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item C\# cho phép so khớp trực tiếp giá trị chuỗi \texttt{string} với các nhãn literal như \texttt{"MA"}, \texttt{"NJ"}, \texttt{"NY"}, \texttt{"PA"} (các bang có luật bảo hiểm \textit{no-fault}).
+          \item Toàn bộ 4 nhãn được gộp gọn bằng \textit{Case Stacking} trên 1 dòng trước khi gán \texttt{true}.
+          \item Ngoài literal, \texttt{switch (string)} còn khớp được cả \texttt{case null:} hoặc \texttt{case "":} rất an toàn!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 19: BẪY PHÂN BIỆT HOA/THƯỜNG & TRIM TRONG SWITCH(STRING)
+\begin{frame}[fragile]{Bẫy Chuỗi Trong \texttt{switch}: Hoa/Thường, Dấu Cách \& \texttt{null}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{Lỗi Kinh Điển: Trượt Case Vì Dữ Liệu Thô},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6pt}{7.6pt}\selectfont]
+Console.Write("Nhap ma tinh (VN/US): ");
+string code = Console.ReadLine();
+// Nguoi dung go "vn " (chu thuong + space!)
+switch (code) // Case-sensitive tuyet doi!
+{
+    case "VN":
+        Console.WriteLine("Viet Nam");
+        break; // Khong chay vi "vn " != "VN"!
+    default:
+        Console.WriteLine("Khong tim thay!");
+        break;
+}
+\end{lstlisting}
+        \scriptsize \texttt{switch (code)} phân biệt HOA/thường và dấu cách thừa! Gọi \texttt{code.Trim()} khi \texttt{code == null} sẽ sập \texttt{NullReferenceException}!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Mẫu Chuẩn Kỹ Sư: Phòng Thủ Chuỗi 3 Bước},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6pt}{7.6pt}\selectfont]
+string raw = Console.ReadLine();
+// Chuyen null -> "", cat space, in HOA
+string clean = (raw ?? "").Trim().ToUpper();
+
+switch (clean)
+{
+    case "VN": Console.WriteLine("Viet Nam (+84)"); break;
+    case "US": Console.WriteLine("United States (+1)"); break;
+    default:   Console.WriteLine("Chua ho tro."); break;
+}
+\end{lstlisting}
+        \scriptsize Công thức vàng: \texttt{(raw ?? "").Trim().ToUpper()} chống \texttt{null}, cắt khoảng trắng và đồng nhất chữ HOA trước khi vào \texttt{switch}.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 20: SWITCH VỚI ENUM — AN TOÀN TUYỆT ĐỐI & INTELLISENSE
+\begin{frame}[fragile]{Kết Hợp \texttt{enum} + \texttt{switch}: Code Chuyên Nghiệp \& Chống Gõ Nhầm}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{Ví Dụ Quản Lý Trạng Thái Đơn Hàng (\texttt{OrderStatus}):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.2pt}{7.2pt}\selectfont]
+enum OrderStatus { Pending, Processing, Shipped, Cancelled }
+
+static void PrintOrderStatus(OrderStatus st)
+{
+    switch (st)
+    {
+        case OrderStatus.Pending:
+            Console.WriteLine("Cho cua hang xac nhan");
+            break;
+        case OrderStatus.Processing:
+            Console.WriteLine("Dang dong goi don hang");
+            break;
+        case OrderStatus.Shipped:
+            Console.WriteLine("Shipper dang giao toi ban");
+            break;
+        case OrderStatus.Cancelled:
+            Console.WriteLine("Don hang da bi huy");
+            break;
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{3 Lợi Ích Vượt Trội Khi Dùng \texttt{enum}:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Loại bỏ "Magic Numbers":} Thay vì nhớ số 0, 1, 2, 3 vô nghĩa, tên \texttt{OrderStatus.Shipped} đọc lên tự giải thích nghiệp vụ.
+          \item \textbf{Hỗ trợ IntelliSense:} Visual Studio gõ \texttt{switch (st)} nhấn \texttt{Tab} sẽ \textbf{tự động sinh đủ toàn bộ \texttt{case}} của kiểu \texttt{enum}!
+          \item \textbf{An toàn kiểu:} Không thể truyền nhầm giá trị ngoài tập hợp nếu không ép kiểu thô bạo.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 21: C# 8-12 HIỆN ĐẠI (1/3) — SWITCH EXPRESSION (=>, _)
+\begin{frame}[fragile]{C\# 8--12 Hiện Đại (1/3): \texttt{switch} Expression (\texttt{=>}, \texttt{\_})}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=gray,title=\textbf{Cách Cổ Điển (\texttt{switch} Statement -- 15 dòng):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static string GetDayName(int day)
+{
+    switch (day)
+    {
+        case 2: return "Thu Hai";
+        case 3: return "Thu Ba";
+        case 4: return "Thu Tu";
+        case 5: return "Thu Nam";
+        case 6: return "Thu Sau";
+        case 7: return "Thu Bay";
+        case 8: return "Chu Nhat";
+        default: return "Khong hop le";
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!8,colframe=CSharpPurple,title=\textbf{Cách Hiện Đại (\texttt{switch} Expression -- C\# 8+):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static string GetDayNameModern(int day) => day switch
+{
+    2 => "Thu Hai",
+    3 => "Thu Ba",
+    4 => "Thu Tu",
+    5 => "Thu Nam",
+    6 => "Thu Sau",
+    7 => "Thu Bay",
+    8 => "Chu Nhat",
+    _ => "Khong hop le" // Discard (_) thay default:
+};
+\end{lstlisting}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Đưa \texttt{day} ra \textbf{trước} từ khóa \texttt{switch}.
+          \item Bỏ hoàn toàn \texttt{case}, \texttt{break;}, dấu \texttt{:}; thay bằng \textbf{\texttt{=>}} và dấu phẩy \textbf{\texttt{,}}.
+          \item Ký hiệu gạch dưới \textbf{\texttt{\_}} (\textit{Discard Pattern}) đóng vai trò \texttt{default:}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 22: C# 8-12 HIỆN ĐẠI (2/3) — OR & RELATIONAL PATTERNS
+\begin{frame}[fragile]{C\# 9+ Hiện Đại (2/3): \texttt{or} Pattern \& Relational Patterns (\texttt{>=}, \texttt{and})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Kết Hợp \texttt{or} Trong Biểu Thức \texttt{switch}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static decimal GetShippingFee(string region)
+    => region.Trim().ToUpper() switch
+{
+    "DN" or "HUE" => 15_000m,
+    "HCM" or "HN" => 30_000m,
+    "ISLAND"      => 55_000m,
+    _             => 25_000m
+};
+\end{lstlisting}
+        \scriptsize \texttt{"DN" or "HUE"} ngắn gọn, thanh lịch hơn hẳn việc lặp từ khóa \texttt{case} dài dòng!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Phá Bỏ Giới Hạn Cũ: Relational Pattern (C\# 9+):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static string ClassifyGpa(double gpa)
+    => gpa switch
+{
+    < 0.0 or > 10.0 => "Diem khong hop le",
+    >= 9.0          => "Xuat sac (A+)",
+    >= 8.0          => "Gioi (A)",
+    >= 6.5          => "Kha (B)",
+    >= 5.0          => "Trung binh (C)",
+    _               => "Yeu - Hoc lai (F)"
+};
+\end{lstlisting}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Từ C\# 9+, \texttt{switch} hỗ trợ trực tiếp toán tử quan hệ \texttt{<}, \texttt{>=}, \texttt{and}, \texttt{or}, \texttt{not}!
+          \item \textbf{Chú ý:} Thứ tự trên-xuống vẫn giữ nguyên logic không nuốt nhánh của bậc thang \texttt{else if}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 23: C# HIỆN ĐẠI (3/3) — CASE GUARDS VỚI WHEN
+\begin{frame}[fragile]{C\# Hiện Đại (3/3): \textit{Case Guards} Với Từ Khóa \texttt{when}}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=CSharpPurple,title=\textbf{Rẽ Nhánh Kèm Điều Kiện Phụ Bằng \texttt{when}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static string EvaluateDiscount(string rank, decimal bill)
+{
+    switch (rank.Trim().ToUpper())
+    {
+        case "VIP" when bill >= 1_000_000m:
+            return "Giam 20% + Freeship";
+        case "VIP": // Cac don VIP < 1 trieu
+            return "Giam 10%";
+        case "MEMBER" when bill >= 500_000m:
+            return "Giam 5%";
+        default:
+            return "Khong giam gia";
+    }
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Nguyên Tắc Viết \texttt{when} Không Bị Lỗi CS8120:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Từ khóa \textbf{\texttt{when}} cho phép gắn thêm một biểu thức \texttt{bool} kiểm tra biến phụ (như \texttt{bill}) ngay trên dòng \texttt{case}.
+          \item \textbf{Thứ tự bắt buộc:} Nhánh cụ thể hơn (\texttt{case "VIP" when bill >= 1M}) PHẢI đặt \textbf{trước} nhánh chung (\texttt{case "VIP"}), nếu đảo ngược compiler báo lỗi \textit{unreachable pattern}!
+          \item Giữ \texttt{when} ngắn gọn (1--2 vế); nếu quá phức tạp hãy tách ra hàm \texttt{if--else}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 24: MỤC 4.6 — SO SÁNH IF-ELSE IF VS SWITCH (TIÊU CHÍ 1 & 2)
+\begin{frame}[fragile]{Mục 4.6 -- So Sánh \texttt{if--else if} vs \texttt{switch}: Tiêu Chí 1 \& 2 (CLO2 \#1)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{1. Miền Giá Trị Liên Tục vs Rời Rạc:},fonttitle=\footnotesize\bfseries]
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{\texttt{if--else if}:} Tỏa sáng với \textbf{khoảng giá trị liên tục} hoặc ngưỡng bất đẳng thức (thu nhập \texttt{<= 5M}, \texttt{5M..10M}; BMI \texttt{< 18.5}; điểm thi thực).
+          \item \textbf{\texttt{switch} (cổ điển):} Chuyên trị các \textbf{giá trị rời rạc cố định} đếm được (chọn Menu 1..5, ngày 2..8, mã món \texttt{"TS01"}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{2. Số Biến Tham Gia Điều Kiện:},fonttitle=\footnotesize\bfseries]
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{\texttt{if--else if}:} Rẽ nhánh dựa trên \textbf{nhiều biến độc lập} ghép bằng \texttt{\&\&}, \texttt{||} (VD: \texttt{gpa >= 8.0 \&\& drl >= 80 \&\& !hasDebt}).
+          \item \textbf{\texttt{switch}:} Chỉ kiểm tra \textbf{1 biểu thức mục tiêu duy nhất} (\texttt{selector}) đối chiếu với các mẫu nhánh của chính nó.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  \begin{exampleblock}{\textbf{Tóm Gọn Để Viết Vào Đề Thi CLO2:}}
+    \footnotesize \textit{"Nếu điều kiện chứa phép so sánh nhiều biến khác nhau hoặc xét khoảng liên tục, dùng \texttt{if--else if}. Nếu chỉ kiểm tra nhiều giá trị cố định của cùng 1 biến, dùng \texttt{switch}."}
+  \end{exampleblock}
+\end{frame}
+
+% SLIDE 25: SO SÁNH IF-ELSE IF VS SWITCH (TIÊU CHÍ 3 & 4)
+\begin{frame}{So Sánh \texttt{if--else if} vs \texttt{switch}: Tiêu Chí 3 \& 4}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{3. Kiểu Dữ Liệu Hỗ Trợ:},fonttitle=\footnotesize\bfseries]
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{\texttt{if--else if}:} Mọi biểu thức trả về \texttt{bool} từ bất kỳ kiểu nào (\texttt{double} + \texttt{EPSILON}, \texttt{decimal}, \texttt{DateTime}, kết quả gọi hàm...).
+          \item \textbf{\texttt{switch}:} Tập trung các kiểu rời rạc như \texttt{int}, \texttt{char}, \texttt{string}, \texttt{enum} (C\# 8+ mở rộng thêm pattern trên nhiều kiểu nhưng vẫn gắn 1 đối tượng đầu vào).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{4. Tính Dễ Đọc (Readability) \& Bảo Trì Menu:},fonttitle=\footnotesize\bfseries]
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Khi chỉ có \textbf{2--3 nhánh} đối chiếu đơn giản: \texttt{if--else} ngắn và tự nhiên hơn.
+          \item Khi có \textbf{từ 4--5 nhánh rời rạc trở lên} (như Menu 10 chức năng hoặc ánh xạ 12 tháng): \texttt{switch} gọn hơn rõ rệt, dễ thêm/bớt \texttt{case} mới mà không lo chạm nhầm logic nhánh khác!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 26: HẬU TRƯỜNG COMPILER — JUMP TABLE O(1) VS O(n)
+\begin{frame}{Hậu Trường Compiler: Bảng Nhảy (\textit{Jump Table} $O(1)$) vs Kiểm Tra Tuần Tự $O(n)$}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{\texttt{if...else if} Chạy Tuần Tự $O(n)$:},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[node distance=0.28cm,
+          box/.style={draw=UniOrange, fill=white, rounded corners=3pt, minimum width=4.6cm, minimum height=0.52cm, font=\scriptsize}]
+          \node[box] (b1) {\texttt{if (x == 1)} $\to$ Sai, đi tiếp};
+          \node[box, below=of b1] (b2) {\texttt{else if (x == 2)} $\to$ Sai, đi tiếp};
+          \node[box, below=of b2] (b3) {... kiểm tra từng cái từ trên xuống ...};
+          \node[box, below=of b3, fill=UniOrange!20] (b4) {\texttt{else if (x == 12)} $\to$ Khớp ở bước 12!};
+          \draw[-{Stealth}] (b1)--(b2); \draw[-{Stealth}] (b2)--(b3); \draw[-{Stealth}] (b3)--(b4);
+        \end{tikzpicture}
+        \par\vspace{1.5mm}\scriptsize Muốn tới nhánh thứ $N$, CPU phải thử tối đa $N$ phép so sánh tuần tự!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{\texttt{switch} Dùng Bảng Nhảy / Hash $O(1)$:},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[node distance=0.35cm,
+          jt/.style={draw=UniGreen, fill=white, rounded corners=3pt, minimum width=4.6cm, minimum height=0.52cm, font=\scriptsize}]
+          \node[jt, fill=UniLightBlue!40] (in) {Giá trị \texttt{x = 12}};
+          \node[jt, below=of in, fill=UniGreen!15] (tbl) {\textbf{Jump Table / Hash Lookup} [1..12]};
+          \node[jt, below=of tbl, fill=UniGreen!25] (hit) {Nhảy thẳng 1 bước tới địa chỉ \texttt{case 12}!};
+          \draw[-{Stealth}, thick, UniGreen] (in)--(tbl);
+          \draw[-{Stealth}, thick, UniGreen] (tbl)--(hit);
+        \end{tikzpicture}
+        \par\vspace{1.5mm}\scriptsize Với nhiều nhánh \texttt{int}/\texttt{enum} sát nhau (hoặc >6 \texttt{string}), C\# sinh \textbf{Jump Table / Hash} cho tốc độ truy cập $O(1)$ cực nhanh!
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 27: BẢNG TỔNG KẾT CLO2 — MA TRẬN QUYẾT ĐỊNH 6 TIÊU CHÍ
+\begin{frame}{[Đáp Án Chuẩn Thi CLO2 \#1] Bảng So Sánh \texttt{if--else if} vs \texttt{switch}}
+  \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Bảng Đối Chiếu 6 Tiêu Chí Toàn Diện (Đề Cương Mục 4.6 -- Trang 9):},fonttitle=\footnotesize\bfseries]
+    \scriptsize
+    \begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+      \toprule
+      \textbf{Tiêu chí so sánh} & \textbf{Cấu trúc \texttt{if -- else if -- else}} & \textbf{Cấu trúc \texttt{switch -- case -- break}} \\
+      \midrule
+      1. Kiểu điều kiện & Mọi biểu thức \texttt{bool} phức hợp (\texttt{>}, \texttt{<}, \texttt{\&\&}, \texttt{||}). & Hằng rời rạc (\texttt{==}), biểu thức cố định (hoặc pattern C\# 8+). \\
+      2. Phạm vi kiểm tra & Mạnh với \textbf{khoảng giá trị liên tục} (VD: \texttt{dtb >= 8.0}). & Mạnh với \textbf{giá trị rời rạc} cố định (Menu \texttt{1..5}, Mã SP). \\
+      3. Số lượng biến & Kiểm tra kết hợp \textbf{nhiều biến khác nhau} cùng lúc. & Chỉ đánh giá \textbf{1 biểu thức đầu vào duy nhất}. \\
+      4. Khả năng đọc hiểu & Gọn khi ít nhánh ($\le 3$); dài dòng nếu Menu 10 mục. & Cực kỳ mạch lạc, trực quan cho Menu nhiều lựa chọn. \\
+      5. Cơ chế thực thi & Đánh giá tuần tự trên xuống ($O(n)$). & Compiler tối ưu Jump Table / Hash Table ($O(1)$) khi đủ lớn. \\
+      6. Ràng buộc thoát & Dùng khối \texttt{\{\}}, không có khái niệm rơi xuyên. & Bắt buộc \texttt{break;}/\texttt{return;} sau \texttt{case} có lệnh (\texttt{CS0163}). \\
+      \bottomrule
+    \end{tabularx}
+  \end{tcolorbox}
+\end{frame}
+
+% SLIDE 28: THẢO LUẬN TÌNH HUỐNG — CHỌN IF HAY SWITCH?
+\begin{frame}{Thảo Luận Nhóm: 5 Tình Huống Thực Tế -- Chọn \texttt{if--else} Hay \texttt{switch}?}
+  \begin{tcolorbox}[colback=UniLightBlue!20,colframe=UniBlue,title=\textbf{Phân Tích \& Quyết Định Nhanh Theo Bảng 6 Tiêu Chí:},fonttitle=\footnotesize\bfseries]
+    \scriptsize
+    \begin{tabularx}{\textwidth}{>{\bfseries}lXcX}
+      \toprule
+      \textbf{Tình huống nghiệp vụ} & \textbf{Đặc điểm điều kiện} & \textbf{Lựa chọn} & \textbf{Lý do cốt lõi} \\
+      \midrule
+      1. Tính thuế TNCN 4 bậc lũy tiến & Xét ngưỡng liên tục \texttt{<=5M}, \texttt{<=10M}, \texttt{<=18M} & \textbf{\texttt{if--else if}} & Miền giá trị số thực/tiền liên tục \\
+      2. Menu Console 5 chức năng (\texttt{1..5}) & Giá trị nguyên rời rạc cố định & \textbf{\texttt{switch}} & Mạch lạc, tách Worker từng nhánh \\
+      3. Xét học bổng (GPA, ĐRL, Kỷ luật) & Kết hợp 3 biến bằng \texttt{\&\&} / Guard Clauses & \textbf{\texttt{if--else}} & Đa biến điều kiện độc lập \\
+      4. Quy đổi mã HTTP (200, 404, 500...) & Hằng mã số cố định nhiều nhóm & \textbf{\texttt{switch}} & Case Stacking gom nhóm 400..499 cực đẹp \\
+      5. Kiểm tra tam giác + \texttt{EPSILON = 1e-4} & Phép so sánh thực \texttt{Math.Abs(x-y) < EPS} & \textbf{\texttt{if--else}} & Liên quan sai số dấu phẩy động nhiều cạnh \\
+      \bottomrule
+    \end{tabularx}
+  \end{tcolorbox}
+\end{frame}
+
+% SLIDE 29: 4 BẪY TỬ HUYỆT CỦA SWITCH–CASE
+\begin{frame}[fragile]{Tổng Hợp 4 Bẫy Lỗi Kinh Điển Với \texttt{switch--case}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{Bẫy 1 \& 2: Quên \texttt{break} (\texttt{CS0163}) \& Trùng Nhãn},fonttitle=\footnotesize\bfseries]
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{\texttt{CS0163} (Control cannot fall through):} Viết lệnh trong \texttt{case} hoặc \texttt{default:} mà quên \texttt{break;} / \texttt{return;}.
+          \item \textbf{\texttt{CS0152} (Duplicate case label):} Hai nhánh có cùng giá trị (như \texttt{case 1:} và \texttt{case 1:} hoặc \texttt{case 2+1:} và \texttt{case 3:}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{Bẫy 3 \& 4: Nhãn Biến (\texttt{CS0150}) \& Chuỗi Thô},fonttitle=\footnotesize\bfseries]
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{\texttt{CS0150} (Constant value expected):} Đem biến không có \texttt{const} đặt sau chữ \texttt{case}.
+          \item \textbf{Chuỗi \texttt{string} không chuẩn hóa:} Quên \texttt{.Trim().ToUpper()} khiến \texttt{"ts01 "} rơi vào \texttt{default:}. (Hoặc so sánh số thực \texttt{double} trực tiếp ở \texttt{case 0.3:} dẫn tới sai do IEEE-754!).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 30: CHECKPOINT TIẾT 2 (8 PHÚT)
+\begin{frame}[fragile]{Checkpoint Tiết 2 (8 Phút): Refactor Sang \texttt{switch} Cổ Điển \& Hiện Đại}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{Đề Bài: Chuyển Đổi Đoạn Code \texttt{if--else if} Sau},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static int GetShippingCost(string city)
+{
+    if (city == "HN" || city == "HP")
+        return 20000;
+    else if (city == "DN" || city == "HUE")
+        return 15000;
+    else if (city == "HCM")
+        return 25000;
+    else
+        return 35000;
+}
+\end{lstlisting}
+        \scriptsize Yêu cầu: Chuẩn hóa \texttt{city} chống \texttt{null}/thường và viết lại bằng cả \textbf{2 cách}!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Đáp Án Chuẩn (\texttt{switch} Expression C\# 8+):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static int GetShippingModern(string city)
+    => (city ?? "").Trim().ToUpper() switch
+{
+    "HN" or "HP"  => 20000,
+    "DN" or "HUE" => 15000,
+    "HCM"         => 25000,
+    _             => 35000
+};
+\end{lstlisting}
+        \scriptsize \textit{Lưu ý:} Ở cách cổ điển, thay \texttt{"HN" or "HP" =>} thành \texttt{case "HN": case "HP": return 20000;}, và thay \texttt{\_} thành \texttt{default: return 35000;}.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+% ==============================================================================
+% PHẦN 3 (SLIDES 31 - 45): KIẾN TRÚC MENU, CASE STUDY, MINI-LAB & ÔN THI CLO2
+% ==============================================================================
+
+% SLIDE 31: MỞ TIẾT 3 — KIẾN TRÚC MENU-DRIVEN CONSOLE APPLICATION
+\begin{frame}{Mở Đầu Tiết 3: Kiến Trúc Ứng Dụng Điều Hướng Menu (\textit{Menu-Driven App})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Mô Hình 3 Tầng Cho Menu Thủ Tục (.NET 8):},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[node distance=0.4cm,
+          tier/.style={draw=UniNavy, fill=white, rounded corners=4pt, minimum width=5.2cm, minimum height=0.68cm, align=center, font=\scriptsize\bfseries}]
+          \node[tier, fill=UniLightBlue!55] (t1) {1. \texttt{ShowMenu()} -- Hiển thị danh sách lựa chọn};
+          \node[tier, fill=UniOrange!15, below=of t1] (t2) {2. \texttt{ReadChoice()} -- Nhập an toàn qua \texttt{TryParse}};
+          \node[tier, fill=UniGreen!15, below=of t2] (t3) {3. \texttt{switch (choice)} -- Điều phối gọi Worker \texttt{static}};
+          \draw[-{Stealth}, thick, UniNavy] (t1) -- (t2);
+          \draw[-{Stealth}, thick, UniNavy] (t2) -- (t3);
+        \end{tikzpicture}
+        \par\vspace{2mm}\scriptsize \textbf{Nguyên tắc vàng:} Tuyệt đối không viết hàng trăm dòng logic tính toán nằm trực tiếp bên trong từng \texttt{case}!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!7,colframe=UniGreen,title=\textbf{Lợi Ích Khi Tách Hàm Cho Mỗi Nhánh \texttt{case}:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Khối \texttt{switch (choice)} trong \texttt{Main()} ngắn gọn (15--20 dòng), nhìn vào thấy toàn bộ bản đồ tính năng app.
+          \item Giảm rủi ro đụng độ tên biến cục bộ giữa các \texttt{case} (vì các biến khai báo trong cùng \texttt{switch} dùng chung Scope của khối \texttt{switch}!).
+          \item Tái sử dụng Worker ở nhiều nơi khác và dễ kiểm thử từng hàm riêng lẻ.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 32: VẼ LƯU ĐỒ FLOWCHART CHUẨN CHO MENU SWITCH-CASE
+\begin{frame}{Vẽ Lưu Đồ Thuật Toán (Flowchart) Chuẩn Cho Menu \texttt{switch--case}}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Sơ Đồ Khối Chuẩn Cho Bài Thi CLO3 (3 Chức Năng):},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[node distance=0.28cm and 0.38cm, scale=0.82, transform shape,
+          term/.style={draw=UniNavy, ellipse, fill=UniLightBlue!50, minimum width=1.8cm, font=\scriptsize\bfseries},
+          io/.style={draw=UniOrange, trapezium, trapezium left angle=72, trapezium right angle=108, fill=UniOrange!15, font=\scriptsize},
+          dec/.style={draw=UniBlue, diamond, aspect=2.1, fill=UniLightBlue!25, font=\scriptsize, inner sep=1pt},
+          proc/.style={draw=UniGreen, rectangle, fill=UniGreen!12, minimum width=2.4cm, font=\scriptsize}]
+          \node[term] (st) {Bắt đầu};
+          \node[io, below=of st] (in) {In Menu \& Nhập \texttt{ch}};
+          \node[dec, below=of in] (d1) {\texttt{ch == 1?}};
+          \node[proc, right=0.8cm of d1] (p1) {Xử lý Chức năng 1};
+          \node[dec, below=of d1] (d2) {\texttt{ch == 2?}};
+          \node[proc, right=0.8cm of d2] (p2) {Xử lý Chức năng 2};
+          \node[proc, below=0.35cm of d2, fill=AlertRed!10, draw=AlertRed] (df) {\texttt{default}: Báo sai};
+          \node[term, below=0.35cm of df] (ed) {Kết thúc};
+          \draw[-{Stealth}] (st)--(in); \draw[-{Stealth}] (in)--(d1);
+          \draw[-{Stealth}] (d1)-- node[above,font=\tiny]{Đ}(p1);
+          \draw[-{Stealth}] (d1)-- node[left,font=\tiny]{S}(d2);
+          \draw[-{Stealth}] (d2)-- node[above,font=\tiny]{Đ}(p2);
+          \draw[-{Stealth}] (d2)-- node[left,font=\tiny]{S \tiny(default)}(df);
+          \draw[-{Stealth}] (df)--(ed);
+          \draw[-{Stealth}] (p1.east) -- ++(0.4,0) |- (ed.east);
+          \draw[-{Stealth}] (p2.east) -- ++(0.4,0) |- (ed.east);
+        \end{tikzpicture}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Quy Ước Vẽ Flowchart Menu:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Trong ISO Flowchart chuẩn, không có ký hiệu hình riêng cho \texttt{switch}: ta mô phỏng bằng chuỗi hình thoi \texttt{ch == 1?}, \texttt{ch == 2?}.
+          \item Luôn gắn nhãn \textbf{Đ (Đúng)} / \textbf{S (Sai)} đầy đủ ở các cạnh rẽ.
+          \item Mọi nhánh con (kể cả \texttt{default}) đều phải quy tụ về 1 khối Oval \textbf{Kết thúc} duy nhất!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 33: CASE STUDY 1 (P1) — CHƯƠNG TRÌNH ĐA CÔNG CỤ TOÁN & TIỀN TỆ
+\begin{frame}[fragile]{Case Study 1 (P1): Menu Công Cụ Toán Học \& Quy Đổi Tiền Tệ}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{Tách Hàm Giao Diện Menu \& Nhập An Toàn:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6pt}{7.6pt}\selectfont]
+static void ShowToolMenu()
+{
+    Console.WriteLine("=== CONG CU TIEN ICH IT26M ===");
+    Console.WriteLine("1. Quy doi VND -> USD (ty gia 25,400)");
+    Console.WriteLine("2. Quy doi Do C -> Do F");
+    Console.WriteLine("3. Tinh dien tich Hinh tron");
+    Console.WriteLine("0. Thoat chuong trinh");
+    Console.Write("Chon chuc nang (0..3): ");
+}
+
+static int ReadMenuChoice()
+{
+    return int.TryParse(Console.ReadLine(), out int ch)
+           ? ch : -1; // Sai dinh dang -> roi vao default!
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Điểm Mạnh Trong Cách Tách Hàm Này:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \texttt{ShowToolMenu()} giữ nguyên giao diện sạch đẹp ở một nơi dễ sửa text.
+          \item \texttt{ReadMenuChoice()} dùng \texttt{int.TryParse} + toán tử 3 ngôi \texttt{?:}: nếu sinh viên lỡ gõ chữ \texttt{"abc"}, hàm trả \texttt{-1} để nhánh \texttt{default:} của \texttt{switch} tiếp quản xử lý êm đẹp thay vì crash!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 34: CASE STUDY 1 (P2) — ĐIỀU PHỐI SWITCH & HÀM WORKER
+\begin{frame}[fragile]{Case Study 1 (P2): Điều Phối \texttt{switch (choice)} Gọi Worker \texttt{static}}
+  \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Hàm \texttt{Main()} Điều Phối Gọn Đẹp Qua \texttt{switch}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.3pt}{7.3pt}\selectfont]
+static void Main()
+{
+    ShowToolMenu();
+    int choice = ReadMenuChoice();
+    switch (choice)
+    {
+        case 1: RunCurrencyConverter(); break; // Worker 1 (dung decimal)
+        case 2: RunTempConverter();     break; // Worker 2 (C -> F = C * 9.0 / 5 + 32)
+        case 3: RunCircleArea();        break; // Worker 3 (PI * r * r)
+        case 0: Console.WriteLine("Tam biet!"); break;
+        default:
+            Console.WriteLine("Lua chon khong hop le (chi nhap 0..3)!");
+            break;
+    }
+}
+static void RunCurrencyConverter()
+{
+    Console.Write("Nhap so tien (VND): ");
+    if (!decimal.TryParse(Console.ReadLine(), out decimal vnd) || vnd < 0m)
+        { Console.WriteLine("So tien khong hop le!"); return; }
+    Console.WriteLine($"{vnd:N0} VND = {vnd / 25_400m:F2} USD");
+}
+\end{lstlisting}
+  \end{tcolorbox}
+\end{frame}
+
+% SLIDE 35: CASE STUDY 2 — TRẠM THU PHÍ BOT (GETTOLLFEE)
+\begin{frame}[fragile]{Case Study 2: Hệ Thống Tính Phí Trạm Thu Phí BOT (\texttt{GetTollFee})}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniBlue,title=\textbf{Cài Đặt Chuẩn .NET 8 (Chuỗi + \texttt{switch} Expression):},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+static decimal GetTollFee(string vehicleType,
+                          bool isPeakHour)
+{
+    decimal baseFee = (vehicleType ?? "")
+        .Trim().ToUpper() switch
+    {
+        "XEMAY"     => 5_000m,
+        "OTO4"      => 35_000m,
+        "OTOTAI"    => 75_000m,
+        "CONTAINER" => 140_000m,
+        _           => -1m // Bao sai loai xe!
+    };
+    if (baseFee < 0m) return -1m;
+    return isPeakHour ? baseFee * 1.15m : baseFee;
+}
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Đặc Tả \& Kiểm Chứng Thực Tế:},fonttitle=\footnotesize\bfseries]
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Quy định 4 loại xe cố định, giờ cao điểm (\texttt{isPeakHour == true}) phụ thu thêm \textbf{15\%} (\texttt{* 1.15m}).
+          \item Kiểm thử nhanh:
+          \begin{itemize}\scriptsize
+            \item \texttt{("oto4", false)} $\to$ \texttt{35,000đ}
+            \item \texttt{("oto4", true)} $\to$ \texttt{40,250đ}
+            \item \texttt{("container", true)} $\to$ \texttt{161,000đ}
+            \item \texttt{("TANK", false)} $\to$ \texttt{-1m} (Guard)
+          \end{itemize}
+          \item Dùng \texttt{decimal} tránh sai số làm tròn khi nhân \texttt{1.15m}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 36: KỸ THUẬT TRÁNH SWITCH LỒNG SWITCH RỐI RẮM
+\begin{frame}[fragile]{Kỹ Thuật Refactor: Tránh "Mê Cung \texttt{switch} Lồng \texttt{switch}"}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=AlertRed!6,colframe=AlertRed,title=\textbf{Thiết Kế Kém: Lồng \texttt{switch} Trong \texttt{case}},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+switch (itemCode)
+{
+    case "TS01":
+        price = 25000m;
+        switch (size) // Long roi + lap lai o 5 case!
+        {
+            case 'S': price += 0m; break;
+            case 'M': price += 5000m; break;
+            case 'L': price += 10000m; break;
+        }
+        break;
+    // Copy-paste switch(size) cho TS02, CF01...?!
+}
+\end{lstlisting}
+        \scriptsize Lặp code tính Size ở cả 5 món vi phạm nặng nguyên lý \textbf{DRY} (\textit{Don't Repeat Yourself})!
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Thiết Kế Chuẩn: Tách 2 Hàm \texttt{switch} Độc Lập},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}
+decimal unitPrice = GetDrinkPrice(code, out name);
+decimal surcharge = GetSizeSurcharge(size);
+decimal finalBill = (unitPrice + surcharge) * qty;
+\end{lstlisting}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Mỗi hàm Worker gánh \textbf{đúng 1 trách nhiệm} (\textit{Single Responsibility}): \texttt{GetDrinkPrice} tra giá gốc theo mã, \texttt{GetSizeSurcharge} tra phụ thu theo Size.
+          \item Sau này thêm 10 món mới hay đổi giá Size M thành 6,000đ chỉ cần sửa \textbf{tại đúng 1 chỗ duy nhất}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 37: MINI-LAB TẠI LỚP (20 PHÚT) — ĐỀ BÀI QUẦY ORDER ĐỒ UỐNG IT26M
+\begin{frame}{Mini-Lab Tại Lớp (20 Phút): Quầy Order Đồ Uống IT26M}
+  \begin{block}{\textbf{Đề Bài Thực Hành Tổng Hợp Buổi 09 (\texttt{switch} + Hàm \texttt{static} + \texttt{TryParse}):}}
+    \footnotesize Viết chương trình Console (.NET 8) cho nhân viên thu ngân nhập \textbf{Mã món}, \textbf{Size} (\texttt{S}/\texttt{M}/\texttt{L}), \textbf{Số lượng} và \textbf{Thẻ thành viên} (\texttt{Y}/\texttt{N}) để tính tổng tiền hóa đơn (VNĐ).
+  \end{block}
+
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Yêu Cầu Kiến Trúc Tách 3 Hàm Bắt Buộc:},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\scriptsize\setlength{\itemsep}{2pt}
+          \item \texttt{GetDrinkPrice(string code, out string drinkName)}: trả giá gốc (\texttt{decimal}), sai mã trả \texttt{-1m}.
+          \item \texttt{GetSizeSurcharge(char size)}: \texttt{switch} Expression trả phụ thu \texttt{0 / 5,000 / 10,000đ}; sai size trả \texttt{-1m}.
+          \item \texttt{CalcOrderTotal(...)}: áp dụng Guard Clauses kiểm tra hợp lệ và giảm \textbf{10\%} cho khách có thẻ thành viên.
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniOrange!10,colframe=UniOrange,title=\textbf{Quy Trình 20 Phút Tại Lớp:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\scriptsize\setlength{\itemsep}{2pt}
+          \item \textbf{5 phút đầu:} Lập bảng mã + phác thảo sơ đồ luồng xử lý Guard Clauses trước khi code.
+          \item \textbf{15 phút sau:} Gõ code C\#, test kỹ dữ liệu chữ thường (\texttt{"ts01"}, \texttt{'l'}), sai mã, sai số lượng qua \textbf{6 Test Cases} Slide 40!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 38: MINI-LAB — ĐẶC TẢ NGHIỆP VỤ & BẢNG GIÁ
+\begin{frame}{Mini-Lab -- Đặc Tả Nghiệp Vụ: Bảng Giá 5 Mã Món \& Phụ Thu Size}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Danh Mục Thực Đơn 5 Mã Món (\texttt{TS01..TR01}):},fonttitle=\footnotesize\bfseries]
+        \scriptsize
+        \begin{tabularx}{\textwidth}{>{\bfseries}cXc}
+          \toprule
+          \textbf{Mã món} & \textbf{Tên đồ uống} & \textbf{Giá gốc (Size S)} \\
+          \midrule
+          \texttt{TS01} & Trà sữa Truyền thống & 25,000 VNĐ \\
+          \texttt{TS02} & Trà sữa Matcha & 32,000 VNĐ \\
+          \texttt{CF01} & Cà phê Sữa đá & 22,000 VNĐ \\
+          \texttt{CF02} & Bạc xỉu & 26,000 VNĐ \\
+          \texttt{TR01} & Trà đào Cam sả & 30,000 VNĐ \\
+          \bottomrule
+        \end{tabularx}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Quy Tắc Phụ Thu Size \& Khuyến Mãi:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Phụ thu Size (trên mỗi ly):}
+          \begin{itemize}\scriptsize
+            \item \texttt{'S'} $\to$ \texttt{+0 VNĐ}
+            \item \texttt{'M'} $\to$ \texttt{+5,000 VNĐ}
+            \item \texttt{'L'} $\to$ \texttt{+10,000 VNĐ}
+          \end{itemize}
+          \item \textbf{Số lượng (\texttt{qty}):} Hợp lệ trong đoạn \texttt{[1..50]} (chặn bằng \texttt{int.TryParse}).
+          \item \textbf{Thẻ thành viên (\texttt{isMember}):} Giảm ngay \textbf{10\%} trên tổng hóa đơn (\texttt{subTotal * 0.90m}).
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 39: MINI-LAB — CÂY PHÂN RÃ CHỨC NĂNG BOSS-WORKER
+\begin{frame}{Mini-Lab -- Cây Phân Rã Chức Năng Boss--Worker}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Sơ Đồ Gọi Hàm Từ Trên Xuống (Top-Down):},fonttitle=\footnotesize\bfseries]
+        \centering
+        \begin{tikzpicture}[node distance=0.42cm, scale=0.82, transform shape,
+          fn/.style={draw=UniNavy, rounded corners=4pt, fill=UniLightBlue!45, minimum width=4.6cm, minimum height=0.56cm, font=\scriptsize\bfseries}]
+          \node[fn, fill=UniNavy, text=white] (m) {\texttt{Main()} (Boss UI: Nhập liệu \& In Bill)};
+          \node[fn, below=of m] (c) {\texttt{CalcOrderTotal(code, size, qty, mem, out msg)}};
+          \node[fn, minimum width=2.7cm, fill=UniGreen!15] (d) at ($(c.south)+(-1.55cm,-0.65cm)$) {\texttt{GetDrinkPrice(code)}};
+          \node[fn, minimum width=2.7cm, fill=UniOrange!15] (s) at ($(c.south)+(1.55cm,-0.65cm)$) {\texttt{GetSizeSurcharge(size)}};
+          \draw[-{Stealth}, thick] (m)--(c);
+          \draw[-{Stealth}, thick] (c)--(d);
+          \draw[-{Stealth}, thick] (c)--(s);
+        \end{tikzpicture}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{Lưu Ý Quan Trọng Khi Viết Hàm \texttt{Worker}:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Hàm \texttt{CalcOrderTotal} nhận đầu vào thô đã parse, \textbf{không chứa \texttt{Console.ReadLine}}, trả về \texttt{decimal} (\texttt{-1m} nếu có lỗi) kèm thông điệp qua \texttt{out string msg}.
+          \item Nhờ thiết kế sạch như vậy, có thể chạy luôn 1 vòng test 6 kịch bản mà không cần gõ tay lại nhiều lần!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 40: MINI-LAB — BẢNG 6 TEST CASES KIỂM THỬ BẮT BUỘC
+\begin{frame}{Mini-Lab -- Bảng 6 Test Cases Kiểm Thử Bắt Buộc (Đủ Nhánh)}
+  \begin{tcolorbox}[colback=white,colframe=UniNavy,title=\textbf{Kiểm Chứng Đủ Nhánh Hợp Lệ, Chữ Thường \& Guard \texttt{default}:},fonttitle=\footnotesize\bfseries]
+    \scriptsize
+    \begin{tabularx}{\textwidth}{>{\bfseries}lccc>{\bfseries}cX}
+      \toprule
+      \textbf{Test Case} & \textbf{Mã món} & \textbf{Size} & \textbf{SL / VIP} & \textbf{Tổng tiền kỳ vọng} & \textbf{Mục tiêu kiểm chứng} \\
+      \midrule
+      TC1 (Chuẩn hóa thường) & \texttt{"ts01"} & \texttt{'l'} & 2 / \texttt{true} & \texttt{63,000 đ} & \texttt{(25k+10k)*2*0.9} + \texttt{ToUpper()} \\
+      TC2 (Không thành viên) & \texttt{"CF02"} & \texttt{'M'} & 1 / \texttt{false} & \texttt{31,000 đ} & \texttt{26k + 5k}, không giảm 10\% \\
+      TC3 (Size nhỏ + VIP) & \texttt{"TR01"} & \texttt{'S'} & 3 / \texttt{true} & \texttt{81,000 đ} & \texttt{(30k + 0)*3*0.9} \\
+      TC4 (Sai mã món) & \texttt{"XX99"} & \texttt{'M'} & 1 / \texttt{false} & \texttt{-1 (Báo lỗi)} & Rơi vào \texttt{default} của \texttt{GetDrinkPrice} \\
+      TC5 (Sai ký tự Size) & \texttt{"TS02"} & \texttt{'X'} & 1 / \texttt{false} & \texttt{-1 (Báo lỗi)} & Rơi vào \texttt{\_} của \texttt{GetSizeSurcharge} \\
+      TC6 (Biên số lượng 0) & \texttt{"CF01"} & \texttt{'S'} & 0 / \texttt{false} & \texttt{-1 (Báo lỗi)} & Guard Clause chặn \texttt{qty <= 0} \\
+      \bottomrule
+    \end{tabularx}
+  \end{tcolorbox}
+  \begin{alertblock}{\textbf{Gợi Ý Chạy Thử Trên .NET 8:}}
+    \scriptsize Đặt 6 lời gọi kiểm thử ngay trên đầu hoặc cuối \texttt{Main()} sau khi hoàn thành để đối chiếu kết quả từng test case!
+  \end{alertblock}
+\end{frame}
+
+% SLIDE 41: MINI-LAB — LỜI GIẢI MẪU (P1): GETDRINKPRICE & GETSIZESURCHARGE
+\begin{frame}[fragile]{Mini-Lab -- Lời Giải Mẫu (P1): Hai Hàm Worker \texttt{switch}}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \begin{tcolorbox}[colback=CodeBg,colframe=UniGreen,title=\textbf{Code Chuẩn C\# (.NET 8) -- Worker \texttt{switch}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{5.8pt}{6.8pt}\selectfont]
+static decimal GetDrinkPrice(string code, out string name)
+{
+    switch ((code ?? "").Trim().ToUpper())
+    {
+        case "TS01": name = "Tra sua Truyen thong"; return 25_000m;
+        case "TS02": name = "Tra sua Matcha";       return 32_000m;
+        case "CF01": name = "Ca phe Sua da";        return 22_000m;
+        case "CF02": name = "Bac xiu";              return 26_000m;
+        case "TR01": name = "Tra dao Cam sa";       return 30_000m;
+        default:     name = "Khong xac dinh";       return -1m;
+    }
+}
+static decimal GetSizeSurcharge(char size)
+    => char.ToUpper(size) switch
+{
+    'S' => 0m,
+    'M' => 5_000m,
+    'L' => 10_000m,
+    _   => -1m
+};
+\end{lstlisting}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Điểm Sáng Kỹ Thuật Trong P1:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item Phối hợp cả \texttt{switch} Statement (gán biến \texttt{out string name} + \texttt{return}) lẫn \texttt{switch} Expression gọn nhẹ (\texttt{GetSizeSurcharge}).
+          \item Luôn gán \texttt{name} ở cả nhánh \texttt{default:} để tránh lỗi \texttt{CS0177} (quên gán biến \texttt{out})!
+          \item Tiền tệ dùng chuẩn kiểu \texttt{decimal} hậu tố \texttt{m} có dấu phân cách \texttt{\_}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 42: MINI-LAB — LỜI GIẢI MẪU (P2): CALCORDERTOTAL & MAIN()
+\begin{frame}[fragile]{Mini-Lab -- Lời Giải Mẫu (P2): \texttt{CalcOrderTotal} \& \texttt{Main()}}
+  \begin{tcolorbox}[colback=CodeBg,colframe=UniNavy,title=\textbf{Hàm Điều Phối Guard Clauses \& Nhập An Toàn \texttt{Main()}:},fonttitle=\footnotesize\bfseries]
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{5.6pt}{6.6pt}\selectfont]
+static decimal CalcOrderTotal(string code, char size, int qty, bool isMember, out string msg)
+{
+    decimal unit = GetDrinkPrice(code, out string name);
+    if (unit < 0m) { msg = "Loi: Ma mon khong ton tai!"; return -1m; }
+    decimal extra = GetSizeSurcharge(size);
+    if (extra < 0m) { msg = "Loi: Size chi nhan S, M hoac L!"; return -1m; }
+    if (qty <= 0 || qty > 50) { msg = "Loi: So luong ngoai [1..50]!"; return -1m; }
+
+    decimal sub = (unit + extra) * qty;
+    decimal total = isMember ? sub * 0.90m : sub;
+    msg = $"{qty}x {name} (Size {char.ToUpper(size)}): {total:N0} VND";
+    return total;
+}
+static void Main()
+{
+    Console.Write("Ma mon: "); string code = Console.ReadLine();
+    Console.Write("Size (S/M/L): "); string szRaw = (Console.ReadLine() ?? " ").Trim();
+    char size = szRaw.Length > 0 ? szRaw[0] : ' ';
+    Console.Write("So luong: ");
+    if (!int.TryParse(Console.ReadLine(), out int qty)) { Console.WriteLine("SL sai!"); return; }
+    Console.Write("Thanh vien (Y/N)? "); bool vip = (Console.ReadLine() ?? "").Trim().ToUpper() == "Y";
+    CalcOrderTotal(code, size, qty, vip, out string msg);
+    Console.WriteLine(msg);
+}
+\end{lstlisting}
+  \end{tcolorbox}
+\end{frame}
+
+% SLIDE 43: NGÂN HÀNG ĐỀ THI ĐỀ CƯƠNG (CLO2 #1 & CLO3/CLO5)
+\begin{frame}{Ngân Hàng Đề Thi Cuối Kỳ (Đề Cương -- CLO2 \#1 \& CLO3/CLO5)}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniNavy,title=\textbf{Câu Hỏi Tự Luận Trọng Tâm Đề Cương (Trang 9):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{CLO2 -- Câu 1 (BẮT BUỘC):} \textit{"So sánh cấu trúc \texttt{if--else} và \texttt{switch--case} trong C\#."}
+          \begin{itemize}\scriptsize
+            \item Viết đủ 6 tiêu chí ở \textbf{Slide 27} (điều kiện \texttt{bool}/khoảng vs hằng rời rạc, 1 biến vs đa biến, Jump Table $O(1)$, luật \texttt{break;}).
+            \item Đưa kèm 2 ví dụ ngắn gọn minh họa khi nào chọn mỗi loại (Slide 28).
+          \end{itemize}
+          \item \textbf{CLO3 -- Câu 5:} Chuyển đổi bài toán chọn Menu hoặc ánh xạ thứ/tháng từ Mã giả sang code C\# dùng \texttt{switch--case}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!8,colframe=UniGreen,title=\textbf{Mẹo Ăn Trọn Điểm Thi Tự Luận \& Trắc Nghiệm:},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Không mất điểm bẫy Fall-through:} Luôn kiểm tra kỹ chữ \texttt{break;} hoặc \texttt{return;} ở mọi \texttt{case} có code khi viết tay trên giấy thi!
+          \item \textbf{Nhớ \texttt{default:}:} Mọi bài tập Menu hay phân loại bằng \texttt{switch} đều nên có nhánh \texttt{default:} chặn nhập sai ở cuối.
+          \item \textbf{Liên kết CLO5:} Kiểm thử đủ cả đầu vào hợp lệ, biên và 1 giá trị sai rơi vào \texttt{default}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 44: BÀI TẬP VỀ NHÀ & CHECKLIST TỰ ĐÁNH GIÁ 4 CLOs
+\begin{frame}{Bài Tập Về Nhà (3 Cấp Độ) \& Checklist Tự Đánh Giá Buổi 09}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!25,colframe=UniBlue,title=\textbf{3 Bài Tập Về Nhà Chuẩn Bị Cho Buổi 10:},fonttitle=\footnotesize\bfseries]
+        \begin{enumerate}\scriptsize\setlength{\itemsep}{3pt}
+          \item \textbf{[Mức Dễ 1/3] Tra Cứu Quy Đổi Điểm Chữ UDA:} Nhập điểm chữ \texttt{'A'}, \texttt{'B'}, \texttt{'C'}, \texttt{'D'}, \texttt{'F'} (hoặc \texttt{"A+"}) $\to$ dùng \texttt{switch} trả về thang điểm hệ 4 tương ứng (4.0, 3.0, 2.0, 1.0, 0.0).
+          \item \textbf{[Mức TB 2/3] Tra Cứu Cung Hoàng Đạo:} Nhập \texttt{day}, \texttt{month}, gọi lại \texttt{IsValidDate} (Buổi 08) kiểm tra hợp lệ, sau đó dùng \texttt{switch (month)} + toán tử \texttt{?:} trả về tên 12 Cung Hoàng Đạo.
+          \item \textbf{[Mức Khó 3/3] Máy Tính Tài Chính Menu:} Tạo Menu chọn 1..4 (1. Lãi đơn, 2. Lãi kép, 3. Đổi tiền USD/EUR/JPY bằng \texttt{switch}, 4. Đánh giá điểm tín dụng bằng Relational Pattern \texttt{switch}).
+        \end{enumerate}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=UniGreen!10,colframe=UniGreen,title=\textbf{Checklist 4 CLOs Buổi 09 (Tự Đánh Giá):},fonttitle=\footnotesize\bfseries]
+        \begin{itemize}\scriptsize\setlength{\itemsep}{3pt}
+          \item[$\checkmark$] \textbf{CLO 9.1:} Thuộc cú pháp \texttt{switch--case--break--default} \& vẽ chuẩn sơ đồ UML \texttt{Fig. 6.10}.
+          \item[$\checkmark$] \textbf{CLO 9.2:} Vận dụng thành thạo \textit{Case Stacking}, xử lý \texttt{string} (\texttt{.Trim().ToUpper()}) \& \texttt{enum}, tránh \texttt{CS0163}/\texttt{CS0152}.
+          \item[$\checkmark$] \textbf{CLO 9.3:} Trả lời mạch lạc 6 tiêu chí so sánh \texttt{if--else if} vs \texttt{switch} (Câu 1 CLO2).
+          \item[$\checkmark$] \textbf{CLO 9.4:} Viết được \texttt{switch} Expression (\texttt{=>}, \texttt{\_}, \texttt{or}, \texttt{>=}) \& ứng dụng Menu chuẩn hàm \texttt{static}.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 45: TỔNG KẾT & CẦU NỐI SANG BUỔI 10 (VÒNG LẶP FOR, WHILE, DO-WHILE)
+\begin{frame}{Tổng Kết Buổi 09 \& Cầu Nối Sang Buổi 10 (Cấu Trúc Lặp)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=UniLightBlue!30,colframe=UniBlue,title=\textbf{3 Thông Điệp Vàng Của Buổi 09:},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{"Right Tool For The Job":} Giá trị rời rạc nhiều nhánh $\to$ \texttt{switch}; Khoảng liên tục / nhiều biến $\to$ \texttt{if--else if}.
+          \item \textbf{"Clean Strings, Safe Cases":} Luôn dùng \texttt{(s ?? "").Trim().ToUpper()} với chuỗi, \texttt{break}/\texttt{return} đầy đủ, và luôn có \texttt{default:}.
+          \item \textbf{"Think Modern C\#":} Tận dụng \texttt{switch} Expression (\texttt{=>}, \texttt{or}, \texttt{\_}) khi ánh xạ trả về giá trị gọn gàng.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=CSharpPurple!10,colframe=CSharpPurple,title=\textbf{Đón Chờ Buổi 10 (Chương 4 -- Phần 3):},fonttitle=\small\bfseries]
+        \begin{itemize}\footnotesize\setlength{\itemsep}{3pt}
+          \item \textbf{Câu hỏi mở:} Ở Mini-Lab Quầy Order hôm nay, muốn bán \textbf{10 đơn hàng liên tiếp} hoặc bắt người dùng nhập lại khi gõ sai cho tới khi đúng thì sao? Chẳng lẽ chạy lại app 10 lần?!
+          \item \textbf{Buổi 10:} Chinh phục khối điều khiển thứ 3 trong định lý Bohm--Jacopini -- \textbf{Cấu trúc Lặp (\texttt{for}, \texttt{while}, \texttt{do...while})} cùng \texttt{break} \& \texttt{continue}!
+          \item Thực hành ôn lại Buổi 09 với \textbf{Tutor AI v7 (\texttt{BaiTapCShape.pdf} + \texttt{canvas.txt})}!
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{2mm}
+  \begin{center}
+    \normalsize \textbf{CẢM ƠN CÁC EM SINH VIÊN LỚP IT26M ĐÃ THAM GIA BUỔI 09!}\\
+    \footnotesize \color{gray} Hãy hoàn thành Mini-Lab \textit{Quầy Order Đồ Uống} đủ 6 Test Cases và ôn kỹ bảng 6 tiêu chí CLO2 \#1 nhé!
+  \end{center}
+\end{frame}
+
+\end{document}

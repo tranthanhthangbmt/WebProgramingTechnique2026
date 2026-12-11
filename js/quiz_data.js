@@ -4324,6 +4324,429 @@ const QUIZ_BUOI_08 = [
   }
 ];
 
+const QUIZ_BUOI_09 = [
+  {
+    "id": 1,
+    "category": "CLO 9.1 • Mục đích Cấu trúc Switch",
+    "bloom": "Remember",
+    "question": "Khi nào cấu trúc rẽ nhánh `switch...case` phát huy ưu thế vượt trội so với chuỗi `if...else if`?",
+    "options": [
+      "Khi đối chiếu một biểu thức đầu vào với tập các giá trị hằng rời rạc cố định (như Menu 1..10, mã tháng 1..12)",
+      "Khi cần kiểm tra các khoảng số thực liên tục như điểm GPA trong [8.0..10.0]",
+      "Khi biểu thức điều kiện kết hợp đồng thời 3 biến khác nhau bằng `&&` và `||`",
+      "Khi so sánh xấp xỉ hai số thực `double` với sai số `EPSILON`"
+    ],
+    "correct": 0,
+    "explanation": "`switch` chuyên dùng để đối chiếu 1 biểu thức với nhiều nhãn hằng rời rạc cố định, giúp code mạch lạc như bảng tra cứu thay vì lặp lại `else if (x == ...)`."
+  },
+  {
+    "id": 2,
+    "category": "CLO 9.1 • Giải phẫu Cú pháp Switch",
+    "bloom": "Remember",
+    "question": "Trong câu lệnh `switch (selectorExpression)` của C#, biểu thức selector được tính toán bao nhiêu lần?",
+    "options": [
+      "Tính lại trước mỗi nhãn `case`",
+      "Tính đúng 1 lần duy nhất ở đầu khối `switch` rồi đem so khớp tuần tự/bảng nhảy với các nhãn `case`",
+      "Chỉ tính khi rơi vào nhánh `default`",
+      "Tính 2 lần: trước `switch` và sau `break`"
+    ],
+    "correct": 1,
+    "explanation": "Biểu thức điều khiển trong `switch (expr)` được đánh giá đúng một lần ngay khi đi vào khối `switch`, sau đó kết quả được so khớp với từng nhãn `case`."
+  },
+  {
+    "id": 3,
+    "category": "CLO 9.1 • Sơ đồ UML (Deitel Fig. 6.10)",
+    "bloom": "Understand",
+    "question": "Theo sơ đồ UML Activity Diagram (Fig. 6.10 trong giáo trình Deitel), quy ước nào đúng cho cấu trúc `switch` và `Flowchart` tương đương?",
+    "options": [
+      "Mỗi nhánh `case` có điểm kết thúc riêng rẽ nằm rải rác không quy tụ lại",
+      "Flowchart ISO có sẵn ký hiệu hình lục giác chuyên biệt cho riêng câu lệnh `switch`",
+      "Mỗi luồng điều khiển tuân theo nguyên lý Single-Entry / Single-Exit: rẽ theo từng nhãn và quy tụ về đúng một điểm kết thúc",
+      "Nhánh `default` bắt buộc đặt ở trên cùng trước `case 1:`"
+    ],
+    "correct": 2,
+    "explanation": "Cả UML Activity Fig. 6.10 và Flowchart chuẩn đều tuân thủ Single-Entry / Single-Exit; khi vẽ Flowchart trên giấy thi CLO3, ta mô phỏng `switch` bằng chuỗi hình thoi kiểm tra có nhãn Đúng/Sai rồi hợp nhất về 1 Oval Kết thúc."
+  },
+  {
+    "id": 4,
+    "category": "CLO 9.1 • Kiểu dữ liệu & Bẫy Số Thực",
+    "bloom": "Analyze",
+    "question": "Vì sao không nên dùng biểu thức kiểu `double` (ví dụ `0.1 + 0.2`) làm giá trị đối chiếu trong `switch` cổ điển?",
+    "options": [
+      "C# không hỗ trợ phép cộng trên kiểu `double`",
+      "Sai số dấu phẩy động IEEE-754 làm `0.1 + 0.2` khác `0.3` khiến phép khớp bằng bị trượt vào `default`",
+      "Kiểu `double` không thể viết trong phương thức `static`",
+      "Kiểu `double` luôn bị ép thành số nguyên `int` bên trong `switch`"
+    ],
+    "correct": 1,
+    "explanation": "Trong chuẩn IEEE-754 nhị phân, `0.1 + 0.2` bằng `0.30000000000000004`, không khớp chính xác `0.3`. Nhãn hằng cổ điển ưu tiên `int`, `char`, `string`, `enum`."
+  },
+  {
+    "id": 5,
+    "category": "CLO 9.1 • Lỗi Biên dịch CS0150",
+    "bloom": "Understand",
+    "question": "Đoạn mã: `int limit = 10; switch (score) { case limit: Console.Write(\"OK\"); break; }` báo lỗi biên dịch CS0150 với lý do nào?",
+    "options": [
+      "Biến `score` chưa được gán bằng chuỗi",
+      "Thiếu dấu ngoặc nhọn `{}` bao quanh lệnh `Console.Write`",
+      "Nhãn sau `case` bắt buộc phải là hằng số lúc biên dịch (`literal` hoặc `const`), không được dùng biến thường `limit`",
+      "Nhánh `case limit:` chưa có câu lệnh `return`"
+    ],
+    "correct": 2,
+    "explanation": "Lỗi CS0150 ('A constant value is expected'): giá trị sau `case` phải xác định tĩnh ngay tại compile-time; chỉ cần đổi thành `const int LIMIT = 10;` là hợp lệ."
+  },
+  {
+    "id": 6,
+    "category": "CLO 9.1 • Lỗi Biên dịch CS0152",
+    "bloom": "Analyze",
+    "question": "Phát hiện lỗi biên dịch trong đoạn mã: `switch (n) { case 5: a = 1; break; case 2 + 3: a = 2; break; }`?",
+    "options": [
+      "CS0163: Thiếu `default` ở cuối khối",
+      "CS0152: Trùng nhãn `case` vì biểu thức hằng `2 + 3` cũng có giá trị bằng `5`",
+      "CS0150: Không được viết dấu cộng trong `switch`",
+      "Không có lỗi vì `2 + 3` viết khác `5`"
+    ],
+    "correct": 1,
+    "explanation": "Compiler tính `2 + 3` thành `5` ngay lúc biên dịch nên hai nhánh trùng giá trị `5` -> báo lỗi CS0152 ('The switch statement contains multiple cases with the label value 5')."
+  },
+  {
+    "id": 7,
+    "category": "CLO 9.1 • Luật Sắt CS0163",
+    "bloom": "Remember",
+    "question": "Quy tắc 'No Implicit Fall-Through' (Lỗi CS0163) trong C# quy định điều gì?",
+    "options": [
+      "Một nhánh `case` đã chứa ít nhất 1 câu lệnh thực thi thì BẮT BUỘC phải kết thúc bằng `break;`, `return`, `throw` hoặc `goto case`",
+      "Không được viết quá 5 nhánh `case` trong một lệnh `switch`",
+      "Mọi nhánh `case` đều phải có lệnh `Console.WriteLine` bên trong",
+      "Bắt buộc cho phép chạy rơi tự do từ `case 1` sang `case 2` giống C/C++"
+    ],
+    "correct": 0,
+    "explanation": "Khác với C/C++, C# cấm tuyệt đối hành vi rơi xuyên ngầm qua một nhánh `case` đã có câu lệnh để ngăn bug vô tình quên `break;`."
+  },
+  {
+    "id": 8,
+    "category": "CLO 9.1 • Case Stacking Hợp lệ vs CS0163",
+    "bloom": "Analyze",
+    "question": "Xét đoạn mã: `switch (m) { case 4: case 6: Console.Write(\"30 ngay\"); break; }`. Điều nào sau đây ĐÚNG?",
+    "options": [
+      "Lỗi CS0163 vì `case 4:` thiếu `break;`",
+      "Hoàn toàn hợp lệ (Case Stacking) vì `case 4:` rỗng, không chứa câu lệnh nào xen giữa nó và `case 6:`",
+      "Chỉ in \"30 ngay\" khi `m == 6`, còn `m == 4` không in gì",
+      "Lỗi CS0152 vì viết 2 nhãn liên tiếp"
+    ],
+    "correct": 1,
+    "explanation": "Case Stacking cho phép xếp chồng nhiều nhãn rỗng liên tiếp để dùng chung 1 thân xử lý. Chỉ khi đặt lệnh giữa `case 4:` và `case 6:` mới bị lỗi CS0163."
+  },
+  {
+    "id": 9,
+    "category": "CLO 9.1 • Vai trò Nhánh default",
+    "bloom": "Understand",
+    "question": "Theo Deitel Good Programming Practice 6.1, điều gì ĐÚNG khi viết nhánh `default:` trong C#?",
+    "options": [
+      "Nhánh `default:` đặt ở cuối khối không cần câu lệnh `break;` hay `return;`",
+      "Luôn đặt `default:` ở cuối khối để xử lý phòng thủ các giá trị sai/ngoại lệ, VÀ nhánh `default:` vẫn bắt buộc kết thúc bằng `break;` hoặc `return;`",
+      "Nhánh `default:` chỉ chạy một lần ngay cả khi có `case` khác đã khớp",
+      "C# tự động sinh nhánh `default:` in thông báo lỗi khi thiếu"
+    ],
+    "correct": 1,
+    "explanation": "Ngay cả nhánh cuối cùng (`default:` hay `case` cuối) có câu lệnh trong C# vẫn bắt buộc khép bằng `break;` / `return;` để tránh CS0163."
+  },
+  {
+    "id": 10,
+    "category": "CLO 9.1 • break vs return vs goto case",
+    "bloom": "Understand",
+    "question": "Sự khác biệt chính giữa dùng `break;` và `return;` bên trong một nhánh `case` của phương thức là gì?",
+    "options": [
+      "`break;` chỉ thoát khỏi khối `switch` để tiếp tục chạy code sau dấu `}` của `switch`; còn `return;` thoát hẳn khỏi cả phương thức hiện tại",
+      "`return;` chỉ dùng được khi switch kiểu `int`, còn `break;` dùng cho `string`",
+      "`break;` làm sập chương trình ngay lập tức giống `Environment.Exit`",
+      "Hai từ khóa hoàn toàn giống nhau trong mọi hàm"
+    ],
+    "correct": 0,
+    "explanation": "Nếu sau khối `switch` vẫn còn lệnh in chung (vd `Console.WriteLine(rank);`), ta dùng `break;`. Ngược lại, trong hàm helper tính toán, `return value;` giúp code gọn hơn nhiều."
+  },
+  {
+    "id": 11,
+    "category": "CLO 9.1 • Mẹo Chia Nguyên score / 10 (Deitel Fig. 6.9)",
+    "bloom": "Apply",
+    "question": "Khi dùng kỹ thuật `switch (score / 10)` trong bài toán xếp loại `score` thuộc `[0..100]`, vì sao BẮT BUỘC phải đặt Guard Clause `if (score < 0 || score > 100)` trước `switch`?",
+    "options": [
+      "Vì phép chia cho `10` trong C# không chạy được với số âm",
+      "Nếu không rào, `score = 105` sẽ cho `105 / 10 == 10` và rơi nhầm vào `case 10:` (điểm A); còn `-5 / 10 == 0` rơi nhầm vào điểm F",
+      "Để trình biên dịch không báo lỗi CS0163",
+      "Vì biến `score` kiểu `int` tự động đổi thành `double` khi chia `10`"
+    ],
+    "correct": 1,
+    "explanation": "Chia nguyên chỉ thu hẹp miền `0..100` về `0..10`; mọi giá trị nằm ngoài biên hợp lệ như `105` hoặc `-5` phải bị chặn bằng Guard Clause trước khi chia."
+  },
+  {
+    "id": 12,
+    "category": "CLO 9.1 • Lỗi Biên dịch CS0128 (Phạm vi khối Switch)",
+    "bloom": "Analyze",
+    "question": "Tại sao viết `case 1: int fee = 10; break; case 2: int fee = 20; break;` trong cùng một `switch` lại báo lỗi CS0128?",
+    "options": [
+      "Biến `fee` chưa gán kiểu `decimal`",
+      "Tất cả các nhánh `case` trong cùng một `switch` dùng chung một phạm vi khối `{ }`, nên khai báo trùng tên `fee` gây xung đột biến cục bộ",
+      "Cấm khai báo biến kiểu `int` bên trong `switch`",
+      "Số `10` và `20` không phải hằng `const`"
+    ],
+    "correct": 1,
+    "explanation": "Các `case` nằm chung trong 1 cặp `{ }` của `switch`. Khắc phục lỗi CS0128 bằng cách khai báo `int fee;` phía trên `switch` hoặc bọc mỗi `case` trong cặp `{ ... }` riêng."
+  },
+  {
+    "id": 13,
+    "category": "CLO 9.1 • Kiểm chứng Output",
+    "bloom": "Apply",
+    "question": "Đoạn mã sau in ra gì? `int x = 1; switch (x) { case 1: x += 2; goto case 3; case 2: x += 10; break; case 3: x *= 2; break; } Console.Write(x);`",
+    "options": [
+      "3",
+      "6",
+      "16",
+      "Lỗi biên dịch CS0163"
+    ],
+    "correct": 1,
+    "explanation": "`x = 1` khớp `case 1` -> `x = 1 + 2 = 3`, gặp lệnh `goto case 3;` hợp lệ nhảy thẳng sang `case 3` -> `x = 3 * 2 = 6` rồi gặp `break;` -> in `6`."
+  },
+  {
+    "id": 14,
+    "category": "CLO 9.2 • Switch trên Ký tự char",
+    "bloom": "Apply",
+    "question": "Trong máy tính 4 phép toán `switch (op)` với `char op`, cách viết nào đúng chuẩn để chuẩn hóa ký tự Size `'s'`, `'m'`, `'l'` hoặc bảo vệ chia cho `0`?",
+    "options": [
+      "Dùng nháy kép `case \"+\":` và không cần kiểm tra mẫu số",
+      "Dùng nháy đơn `case '+':`, dùng `char.ToUpperInvariant(size)` trước `switch`, và kiểm tra `Math.Abs(b) < 1e-12` trong `case '/':`",
+      "Đưa thẳng `double b == 0` vào nhãn `case b:`",
+      "Dùng `op.Trim()` trên biến kiểu `char`"
+    ],
+    "correct": 1,
+    "explanation": "Hằng `char` luôn đặt trong dấu nháy đơn `''`; chuẩn hóa chữ cái dùng `char.ToUpperInvariant(ch)` (kiểu `char` không có `.Trim()`); và phép chia cần Guard `Math.Abs(b) < 1e-12`."
+  },
+  {
+    "id": 15,
+    "category": "CLO 9.2 • Chuẩn hóa string & Chống Null",
+    "bloom": "Apply",
+    "question": "Điều gì xảy ra nếu người dùng nhập chuỗi có dấu cách thừa `\" ts01 \"` hoặc nhận giá trị `null` khi gọi trực tiếp `code.Trim().ToUpper()`?",
+    "options": [
+      "`switch (code)` vẫn khớp đúng `\"TS01\"` nhờ cơ chế tự chuẩn hóa của C#",
+      "Nếu chuỗi là `\" ts01 \"` sẽ trượt vào `default`; còn nếu `code == null` sẽ văng ngoại lệ `NullReferenceException` ngay tại `.Trim()`",
+      "C# tự bỏ qua khoảng trắng khi so sánh chuỗi trong `switch`",
+      "Chuỗi tự động biến thành chữ hoa"
+    ],
+    "correct": 1,
+    "explanation": "Công thức chuẩn phòng thủ luôn là `(raw ?? \"\").Trim().ToUpperInvariant()` để chống sập khi `null`, cắt khoảng trắng và đồng nhất chữ hoa."
+  },
+  {
+    "id": 16,
+    "category": "CLO 9.2 • Case Study AutoPolicy (Deitel Fig. 6.11)",
+    "bloom": "Understand",
+    "question": "Trong ví dụ `AutoPolicy` (Deitel Fig. 6.11) với hàm `IsNoFaultState(string state)`, điểm mạnh của `switch` trên `string` trong C# là gì?",
+    "options": [
+      "Có thể so khớp trực tiếp nhiều nhãn bang `case \"MA\": case \"NJ\": case \"NY\": case \"PA\":` gọn sạch, thậm chí khớp an toàn cả `case null:` hoặc `\"\"`",
+      "Không cần chuẩn hóa chữ hoa/thường dù người dùng nhập `\"ny\"`",
+      "Tự động kết nối cơ sở dữ liệu bản đồ các bang Mỹ",
+      "Ép mọi tên bang thành kiểu `int` trước khi so sánh"
+    ],
+    "correct": 0,
+    "explanation": "C# cho phép `switch` trực tiếp trên hằng `string` (và hỗ trợ cả `case null:` an toàn); khi kết hợp `.Trim().ToUpperInvariant()` sẽ xử lý mọi cách gõ thường/cách."
+  },
+  {
+    "id": 17,
+    "category": "CLO 9.2 • Kết hợp enum + switch",
+    "bloom": "Understand",
+    "question": "Lợi ích lớn nhất khi dùng `enum OrderStatus` làm biểu thức kiểm soát của `switch` thay cho các con số `0, 1, 2, 3` là gì?",
+    "options": [
+      "Giúp bỏ hẳn nhánh `default` ở mọi nơi",
+      "Xóa bỏ Magic Numbers, tăng tính tự giải thích của code, an toàn kiểu ở lúc biên dịch và IDE có thể tự sinh đủ mọi nhánh `case`",
+      "Giúp biến `enum` nhận được số thực thập phân",
+      "Làm chương trình không cần hàm `Main()`"
+    ],
+    "correct": 1,
+    "explanation": "`enum` giúp định danh tường minh các trạng thái hữu hạn như `OrderStatus.Shipped`, ngăn truyền nhầm số hay sai chính tả chuỗi."
+  },
+  {
+    "id": 18,
+    "category": "CLO 9.2 • Biểu thức switch Expression (C# 8+)",
+    "bloom": "Understand",
+    "question": "Trong biểu thức `switch Expression` (`string msg = status switch { ... };`), hai ký hiệu mới nào thay thế lần lượt cho `case value:` và `default:`?",
+    "options": [
+      "`->` và `else`",
+      "`=>` và ký tự discard `_`",
+      "`::` và `others`",
+      "`==` và `null`"
+    ],
+    "correct": 1,
+    "explanation": "`switch Expression` đặt biến trước từ khóa `switch`, dùng mũi tên `=>` cho từng nhánh ánh xạ (ngăn cách bằng dấu phẩy `,`) và dùng `_` thay thế `default`."
+  },
+  {
+    "id": 19,
+    "category": "CLO 9.2 • or Pattern & Relational Patterns (C# 9+)",
+    "bloom": "Apply",
+    "question": "Trong C# 9+ (.NET 8), biểu thức nào sau đây viết ĐÚNG cú pháp Relational Pattern + `or` Pattern để xếp loại điểm `double gpa`?",
+    "options": [
+      "`gpa switch { < 0.0 || > 10.0 => \"Loi\", >= 9.0 => \"A+\", _ => \"Dat\" }`",
+      "`gpa switch { < 0.0 or > 10.0 => \"Loi\", >= 9.0 => \"A+\", >= 8.0 => \"A\", _ => \"Con lai\" }`",
+      "`gpa switch { >= 5.0 => \"TB\", >= 9.0 => \"A+\", _ => \"Yeu\" }`",
+      "`switch (gpa) { case 9.0..10.0: return \"A+\"; }`"
+    ],
+    "correct": 1,
+    "explanation": "Trong Pattern Matching C# 9+, kết hợp điều kiện dùng từ khóa chữ `or` / `and` (không dùng `||` / `&&`), và thứ tự Relational Pattern phải đặt nhánh hẹp/cao `>= 9.0` trước `>= 8.0` để tránh lỗi compiler chặn mẫu bị che khuất!"
+  },
+  {
+    "id": 20,
+    "category": "CLO 9.2 • Case Guard (when) & Thứ tự Pattern",
+    "bloom": "Analyze",
+    "question": "Cho `switch` dùng từ khóa `when`: nếu đặt `case \"VIP\":` TRƯỚC `case \"VIP\" when bill >= 1_000_000m:`, chuyện gì sẽ xảy ra?",
+    "options": [
+      "Chương trình tự ưu tiên nhánh có `when` trước dù viết ở dưới",
+      "Trình biên dịch C# báo lỗi (CS8120 / Unreachable pattern) vì nhãn `\"VIP\"` chung phía trên đã nuốt trọn mọi đơn VIP khiến nhánh `when` không bao giờ chạm tới",
+      "Hai nhánh cùng chạy nối tiếp nhau",
+      "Hệ thống giảm giá cả hai lần thành 30%"
+    ],
+    "correct": 1,
+    "explanation": "Nhánh có điều kiện cụ thể (`when bill >= 1_000_000m`) BẮT BUỘC phải đặt TRƯỚC nhánh tổng quát cùng mẫu (`\"VIP\"`)."
+  },
+  {
+    "id": 21,
+    "category": "CLO 9.3 • Mục 4.6 Jump Table O(1) vs Tuần tự O(n)",
+    "bloom": "Understand",
+    "question": "Theo nội dung Mục 4.6 (Hậu trường Compiler), khi có 15 nhánh giá trị số nguyên dày đặc, vì sao `switch` thường thực thi nhanh hơn `if...else if`?",
+    "options": [
+      "Vì `switch` bỏ qua kiểm tra bộ nhớ RAM",
+      "Chuỗi `else if` phải kiểm tra tuần tự từng điều kiện O(n), còn trình biên dịch C# tối ưu `switch` thành Bảng nhảy (Jump Table / Hash Lookup) truy cập trực tiếp O(1)",
+      "Vì `switch` tự động chạy song song đa luồng trên CPU",
+      "Vì `if...else if` không được JIT biên dịch sang mã máy"
+    ],
+    "correct": 1,
+    "explanation": "Jump Table (cho số nguyên dày đặc) và Hash/Binary Search (cho nhiều chuỗi `string`) giúp `switch` định vị nhánh đích với độ phức tạp O(1) thay vì O(n)."
+  },
+  {
+    "id": 22,
+    "category": "CLO 9.3 • Mục 4.6 Đề thi CLO2 #1",
+    "bloom": "Analyze",
+    "question": "Tiêu chí nào KHÔNG ĐÚNG khi so sánh `if–else if` và `switch–case` trong Câu 1 Ngân hàng Đề thi CLO2?",
+    "options": [
+      "`if–else if` hỗ trợ điều kiện nhiều biến khác nhau (`&&`, `||`) và khoảng liên tục một cách tự nhiên nhất",
+      "`switch–case` đọc rất mạch lạc khi đối chiếu >= 4 nhãn rời rạc của cùng 1 biến đầu vào",
+      "`if–else if` cũng bắt buộc phải viết từ khóa `break;` cuối mỗi khối `{}` như `switch` để tránh CS0163",
+      "Trong `switch` cổ điển không dùng để so sánh khoảng số thực liên tục như bảng thuế lũy tiến"
+    ],
+    "correct": 2,
+    "explanation": "`if...else if` dùng khối `{}` và tự thoát sau khi chạy xong nhánh đúng — tuyệt đối không dùng `break;` cho `if`!"
+  },
+  {
+    "id": 23,
+    "category": "CLO 9.3 • Chọn Cấu trúc Thực tế",
+    "bloom": "Evaluate",
+    "question": "Trong 4 bài toán sau, bài toán nào NÊN dùng `switch` (hoặc `switch Expression`) thay vì `if...else if`?",
+    "options": [
+      "Tính tiền điện sinh hoạt 4 bậc lũy tiến theo số `double kwh`",
+      "Xét điều kiện học bổng dựa trên 3 biến `gpa >= 3.6 && drl >= 90 && !hasDebt`",
+      "Giải mã HTTP Status Code (`200, 201, 400, 401, 404, 500`) sang thông báo mô tả",
+      "Phân loại tam giác Đều / Vuông cân / Vuông dựa vào 3 cạnh `double` và sai số `EPSILON`"
+    ],
+    "correct": 2,
+    "explanation": "Mã HTTP là tập các hằng số nguyên rời rạc cố định -> lý tưởng nhất cho `switch` hoặc `switch Expression`; 3 bài còn lại đều kiểm tra khoảng liên tục hoặc nhiều biến."
+  },
+  {
+    "id": 24,
+    "category": "CLO 9.3 • Bẫy Syntax Pattern",
+    "bloom": "Analyze",
+    "question": "Vì sao câu lệnh `case \"HN\" || \"HP\":` trong C# gây lỗi biên dịch ngay lập tức?",
+    "options": [
+      "Toán tử `||` là toán tử logic dùng cho `bool`, không áp dụng được giữa hai chuỗi `string` trong nhãn `case`; phải viết `case \"HN\": case \"HP\":` hoặc `case \"HN\" or \"HP\":`",
+      "Vì thiếu dấu chấm phẩy sau \"HP\"",
+      "Vì chuỗi phải viết bằng chữ thường",
+      "Vì chỉ được so sánh tối đa 1 thành phố trong `case`"
+    ],
+    "correct": 0,
+    "explanation": "Đây là lỗi rất hay gặp khi chuyển từ câu `if (city == \"HN\" || city == \"HP\")` sang `switch`. Hãy dùng Case Stacking hoặc từ khóa `or` (C# 9+)."
+  },
+  {
+    "id": 25,
+    "category": "CLO 9.4 • Kiến trúc Menu-Driven 3 Lớp",
+    "bloom": "Understand",
+    "question": "Trong kiến trúc Menu-Driven sạch sẽ ở Tiết 3 (Case Study 1), vì sao không nên nhồi 50 dòng logic tính toán vào thẳng bên trong mỗi `case` của `Main()`?",
+    "options": [
+      "Trình biên dịch C# giới hạn tối đa 10 dòng cho mỗi nhánh `case`",
+      "Dồn code vào `case` làm `Main()` phình to rối mắt, dễ đụng lỗi CS0128 trùng biến cục bộ và không tái sử dụng/kiểm thử độc lập được từng chức năng",
+      "Vì hàm `static` Worker không thể gọi từ bên trong `switch`",
+      "Vì `switch` không hỗ trợ gọi phương thức khác"
+    ],
+    "correct": 1,
+    "explanation": "Mỗi nhánh `case` trong `Dispatcher` chỉ nên làm 1 dòng gọi sang hàm Worker riêng (`RunCurrencyConverter()`, `GetTollFee(...)`), vừa sạch 15–20 dòng vừa dễ unit test."
+  },
+  {
+    "id": 26,
+    "category": "CLO 9.4 • Đọc lựa chọn Menu An toàn",
+    "bloom": "Apply",
+    "question": "Xét hàm đọc menu: `return int.TryParse(Console.ReadLine(), out int ch) ? ch : -1;`. Điều gì xảy ra nếu sinh viên gõ nhầm chữ `\"abc\"`?",
+    "options": [
+      "Chương trình văng lỗi `FormatException` và sập ngay",
+      "Hàm trả về `-1`, sau đó khối `switch (choice)` đẩy êm ái vào nhánh `default:` in thông báo sai lựa chọn",
+      "`int.TryParse` tự động sửa `\"abc\"` thành `1`",
+      "Hàm trả về `0` làm thoát nhầm chương trình ngay lập tức"
+    ],
+    "correct": 1,
+    "explanation": "Dùng sentinel `-1` khi `TryParse` thất bại bảo đảm phân biệt rạch ròi với tùy chọn `0` (Thoát) và hướng mượt về nhánh `default:`."
+  },
+  {
+    "id": 27,
+    "category": "CLO 9.4 • Case Study BOT Toll Fee",
+    "bloom": "Apply",
+    "question": "Trong hàm `GetTollFee(string vehicleType, bool isPeakHour)` (XEMAY=5k, OTO4=35k, OTOTAI=75k, CONTAINER=140k, giờ cao điểm +15%), đầu ra của `GetTollFee(\" oto4 \", true)` là bao nhiêu?",
+    "options": [
+      "35,000 VND",
+      "40,250 VND",
+      "-1 VND (vì có khoảng trắng và chữ thường)",
+      "52,500 VND"
+    ],
+    "correct": 1,
+    "explanation": "`\" oto4 \".Trim().ToUpperInvariant()` chuẩn hóa thành `\"OTO4\"` -> phí cơ bản `35,000m`, giờ cao điểm nhân `1.15m` -> `40,250m` chính xác bằng kiểu `decimal`."
+  },
+  {
+    "id": 28,
+    "category": "CLO 9.4 • Refactor Chống Switch Lồng Sâu",
+    "bloom": "Analyze",
+    "question": "Để tránh viết 'Mê cung `switch` lồng `switch`' (lồng `switch (size)` bên trong 5 nhánh `case` đồ uống), giải pháp chuẩn mực nhất là gì?",
+    "options": [
+      "Gộp tên món và size thành 15 nhãn `case \"TS01_S\":` ... `case \"TR01_L\":`",
+      "Tách 2 trách nhiệm thành 2 hàm Worker độc lập: `GetDrinkPrice(code, out name)` và `GetSizeSurcharge(size)`, rồi cộng lại theo công thức phẳng",
+      "Đổi toàn bộ sang dùng `goto case` 15 lần",
+      "Tạo 5 hàm khác nhau cho 5 loại nước"
+    ],
+    "correct": 1,
+    "explanation": "Nguyên lý Single Responsibility & DRY: thay vì `5 x 3 = 15` nhánh nhân bản, tách 2 hàm phẳng chỉ có `5 + 3 = 8` nhánh và sửa giá size M ở đúng 1 chỗ duy nhất."
+  },
+  {
+    "id": 29,
+    "category": "CLO 9.4 • Mini-Lab Quầy Đồ Uống IT26M",
+    "bloom": "Apply",
+    "question": "Trong Mini-Lab Quầy Order Đồ Uống IT26M (TS01=25k, TS02=32k, CF01=22k, CF02=26k, TR01=30k; Size S=0, M=+5k, L=+10k; VIP giảm 10%), giá trị trả về của `CalcOrderTotal(\"ts01\", 'l', 2, true)` là bao nhiêu?",
+    "options": [
+      "70,000 VND",
+      "63,000 VND",
+      "54,000 VND",
+      "-1 (lỗi chữ thường)"
+    ],
+    "correct": 1,
+    "explanation": "Chuẩn hóa `'ts01'` -> `25,000đ` và `'l'` -> phụ thu `10,000đ`. Đơn giá 1 ly = `35,000đ` × `2` ly = `70,000đ`. Giảm 10% thành viên (`* 0.90m`) = `63,000 VND`."
+  },
+  {
+    "id": 30,
+    "category": "CLO 9.4 • Kiểm thử Biên & Cầu nối Buổi 10",
+    "bloom": "Evaluate",
+    "question": "Trong Mini-Lab 09, bộ Test Case (`\"XX99\", 'M', 1`), (`\"TS02\", 'X', 1`), (`\"CF01\", 'S', 0`) lần lượt kiểm chứng điều gì, và kỹ thuật nào ở Buổi 10 sẽ giúp quầy thu ngân nhận nhiều đơn liên tiếp?",
+    "options": [
+      "Kiểm chứng nhánh `default` mã món, nhánh `_` của Size, và Guard Clause `qty` ngoài `[1..50]`; Buổi 10 dùng Vòng lặp (`do...while`, `while`, `for`)",
+      "Cả 3 test case đều phải ném ngoại lệ crash app; Buổi 10 học mảng 2 chiều",
+      "Kiểm chứng ép kiểu `double`; Buổi 10 học đọc ghi file JSON",
+      "Cả 3 test case đều trả về `0` đồng miễn phí; Buổi 10 học OOP"
+    ],
+    "correct": 0,
+    "explanation": "Kiểm thử CLO5 luôn kiểm tra 3 nhóm: hợp lệ, biên, và đầu vào sai (phải trả `-1m` thay vì crash). Vòng lặp `do...while` / `while` ở Buổi 10 sẽ giữ menu chạy liên tục phục vụ nhiều lượt khách."
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.QUIZ_CHAPTER_01 = (typeof QUIZ_CHAPTER_01 !== 'undefined') ? QUIZ_CHAPTER_01 : [];
   window.QUIZ_CHAPTER_02 = (typeof QUIZ_CHAPTER_02 !== 'undefined') ? QUIZ_CHAPTER_02 : [];
@@ -4334,7 +4757,8 @@ if (typeof window !== 'undefined') {
   window.QUIZ_BUOI_06 = (typeof QUIZ_BUOI_06 !== 'undefined') ? QUIZ_BUOI_06 : [];
   window.QUIZ_BUOI_07 = (typeof QUIZ_BUOI_07 !== 'undefined') ? QUIZ_BUOI_07 : [];
   window.QUIZ_BUOI_08 = (typeof QUIZ_BUOI_08 !== 'undefined') ? QUIZ_BUOI_08 : [];
+  window.QUIZ_BUOI_09 = (typeof QUIZ_BUOI_09 !== 'undefined') ? QUIZ_BUOI_09 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06, QUIZ_BUOI_07, QUIZ_BUOI_08 };
+  module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06, QUIZ_BUOI_07, QUIZ_BUOI_08, QUIZ_BUOI_09 };
 }

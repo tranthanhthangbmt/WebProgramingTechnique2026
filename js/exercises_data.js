@@ -1311,6 +1311,141 @@ const EXERCISES_BUOI_08 = [
   }
 ];
 
+const EXERCISES_BUOI_09 = [
+  {
+    "id": "b9-sr1",
+    "type": "self-review",
+    "category": "CLO 9.1–9.4 • Điền khuyết",
+    "number": "Self-Review 9.1",
+    "title": "Điền Vào Chỗ Trống: CS0163, Case Stacking, Chuẩn Hóa String & Jump Table",
+    "description": "Khắc sâu 5 từ khóa nền tảng của Buổi 09: No Implicit Fall-Through, Case Stacking, phòng thủ chuỗi, Discard '_' và tối ưu Jump Table.",
+    "question": "Hoàn thành 5 phát biểu bên dưới ngay trong khung tương tác rồi nhấn 'Kiểm tra đáp án'.",
+    "hint": "Xem lại Slide 8, 9, 18, 20, 25 (CS0163, Case Stacking, Trim().ToUpper(), '_', Jump Table).",
+    "solution": "a) CS0163 | b) rỗng (không chứa lệnh) | c) .Trim().ToUpperInvariant() | d) _ (Discard) | e) Jump Table (Bảng nhảy)"
+  },
+  {
+    "id": "b9-sr2",
+    "type": "self-review",
+    "category": "CLO 9.1–9.4 • Đúng / Sai",
+    "number": "Self-Review 9.2",
+    "title": "Nhận Định Đúng / Sai: Bẫy Switch–Case, Pattern Matching & Mục 4.6",
+    "description": "Kiểm tra nhanh khả năng nhận diện các lỗi biên dịch và nguyên tắc chọn cấu trúc rẽ nhánh trong C# (.NET 8).",
+    "question": "Chọn Đúng (True) hoặc Sai (False) cho từng phát biểu bên dưới để xem lời giải thích chi tiết.",
+    "hint": "Chú ý tới: case rỗng nối tiếp, nhãn là biến thường (CS0150), phân biệt HOA/thường ở string, thuế bậc thang và vị trí từ khóa 'when'.",
+    "solution": "a) True (Case Stacking) | b) False (CS0150: phải là const) | c) False (string phân biệt HOA/thường) | d) False (thuế bậc thang liên tục dùng if–else if) | e) True (nhánh when cụ thể phải đặt trước nhánh tổng quát)."
+  },
+  {
+    "id": "b9-sr3",
+    "type": "self-review",
+    "category": "CLO 9.3–9.4 • Ôn thi Đề cương",
+    "number": "Self-Review 9.3",
+    "title": "Tự Luận Ngân Hàng Đề Thi CLO2 #1 (So Sánh If–Else vs Switch & Clean Menu)",
+    "description": "Luyện trả lời chuẩn mực 3 câu hỏi tự luận trọng tâm của Buổi 09, đặc biệt là Câu 1 Ngân hàng Đề thi CLO2 (chiếm 20% điểm).",
+    "question": "Nhập câu trả lời vào từng ô bên dưới và bấm 'Chấm điểm & Đối chiếu Đáp án chuẩn'.",
+    "hint": "Nêu đủ: (1) 6 tiêu chí so sánh If–Else If vs Switch + Jump Table O(1) + 2 ví dụ; (2) CS0163 vs Case Stacking + default + .Trim().ToUpper(); (3) ShowMenu/TryParse/Dispatcher tách hàm tránh switch lồng sâu.",
+    "solution": "Xem đáp án chuẩn chi tiết ngay khi bấm Kiểm tra trong khung tương tác."
+  },
+  {
+    "id": "b9-ex1",
+    "type": "exercises",
+    "category": "Phần I • ★☆☆ Cú pháp & Case Stacking",
+    "number": "Bài 1.3–1.5 (Dễ)",
+    "title": "Case Stacking Ngày Làm Việc, Mùa Trong Năm & Mẹo Chia Nguyên score / 10",
+    "description": "Thành thạo kỹ thuật xếp chồng nhãn rỗng và nén miền điểm 0..100 thành 0..10 bằng phép chia nguyên.",
+    "question": "Viết 3 hàm static sau trong C# (.NET 8):\n1) `ClassifyWeekDay(int day)`: Case Stacking `2..6` -> \"Ngay lam viec\"; `7, 8` -> \"Cuoi tuan\"; còn lại -> \"Khong hop le\".\n2) `TryGetQuarterAndSeason(int month, out int q, out string season)`: Nhóm 1,2,3 -> Quý 1 (Xuan); 4,5,6 -> Quý 2 (Ha); 7,8,9 -> Quý 3 (Thu); 10,11,12 -> Quý 4 (Dong).\n3) `ConvertToGpa4(int score, out double gpa4)`: Dùng Guard `[0..100]`, sau đó `switch (score / 10)` quy đổi A (4.0), B (3.0), C (2.0), D (1.0), F (0.0).",
+    "hint": "Đừng quên Guard `if (score < 0 || score > 100)` trước khi chia `score / 10` kẻo `score = 105` rơi nhầm vào `case 10:` (điểm A)!",
+    "solution": "```csharp\nstatic string ConvertToGpa4(int score, out double gpa4)\n{\n    if (score < 0 || score > 100) { gpa4 = -1; return \"Loi ngoai [0..100]\"; }\n    switch (score / 10)\n    {\n        case 10: case 9: gpa4 = 4.0; return \"A\";\n        case 8:          gpa4 = 3.0; return \"B\";\n        case 7:          gpa4 = 2.0; return \"C\";\n        case 6:          gpa4 = 1.0; return \"D\";\n        default:         gpa4 = 0.0; return \"F\";\n    }\n}\n```"
+  },
+  {
+    "id": "b9-ex2",
+    "type": "exercises",
+    "category": "Phần II • ★☆☆–★★☆ char, string & AutoPolicy",
+    "number": "Bài 2.1–2.4 (Dễ -> TB)",
+    "title": "Máy Tính char An Toàn, Phân Loại Ký Tự & Case Study AutoPolicy (Fig. 6.11)",
+    "description": "Xử lý chính xác hằng ký tự `char`, chuỗi chuẩn hóa chống `null` và tập bang No-Fault theo giáo trình Deitel.",
+    "question": "Thực hiện 2 yêu cầu:\n1) Hoàn thiện `TryCalculate(double a, char op, double b, out double res, out string err)` xử lý `+`, `-`, `*`, `/` (có kiểm tra `Math.Abs(b) < 1e-12`) và `default`.\n2) Nâng cấp Deitel Fig. 6.11 `AutoPolicy`: `DescribeUsState(string code, out bool isNoFault)` chuẩn hóa `(code ?? \"\").Trim().ToUpperInvariant()`, nhận diện 8 bang No-Fault (`CT, MA, ME, NH, NJ, NY, PA, VT`) kể cả khi truyền `\" pa \"` hoặc `null`.",
+    "hint": "Kiểm tra `default:` bắt buộc gán giá trị cho mọi biến `out` để không dính lỗi CS0177.",
+    "solution": "```csharp\nstatic bool IsNoFaultState(string code)\n{\n    switch ((code ?? \"\").Trim().ToUpperInvariant())\n    {\n        case \"CT\": case \"MA\": case \"ME\": case \"NH\":\n        case \"NJ\": case \"NY\": case \"PA\": case \"VT\":\n            return true;\n        default:\n            return false;\n    }\n}\n```"
+  },
+  {
+    "id": "b9-ex3",
+    "type": "exercises",
+    "category": "Phần II • ★★☆–★★★ Enum, Switch Expression & when",
+    "number": "Bài 2.5–2.7 (TB -> Khó)",
+    "title": "Nâng Cấp Lên C# 8–12: Enum, Relational Pattern, when & Tuple Đổi Tiền",
+    "description": "Rút gọn 20 dòng switch cổ điển thành biểu thức `switch Expression` súc tích, an toàn và hỗ trợ điều kiện kép `when`.",
+    "question": "Thực hiện 3 bài tập nâng cao:\n1) Dùng `enum OrderStatus` + `switch Expression` trả thông báo trạng thái đơn hàng.\n2) Viết `EvaluateScholarship(double gpa, int credits, bool hasWarning)` dùng Relational Pattern (`>= 9.0 when credits >= 15 => ...`) và nhớ đặt nhánh `when` trước nhánh tổng quát.\n3) Viết `ConvertCurrency(decimal amount, string from, string to)` bằng Tuple Switch `(fromNorm, toNorm) switch` cho `VND`, `USD`, `EUR`, `JPY`.",
+    "hint": "Với `ConvertCurrency`, chuyển tiền nguồn về quy chuẩn `VND` bằng một `switch Expression`, rồi chia cho tỷ giá tiền đích bằng `switch Expression` thứ hai sẽ ngắn gọn hơn rất nhiều!",
+    "solution": "```csharp\nstatic decimal ConvertCurrency(decimal amt, string from, string to)\n{\n    if (amt < 0) return -1m;\n    decimal? rateFrom = (from ?? \"\").Trim().ToUpperInvariant() switch {\n        \"VND\" => 1m, \"USD\" => 25_400m, \"EUR\" => 27_500m, \"JPY\" => 165m, _ => null\n    };\n    decimal? rateTo = (to ?? \"\").Trim().ToUpperInvariant() switch {\n        \"VND\" => 1m, \"USD\" => 25_400m, \"EUR\" => 27_500m, \"JPY\" => 165m, _ => null\n    };\n    if (rateFrom is null || rateTo is null) return -1m;\n    return (amt * rateFrom.Value) / rateTo.Value;\n}\n```"
+  },
+  {
+    "id": "b9-ex4",
+    "type": "exercises",
+    "category": "Phần III • ★☆☆–★★☆ Bug Hunt (Checkpoint)",
+    "number": "Bài 3.2–3.4 (Săn 4 Bẫy Bug)",
+    "title": "Phòng Lab Săn Lỗi: Vá 4 Bẫy Kinh Điển CS0163, CS0152, CS0150 & CS0128",
+    "description": "Nhận diện và sửa sạch 4 lỗi biên dịch đặc trưng nhất của `switch–case` trong C#.",
+    "question": "Tìm và sửa toàn bộ lỗi trong đoạn code giả định sau để biên dịch sạch 0 warning trên `.NET 8`:\n```csharp\nstatic string Classify(string raw, int tier) {\n    int vip = 1;\n    switch (raw) {\n        case \"APP\": string msg = \"Online\";\n        case \"POS\": string msg = \"Quay\"; break;\n    }\n    switch (tier) {\n        case vip: return \"Flash\";\n        case 1:   return \"Trung nhan\";\n    }\n}\n```",
+    "hint": "Có 5 điểm cần vá: (1) chuẩn hóa `raw`, (2) thiếu `break;` gây CS0163 ở `APP`, (3) trùng biến `msg` gây CS0128, (4) biến `vip` chưa phải `const` gây CS0150, (5) `case vip` trùng `case 1` gây CS0152 + thiếu `default`.",
+    "solution": "```csharp\nstatic string Classify(string raw, int tier)\n{\n    const int VIP = 1;\n    string msg;\n    switch ((raw ?? \"\").Trim().ToUpperInvariant())\n    {\n        case \"APP\": msg = \"Online\"; break;\n        case \"POS\": msg = \"Quay\";   break;\n        default:    msg = \"Khac\";   break;\n    }\n    switch (tier)\n    {\n        case VIP: return $\"{msg} [Flash]\";\n        case 2:   return $\"{msg} [Thuong]\";\n        default:  return $\"{msg} [Mac dinh]\";\n    }\n}\n```"
+  },
+  {
+    "id": "b9-ex5",
+    "type": "exercises",
+    "category": "Phần III • ★★☆–★★★ Kết hợp If vs Switch",
+    "number": "Bài 3.5–3.7 (Refactor & CLI Parser)",
+    "title": "Refactor Chuỗi If 7 Nhánh, Phân Tích Lệnh CLI & Cước Logistics Hỗn Hợp",
+    "description": "Áp dụng đúng bảng 6 tiêu chí Mục 4.6: kết hợp `switch` cho danh mục rời rạc với `if–else if` cho khoảng trọng lượng liên tục.",
+    "question": "1) Chuyển `if (city == \"HN\" || city == \"HP\")` sang 1 biểu thức `switch Expression` chống `null` (Checkpoint Slide 29).\n2) Xây dựng `CalcLogisticsFee(string zoneCode, double weightKg, string serviceType, bool isFragile)` kết hợp `if–else if` theo mốc cân nặng `(<=2kg, <=10kg, >10kg)` và `switch` cho vùng (`BAC/TRUNG/NAM`) + dịch vụ (`STANDARD/EXPRESS/SAMEDAY`).",
+    "hint": "Dùng `decimal` cho mọi phí tiền và rào `weightKg <= 0 || weightKg > 500` trả `-1m` ngay đầu hàm.",
+    "solution": "```csharp\nstatic int GetShippingCost(string city) => (city ?? \"\").Trim().ToUpperInvariant() switch\n{\n    \"HN\" or \"HP\"  => 20_000,\n    \"DN\" or \"HUE\" => 15_000,\n    \"HCM\"         => 25_000,\n    _             => 35_000\n};\n```"
+  },
+  {
+    "id": "b9-ex6",
+    "type": "exercises",
+    "category": "Phần IV • ★★☆ Kiến trúc Menu & BOT",
+    "number": "Bài 4.1–4.6 (Menu & GetTollFee)",
+    "title": "Menu Điều Khiển 3 Lớp & Case Study Thu Phí Trạm BOT (ePass / VETC)",
+    "description": "Thiết kế kiến trúc `ShowMenu` + `TryReadChoice` + `switch Dispatcher` sạch sẽ và tránh viết `switch` lồng `switch` sâu nhiều cấp.",
+    "question": "1) Xây dựng `ShowToolMenu()`, `ReadMenuChoice()` dùng `int.TryParse` (trả `-1` nếu gõ chữ) và `DispatchMenuOption(int choice)`.\n2) Hoàn thiện `CalcElectronicToll(string vehicleType, string passType, bool isPeakHour)`: xe \"CUUTHUONG\"/\"CONGVU\" miễn phí `0m`; xe thường tính theo bảng BOT (`XEMAY 5k, OTO4 35k, OTOTAI 75k, CONTAINER 140k`), giờ cao điểm +15%, vé tháng `\"THANG\"` giảm 30%, vé quý `\"QUY\"` giảm 40%.",
+    "hint": "Tách hai `switch Expression` phẳng cho `baseFee` và `passDiscount` thay vì lồng `switch (passType)` vào từng nhánh xe.",
+    "solution": "```csharp\nstatic decimal CalcElectronicToll(string vType, string passType, bool isPeak)\n{\n    string v = (vType ?? \"\").Trim().ToUpperInvariant();\n    if (v == \"CUUTHUONG\" || v == \"CONGVU\") return 0m;\n    decimal baseFee = v switch {\n        \"XEMAY\" => 5_000m, \"OTO4\" => 35_000m, \"OTOTAI\" => 75_000m, \"CONTAINER\" => 140_000m, _ => -1m\n    };\n    decimal factor = (passType ?? \"\").Trim().ToUpperInvariant() switch {\n        \"LUOT\" => 1.0m, \"THANG\" => 0.70m, \"QUY\" => 0.60m, _ => -1m\n    };\n    if (baseFee < 0 || factor < 0) return -1m;\n    return (isPeak ? baseFee * 1.15m : baseFee) * factor;\n}\n```"
+  },
+  {
+    "id": "b9-ex7",
+    "type": "making-a-difference",
+    "category": "Mini-Lab 5.2 • Trọng tâm Slide 36–41",
+    "number": "Mini-Lab 5.2 (Order Đồ Uống IT26M)",
+    "title": "Quầy Order Đồ Uống IT26M: Tách 3 Hàm Boss–Worker & 6 Test Cases Biên",
+    "description": "Bài thực hành trọng tâm tại lớp 20 phút kết hợp `switch statement`, `switch Expression`, Guard Clauses và định dạng `decimal`.",
+    "question": "Tách bắt buộc đúng 3 hàm `static`:\n1) `GetDrinkPrice(string drinkCode, out string drinkName)`: TS01 (Tra sua Truyen thong, 25k), TS02 (Tra sua Matcha, 32k), CF01 (Ca phe Sua da, 22k), CF02 (Bac xiu, 26k), TR01 (Tra dao Cam sa, 30k); sai mã -> `-1m`.\n2) `GetSizeSurcharge(char size)`: S (0đ), M (+5k), L (+10k), sai -> `-1m`.\n3) `CalcOrderTotal(string code, char size, int qty, bool isMember, out string msg)`: Kiểm tra 3 Guard Clauses (`unit < 0`, `extra < 0`, `qty < 1 || qty > 50`), thành viên giảm 10% (`* 0.90m`).\nChạy kiểm chứng đủ 6 Test Cases Slide 39: `(\"ts01\",'l',2,true)->63,000`, `(\"CF02\",'M',1,false)->31,000`, `(\"TR01\",'S',3,true)->81,000`, và 3 ca lỗi `\"XX99\"`, `'X'`, `qty=0` -> `-1`.",
+    "hint": "Tuyệt đối không viết `Console.ReadLine()` bên trong 3 hàm tính toán; chỉ dùng `Console.WriteLine` trong `Main()` để chạy Auto-Test.",
+    "solution": "```csharp\nstatic decimal GetDrinkPrice(string code, out string name) {\n    switch ((code ?? \"\").Trim().ToUpperInvariant()) {\n        case \"TS01\": name = \"Tra sua Truyen thong\"; return 25_000m;\n        case \"TS02\": name = \"Tra sua Matcha\";       return 32_000m;\n        case \"CF01\": name = \"Ca phe Sua da\";        return 22_000m;\n        case \"CF02\": name = \"Bac xiu\";              return 26_000m;\n        case \"TR01\": name = \"Tra dao Cam sa\";       return 30_000m;\n        default:     name = \"KHONG TON TAI\";        return -1m;\n    }\n}\nstatic decimal GetSizeSurcharge(char size) => char.ToUpperInvariant(size) switch {\n    'S' => 0m, 'M' => 5_000m, 'L' => 10_000m, _ => -1m\n};\n```"
+  },
+  {
+    "id": "b9-ex8",
+    "type": "making-a-difference",
+    "category": "BTVN • Con Giáp & Khách Sạn",
+    "number": "BTVN (3 Cấp Độ)",
+    "title": "Tra Cứu 12 Con Giáp (year % 12), Cung Hoàng Đạo & Đặt Phòng Khách Sạn",
+    "description": "Hai bài BTVN rèn luyện `switch` trên phép chia lấy dư và ghép dữ liệu từ `IsValidDate` (Buổi 8).",
+    "question": "1) Viết `GetZodiacAnimal(int year)` dùng `switch (year % 12)` trả về đúng 12 Con Giáp (0=Than, 1=Dau, 2=Tuat, 3=Hoi, 4=Ty, 5=Suu, 6=Dan, 7=Meo, 8=Thin, 9=Ty., 10=Ngo, 11=Mui).\n2) Viết `GetWesternZodiac(int day, int month)`: gọi `IsValidDate` trước, sau đó dùng `switch (month)` kết hợp toán tử ba ngôi `day >= cutoff` xác định 12 Cung Hoàng Đạo.",
+    "hint": "Ví dụ tháng 3: `case 3: return (day >= 21) ? \"Bach Duong\" : \"Song Ngu\";` — viết cho cả 12 tháng cực gọn bằng `switch Expression`!",
+    "solution": "```csharp\nstatic string GetZodiacAnimal(int year) => (year % 12) switch {\n    0 => \"Than\", 1 => \"Dau\", 2 => \"Tuat\", 3 => \"Hoi\",\n    4 => \"Ty\",   5 => \"Suu\", 6 => \"Dan\",  7 => \"Meo\",\n    8 => \"Thin\", 9 => \"Ty (Ran)\", 10 => \"Ngo\", 11 => \"Mui\",\n    _ => \"Khong xac dinh\"\n};\n```"
+  },
+  {
+    "id": "b9-ex9",
+    "type": "making-a-difference",
+    "category": "Đồ án Mini 5.3 • Capstone Lab 09",
+    "number": "Capstone 5.3 (Rubric 10đ)",
+    "title": "Đồ Án Mini Cuối Buổi: Hệ Thống Đa Dịch Vụ FinanceAndServiceMenuApp",
+    "description": "Đóng gói toàn bộ kiến thức Buổi 09 vào ứng dụng Console có Menu 4 chức năng, TryParse an toàn và Auto-Test biên.",
+    "question": "Xây dựng ứng dụng Console `FinanceAndServiceMenuApp` gồm Menu 1..4 & 0 thoát (chạy 1 lượt trọn vẹn, chuẩn bị cho vòng lặp Buổi 10):\n[1] Quầy Order Đồ Uống IT26M (Mini-Lab 5.2 + Auto-Test 6/6 TC)\n[2] Quy Đổi Đa Tiền Tệ (VND/USD/EUR/JPY bằng Tuple `switch Expression`)\n[3] Trạm Thu Phí BOT Thông Minh (`GetTollFee` & ePass)\n[4] Tra Cứu 12 Con Giáp & Số Ngày Trong Tháng (`GetDaysInMonth` + `year % 12`).\n(Chấm theo Rubric 10đ trong Tài liệu Thực hành Buổi 09).",
+    "hint": "Tách riêng phần in Menu, phần đọc `int.TryParse` và 4 hàm Worker độc lập không chứa I/O thừa.",
+    "solution": "```csharp\nswitch (choice)\n{\n    case 1: RunDrinkOrderKiosk(); break;\n    case 2: RunCurrencyConverter(); break;\n    case 3: RunBotTollBooth(); break;\n    case 4: RunCalendarAndZodiac(); break;\n    case 0: Console.WriteLine(\"Tam biet! Hen gap lai o Buoi 10.\"); break;\n    default: Console.WriteLine(\"Lua chon khong hop le (nhap 0..4)!\"); break;\n}\n```"
+  }
+];
+
 if (typeof window !== 'undefined') {
   window.EXERCISES_CHAPTER_01 = (typeof EXERCISES_CHAPTER_01 !== 'undefined') ? EXERCISES_CHAPTER_01 : [];
   window.EXERCISES_CHAPTER_02 = (typeof EXERCISES_CHAPTER_02 !== 'undefined') ? EXERCISES_CHAPTER_02 : [];
@@ -1321,7 +1456,8 @@ if (typeof window !== 'undefined') {
   window.EXERCISES_BUOI_06 = (typeof EXERCISES_BUOI_06 !== 'undefined') ? EXERCISES_BUOI_06 : [];
   window.EXERCISES_BUOI_07 = (typeof EXERCISES_BUOI_07 !== 'undefined') ? EXERCISES_BUOI_07 : [];
   window.EXERCISES_BUOI_08 = (typeof EXERCISES_BUOI_08 !== 'undefined') ? EXERCISES_BUOI_08 : [];
+  window.EXERCISES_BUOI_09 = (typeof EXERCISES_BUOI_09 !== 'undefined') ? EXERCISES_BUOI_09 : [];
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06, EXERCISES_BUOI_07, EXERCISES_BUOI_08 };
+  module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06, EXERCISES_BUOI_07, EXERCISES_BUOI_08, EXERCISES_BUOI_09 };
 }

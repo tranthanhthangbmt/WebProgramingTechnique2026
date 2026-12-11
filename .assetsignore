@@ -1,0 +1,43 @@
+# Cloudflare Workers Static Assets exclusions (.assetsignore)
+# Keeps legacy non-C# assets, authoring scripts, PowerPoint masters, and build files
+# out of the deployed Workers asset bundle (enforcing the 25 MiB per-asset limit).
+
+.git/
+.github/
+.vscode/
+.idea/
+other source/
+New folder/
+
+# Legacy Java / unused directories (not used by the C# portal)
+textbook_vi/
+Videos/
+
+# Authoring sources, build scripts, PowerPoint masters, and LaTeX temp artifacts
+*.pptx
+/*.py
+/*.bat
+/*.png
+Slides/**/*.tex
+Slides_CShape/**/*.tex
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.synctex.gz
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+
+# Old unused draft PDFs superseded by web-linked versions
+Lab/slide Chuong 03 - Lab 01.pdf
+Slides/Day_01_Intro/slide Giải quyết vấn đề.pdf
+Slides/slideChapter_01.pdf
+Slides/slideChapter_02.pdf
+VideoCShape/Chapter_02/Slide_Chapter_02.pdf
+Tutor AI lập trình/Tutor AI/BaiTapCShape_old.pdf
+Slides_CShape/slide_Buoi09.pdf

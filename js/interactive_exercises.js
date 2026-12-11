@@ -19,11 +19,16 @@ function normalizeExerciseText(str) {
 // Kiểm tra câu trả lời sinh viên có khớp với một trong các từ khóa hợp lệ không
 function matchAnswerKeywords(userInput, acceptableKeywords) {
   if (!userInput || !acceptableKeywords || acceptableKeywords.length === 0) return false;
+  const rawUser = String(userInput).trim().toLowerCase();
+  if (acceptableKeywords.some(kw => String(kw).trim().toLowerCase() === rawUser)) {
+    return true;
+  }
   const normUser = normalizeExerciseText(userInput);
   if (!normUser) return false;
 
   return acceptableKeywords.some(kw => {
     const normKw = normalizeExerciseText(kw);
+    if (!normKw) return false;
     // Khớp chính xác hoặc chứa từ khóa cốt lõi
     return normUser === normKw || normUser.includes(normKw) || normKw.includes(normUser);
   });
@@ -2015,6 +2020,199 @@ PictureBox picMusic = new PictureBox() { SizeMode = PictureBoxSizeMode.StretchIm
           "sai số"
         ],
         "standardAnswer": "Mỗi khối NEU...THI...NGUOC LAI trong Mã giả ánh xạ 1-1 sang if...else kèm bọc {}. Dữ liệu nhập từ Console kiểm tra bằng TryParse + Guard Clause trước khi xử lý. Với bài toán tiền tệ/thuế bắt buộc dùng kiểu decimal (hậu tố m); với bài toán hình học/đo lường dùng double cần so sánh qua ngưỡng sai số Math.Abs(a - b) < EPSILON và kiểm thử các điểm sát biên."
+      }
+    ]
+  },
+  "b9-sr1": {
+    "mode": "fill-blank",
+    "title": "Self-Review 9.1: Điền khuyết CS0163, Case Stacking, Chuẩn hóa String & Jump Table",
+    "items": [
+      {
+        "id": "a",
+        "label": "a)",
+        "prefix": "Trong C#, nếu một nhánh `case` đã có câu lệnh thực thi mà bạn quên kết thúc bằng `break;` hay `return;`, trình biên dịch chặn ngay với mã lỗi",
+        "suffix": "(No Implicit Fall-Through).",
+        "acceptable": [
+          "cs0163",
+          "CS0163",
+          "0163"
+        ],
+        "correctAnswer": "CS0163",
+        "explanation": "C# cấm rơi xuyên ngầm qua các nhánh `case` có lệnh và báo lỗi biên dịch CS0163."
+      },
+      {
+        "id": "b",
+        "label": "b)",
+        "prefix": "Kỹ thuật Case Stacking cho phép viết nhiều nhãn `case` nối tiếp dùng chung một thân xử lý khi và chỉ khi các nhãn phía trên hoàn toàn",
+        "suffix": "(không chứa câu lệnh nào xen giữa).",
+        "acceptable": [
+          "rong",
+          "rỗng",
+          "trong",
+          "trống",
+          "empty"
+        ],
+        "correctAnswer": "rỗng (empty)",
+        "explanation": "Ví dụ `case 4: case 6: case 9: case 11: return 30;` là hợp lệ vì `case 4, 6, 9` đều không có câu lệnh."
+      },
+      {
+        "id": "c",
+        "label": "c)",
+        "prefix": "Để tránh trượt khỏi nhánh khi người dùng nhập dư dấu cách hoặc chữ thường `\" ts01 \"`, đồng thời chống sập khi `null`, ta chuẩn hóa chuỗi bằng `(raw ?? \"\").Trim().`",
+        "suffix": "trước khi đưa vào `switch`.",
+        "acceptable": [
+          "toupper()",
+          "toupperinvariant()",
+          "toupper",
+          "toupperinvariant",
+          ".toupper()",
+          ".toupperinvariant()"
+        ],
+        "correctAnswer": "ToUpperInvariant() / ToUpper()",
+        "explanation": "`(raw ?? \"\").Trim().ToUpperInvariant()` giúp chống `null`, cắt khoảng trắng hai đầu và đồng nhất chữ HOA."
+      },
+      {
+        "id": "d",
+        "label": "d)",
+        "prefix": "Trong biểu thức `switch Expression` của C# (.NET 8), ký hiệu gạch dưới",
+        "suffix": "(Discard Pattern) đóng vai trò thay thế cho nhánh `default:`.",
+        "acceptable": [
+          "_",
+          "gach duoi",
+          "gạch dưới",
+          "discard"
+        ],
+        "correctAnswer": "_",
+        "explanation": "Ký tự `_ => fallback` bắt mọi trường hợp còn lại tương tự `default:` trong switch cổ điển."
+      },
+      {
+        "id": "e",
+        "label": "e)",
+        "prefix": "Với tập nhãn số nguyên dày đặc, trình biên dịch C# thường tối ưu `switch` thành cấu trúc",
+        "suffix": "để nhảy thẳng tới nhánh đích với độ phức tạp O(1) thay vì quét tuần tự O(n).",
+        "acceptable": [
+          "jump table",
+          "bang nhay",
+          "bảng nhảy"
+        ],
+        "correctAnswer": "Jump Table (Bảng nhảy)",
+        "explanation": "Bản chất tối ưu của `switch` là tạo Jump Table / Hash Lookup O(1) nhanh hơn `if...else if` tuần tự O(n)."
+      }
+    ]
+  },
+  "b9-sr2": {
+    "mode": "true-false",
+    "title": "Self-Review 9.2: Nhận định Đúng / Sai về Switch–Case, Pattern Matching & Mục 4.6",
+    "items": [
+      {
+        "id": "a",
+        "label": "a)",
+        "statement": "Viết `case 1: case 3: case 5: Console.WriteLine(\"31 ngay\"); break;` trong C# hoàn toàn hợp lệ (không bị lỗi CS0163).",
+        "correct": true,
+        "explanation": "Đúng (True). Các nhãn `case 1:` và `case 3:` đều rỗng nên Case Stacking hợp lệ."
+      },
+      {
+        "id": "b",
+        "label": "b)",
+        "statement": "Trong C#, ta có thể viết `int minScore = 5; switch (x) { case minScore: ... break; }` miễn là biến `minScore` đã được gán giá trị phía trên.",
+        "correct": false,
+        "explanation": "Sai (False). Nhãn `case` cổ điển bắt buộc phải là hằng số lúc biên dịch (`const int` hoặc literal), biến thường sẽ gây lỗi CS0150."
+      },
+      {
+        "id": "c",
+        "label": "c)",
+        "statement": "Câu lệnh `switch (city)` trên kiểu `string` trong C# tự động coi `\"hn\"` và `\"HN\"` là khớp nhau giống nhau.",
+        "correct": false,
+        "explanation": "Sai (False). So khớp `string` trong `switch` mặc định phân biệt HOA/thường và khoảng trắng, nên cần `.Trim().ToUpperInvariant()`."
+      },
+      {
+        "id": "d",
+        "label": "d)",
+        "statement": "Theo Mục 4.6, để tính tiền điện sinh hoạt 4 bậc lũy tiến theo số thực `double kwh`, `switch–case` cổ điển luôn là lựa chọn tối ưu hơn `if–else if`.",
+        "correct": false,
+        "explanation": "Sai (False). Các bài toán phân đoạn theo khoảng số liên tục và lũy tiến là sở trường của `if–else if`."
+      },
+      {
+        "id": "e",
+        "label": "e)",
+        "statement": "Khi dùng từ khóa `when` trong `switch`, nhánh cụ thể hơn (vd `\"VIP\" when bill >= 1_000_000m`) bắt buộc phải viết TRƯỚC nhánh chung (`\"VIP\"`).",
+        "correct": true,
+        "explanation": "Đúng (True). Đặt nhánh chung lên trước sẽ che khuất hoàn toàn nhánh có `when` và bị trình biên dịch báo lỗi."
+      }
+    ]
+  },
+  "b9-sr3": {
+    "mode": "concepts",
+    "title": "Self-Review 9.3: Tự luận Ngân hàng Đề thi CLO2 #1 (Mục 4.5–4.6)",
+    "items": [
+      {
+        "id": "q1",
+        "label": "1. [Câu 1 Đề thi CLO2 — 20% Điểm] So sánh cấu trúc if–else if và switch–case (nêu đủ 6 tiêu chí + cặp ví dụ chọn cấu trúc phù hợp):",
+        "placeholder": "Trình bày: loại điều kiện, miền liên tục vs rời rạc, số biến, khả năng đọc, cơ chế Jump Table O(1) vs O(n), quy tắc break/CS0163 và ví dụ...",
+        "keyConcepts": [
+          "roi rac",
+          "rời rạc",
+          "lien tuc",
+          "liên tục",
+          "nhieu bien",
+          "nhiều biến",
+          "1 bieu thuc",
+          "một biểu thức",
+          "jump table",
+          "bang nhay",
+          "bảng nhảy",
+          "tuan tu",
+          "tuần tự",
+          "o(1)",
+          "o(n)",
+          "break",
+          "cs0163",
+          "menu",
+          "thue",
+          "thuế"
+        ],
+        "standardAnswer": "6 tiêu chí so sánh If–Else If vs Switch–Case: (1) Kiểu điều kiện: if đánh giá mọi biểu thức bool (&&, ||, hàm), switch đối chiếu 1 biểu thức với hằng rời rạc/pattern; (2) Phạm vi: if mạnh với khoảng số thực liên tục (thuế, điểm GPA), switch cho giá trị rời rạc cố định; (3) Số biến: if xử lý nhiều biến độc lập, switch xoay quanh 1 giá trị chính; (4) Độ dễ đọc: <=3 nhánh dùng if gọn, >=4 nhánh rời rạc switch thẳng cột rõ ràng; (5) Hiệu năng: if chạy tuần tự O(n), switch tối ưu thành Jump Table / Hash Lookup O(1); (6) Thoát khối: if dùng {}, switch bắt buộc break/return (tránh CS0163). Ví dụ: dùng switch cho Menu 1..5 / số ngày trong tháng; dùng if–else if cho tính Thuế TNCN 4 bậc."
+      },
+      {
+        "id": "q2",
+        "label": "2. Giải thích quy tắc No Implicit Fall-Through (CS0163), ngoại lệ Case Stacking và phòng thủ string + default trong C#:",
+        "placeholder": "Nêu lý do C# cấm rơi xuyên ngầm, điều kiện hợp lệ của Case Stacking, công thức (s ?? '').Trim().ToUpperInvariant() và default...",
+        "keyConcepts": [
+          "cs0163",
+          "fall-through",
+          "roi xuyen",
+          "rơi xuyên",
+          "break",
+          "return",
+          "case stacking",
+          "nhan rong",
+          "nhãn rỗng",
+          "default",
+          "trim",
+          "toupper",
+          "null"
+        ],
+        "standardAnswer": "C# cấm rơi xuyên ngầm (CS0163): bất kỳ case nào đã có câu lệnh bắt buộc phải kết thúc bằng break;, return;, throw hoặc goto case. Ngoại lệ duy nhất là Case Stacking: các nhãn case đứng trên hoàn toàn RỖNG (không chứa lệnh nào) được phép dùng chung thân xử lý phía dưới (vd case 4: case 6: case 9: case 11: return 30;). Với string luôn chuẩn hóa (raw ?? \"\").Trim().ToUpperInvariant() chống null/khoảng trắng/chữ thường, và luôn đặt default cuối cùng (kèm break/return) để xử lý phòng thủ."
+      },
+      {
+        "id": "q3",
+        "label": "3. Trình bày kiến trúc Menu-Driven 3 lớp sạch sẽ và cách tách hàm tránh mê cung switch lồng switch (như Mini-Lab Quầy Đồ Uống):",
+        "placeholder": "Nêu 3 lớp ShowMenu / ReadChoice TryParse / Dispatcher switch + tách GetDrinkPrice và GetSizeSurcharge phẳng...",
+        "keyConcepts": [
+          "showmenu",
+          "tryparse",
+          "dispatcher",
+          "worker",
+          "switch long",
+          "switch lồng",
+          "dry",
+          "tach ham",
+          "tách hàm",
+          "getdrinkprice",
+          "getsizesurcharge",
+          "decimal"
+        ],
+        "standardAnswer": "Kiến trúc Menu-Driven tách rõ: (1) ShowMenu() hiển thị giao diện; (2) ReadChoice() dùng int.TryParse (trả -1 nếu sai định dạng); (3) switch (choice) đóng vai trò Dispatcher gọi 1 dòng tới hàm Worker static, tránh nhồi code dài hay dính CS0128. Để chống switch lồng switch vi phạm DRY (như Quầy Đồ Uống), tách mỗi trục thành 1 hàm phẳng: GetDrinkPrice(code, out name) và GetSizeSurcharge(size), dùng decimal cho tiền tệ và Guard Clauses chặn dữ liệu sai ở CalcOrderTotal."
       }
     ]
   }

@@ -6,7 +6,7 @@
 
 // State Management
 const savedChapter = parseInt(localStorage.getItem('activeChapter'), 10);
-const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 19];
+const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 19];
 const AppState = {
   currentTab: localStorage.getItem('activeTab') || 'overview',
   currentChapter: VALID_CHAPTERS.includes(savedChapter) ? savedChapter : 1,
@@ -33,6 +33,9 @@ const AppState = {
 function getCurrentQuiz() {
   if (AppState.currentChapter === 19) {
     return (typeof QUIZ_CHAPTER_04 !== 'undefined') ? QUIZ_CHAPTER_04 : [];
+  }
+  if (AppState.currentChapter === 9) {
+    return (typeof QUIZ_BUOI_09 !== 'undefined') ? QUIZ_BUOI_09 : [];
   }
   if (AppState.currentChapter === 8) {
     return (typeof QUIZ_BUOI_08 !== 'undefined') ? QUIZ_BUOI_08 : [];
@@ -62,6 +65,9 @@ function getCurrentExercises() {
   if (AppState.currentChapter === 19) {
     return (typeof EXERCISES_CHAPTER_04 !== 'undefined') ? EXERCISES_CHAPTER_04 : [];
   }
+  if (AppState.currentChapter === 9) {
+    return (typeof EXERCISES_BUOI_09 !== 'undefined') ? EXERCISES_BUOI_09 : [];
+  }
   if (AppState.currentChapter === 8) {
     return (typeof EXERCISES_BUOI_08 !== 'undefined') ? EXERCISES_BUOI_08 : [];
   }
@@ -89,6 +95,9 @@ function getCurrentExercises() {
 function getCurrentTranscripts() {
   if (AppState.currentChapter === 19) {
     return (typeof SLIDE_TRANSCRIPTS_CHAPTER_04 !== 'undefined') ? SLIDE_TRANSCRIPTS_CHAPTER_04 : {};
+  }
+  if (AppState.currentChapter === 9) {
+    return (typeof SLIDE_TRANSCRIPTS_BUOI_09 !== 'undefined') ? SLIDE_TRANSCRIPTS_BUOI_09 : {};
   }
   if (AppState.currentChapter === 8) {
     return (typeof SLIDE_TRANSCRIPTS_BUOI_08 !== 'undefined') ? SLIDE_TRANSCRIPTS_BUOI_08 : {};
@@ -471,8 +480,8 @@ function switchChapter(ch) {
   if (searchInput) searchInput.value = '';
   renderExerciseList();
 
-  // Đồng bộ Buổi học ở mục Tutor AI nếu nằm trong Buổi 1..8 và không ở chế độ 'all'
-  if (chapterNum >= 1 && chapterNum <= 8 && AppState.tutorSession !== 'all') {
+  // Đồng bộ Buổi học ở mục Tutor AI nếu nằm trong Buổi 1..9 và không ở chế độ 'all'
+  if (chapterNum >= 1 && chapterNum <= 9 && AppState.tutorSession !== 'all') {
     AppState.tutorSession = chapterNum;
     if (typeof renderTutorSessionTabs === 'function') renderTutorSessionTabs();
     if (typeof renderTutorExerciseList === 'function') renderTutorExerciseList();
@@ -1689,7 +1698,7 @@ function initTutorBank() {
     });
   });
 
-  if (AppState.currentChapter >= 1 && AppState.currentChapter <= 8) {
+  if (AppState.currentChapter >= 1 && AppState.currentChapter <= 9) {
     AppState.tutorSession = AppState.currentChapter;
   } else {
     AppState.tutorSession = 1;

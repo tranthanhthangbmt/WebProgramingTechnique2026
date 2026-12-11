@@ -1,5 +1,5 @@
 // ============================================================================
-// CSDL BÀI TẬP TUTOR AI LẬP TRÌNH C# (.NET 8) — TỔ CHỨC THEO BUỔI (01–08)
+// CSDL BÀI TẬP TUTOR AI LẬP TRÌNH C# (.NET 8) — TỔ CHỨC THEO BUỔI (01–09)
 // Nguồn chuẩn hóa: Tutor AI lập trình/csdlTutor/CSDL_Tutor_AI_CShape.pdf
 // ============================================================================
 const TUTOR_CSDL_SESSIONS = [
@@ -856,6 +856,158 @@ const TUTOR_CSDL_SESSIONS = [
         "topic": "Ứng dụng Menu tích hợp 4 module (Thuế/Điện decimal, Tam giác EPSILON, IsValidDate, Tín dụng)",
         "prompt": "Xây dựng ứng dụng Console DecisionStudioApp với Menu chọn 1..4 (dùng TryParse an toàn): [1] Tính Thuế TNCN / Tiền điện bậc thang (decimal); [2] Phân tích & Phân loại Tam giác (double + EPSILON 1e-4); [3] Kiểm tra Ngày hợp lệ (IsValidDate) + Auto-Test 7 Edge Cases; [4] Đánh giá Rủi ro Tín dụng & Phí Gửi Xe (Guard Clauses). Yêu cầu nộp kèm Flowchart/Mã giả cho tối thiểu 2 chức năng.",
         "testCases": "Auto-Test đạt 100% các biên: 29/02/1900=False, 29/02/2000=True; Thuế 25tr = 2,350,000đ; Tam giác (1,1,1.414214)=Vuong Can; Nhập chữ ở Menu không bị crash."
+      }
+    ]
+  },
+  {
+    "session": 9,
+    "title": "Buổi 09: Chương 4 (Phần 2) — Cấu Trúc Switch–Case, So Sánh If–Else vs Switch & Pattern Matching",
+    "subtitle": "Đề cương Mục 4.5–4.6 & Deitel Ch. 6 (6.8–6.9): CS0163, Case Stacking, score/10, char/string/enum, switch Expression, Jump Table & Mini-Lab Quầy Đồ Uống IT26M",
+    "reference": "Slide & Thực hành Buổi 09 (BaiTapCShape.pdf tr. 77–98) | Deitel Ch. 6 (6.8–6.9) | CLO 9.1–9.4",
+    "exercises": [
+      {
+        "code": "B9-01",
+        "name": "[Dễ 1] Thứ Trong Tuần & Ngày Làm Việc / Cuối Tuần (Case Stacking) (Bài 1.3)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Cú pháp switch–case–break–default trên int, kỹ thuật Case Stacking",
+        "prompt": "Viết hàm static string ClassifyWeekDay(int day) nhận số nguyên 2..8: dùng Case Stacking gom case 2..6 trả về \"Ngay lam viec (Hanh chinh)\"; gom case 7, 8 trả về \"Cuoi tuan (Nghi ngoi)\"; mọi số khác trả về \"Ma ngay khong hop le\". Trong Main() dùng int.TryParse nhập an toàn.",
+        "testCases": "ClassifyWeekDay(2)->\"Ngay lam viec...\"; ClassifyWeekDay(7)->\"Cuoi tuan...\"; ClassifyWeekDay(9)->\"Ma ngay khong hop le\"."
+      },
+      {
+        "code": "B9-02",
+        "name": "[Dễ 2] Đếm Số Ngày Trong Tháng & Quý / Mùa Trong Năm (Bài 1.1 & 1.4)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Case Stacking đa nhóm (31 / 30 / 28-29 ngày), tham số out + switch",
+        "prompt": "Viết 2 hàm static: (1) GetDaysInMonth(int month, int year) dùng Case Stacking nhóm 31 ngày, nhóm 30 ngày, tháng 2 xét năm nhuận và default trả 0; (2) TryGetQuarterAndSeason(int month, out int quarter, out string season) ánh xạ 1..12 sang Quý 1..4 và Xuan/Ha/Thu/Dong (ngoài 1..12 trả false, 0, \"Khong hop le\").",
+        "testCases": "GetDaysInMonth(2, 2024)=29; (2, 1900)=28; (4, 2026)=30; (13, 2026)=0; TryGetQuarterAndSeason(8)->true, quarter=3, season=\"Thu\"."
+      },
+      {
+        "code": "B9-03",
+        "name": "[Dễ 3] Quy Đổi Điểm Hệ 100 Sang Điểm Chữ & GPA 4.0 Bằng Chia Nguyên (Bài 1.2 & 1.5)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Kỹ thuật Deitel Fig. 6.9 (switch(score / 10)), Guard Clause chặn ngoài [0..100]",
+        "prompt": "Viết hàm static string ConvertToGpa4(int score, out double gpa4): BẮT BUỘC đặt Guard Clause chặn score < 0 || score > 100 trước, rồi dùng switch (score / 10) với case 10: case 9: -> \"A\" (4.0), case 8 -> \"B\" (3.0), case 7 -> \"C\" (2.0), case 6 -> \"D\" (1.0), default -> \"F\" (0.0).",
+        "testCases": "(96)->\"A\", 4.0; (85)->\"B\", 3.0; (48)->\"F\", 0.0; (105)->Loi ngoai [0..100], -1; (-5)->Loi ngoai [0..100], -1."
+      },
+      {
+        "code": "B9-04",
+        "name": "[Dễ 4] Máy Tính Bốn Phép Toán An Toàn Với char + out (Bài 2.1)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Switch trên kiểu char ('+', '-', '*', '/'), bảo vệ chia 0 bằng Math.Abs < 1e-12",
+        "prompt": "Viết hàm static bool TryCalculate(double a, char op, double b, out double result, out string error) xử lý '+', '-', '*', '/'; tại nhánh '/' kiểm tra Math.Abs(b) < 1e-12 để gán error=\"Khong the chia cho 0!\" và trả false; nhánh default báo lỗi phép toán lạ.",
+        "testCases": "(15, '+', 4.5)->true, 19.50; (20, '/', 0)->false, \"Khong the chia cho 0!\"; (9, '^', 2)->false, \"Phep toan '^' khong duoc ho tro!\"."
+      },
+      {
+        "code": "B9-05",
+        "name": "[Dễ 5] Phân Loại Ký Tự Thông Minh Với Switch Expression C# 9+ (Bài 2.3)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Relational Pattern (>= '0' and <= '9'), or Pattern trên char, Discard '_'",
+        "prompt": "Viết hàm static string ClassifyChar(char ch) chỉ dùng 1 biểu thức switch Expression C# 9+: phân biệt Nguyên âm (a,e,i,o,u cả HOA/thường), Chữ số (>= '0' and <= '9'), Toán tử số học ('+','-','*','/','%'), Phụ âm chữ cái còn lại, và nhánh '_' trả về \"Ky tu dac biet / Khoang trang\".",
+        "testCases": "('E')->\"Nguyen am\"; ('7')->\"Chu so\"; ('k')->\"Phu am\"; ('/')->\"Toan tu\"; ('@')->\"Ky tu dac biet\"."
+      },
+      {
+        "code": "B9-06",
+        "name": "[Dễ 6] Case Study AutoPolicy (Deitel Fig. 6.11) & Chuẩn Hóa String (Bài 2.2 & 2.4)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Switch trực tiếp trên string, chống null/cách/chữ thường (raw ?? \"\").Trim().ToUpperInvariant()",
+        "prompt": "Cài đặt lại Case Study AutoPolicy (Fig. 6.11) với hàm static string DescribeUsState(string code, out bool isNoFault): chuẩn hóa code chống null/khoảng trắng; 8 bang No-Fault (CT, MA, ME, NH, NJ, NY, PA, VT) trả về tên bang + isNoFault=true; TX/CA/FL trả tên bang + false; còn lại báo chưa có trong danh bạ.",
+        "testCases": "(\" pa \")->New York/Pennsylvania No-Fault=true; (null)->Khong hop le, false; (\"TX\")->Texas Traditional, false."
+      },
+      {
+        "code": "B9-07",
+        "name": "[Dễ 7] Chuyển Đổi Enum TransportMode Sang Switch Expression (Bài 2.5)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Kết hợp enum (Buổi 6) với switch Expression (=>, _), loại bỏ Magic Numbers",
+        "prompt": "Định nghĩa enum TransportMode { Walk, Bicycle, Motorbike, Car, Metro }. Viết hàm static decimal EstimateTravelCost(TransportMode mode, double distanceKm): chặn distanceKm <= 0 trả -1m; dùng switch Expression: Walk/Bicycle -> 0m; Motorbike -> (decimal)distanceKm * 2_500m; Car -> (decimal)distanceKm * 12_000m; Metro -> 15_000m đồng giá.",
+        "testCases": "(TransportMode.Motorbike, 10)->25,000đ; (TransportMode.Car, 5)->60,000đ; (TransportMode.Metro, 12)->15,000đ."
+      },
+      {
+        "code": "B9-08",
+        "name": "[Dễ 8] Phòng Lab Săn Lỗi: Vá 4 Lỗi CS0163, CS0152, CS0150 & CS0128 (Bài 3.2 & 3.4)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Sửa bẫy rơi xuyên, trùng nhãn, nhãn biến thường, trùng biến cục bộ & chuỗi thô",
+        "prompt": "Viết hàm ClassifyChannelFixed(string rawChannel, int promoTier) đã sửa triệt để 4 lỗi kinh điển (ghi rõ trong comment nguyên nhân CS0163, CS0152, CS0150, CS0128 và bẫy chuỗi thô): dùng const int TIER_FLASH = 1, chuẩn hóa chuỗi, dùng break và tách phạm vi biến rõ ràng.",
+        "testCases": "(\"  app \", 1)->\"Kenh Online [Flash Sale]\"; (\"POS\", 2)->\"Tai quay [Tich diem x2]\"; (\"ZALO\", 9)->\"Kenh khac [Thuong]\"."
+      },
+      {
+        "code": "B9-09",
+        "name": "[Dễ 9] Refactor Chuỗi If 7 Nhánh & Menu ATM Mô Phỏng 1 Lượt (Bài 3.5 & 4.3)",
+        "level": "Dễ (Cấp 1/3)",
+        "difficulty": "easy",
+        "topic": "Switch Expression cho HTTP Code, tách ShowMenu + int.TryParse -> -1 + switch Dispatcher",
+        "prompt": "(1) Refactor chuỗi if/else HTTP Status Code (200, 201, 400, 401, 403, 404, 500, 502 or 503) thành 1 biểu thức switch Expression; (2) Viết Menu ATM 1 lượt với số dư 5,000,000đ: 1 Xem số dư, 2 Rút tiền (bội 50,000đ), 3 Nạp tiền, 4 Đổi PIN, 0 Thoát; đọc lựa chọn bằng int.TryParse trả -1 nếu gõ chữ.",
+        "testCases": "ExplainHttp(503)->\"Bad Gateway / Service Unavailable\"; Nhập chữ 'abc' ở Menu ATM -> vào nhánh default báo lỗi không bị crash."
+      },
+      {
+        "code": "B9-10",
+        "name": "[Trung bình 1] Điều Khiển Đèn Giao Thông (goto case) & Học Bổng Relational + when (Bài 1.6 & 2.6)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "goto case tường minh, Relational Pattern + Case Guard 'when' tránh lỗi thứ tự",
+        "prompt": "(1) Viết SimulateTrafficLight(int signalCode): 1 Xanh, 2 Vang, 3 Do, 4 Chop vang, riêng 99 dùng goto case 3 cảnh báo khẩn cấp; (2) Viết EvaluateScholarship(double gpa, int credits, bool hasWarning): dùng Guard chặn kỷ luật/sai biên, rồi dùng gpa switch với >= 9.0 when credits >= 15 (100%), >= 8.0 when credits >= 15 (50%), >= 7.0 when credits >= 12 (Khuyến khích).",
+        "testCases": "SimulateTrafficLight(99)->\"[KHAN CAP] -> Do\"; EvaluateScholarship(9.2, 14, false)->KHÔNG được 100% vì thiếu tín chỉ (credits < 15)!"
+      },
+      {
+        "code": "B9-11",
+        "name": "[Trung bình 2] Trạm Thu Phí BOT Thông Minh GetTollFee & ePass Mở Rộng (Bài 4.2 & 4.6)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "Tách switch phẳng tránh lồng sâu, chuẩn hóa kép, decimal chính xác tiền tệ",
+        "prompt": "Viết hàm static decimal CalcElectronicToll(string vehicleType, string passType, bool isPeakHour): xe \"CUUTHUONG\" hoặc \"CONGVU\" trả 0m; xe thường (XEMAY 5k, OTO4 35k, OTOTAI 75k, CONTAINER 140k) nhân 1.15m nếu isPeakHour; cuối cùng nhân hệ số vé passType (\"LUOT\" x1.0, \"THANG\" x0.70, \"QUY\" x0.60); sai một trong hai mã trả -1m.",
+        "testCases": "(\"oto4\",\"luot\",true)=40,250đ; (\"OTOTAI\",\"THANG\",false)=52,500đ; (\"Container\",\"QUY\",true)=96,600đ; (\" cuuthuong \",\"LUOT\",true)=0đ; sai pass/xe=-1m."
+      },
+      {
+        "code": "B9-12",
+        "name": "[Trung bình 3] Mini-Lab Trọng Tâm: Quầy Order Đồ Uống IT26M (6 Test Cases) (Bài 5.2)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "Kiến trúc Boss–Worker 3 hàm (switch statement + out + switch Expression + Guard Clauses)",
+        "prompt": "Tách bắt buộc 3 hàm static: (1) GetDrinkPrice(string code, out string name): TS01=25k, TS02=32k, CF01=22k, CF02=26k, TR01=30k (sai -> -1m); (2) GetSizeSurcharge(char size): S=0, M=5k, L=10k (sai -> -1m); (3) CalcOrderTotal(string code, char size, int qty, bool isMember, out string msg): kiểm tra 3 Guard Clauses (unit < 0, extra < 0, qty < 1 || qty > 50), giảm 10% nếu isMember. Viết Auto-Test đủ 6 Test Cases trong Main().",
+        "testCases": "TC1 ('ts01','l',2,true)->63,000đ; TC2 ('CF02','M',1,false)->31,000đ; TC3 ('TR01','S',3,true)->81,000đ; TC4 ('XX99')->-1; TC5 ('TS02','X')->-1; TC6 (qty=0)->-1."
+      },
+      {
+        "code": "B9-13",
+        "name": "[Trung bình 4] Bộ Phân Tích Lệnh CLI & Tra Cứu 12 Con Giáp / Cung Hoàng Đạo (Bài 3.6 & BTVN)",
+        "level": "Trung bình (Cấp 2/3)",
+        "difficulty": "medium",
+        "topic": "Split chuỗi kết hợp switch lệnh CLI, toán tử % 12 & switch + ?: ngày sinh",
+        "prompt": "(1) Viết ExecuteCliCommand(string line) tách chuỗi lệnh dạng \"SUM 10 25\", \"SUB 30 12\", \"HELLO Nam\", \"HELP\" bằng Split + switch (rào thiếu tham số & TryParse); (2) Viết GetZodiacAnimal(int year) dùng switch (year % 12) trả 12 Con Giáp và GetWesternZodiac(int d, int m) dùng switch (month) kết hợp toán tử 3 ngôi.",
+        "testCases": "ExecuteCliCommand(\"  sum 12 8 \")->20; ExecuteCliCommand(\"SUM abc 5\")->Bao loi; GetZodiacAnimal(2026)->\"Ngo\"; GetWesternZodiac(25, 3)->\"Bach Duong\"."
+      },
+      {
+        "code": "B9-14",
+        "name": "[Khó 1] Đổi Đa Tiền Tệ (Tuple Pattern) & Tính Tiền Gói Internet Trả Trước (Bài 1.7 & 2.7)",
+        "level": "Khó (Cấp 3/3)",
+        "difficulty": "hard",
+        "topic": "Tuple Switch Expression (from, to), chuỗi chu kỳ đóng trước & chiết khấu decimal",
+        "prompt": "(1) Viết ConvertCurrency(decimal amount, string from, string to) hỗ trợ VND, USD (25,400), EUR (27,500), JPY (165) bằng Tuple/chuyển đổi chéo qua VND (âm/mã lạ -> -1m); (2) Viết CalcInternetBill(int planTier, int prepaidMonths, out string note): Gói 1..4 (180k/240k/320k/550k), chu kỳ 1 tháng (nguyên), 6 tháng (tặng T7), 12 tháng (giảm 10% + tặng 2 tháng), khác trả -1m.",
+        "testCases": "ConvertCurrency(100m, \"usd\", \"eur\")≈92.36 EUR; CalcInternetBill(2, 12, out note)=2,592,000đ (Tang 2 thang); (2, 5)->-1m."
+      },
+      {
+        "code": "B9-15",
+        "name": "[Khó 2] Cước Logistics Hỗn Hợp (If + Switch) & Điều Phối IT Helpdesk SLA (Bài 3.7 & 4.7)",
+        "level": "Khó (Cấp 3/3)",
+        "difficulty": "hard",
+        "topic": "Áp dụng Mục 4.6 kết hợp nhuần nhuyễn bậc thang trọng lượng if với switch mã vùng/dịch vụ",
+        "prompt": "(1) Viết CalcLogisticsFee(string zoneCode, double weightKg, string serviceType, bool isFragile): Guard <= 0 || > 500 trả -1m; if–else hệ số cân (<=2kg x1.0, <=10kg x1.4, >10kg x2.0); switch vùng (BAC 28k, TRUNG 22k, NAM 30k); switch dịch vụ (STANDARD, EXPRESS +25k, SAMEDAY x1.8); isFragile +15k; (2) Viết RouteSupportTicket(string pCode, string modCode, out int slaMinutes) trả SLA P1..P4 & nhóm xử lý.",
+        "testCases": "CalcLogisticsFee(\"trung\", 5.0, \"EXPRESS\", true) = 22k*1.4 + 25k + 15k = 70,800đ; RouteSupportTicket(\"P1\",\"PAY\",out sla)->sla=15, [CANH BAO EMAIL QUAN LY]."
+      },
+      {
+        "code": "B9-16",
+        "name": "[Khó 3] Capstone Buổi 09: Hệ Thống Đa Dịch Vụ FinanceAndServiceMenuApp (Bài 5.3)",
+        "level": "Khó (Cấp 3/3)",
+        "difficulty": "hard",
+        "topic": "Menu-Driven 3 lớp (ShowMenu, ReadChoice, Dispatcher) tích hợp 4 Module + Auto-Test",
+        "prompt": "Xây dựng ứng dụng Console FinanceAndServiceMenuApp với Menu 1..4 & 0 thoát (TryParse chống nhập chữ -> -1): [1] Quầy Order Đồ Uống IT26M (Mini-Lab 5.2 + Auto-Test 6/6 TC); [2] Quy đổi đa tiền tệ VND/USD/EUR/JPY; [3] Trạm thu phí BOT ePass (GetTollFee); [4] Tra cứu 12 Con Giáp & Số ngày trong tháng. Không viết switch lồng sâu quá 2 cấp.",
+        "testCases": "Chạy chọn cả 4 chức năng hợp lệ và chọn mã sai '99'/'abc' đều ổn định; Auto-Test Mini-Lab Đồ Uống đạt 6/6 PASS."
       }
     ]
   }
