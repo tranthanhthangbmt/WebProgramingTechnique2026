@@ -229,29 +229,37 @@
       .button-container { gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: #f1f5f9; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 10px; margin-bottom: 12px; }
       .button-container button { padding: 6px 14px; border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.15s ease; }
       .button-container button:hover { background: #e2e8f0; }
+      .diff-badge { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; margin-right: 6px; }
+      .diff-easy { background: #dcfce7; color: #166534; }
+      .diff-medium { background: #fef9c3; color: #854d0e; }
+      .diff-hard { background: #fee2e2; color: #991b1b; }
       .button-container button.active-tab { background: #2563eb !important; color: #fff !important; border-color: #2563eb !important; }
     </style>
     <div class="cs-header">
-      <h1>💻 Hướng Dẫn Giải 33 Bài Tập Kỹ Thuật Lập Trình — C# (.NET 8)</h1>
-      <p>Đã chuyển đổi toàn bộ mã nguồn sang C# (.NET 8) và phân loại khớp theo từng Buổi học (Buổi 3, 8, 9, 10, 11).</p>
+      <h1>💻 Hướng Dẫn Giải 63 Bài Tập Kỹ Thuật Lập Trình — C# (.NET 8)</h1>
+      <p>Đã chuyển đổi toàn bộ mã nguồn sang C# (.NET 8) và phân loại khớp theo từng Buổi học (Buổi 1–11 • Từ Dễ đến Khó).</p>
     </div>
     <div class="session-filter-bar">
-      <button class="sess-btn active" onclick="filterBySession('all', this)">Tất cả (33 bài)</button>
-      <button class="sess-btn" onclick="filterBySession('3', this)">Buổi 3: Console &amp; If (4)</button>
-      <button class="sess-btn" onclick="filterBySession('8', this)">Buổi 8: Lưu đồ &amp; If–Else (5)</button>
-      <button class="sess-btn" onclick="filterBySession('9', this)">Buổi 9: Switch–Case (7)</button>
+      <button class="sess-btn active" onclick="filterBySession('all', this)">Tất cả (63 bài)</button>
+      <button class="sess-btn" onclick="filterBySession('1-2', this)">Buổi 1–2 (3)</button>
+      <button class="sess-btn" onclick="filterBySession('3', this)">Buổi 3: Console &amp; If (7)</button>
+      <button class="sess-btn" onclick="filterBySession('4-5', this)">Buổi 4–5: Toán tử (6)</button>
+      <button class="sess-btn" onclick="filterBySession('6', this)">Buổi 6: Hàm &amp; Enum (6)</button>
+      <button class="sess-btn" onclick="filterBySession('7', this)">Buổi 7: ref/out &amp; Đệ quy (6)</button>
+      <button class="sess-btn" onclick="filterBySession('8', this)">Buổi 8: If–Else (8)</button>
+      <button class="sess-btn" onclick="filterBySession('9', this)">Buổi 9: Switch–Case (10)</button>
       <button class="sess-btn" onclick="filterBySession('10', this)">Buổi 10: Vòng lặp (12)</button>
-      <button class="sess-btn" onclick="filterBySession('11', this)">Buổi 11: Hàm &amp; Lồng nhau (5)</button>
+      <button class="sess-btn" onclick="filterBySession('11', this)">Buổi 11: Lab 02 (5)</button>
     </div>
     <script>
-      const EXERCISE_SESSIONS = {'4': '3', '5': '3', '17': '3', '18': '3', '6': '8', '19': '8', '20': '8', '21': '8', '22': '8', '7': '9', '23': '9', '24': '9', '25': '9', '26': '9', '27': '9', '28': '9', '1': '10', '2': '10', '3': '10', '8': '10', '9': '10', '10': '10', '11': '10', '12': '10', '13': '10', '14': '10', '15': '10', '16': '10', '29': '11', '30': '11', '31': '11', '32': '11', '33': '11'};
+      const EXERCISE_SESSIONS = {'1': '10', '2': '10', '3': '10', '4': '3', '5': '3', '6': '8', '7': '9', '8': '10', '9': '10', '10': '10', '11': '10', '12': '10', '13': '10', '14': '10', '15': '10', '16': '10', '17': '3', '18': '3', '19': '8', '20': '8', '21': '8', '22': '8', '23': '9', '24': '9', '25': '9', '26': '9', '27': '9', '28': '9', '29': '11', '30': '11', '31': '11', '32': '11', '33': '11', '34': '1-2', '35': '1-2', '36': '1-2', '37': '3', '38': '3', '39': '3', '40': '4-5', '41': '4-5', '42': '4-5', '43': '4-5', '44': '4-5', '45': '4-5', '46': '6', '47': '6', '48': '6', '49': '6', '50': '6', '51': '6', '52': '7', '53': '7', '54': '7', '55': '7', '56': '7', '57': '7', '58': '8', '59': '8', '60': '8', '61': '9', '62': '9', '63': '9'};
       function filterBySession(sess, btn) {
         document.querySelectorAll('.sess-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
         document.querySelectorAll('body > p, body > h3, body > h4').forEach(h => {
           h.style.display = (sess === 'all') ? '' : 'none';
         });
-        for (let i = 1; i <= 33; i++) {
+        for (let i = 1; i <= 63; i++) {
           const titleEl = document.querySelector(`[onclick="toggleExerciseContent(${i})"]`);
           const rowEl = titleEl ? titleEl.closest('.exercise-row') : null;
           const show = (sess === 'all' || EXERCISE_SESSIONS[String(i)] === sess);
@@ -4621,6 +4629,1521 @@ Console.Write("Nhập chiều dài m: ");
     </ol>
 </div>
 
+
+
+<!-----------Bài 34----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-34" data-points="2" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(34)"><span class="session-badge sess-1-2">Buổi 1–2: Nhập môn C# & Console</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [2 điểm] Bài 34: In thông tin sinh viên IT26M chuẩn hóa với String Interpolation ($&quot;...&quot;)</p>
+</div>
+<div id="example-34" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: Ho ten = &quot;Nguyen Van A&quot;, MSSV = &quot;IT2601&quot;<br>Output: === HO SO SINH VIEN ===<br>Ho ten: Nguyen Van A | MSSV: IT2601</p>
+</div>
+<div id="buttons-34" class="button-container">
+    <button onclick="toggleContent('content-34-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-34-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-34-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-34-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-34-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-34-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Sử dụng biến string và cú pháp nội suy chuỗi $&quot;...&quot; trong C# để xuất thông tin gọn gàng.</p>
+</div>
+<div id="content-34-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Cần đọc 2 chuỗi từ Console.ReadLine() và định dạng bằng $&quot;...&quot;.</p>
+</div>
+<div id="content-34-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Khai báo biến string hoTen, mssv.</li>
+        <li>Đọc dữ liệu bằng Console.ReadLine().</li>
+        <li>In kết quả bằng $&quot;...&quot;.</li>
+    </ol>
+</div>
+<div id="content-34-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap hoTen, mssv -&gt; In ra dinh dang -&gt; KET THUC</pre>
+</div>
+<div id="content-34-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class StudentProfile {
+    static void Main() {
+        Console.Write(&quot;Nhập họ tên: &quot;);
+        string hoTen = Console.ReadLine();
+        Console.Write(&quot;Nhập MSSV: &quot;);
+        string mssv = Console.ReadLine();
+        Console.WriteLine($&quot;Ho ten: {hoTen} | MSSV: {mssv}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 35----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-35" data-points="2" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(35)"><span class="session-badge sess-1-2">Buổi 1–2: Nhập môn C# & Console</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [2 điểm] Bài 35: Xuất hóa đơn căn lề cột thẳng hàng bằng Escape Sequence (\t, \n)</p>
+</div>
+<div id="example-35" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Output: STT	Ten mon		Don gia<br>1	Tra sua		25,000</p>
+</div>
+<div id="buttons-35" class="button-container">
+    <button onclick="toggleContent('content-35-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-35-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-35-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-35-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-35-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-35-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng ký tự thoát \t (Tab) và \n (xuống dòng) trong Console.WriteLine.</p>
+</div>
+<div id="content-35-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Cần căn chỉnh độ rộng cột bằng \t hoặc định dạng {val,-15}.</p>
+</div>
+<div id="content-35-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>In dòng tiêu đề bảng.</li>
+        <li>In từng dòng dữ liệu cách nhau bằng \t.</li>
+    </ol>
+</div>
+<div id="content-35-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; In tieu de -&gt; In dong du lieu -&gt; KET THUC</pre>
+</div>
+<div id="content-35-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class ReceiptFormat {
+    static void Main() {
+        Console.WriteLine(&quot;STT\tTen mon\t\tDon gia&quot;);
+        Console.WriteLine(&quot;1\tTra sua\t\t25,000 VND&quot;);
+        Console.WriteLine(&quot;2\tCa phe\t\t22,000 VND&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 36----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-36" data-points="3" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(36)"><span class="session-badge sess-1-2">Buổi 1–2: Nhập môn C# & Console</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [3 điểm] Bài 36: Tính tổng, hiệu, tích, thương 2 số nguyên và ép kiểu thực chính xác</p>
+</div>
+<div id="example-36" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: a = 7, b = 2<br>Output: Tong=9, Hieu=5, Tich=14, Thuong=3.50</p>
+</div>
+<div id="buttons-36" class="button-container">
+    <button onclick="toggleContent('content-36-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-36-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-36-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-36-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-36-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-36-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Ép kiểu (double)a / b trước khi chia để không bị mất phần thập phân.</p>
+</div>
+<div id="content-36-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Phép chia int / int trong C# sẽ cắt phần dư; cần ép (double) và kiểm tra b != 0.</p>
+</div>
+<div id="content-36-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập a, b bằng int.Parse.</li>
+        <li>Tính +, -, *.</li>
+        <li>Kiểm tra b != 0 rồi tính (double)a / b:F2.</li>
+    </ol>
+</div>
+<div id="content-36-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap a, b -&gt; Tinh +,-,*,/ -&gt; In ket qua -&gt; KET THUC</pre>
+</div>
+<div id="content-36-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class BasicArithmetic {
+    static void Main() {
+        Console.Write(&quot;Nhập a: &quot;);
+        int a = int.Parse(Console.ReadLine());
+        Console.Write(&quot;Nhập b: &quot;);
+        int b = int.Parse(Console.ReadLine());
+        Console.WriteLine($&quot;Tong={a + b}, Hieu={a - b}, Tich={a * b}&quot;);
+        if (b != 0) Console.WriteLine($&quot;Thuong={(double)a / b:F2}&quot;);
+        else Console.WriteLine(&quot;Khong the chia cho 0&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 37----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-37" data-points="3" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(37)"><span class="session-badge sess-3">Buổi 3: Console, Biến & If đơn</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [3 điểm] Bài 37: Tính chu vi và diện tích hình tròn với Math.PI</p>
+</div>
+<div id="example-37" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: r = 5<br>Output: Chu vi = 31.42, Dien tich = 78.54</p>
+</div>
+<div id="buttons-37" class="button-container">
+    <button onclick="toggleContent('content-37-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-37-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-37-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-37-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-37-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-37-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng hằng số Math.PI và định dạng :F2.</p>
+</div>
+<div id="content-37-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Kiểm tra r &gt; 0 trước khi tính C = 2 * Math.PI * r và S = Math.PI * r * r.</p>
+</div>
+<div id="content-37-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập bán kính r.</li>
+        <li>Kiểm tra r &gt; 0.</li>
+        <li>Tính và in :F2.</li>
+    </ol>
+</div>
+<div id="content-37-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap r -&gt; NEU r &lt;= 0 bao loi -&gt; Tinh C, S -&gt; KET THUC</pre>
+</div>
+<div id="content-37-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class CircleCalc {
+    static void Main() {
+        Console.Write(&quot;Nhập bán kính r: &quot;);
+        double r = double.Parse(Console.ReadLine());
+        if (r &lt;= 0) { Console.WriteLine(&quot;Bán kính phải &gt; 0&quot;); return; }
+        Console.WriteLine($&quot;Chu vi = {2 * Math.PI * r:F2}, Dien tich = {Math.PI * r * r:F2}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 38----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-38" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(38)"><span class="session-badge sess-3">Buổi 3: Console, Biến & If đơn</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [4 điểm] Bài 38: Kiểm tra số chẵn/lẻ an toàn kể cả số âm</p>
+</div>
+<div id="example-38" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: n = -3<br>Output: -3 la so le</p>
+</div>
+<div id="buttons-38" class="button-container">
+    <button onclick="toggleContent('content-38-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-38-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-38-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-38-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-38-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-38-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Luôn so sánh (n % 2 == 0) thay vì (n % 2 == 1) vì (-3) % 2 == -1.</p>
+</div>
+<div id="content-38-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Trong C#, phép chia lấy dư số âm giữ dấu của số bị chia.</p>
+</div>
+<div id="content-38-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập n.</li>
+        <li>Kiểm tra n % 2 == 0.</li>
+        <li>In kết quả.</li>
+    </ol>
+</div>
+<div id="content-38-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap n -&gt; NEU n % 2 == 0 in Chan NGUOC LAI in Le -&gt; KET THUC</pre>
+</div>
+<div id="content-38-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class ParitySafe {
+    static void Main() {
+        Console.Write(&quot;Nhập n: &quot;);
+        int n = int.Parse(Console.ReadLine());
+        Console.WriteLine(n % 2 == 0 ? $&quot;{n} la so chan&quot; : $&quot;{n} la so le&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 39----------------->
+<div class="exercise-row" data-diff="hard">
+    <input type="checkbox" id="completed-39" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(39)"><span class="session-badge sess-3">Buổi 3: Console, Biến & If đơn</span> <span class="diff-badge diff-hard">★★★ Khó</span> [5 điểm] Bài 39: Đổi số giây sang định dạng Giờ:Phút:Giây (HH:MM:SS)</p>
+</div>
+<div id="example-39" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 3665<br>Output: 01:01:05</p>
+</div>
+<div id="buttons-39" class="button-container">
+    <button onclick="toggleContent('content-39-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-39-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-39-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-39-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-39-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-39-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng phép chia nguyên / 3600 và chia lấy dư %.</p>
+</div>
+<div id="content-39-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>h = total / 3600; m = (total % 3600) / 60; s = total % 60; định dạng :D2.</p>
+</div>
+<div id="content-39-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập tổng số giây &gt;= 0.</li>
+        <li>Tính giờ, phút, giây.</li>
+        <li>In {h:D2}:{m:D2}:{s:D2}.</li>
+    </ol>
+</div>
+<div id="content-39-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap total -&gt; Tinh h, m, s -&gt; In HH:MM:SS -&gt; KET THUC</pre>
+</div>
+<div id="content-39-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class TimeConverter {
+    static void Main() {
+        Console.Write(&quot;Nhập số giây: &quot;);
+        int total = int.Parse(Console.ReadLine());
+        if (total &lt; 0) { Console.WriteLine(&quot;Giây phải &gt;= 0&quot;); return; }
+        int h = total / 3600, m = (total % 3600) / 60, s = total % 60;
+        Console.WriteLine($&quot;{h:D2}:{m:D2}:{s:D2}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 40----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-40" data-points="3" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(40)"><span class="session-badge sess-4-5">Buổi 4–5: Biểu thức, Toán tử & Ép kiểu</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [3 điểm] Bài 40: Hoán đổi giá trị 2 biến không dùng biến tạm (hoặc dùng Tuple C#)</p>
+</div>
+<div id="example-40" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: a = 5, b = 9<br>Output: a = 9, b = 5</p>
+</div>
+<div id="buttons-40" class="button-container">
+    <button onclick="toggleContent('content-40-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-40-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-40-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-40-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-40-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-40-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng phép cộng trừ hoặc cú pháp Tuple (a, b) = (b, a) của C# hiện đại.</p>
+</div>
+<div id="content-40-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>C# hỗ trợ hoán đổi nhanh (a, b) = (b, a) rất gọn và không tràn số.</p>
+</div>
+<div id="content-40-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập a, b.</li>
+        <li>Hoán đổi bằng (a, b) = (b, a).</li>
+        <li>In lại a, b.</li>
+    </ol>
+</div>
+<div id="content-40-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap a, b -&gt; Hoan doi -&gt; In a, b -&gt; KET THUC</pre>
+</div>
+<div id="content-40-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class SwapDemo {
+    static void Main() {
+        int a = 5, b = 9;
+        (a, b) = (b, a);
+        Console.WriteLine($&quot;Sau hoan doi: a = {a}, b = {b}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 41----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-41" data-points="3" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(41)"><span class="session-badge sess-4-5">Buổi 4–5: Biểu thức, Toán tử & Ép kiểu</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [3 điểm] Bài 41: Chuyển đổi nhiệt độ Celsius sang Fahrenheit (tránh bẫy 9/5 = 1)</p>
+</div>
+<div id="example-41" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 37<br>Output: 98.6 F</p>
+</div>
+<div id="buttons-41" class="button-container">
+    <button onclick="toggleContent('content-41-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-41-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-41-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-41-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-41-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-41-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Phải viết 9.0 / 5.0 thay vì 9 / 5 để tránh chia nguyên bằng 1.</p>
+</div>
+<div id="content-41-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Công thức: F = C * 9.0 / 5.0 + 32.0.</p>
+</div>
+<div id="content-41-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập độ C.</li>
+        <li>Tính độ F với 9.0 / 5.0.</li>
+        <li>In :F1.</li>
+    </ol>
+</div>
+<div id="content-41-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap C -&gt; F = C * 9.0 / 5.0 + 32 -&gt; In F -&gt; KET THUC</pre>
+</div>
+<div id="content-41-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class TempConvert {
+    static void Main() {
+        Console.Write(&quot;Nhập độ C: &quot;);
+        double c = double.Parse(Console.ReadLine());
+        double f = c * 9.0 / 5.0 + 32.0;
+        Console.WriteLine($&quot;{c:F1} C = {f:F1} F&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 42----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-42" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(42)"><span class="session-badge sess-4-5">Buổi 4–5: Biểu thức, Toán tử & Ép kiểu</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [4 điểm] Bài 42: Kiểm tra bật/tắt bit bằng toán tử Bitwise (&amp;, |, &lt;&lt;)</p>
+</div>
+<div id="example-42" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: n = 5 (0101), bit k = 1<br>Output: Bit 1 dang tat -&gt; Sau khi bat: 7</p>
+</div>
+<div id="buttons-42" class="button-container">
+    <button onclick="toggleContent('content-42-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-42-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-42-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-42-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-42-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-42-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng (n &amp; (1 &lt;&lt; k)) != 0 để kiểm tra bit và n | (1 &lt;&lt; k) để bật bit.</p>
+</div>
+<div id="content-42-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Bitwise thao tác trực tiếp trên biểu diễn nhị phân của số nguyên.</p>
+</div>
+<div id="content-42-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Kiểm tra bit thứ k bằng phép &amp;.</li>
+        <li>Bật bit thứ k bằng phép |.</li>
+    </ol>
+</div>
+<div id="content-42-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap n, k -&gt; Kiem tra bit -&gt; Bat bit -&gt; In ket qua -&gt; KET THUC</pre>
+</div>
+<div id="content-42-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class BitwiseDemo {
+    static void Main() {
+        int n = 5, k = 1;
+        bool isSet = (n &amp; (1 &lt;&lt; k)) != 0;
+        int turnedOn = n | (1 &lt;&lt; k);
+        Console.WriteLine($&quot;Bit {k} cua {n} dang {(isSet ? &quot;BAT&quot; : &quot;TAT&quot;)} -&gt; Sau khi bat: {turnedOn}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 43----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-43" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(43)"><span class="session-badge sess-4-5">Buổi 4–5: Biểu thức, Toán tử & Ép kiểu</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [4 điểm] Bài 43: Tính tiền lãi kép ngân hàng với kiểu decimal chính xác tiền tệ</p>
+</div>
+<div id="example-43" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: Von = 10,000,000, Lai = 6%/nam, 3 nam<br>Output: 11,910,160 VND</p>
+</div>
+<div id="buttons-43" class="button-container">
+    <button onclick="toggleContent('content-43-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-43-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-43-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-43-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-43-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-43-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng decimal cho tiền tệ và Math.Pow cho lũy thừa.</p>
+</div>
+<div id="content-43-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>A = P * (1 + r)^n, chuyển kiểu an toàn giữa double và decimal.</p>
+</div>
+<div id="content-43-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập vốn P, lãi suất r, số năm n.</li>
+        <li>Tính A = P * (decimal)Math.Pow(1 + r, n).</li>
+        <li>In :N0 VND.</li>
+    </ol>
+</div>
+<div id="content-43-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap P, r, n -&gt; Tinh lai kep -&gt; In A -&gt; KET THUC</pre>
+</div>
+<div id="content-43-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class CompoundInterest {
+    static void Main() {
+        decimal p = 10_000_000m;
+        double r = 0.06;
+        int n = 3;
+        decimal amount = p * (decimal)Math.Pow(1.0 + r, n);
+        Console.WriteLine($&quot;Tong tien sau {n} nam: {amount:N0} VND&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 44----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-44" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(44)"><span class="session-badge sess-4-5">Buổi 4–5: Biểu thức, Toán tử & Ép kiểu</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [4 điểm] Bài 44: Tính tổng các chữ số của số nguyên có 3 chữ số (không dùng vòng lặp)</p>
+</div>
+<div id="example-44" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 479<br>Output: 4 + 7 + 9 = 20</p>
+</div>
+<div id="buttons-44" class="button-container">
+    <button onclick="toggleContent('content-44-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-44-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-44-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-44-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-44-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-44-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Tách hàng trăm (n/100), hàng chục ((n/10)%10), hàng đơn vị (n%10).</p>
+</div>
+<div id="content-44-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Chỉ dùng phép / và % trên số nguyên 3 chữ số.</p>
+</div>
+<div id="content-44-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập n trong [100..999].</li>
+        <li>Tách 3 chữ số.</li>
+        <li>Cộng và in kết quả.</li>
+    </ol>
+</div>
+<div id="content-44-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap n -&gt; Tach a, b, c -&gt; Tong = a+b+c -&gt; KET THUC</pre>
+</div>
+<div id="content-44-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class Sum3Digits {
+    static void Main() {
+        Console.Write(&quot;Nhập số 3 chữ số: &quot;);
+        int n = int.Parse(Console.ReadLine());
+        int a = n / 100, b = (n / 10) % 10, c = n % 10;
+        Console.WriteLine($&quot;{a} + {b} + {c} = {a + b + c}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 45----------------->
+<div class="exercise-row" data-diff="hard">
+    <input type="checkbox" id="completed-45" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(45)"><span class="session-badge sess-4-5">Buổi 4–5: Biểu thức, Toán tử & Ép kiểu</span> <span class="diff-badge diff-hard">★★★ Khó</span> [5 điểm] Bài 45: Kiểm tra tràn số nguyên bằng khối checked và bắt OverflowException</p>
+</div>
+<div id="example-45" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: int.MaxValue + 1<br>Output: Phat hien tran so nguyen!</p>
+</div>
+<div id="buttons-45" class="button-container">
+    <button onclick="toggleContent('content-45-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-45-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-45-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-45-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-45-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-45-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Bọc phép toán trong checked { ... } kèm try-catch OverflowException.</p>
+</div>
+<div id="content-45-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Mặc định C# bỏ qua tràn số int (unchecked); dùng checked để phát hiện an toàn.</p>
+</div>
+<div id="content-45-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Gán a = int.MaxValue.</li>
+        <li>Thực hiện a + 1 trong khối checked.</li>
+        <li>Bắt OverflowException.</li>
+    </ol>
+</div>
+<div id="content-45-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; try { checked { a + 1 } } catch Overflow -&gt; KET THUC</pre>
+</div>
+<div id="content-45-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class CheckedOverflowDemo {
+    static void Main() {
+        try {
+            int max = int.MaxValue;
+            int res = checked(max + 1);
+            Console.WriteLine(res);
+        } catch (OverflowException) {
+            Console.WriteLine(&quot;Phat hien tran so nguyen (OverflowException)!&quot;);
+        }
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 46----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-46" data-points="3" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(46)"><span class="session-badge sess-6">Buổi 6: Hàm static, Scope & Random/Enum</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [3 điểm] Bài 46: Viết hàm static tính bình phương và lập phương một số nguyên</p>
+</div>
+<div id="example-46" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 4<br>Output: Square = 16, Cube = 64</p>
+</div>
+<div id="buttons-46" class="button-container">
+    <button onclick="toggleContent('content-46-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-46-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-46-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-46-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-46-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-46-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Tách 2 hàm static int Square(int x) và static int Cube(int x).</p>
+</div>
+<div id="content-46-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Hàm static có thể gọi trực tiếp từ Main() mà không cần tạo đối tượng.</p>
+</div>
+<div id="content-46-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết hàm Square(int x).</li>
+        <li>Viết hàm Cube(int x).</li>
+        <li>Gọi trong Main().</li>
+    </ol>
+</div>
+<div id="content-46-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Ham Square -&gt; Ham Cube -&gt; Goi trong Main -&gt; KET THUC</pre>
+</div>
+<div id="content-46-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class StaticMethodsDemo {
+    static int Square(int x) =&gt; x * x;
+    static int Cube(int x) =&gt; x * x * x;
+    static void Main() {
+        Console.WriteLine($&quot;Square(4) = {Square(4)}, Cube(4) = {Cube(4)}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 47----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-47" data-points="3" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(47)"><span class="session-badge sess-6">Buổi 6: Hàm static, Scope & Random/Enum</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [3 điểm] Bài 47: Viết hàm tung xúc xắc 6 mặt bằng Random.Shared.Next(1, 7)</p>
+</div>
+<div id="example-47" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Output: Lan 1: 4 | Lan 2: 6 | Lan 3: 2</p>
+</div>
+<div id="buttons-47" class="button-container">
+    <button onclick="toggleContent('content-47-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-47-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-47-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-47-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-47-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-47-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Lưu ý cận trên của Next(1, 7) là exclusive (chỉ sinh 1..6).</p>
+</div>
+<div id="content-47-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Dùng Random.Shared của .NET 8 để sinh số ngẫu nhiên an toàn.</p>
+</div>
+<div id="content-47-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết hàm RollDice() trả về Random.Shared.Next(1, 7).</li>
+        <li>Gọi thử 3 lần trong Main().</li>
+    </ol>
+</div>
+<div id="content-47-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Ham RollDice -&gt; Goi 3 lan -&gt; KET THUC</pre>
+</div>
+<div id="content-47-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class DiceRoll {
+    static int RollDice() =&gt; Random.Shared.Next(1, 7);
+    static void Main() {
+        Console.WriteLine($&quot;Lan 1: {RollDice()} | Lan 2: {RollDice()} | Lan 3: {RollDice()}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 48----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-48" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(48)"><span class="session-badge sess-6">Buổi 6: Hàm static, Scope & Random/Enum</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [4 điểm] Bài 48: Sử dụng Enum xếp loại học lực và hàm chuyển đổi sang tiếng Việt</p>
+</div>
+<div id="example-48" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: GradeLevel.Good<br>Output: Kha</p>
+</div>
+<div id="buttons-48" class="button-container">
+    <button onclick="toggleContent('content-48-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-48-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-48-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-48-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-48-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-48-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Định nghĩa enum GradeLevel { Excellent, Good, Average, Weak }.</p>
+</div>
+<div id="content-48-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Enum giúp loại bỏ Magic Numbers trong chương trình.</p>
+</div>
+<div id="content-48-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Khai báo enum GradeLevel.</li>
+        <li>Viết hàm GetLabel(GradeLevel g).</li>
+        <li>In kết quả trong Main().</li>
+    </ol>
+</div>
+<div id="content-48-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Enum GradeLevel -&gt; Ham GetLabel -&gt; Main -&gt; KET THUC</pre>
+</div>
+<div id="content-48-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+enum GradeLevel { Excellent, Good, Average, Weak }
+class EnumDemo {
+    static string GetLabel(GradeLevel g) =&gt; g switch {
+        GradeLevel.Excellent =&gt; &quot;Gioi&quot;, GradeLevel.Good =&gt; &quot;Kha&quot;,
+        GradeLevel.Average =&gt; &quot;Trung binh&quot;, _ =&gt; &quot;Yeu&quot;
+    };
+    static void Main() {
+        Console.WriteLine(GetLabel(GradeLevel.Good));
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 49----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-49" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(49)"><span class="session-badge sess-6">Buổi 6: Hàm static, Scope & Random/Enum</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [4 điểm] Bài 49: Minh họa phạm vi biến cục bộ (Local Scope) và tham số hàm</p>
+</div>
+<div id="example-49" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Output: Trong ham x = 20 | Ngoai Main x = 10</p>
+</div>
+<div id="buttons-49" class="button-container">
+    <button onclick="toggleContent('content-49-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-49-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-49-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-49-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-49-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-49-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Biến cục bộ trong hàm không ảnh hưởng tới biến trùng tên bên ngoài.</p>
+</div>
+<div id="content-49-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Truyền tham trị (Pass-by-value) tạo bản sao trên Stack.</p>
+</div>
+<div id="content-49-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Khai báo x = 10 trong Main.</li>
+        <li>Gọi Modify(x) gán x = 20.</li>
+        <li>In x ở cả hai nơi.</li>
+    </ol>
+</div>
+<div id="content-49-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; x = 10 -&gt; Goi Modify(x) -&gt; In x trong/ngoai -&gt; KET THUC</pre>
+</div>
+<div id="content-49-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class ScopeDemo {
+    static void Modify(int x) { x = 20; Console.WriteLine($&quot;Trong ham x = {x}&quot;); }
+    static void Main() {
+        int x = 10;
+        Modify(x);
+        Console.WriteLine($&quot;Ngoai Main x = {x}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 50----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-50" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(50)"><span class="session-badge sess-6">Buổi 6: Hàm static, Scope & Random/Enum</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [5 điểm] Bài 50: Viết hàm tính khoảng cách Euclidean giữa 2 điểm (x1, y1) và (x2, y2)</p>
+</div>
+<div id="example-50" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: (0,0) và (3,4)<br>Output: Khoang cach = 5.00</p>
+</div>
+<div id="buttons-50" class="button-container">
+    <button onclick="toggleContent('content-50-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-50-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-50-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-50-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-50-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-50-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Áp dụng công thức Math.Sqrt(Math.Pow(x2 - x1, 2) + Math.Pow(y2 - y1, 2)).</p>
+</div>
+<div id="content-50-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Tách hàm static double Distance(double x1, double y1, double x2, double y2).</p>
+</div>
+<div id="content-50-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết hàm Distance.</li>
+        <li>Truyền tọa độ 2 điểm.</li>
+        <li>In :F2.</li>
+    </ol>
+</div>
+<div id="content-50-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Ham Distance -&gt; Tinh can bac hai -&gt; In ket qua -&gt; KET THUC</pre>
+</div>
+<div id="content-50-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class Distance2D {
+    static double Distance(double x1, double y1, double x2, double y2)
+        =&gt; Math.Sqrt(Math.Pow(x2 - x1, 2) + Math.Pow(y2 - y1, 2));
+    static void Main() {
+        Console.WriteLine($&quot;Khoang cach = {Distance(0, 0, 3, 4):F2}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 51----------------->
+<div class="exercise-row" data-diff="hard">
+    <input type="checkbox" id="completed-51" data-points="6" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(51)"><span class="session-badge sess-6">Buổi 6: Hàm static, Scope & Random/Enum</span> <span class="diff-badge diff-hard">★★★ Khó</span> [6 điểm] Bài 51: Mô phỏng tung 2 xúc xắc và phân loại kết quả (Đôi, Tài, Xỉu)</p>
+</div>
+<div id="example-51" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Output: (3, 3) -&gt; Doi! | (5, 6) -&gt; Tai (11)</p>
+</div>
+<div id="buttons-51" class="button-container">
+    <button onclick="toggleContent('content-51-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-51-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-51-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-51-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-51-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-51-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Kết hợp Random.Shared và hàm phân tích tổng điểm 2 xúc xắc.</p>
+</div>
+<div id="content-51-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Tổng 2..12: nếu d1 == d2 là Đôi, &gt;= 8 là Tài, &lt;= 7 là Xỉu.</p>
+</div>
+<div id="content-51-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Sinh d1, d2 từ 1..6.</li>
+        <li>Phân loại bằng hàm static.</li>
+        <li>In kết quả.</li>
+    </ol>
+</div>
+<div id="content-51-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; d1, d2 = Roll() -&gt; Phan loai -&gt; In ket qua -&gt; KET THUC</pre>
+</div>
+<div id="content-51-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class TwoDiceGame {
+    static string Analyze(int d1, int d2) {
+        if (d1 == d2) return $&quot;({d1}, {d2}) -&gt; Doi!&quot;;
+        int sum = d1 + d2;
+        return sum &gt;= 8 ? $&quot;({d1}, {d2}) -&gt; Tai ({sum})&quot; : $&quot;({d1}, {d2}) -&gt; Xiu ({sum})&quot;;
+    }
+    static void Main() {
+        Console.WriteLine(Analyze(Random.Shared.Next(1, 7), Random.Shared.Next(1, 7)));
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 52----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-52" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(52)"><span class="session-badge sess-7">Buổi 7: Tham số ref/out, Overloading, Generic & Đệ quy</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [4 điểm] Bài 52: Hoán đổi trực tiếp 2 biến bằng từ khóa ref (SwapRef)</p>
+</div>
+<div id="example-52" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: x = 10, y = 25<br>Output: x = 25, y = 10</p>
+</div>
+<div id="buttons-52" class="button-container">
+    <button onclick="toggleContent('content-52-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-52-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-52-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-52-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-52-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-52-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Phải viết từ khóa ref ở cả phần khai báo hàm và lúc gọi hàm.</p>
+</div>
+<div id="content-52-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>ref truyền tham chiếu trực tiếp tới ô nhớ biến gốc.</p>
+</div>
+<div id="content-52-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết static void Swap(ref int a, ref int b).</li>
+        <li>Khởi tạo x, y trước khi gọi.</li>
+    </ol>
+</div>
+<div id="content-52-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; x=10, y=25 -&gt; Swap(ref x, ref y) -&gt; In x, y -&gt; KET THUC</pre>
+</div>
+<div id="content-52-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class RefSwapDemo {
+    static void Swap(ref int a, ref int b) { int t = a; a = b; b = t; }
+    static void Main() {
+        int x = 10, y = 25;
+        Swap(ref x, ref y);
+        Console.WriteLine($&quot;x = {x}, y = {y}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 53----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-53" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(53)"><span class="session-badge sess-7">Buổi 7: Tham số ref/out, Overloading, Generic & Đệ quy</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [4 điểm] Bài 53: Hàm chia lấy thương và dư đồng thời bằng tham số out</p>
+</div>
+<div id="example-53" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 17 chia 5<br>Output: Thuong = 3, Du = 2</p>
+</div>
+<div id="buttons-53" class="button-container">
+    <button onclick="toggleContent('content-53-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-53-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-53-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-53-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-53-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-53-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Biến out bắt buộc phải được gán giá trị bên trong hàm trước khi return.</p>
+</div>
+<div id="content-53-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Dùng bool TryDivMod(int a, int b, out int q, out int r) để tránh chia 0.</p>
+</div>
+<div id="content-53-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Kiểm tra b == 0 trả false.</li>
+        <li>Gán q = a / b, r = a % b.</li>
+        <li>Trả true.</li>
+    </ol>
+</div>
+<div id="content-53-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; TryDivMod -&gt; Neu b==0 false -&gt; Gan q, r -&gt; true -&gt; KET THUC</pre>
+</div>
+<div id="content-53-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class OutDivMod {
+    static bool TryDivMod(int a, int b, out int q, out int r) {
+        if (b == 0) { q = 0; r = 0; return false; }
+        q = a / b; r = a % b; return true;
+    }
+    static void Main() {
+        if (TryDivMod(17, 5, out int q, out int r))
+            Console.WriteLine($&quot;Thuong = {q}, Du = {r}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 54----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-54" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(54)"><span class="session-badge sess-7">Buổi 7: Tham số ref/out, Overloading, Generic & Đệ quy</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [5 điểm] Bài 54: Nạp chồng hàm (Method Overloading) tính diện tích Hình vuông, Chữ nhật, Tròn</p>
+</div>
+<div id="example-54" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Output: Vuong(4)=16 | HCN(3,5)=15 | Tron(2.5)=19.63</p>
+</div>
+<div id="buttons-54" class="button-container">
+    <button onclick="toggleContent('content-54-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-54-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-54-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-54-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-54-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-54-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Cùng tên hàm Area nhưng khác số lượng hoặc kiểu tham số.</p>
+</div>
+<div id="content-54-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Trình biên dịch chọn phiên bản hàm khớp danh sách đối số.</p>
+</div>
+<div id="content-54-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết Area(int side).</li>
+        <li>Viết Area(int w, int h).</li>
+        <li>Viết Area(double r).</li>
+    </ol>
+</div>
+<div id="content-54-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; 3 ham Area cung ten -&gt; Goi thu trong Main -&gt; KET THUC</pre>
+</div>
+<div id="content-54-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class AreaOverload {
+    static int Area(int side) =&gt; side * side;
+    static int Area(int w, int h) =&gt; w * h;
+    static double Area(double r) =&gt; Math.PI * r * r;
+    static void Main() {
+        Console.WriteLine($&quot;Vuong={Area(4)} | HCN={Area(3, 5)} | Tron={Area(2.5):F2}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 55----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-55" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(55)"><span class="session-badge sess-7">Buổi 7: Tham số ref/out, Overloading, Generic & Đệ quy</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [5 điểm] Bài 55: Hàm Generic &lt;T&gt; tìm phần tử lớn hơn và hoán đổi đa kiểu dữ liệu</p>
+</div>
+<div id="example-55" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Output: Max(10, 20)=20 | Max(&quot;An&quot;, &quot;Binh&quot;)=Binh</p>
+</div>
+<div id="buttons-55" class="button-container">
+    <button onclick="toggleContent('content-55-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-55-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-55-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-55-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-55-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-55-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng ràng buộc where T : IComparable&lt;T&gt; cho hàm Max&lt;T&gt;.</p>
+</div>
+<div id="content-55-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Generic giúp viết 1 hàm dùng chung cho int, double, string...</p>
+</div>
+<div id="content-55-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết Swap&lt;T&gt;(ref T a, ref T b).</li>
+        <li>Viết Max&lt;T&gt;(T a, T b) where T : IComparable&lt;T&gt;.</li>
+    </ol>
+</div>
+<div id="content-55-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Ham Generic &lt;T&gt; -&gt; Goi voi int va string -&gt; KET THUC</pre>
+</div>
+<div id="content-55-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class GenericDemo {
+    static T Max&lt;T&gt;(T a, T b) where T : IComparable&lt;T&gt; =&gt; a.CompareTo(b) &gt;= 0 ? a : b;
+    static void Main() {
+        Console.WriteLine($&quot;Max(10,20)={Max(10, 20)} | Max(An,Binh)={Max(&quot;An&quot;, &quot;Binh&quot;)}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 56----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-56" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(56)"><span class="session-badge sess-7">Buổi 7: Tham số ref/out, Overloading, Generic & Đệ quy</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [5 điểm] Bài 56: Đệ quy tính giai thừa n! và tổng S(n) = 1 + 2 + ... + n</p>
+</div>
+<div id="example-56" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: n = 5<br>Output: 5! = 120, Sum(5) = 15</p>
+</div>
+<div id="buttons-56" class="button-container">
+    <button onclick="toggleContent('content-56-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-56-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-56-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-56-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-56-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-56-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Luôn có điều kiện dừng (Base Case: n &lt;= 1) để tránh StackOverflowException.</p>
+</div>
+<div id="content-56-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Factorial(n) = n * Factorial(n - 1).</p>
+</div>
+<div id="content-56-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Xác định Base Case n &lt;= 1.</li>
+        <li>Gọi đệ quy n - 1.</li>
+        <li>Kiểm chứng với n = 5.</li>
+    </ol>
+</div>
+<div id="content-56-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; NEU n&lt;=1 tra 1 -&gt; NGUOC LAI n * Fact(n-1) -&gt; KET THUC</pre>
+</div>
+<div id="content-56-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class RecursionBasics {
+    static long Factorial(int n) =&gt; (n &lt;= 1) ? 1 : n * Factorial(n - 1);
+    static int SumRec(int n) =&gt; (n &lt;= 0) ? 0 : n + SumRec(n - 1);
+    static void Main() {
+        Console.WriteLine($&quot;5! = {Factorial(5)}, Sum(5) = {SumRec(5)}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 57----------------->
+<div class="exercise-row" data-diff="hard">
+    <input type="checkbox" id="completed-57" data-points="7" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(57)"><span class="session-badge sess-7">Buổi 7: Tham số ref/out, Overloading, Generic & Đệ quy</span> <span class="diff-badge diff-hard">★★★ Khó</span> [7 điểm] Bài 57: Đệ quy Fibonacci và đếm số chữ số của số nguyên dương</p>
+</div>
+<div id="example-57" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: n = 6, num = 12345<br>Output: Fib(6) = 8, So chu so = 5</p>
+</div>
+<div id="buttons-57" class="button-container">
+    <button onclick="toggleContent('content-57-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-57-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-57-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-57-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-57-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-57-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Fib(0)=0, Fib(1)=1, Fib(n)=Fib(n-1)+Fib(n-2).</p>
+</div>
+<div id="content-57-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>CountDigitsRec(n): nếu n &lt; 10 trả 1, ngược lại 1 + CountDigitsRec(n / 10).</p>
+</div>
+<div id="content-57-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết Fib(int n).</li>
+        <li>Viết CountDigitsRec(int n).</li>
+        <li>Chạy thử trong Main().</li>
+    </ol>
+</div>
+<div id="content-57-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Base Case -&gt; Goi de quy -&gt; In ket qua -&gt; KET THUC</pre>
+</div>
+<div id="content-57-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class RecursionAdvanced {
+    static int Fib(int n) =&gt; (n &lt;= 1) ? n : Fib(n - 1) + Fib(n - 2);
+    static int CountDigits(int n) =&gt; (n &lt; 10) ? 1 : 1 + CountDigits(n / 10);
+    static void Main() {
+        Console.WriteLine($&quot;Fib(6) = {Fib(6)}, So chu so(12345) = {CountDigits(12345)}&quot;);
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 58----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-58" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(58)"><span class="session-badge sess-8">Buổi 8: Lưu đồ, Mã giả & If–Else</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [5 điểm] Bài 58: Tính tiền điện sinh hoạt 4 bậc lũy tiến bằng kiểu decimal</p>
+</div>
+<div id="example-58" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 150 kWh<br>Output: 315,000 VND</p>
+</div>
+<div id="buttons-58" class="button-container">
+    <button onclick="toggleContent('content-58-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-58-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-58-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-58-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-58-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-58-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Bậc 1 (0..50): 1,800đ; Bậc 2 (51..100): 2,000đ; Bậc 3 (101..200): 2,500đ; Bậc 4 (&gt;200): 3,000đ.</p>
+</div>
+<div id="content-58-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Cộng dồn từng phần vượt bậc và dùng decimal (hậu tố m).</p>
+</div>
+<div id="content-58-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Kiểm tra kwh &lt; 0.</li>
+        <li>Tính cộng dồn 4 bậc.</li>
+        <li>In :N0 VND.</li>
+    </ol>
+</div>
+<div id="content-58-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap kwh -&gt; Tinh luy tien 4 bac -&gt; In tien -&gt; KET THUC</pre>
+</div>
+<div id="content-58-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class ElectricityBill {
+    static decimal CalcBill(int kwh) {
+        if (kwh &lt; 0) return -1m;
+        if (kwh &lt;= 50) return kwh * 1800m;
+        if (kwh &lt;= 100) return 50 * 1800m + (kwh - 50) * 2000m;
+        if (kwh &lt;= 200) return 50 * 1800m + 50 * 2000m + (kwh - 100) * 2500m;
+        return 50 * 1800m + 50 * 2000m + 100 * 2500m + (kwh - 200) * 3000m;
+    }
+    static void Main() { Console.WriteLine($&quot;150 kWh = {CalcBill(150):N0} VND&quot;); }
+}</pre>
+</div>
+
+
+<!-----------Bài 59----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-59" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(59)"><span class="session-badge sess-8">Buổi 8: Lưu đồ, Mã giả & If–Else</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [5 điểm] Bài 59: Đánh giá chỉ số BMI và phân hạng theo chuẩn WHO</p>
+</div>
+<div id="example-59" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 65 kg, 1.70 m<br>Output: BMI = 22.49 (Binh thuong)</p>
+</div>
+<div id="buttons-59" class="button-container">
+    <button onclick="toggleContent('content-59-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-59-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-59-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-59-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-59-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-59-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng Guard Clause chặn cân nặng/chiều cao &lt;= 0 trước khi chia.</p>
+</div>
+<div id="content-59-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>bmi = w / (h * h). Phân loại từ thấp lên cao: &lt;18.5, &lt;25, &lt;30, &gt;=30.</p>
+</div>
+<div id="content-59-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập w, h.</li>
+        <li>Kiểm tra &lt;= 0.</li>
+        <li>Tính BMI và xếp loại.</li>
+    </ol>
+</div>
+<div id="content-59-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Nhap w, h -&gt; Guard &lt;= 0 -&gt; Tinh BMI -&gt; Xep loai -&gt; KET THUC</pre>
+</div>
+<div id="content-59-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class BmiCheck {
+    static string Classify(double w, double h) {
+        if (w &lt;= 0 || h &lt;= 0) return &quot;Du lieu khong hop le&quot;;
+        double bmi = w / (h * h);
+        if (bmi &lt; 18.5) return $&quot;{bmi:F2} (Thieu can)&quot;;
+        if (bmi &lt; 25.0) return $&quot;{bmi:F2} (Binh thuong)&quot;;
+        if (bmi &lt; 30.0) return $&quot;{bmi:F2} (Thua can)&quot;;
+        return $&quot;{bmi:F2} (Beo phi)&quot;;
+    }
+    static void Main() { Console.WriteLine(Classify(65, 1.70)); }
+}</pre>
+</div>
+
+
+<!-----------Bài 60----------------->
+<div class="exercise-row" data-diff="hard">
+    <input type="checkbox" id="completed-60" data-points="7" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(60)"><span class="session-badge sess-8">Buổi 8: Lưu đồ, Mã giả & If–Else</span> <span class="diff-badge diff-hard">★★★ Khó</span> [7 điểm] Bài 60: Xét điều kiện học bổng bằng Guard Clauses phẳng (chống Nested If)</p>
+</div>
+<div id="example-60" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: GPA=3.8, DRL=95, NoDebt=true<br>Output: Dat Hoc Bong 100%</p>
+</div>
+<div id="buttons-60" class="button-container">
+    <button onclick="toggleContent('content-60-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-60-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-60-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-60-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-60-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-60-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Đặt các điều kiện từ chối lên đầu và return sớm.</p>
+</div>
+<div id="content-60-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Guard Clauses giúp code phẳng, không bị lồng if nhiều tầng.</p>
+</div>
+<div id="content-60-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Kiểm tra kỷ luật / nợ học phí.</li>
+        <li>Kiểm tra DRL &lt; 90.</li>
+        <li>Kiểm tra GPA.</li>
+    </ol>
+</div>
+<div id="content-60-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Guard 1 -&gt; Guard 2 -&gt; Guard 3 -&gt; Ket qua -&gt; KET THUC</pre>
+</div>
+<div id="content-60-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class ScholarshipGuard {
+    static string Evaluate(double gpa, int drl, bool hasDebt) {
+        if (hasDebt) return &quot;Tu choi: Con no hoc phi&quot;;
+        if (drl &lt; 90) return &quot;Tu choi: DRL &lt; 90&quot;;
+        if (gpa &lt; 3.6) return &quot;Tu choi: GPA &lt; 3.6&quot;;
+        return &quot;Dat Hoc Bong 100%!&quot;;
+    }
+    static void Main() { Console.WriteLine(Evaluate(3.8, 95, false)); }
+}</pre>
+</div>
+
+
+<!-----------Bài 61----------------->
+<div class="exercise-row" data-diff="easy">
+    <input type="checkbox" id="completed-61" data-points="4" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(61)"><span class="session-badge sess-9">Buổi 9: Cấu trúc Switch–Case</span> <span class="diff-badge diff-easy">★☆☆ Dễ</span> [4 điểm] Bài 61: Máy tính 4 phép toán an toàn với switch (char op)</p>
+</div>
+<div id="example-61" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: 12, &#x27;*&#x27;, 2.5<br>Output: 12 * 2.5 = 30.00</p>
+</div>
+<div id="buttons-61" class="button-container">
+    <button onclick="toggleContent('content-61-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-61-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-61-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-61-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-61-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-61-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Dùng switch(op) cho &#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27; và kiểm tra mẫu số khác 0.</p>
+</div>
+<div id="content-61-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>Nhánh default bắt mọi phép toán không hợp lệ.</p>
+</div>
+<div id="content-61-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Nhập a, op, b.</li>
+        <li>Dùng switch(op).</li>
+        <li>Bảo vệ chia cho 0.</li>
+    </ol>
+</div>
+<div id="content-61-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; switch(op) -&gt; case +,-,*,/ -&gt; default bao loi -&gt; KET THUC</pre>
+</div>
+<div id="content-61-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class CharCalcSwitch {
+    static void Main() {
+        double a = 12, b = 2.5; char op = &#x27;*&#x27;;
+        switch (op) {
+            case &#x27;+&#x27;: Console.WriteLine($&quot;{a + b:F2}&quot;); break;
+            case &#x27;-&#x27;: Console.WriteLine($&quot;{a - b:F2}&quot;); break;
+            case &#x27;*&#x27;: Console.WriteLine($&quot;{a * b:F2}&quot;); break;
+            case &#x27;/&#x27;: Console.WriteLine(Math.Abs(b) &lt; 1e-12 ? &quot;Loi chia 0&quot; : $&quot;{a / b:F2}&quot;); break;
+            default: Console.WriteLine(&quot;Phep toan khong hop le&quot;); break;
+        }
+    }
+}</pre>
+</div>
+
+
+<!-----------Bài 62----------------->
+<div class="exercise-row" data-diff="medium">
+    <input type="checkbox" id="completed-62" data-points="5" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(62)"><span class="session-badge sess-9">Buổi 9: Cấu trúc Switch–Case</span> <span class="diff-badge diff-medium">★★☆ Trung bình</span> [5 điểm] Bài 62: Tính phí trạm thu phí BOT với switch Expression &amp; chuẩn hóa string</p>
+</div>
+<div id="example-62" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: &quot; oto4 &quot;, peak=true<br>Output: 40,250 VND</p>
+</div>
+<div id="buttons-62" class="button-container">
+    <button onclick="toggleContent('content-62-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-62-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-62-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-62-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-62-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-62-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Chuẩn hóa (v ?? &quot;&quot;).Trim().ToUpperInvariant() trước khi vào switch Expression.</p>
+</div>
+<div id="content-62-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>XEMAY=5k, OTO4=35k, OTOTAI=75k, CONTAINER=140k; cao điểm +15%.</p>
+</div>
+<div id="content-62-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Chuẩn hóa loại xe.</li>
+        <li>Tra phí cơ bản bằng switch Expression.</li>
+        <li>Nhân 1.15m nếu cao điểm.</li>
+    </ol>
+</div>
+<div id="content-62-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; Chuan hoa -&gt; baseFee = switch -&gt; Nhan cao diem -&gt; KET THUC</pre>
+</div>
+<div id="content-62-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class BotTollSwitch {
+    static decimal GetTollFee(string type, bool peak) {
+        decimal baseFee = (type ?? &quot;&quot;).Trim().ToUpperInvariant() switch {
+            &quot;XEMAY&quot; =&gt; 5_000m, &quot;OTO4&quot; =&gt; 35_000m, &quot;OTOTAI&quot; =&gt; 75_000m, &quot;CONTAINER&quot; =&gt; 140_000m, _ =&gt; -1m
+        };
+        if (baseFee &lt; 0) return -1m;
+        return peak ? baseFee * 1.15m : baseFee;
+    }
+    static void Main() { Console.WriteLine($&quot;OTO4 cao diem: {GetTollFee(&quot; oto4 &quot;, true):N0} VND&quot;); }
+}</pre>
+</div>
+
+
+<!-----------Bài 63----------------->
+<div class="exercise-row" data-diff="hard">
+    <input type="checkbox" id="completed-63" data-points="7" onclick="updateTotalScore()">
+    <p class="exercise-title" onclick="toggleExerciseContent(63)"><span class="session-badge sess-9">Buổi 9: Cấu trúc Switch–Case</span> <span class="diff-badge diff-hard">★★★ Khó</span> [7 điểm] Bài 63: Mini-Lab Quầy Order Đồ Uống IT26M (switch + Guard Clauses)</p>
+</div>
+<div id="example-63" class="content-section">
+    <h3>Ví dụ:</h3>
+    <p>Input: &quot;ts01&quot;, &#x27;l&#x27;, qty=2, VIP=true<br>Output: 63,000 VND</p>
+</div>
+<div id="buttons-63" class="button-container">
+    <button onclick="toggleContent('content-63-cach-lam', this)">Cách làm</button>
+    <button onclick="toggleContent('content-63-phan-tich', this)">Phân tích</button>
+    <button onclick="toggleContent('content-63-cac-buoc', this)">Các bước thực hiện</button>
+    <button onclick="toggleContent('content-63-pseudocode', this)">Pseudocode và phân tích</button>
+    <button onclick="toggleContent('content-63-huong-dan-viet-code', this)">Hướng dẫn viết code</button>
+</div>
+<div id="content-63-cach-lam" class="content-section">
+    <h3>Hướng dẫn cách làm:</h3>
+    <p>Tách 2 hàm Worker GetDrinkPrice và GetSizeSurcharge tránh switch lồng nhau.</p>
+</div>
+<div id="content-63-phan-tich" class="content-section">
+    <h3>Phân tích bài toán:</h3>
+    <p>TS01=25k, TS02=32k, CF01=22k, CF02=26k, TR01=30k; S=0, M=+5k, L=+10k; VIP -10%.</p>
+</div>
+<div id="content-63-cac-buoc" class="content-section">
+    <h3>Các bước thực hiện:</h3>
+    <ol>
+        <li>Viết GetDrinkPrice.</li>
+        <li>Viết GetSizeSurcharge.</li>
+        <li>Tính tổng kèm Guard Clauses.</li>
+    </ol>
+</div>
+<div id="content-63-pseudocode" class="content-section">
+    <h3>Pseudocode và Phân tích:</h3>
+    <pre>BAT DAU -&gt; unit = GetDrinkPrice -&gt; extra = GetSizeSurcharge -&gt; Guard -&gt; Tinh tong -&gt; KET THUC</pre>
+</div>
+<div id="content-63-huong-dan-viet-code" class="content-section">
+    <h3>Hướng dẫn viết code C# (.NET 8):</h3>
+    <pre>using System;
+class DrinkOrderSwitch {
+    static decimal GetDrinkPrice(string code) =&gt; (code ?? &quot;&quot;).Trim().ToUpperInvariant() switch {
+        &quot;TS01&quot; =&gt; 25_000m, &quot;TS02&quot; =&gt; 32_000m, &quot;CF01&quot; =&gt; 22_000m, &quot;CF02&quot; =&gt; 26_000m, &quot;TR01&quot; =&gt; 30_000m, _ =&gt; -1m
+    };
+    static decimal GetSizeSurcharge(char s) =&gt; char.ToUpperInvariant(s) switch {
+        &#x27;S&#x27; =&gt; 0m, &#x27;M&#x27; =&gt; 5_000m, &#x27;L&#x27; =&gt; 10_000m, _ =&gt; -1m
+    };
+    static void Main() {
+        decimal total = (GetDrinkPrice(&quot;ts01&quot;) + GetSizeSurcharge(&#x27;l&#x27;)) * 2 * 0.90m;
+        Console.WriteLine($&quot;Thanh tien: {total:N0} VND&quot;);
+    }
+}</pre>
+</div>
 
 </body>
 </html>
