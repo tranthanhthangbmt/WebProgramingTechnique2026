@@ -165,6 +165,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCodeRepository();
   initTutorBank();
   initNavScroll();
+  if (typeof initGoogleAuth === 'function') initGoogleAuth();
+  if (typeof renderLearnerDashboard === 'function') renderLearnerDashboard();
 });
 
 // ============================================================================
@@ -244,6 +246,9 @@ function switchTab(tabId, shouldScroll = true) {
   });
 
   // Scroll to top of content smoothly (chỉ cuộn khi người dùng click chủ động)
+  if (tabId === 'dashboard' && typeof renderLearnerDashboard === 'function') {
+    renderLearnerDashboard();
+  }
   if (shouldScroll) {
     window.scrollTo({ top: 120, behavior: 'smooth' });
   }
@@ -1262,6 +1267,17 @@ window.handleSelectOption = function(questionId, optionIndex) {
   renderQuizDashboard();
   renderQuestionPalette();
   renderCurrentQuestion();
+  if (typeof logLearnerActivity === 'function') {
+    const qList = getCurrentQuiz();
+    const qObj = qList.find(item => item.id === questionId);
+    const isCorrect = qObj ? (qObj.correct === optionIndex) : false;
+    logLearnerActivity('quiz_answer', {
+      session: AppState.currentChapter,
+      itemId: `B${AppState.currentChapter}-Q${questionId}`,
+      detail: `Trả lời câu ${questionId} (Buổi ${AppState.currentChapter})`,
+      score: isCorrect ? 1 : 0
+    });
+  }
 };
 
 // ============================================================================

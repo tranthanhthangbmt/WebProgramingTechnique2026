@@ -6,6 +6,7 @@
   <title>Kỹ thuật Lập trình (4 Tín chỉ) — Cổng Học tập & Quản lý Tài nguyên C# / .NET</title>
   <meta name="description" content="Cổng học tập trực tuyến môn Kỹ thuật Lập trình (4 Tín chỉ) - Đại học UDA, Khoa CNTT - Lớp IT26M. Tích hợp giáo trình, slide bài giảng, video player, ngân hàng 40 câu trắc nghiệm và bài tập cuối chương.">
   <link rel="stylesheet" href="./css/style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2368217A%22/><text x=%2250%22 y=%2265%22 font-family=%22Arial,sans-serif%22 font-weight=%22bold%22 font-size=%2250%22 fill=%22%23FFFFFF%22 text-anchor=%22middle%22>C%23</text></svg>">
 </head>
 <body>
@@ -46,6 +47,9 @@
         <a href="https://share.gemini.google/9lH9jjPTrp9T" target="_blank" rel="noopener noreferrer" class="tutor-header-btn" title="Mở Tutor AI Lập trình C# (.NET 8) v7 trên Google Gemini">
           <span>🤖</span><span class="tutor-btn-label">Tutor AI</span><span style="font-size:0.75em; opacity:0.85;">↗</span>
         </a>
+        <button type="button" id="headerAuthBtn" class="tutor-header-btn" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); cursor: pointer;" title="Đăng nhập @donga.edu.vn">
+          <span>🔐</span><span class="tutor-btn-label">Đăng nhập @donga</span>
+        </button>
         <button id="themeToggleBtn" class="theme-toggle-btn" title="Chuyển chế độ Sáng/Tối">🌙</button>
       </div>
     </div>
@@ -89,6 +93,11 @@
           <span class="tab-icon">🤖</span>
           <span class="tab-label-full">7. Tutor AI C# (.NET 8)</span>
           <span class="tab-label-short">7. Tutor AI</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="dashboard">
+          <span class="tab-icon">📊</span>
+          <span class="tab-label-full">8. Tiến độ &amp; Thống kê</span>
+          <span class="tab-label-short">8. Tiến độ</span>
         </button>
         </div>
         <button class="nav-scroll-btn nav-scroll-right" id="navScrollRight" title="Cuộn tab sang phải" aria-label="Cuộn sang phải">›</button>
@@ -1104,6 +1113,34 @@ class Addition
       </div>
     </div>
 
+    <!-- ======================================================================
+         TAB 8: TIẾN ĐỘ & THỐNG KÊ HOẠT ĐỘNG NGƯỜI HỌC
+         ====================================================================== -->
+    <div id="tab-dashboard" class="tab-pane">
+      <div id="learnerDashboardRoot"></div>
+    </div>
+
+    <!-- Modal Đăng nhập Google (@donga.edu.vn) -->
+    <div id="learnerAuthModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:1rem;" onclick="if(event.target===this) closeAuthModal()">
+      <div class="academic-card" style="max-width:440px; width:100%; position:relative; padding:1.5rem;">
+        <button type="button" onclick="closeAuthModal()" style="position:absolute; top:12px; right:12px; background:none; border:none; font-size:1.2rem; cursor:pointer; color:var(--text-muted);">✕</button>
+        <h3 style="margin:0 0 0.5rem 0; color:var(--primary-navy);">🔐 Đăng nhập Tài khoản Sinh viên</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+          Chỉ chấp nhận email thuộc hệ thống <strong><code>@donga.edu.vn</code></strong> đã xác thực Google. Hệ thống sẽ tự động ghi nhớ cho các lần truy cập sau.
+        </p>
+        <div id="googleSignInBtnContainer" style="display:flex; justify-content:center; margin:1rem 0;"></div>
+        <div id="authFallbackNotice" style="display:none; padding:0.85rem; background:var(--bg-subtle); border:1px dashed var(--border-color); border-radius:8px; margin-top:0.75rem;">
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">
+            <em>(Chưa cấu hình <code>GOOGLE_CLIENT_ID</code> — dùng đăng nhập nhanh @donga.edu.vn để thử nghiệm:)</em>
+          </div>
+          <input type="text" id="fallbackDongaName" placeholder="Họ và tên sinh viên..." style="width:100%; padding:0.5rem 0.75rem; margin-bottom:0.5rem; border:1px solid var(--border-color); border-radius:6px; box-sizing:border-box;">
+          <input type="email" id="fallbackDongaEmail" placeholder="mssv@donga.edu.vn" style="width:100%; padding:0.5rem 0.75rem; margin-bottom:0.65rem; border:1px solid var(--border-color); border-radius:6px; box-sizing:border-box;">
+          <button type="button" class="btn-download" style="width:100%; justify-content:center;" onclick="submitLocalDongaLogin()">✅ Vào học với @donga.edu.vn</button>
+        </div>
+        <p id="authModalError" style="display:none; color:#dc2626; font-size:0.85rem; margin-top:0.75rem; font-weight:600;"></p>
+      </div>
+    </div>
+
   </main>
 
   <!-- ========================================================================
@@ -1147,6 +1184,7 @@ class Addition
   <script src="./js/chapter_data.js"></script>
   <script src="./js/tutor_csdl_data.js"></script>
   <script src="./js/tutor_instruction_data.js"></script>
+  <script src="./js/learner_sync.js"></script>
   <script src="./js/app.js"></script>
 
   <!-- Floating Sticky Mobile Audio Bar for Continuous Reading -->

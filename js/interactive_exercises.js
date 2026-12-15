@@ -2237,6 +2237,14 @@ function saveExerciseSubmission(exId, submissionData) {
     const data = getStoredExerciseSubmissions();
     data[exId] = submissionData;
     localStorage.setItem(STORAGE_KEY_EXERCISES, JSON.stringify(data));
+    if (typeof logLearnerActivity === 'function') {
+      logLearnerActivity('exercise_submit', {
+        session: (typeof AppState !== 'undefined' ? AppState.currentChapter : ''),
+        itemId: exId,
+        detail: `Hoàn thành bài tập ${exId}`,
+        score: submissionData.score !== undefined ? submissionData.score : ''
+      });
+    }
   } catch (e) {
     console.error('Không thể lưu kết quả bài tập:', e);
   }
