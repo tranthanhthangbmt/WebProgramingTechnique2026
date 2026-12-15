@@ -79,13 +79,15 @@
         function toggleContent(sectionId, button) {
             const section = document.getElementById(sectionId);
             if (!section) return;
+            const m = sectionId.match(/^content-(\d+)-/);
+            const exNum = m ? m[1] : null;
             const btnContainer = button ? button.closest('.button-container') : null;
-            const exContainer = section.parentElement;
             const wasOpen = section.style.display === 'block';
 
-            if (exContainer) {
-                exContainer.querySelectorAll(':scope > .content-section').forEach(sec => {
-                    sec.style.display = 'none';
+            if (exNum) {
+                ['cach-lam', 'phan-tich', 'cac-buoc', 'pseudocode', 'huong-dan-viet-code'].forEach(suf => {
+                    const sec = document.getElementById(`content-${exNum}-${suf}`);
+                    if (sec) sec.style.display = 'none';
                 });
             }
             if (btnContainer) {
@@ -249,11 +251,15 @@
         for (let i = 1; i <= 33; i++) {
           const titleEl = document.querySelector(`[onclick="toggleExerciseContent(${i})"]`);
           const rowEl = titleEl ? titleEl.closest('.exercise-row') : null;
-          const contentEl = document.getElementById(`exercise-content-${i}`);
           const show = (sess === 'all' || EXERCISE_SESSIONS[String(i)] === sess);
           if (rowEl) rowEl.style.display = show ? 'flex' : 'none';
           else if (titleEl) titleEl.style.display = show ? 'block' : 'none';
-          if (!show && contentEl) contentEl.style.display = 'none';
+          if (!show) {
+            ['example-' + i, 'buttons-' + i, 'content-' + i + '-cach-lam', 'content-' + i + '-phan-tich', 'content-' + i + '-cac-buoc', 'content-' + i + '-pseudocode', 'content-' + i + '-huong-dan-viet-code'].forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.style.display = 'none';
+            });
+          }
         }
       }
     </script>
@@ -878,13 +884,12 @@ else
             <div id="step5-1" class="toggle-step">
                 Sử dụng <code>Console.ReadLine()</code> để nhập vào hai số thực từ bàn phím:
                 <pre><code class="code-java">
-<span style="color: blue;">Console.ReadLine()</span> scanner = <span style="color: purple;">new</span> Console.ReadLine()(<span style="color: blue;">System.in</span>);
-<span style="color: green;">// Nhập vào số a</span>
-<span style="color: blue;">System.out</span>.print(<span style="color: brown;">"Nhập số thực a: "</span>);
-<span style="color: blue;">double</span> a = double.Parse(Console.ReadLine());
-<span style="color: green;">// Nhập vào số b</span>
-<span style="color: blue;">System.out</span>.print(<span style="color: brown;">"Nhập số thực b: "</span>);
-<span style="color: blue;">double</span> b = double.Parse(Console.ReadLine());
+// Nhập vào số a
+Console.Write("Nhập số thực a: ");
+double a = double.Parse(Console.ReadLine());
+// Nhập vào số b
+Console.Write("Nhập số thực b: ");
+double b = double.Parse(Console.ReadLine());
                 </code></pre>
             </div>
         </li>
@@ -895,11 +900,11 @@ else
                 <ul>
                     <li>Kiểm tra dấu của hai số bằng cách tính tích của chúng:
                     <pre><code class="code-java">
-<span style="color: green;">// Kiểm tra nếu a * b > 0</span>
+// Kiểm tra nếu a * b > 0
 if (a * b > 0) {
-    <span style="color: blue;">System.out</span>.println(<span style="color: brown;">"Cả hai số cùng dấu"</span>);
-} <span style="color: purple;">else</span> {
-    <span style="color: blue;">System.out</span>.println(<span style="color: brown;">"Hai số khác dấu"</span>);
+    Console.WriteLine("Cả hai số cùng dấu");
+} else {
+    Console.WriteLine("Hai số khác dấu");
 }
                     </code></pre>
                     </li>
@@ -911,23 +916,20 @@ if (a * b > 0) {
             <strong>Kết hợp tất cả trong phương thức <code>main</code></strong>
             <div id="step5-3" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: blue;">public class</span> <span style="color: teal;">CheckSigns</span> {
-    <span style="color: blue;">static void</span> <span style="color: teal;">main</span>(<span style="color: blue;">string[]</span> args) {
-        <span style="color: blue;">Console.ReadLine()</span> scanner = <span style="color: purple;">new</span> Console.ReadLine()(<span style="color: blue;">System.in</span>);
+using System;
+class CheckSigns {
+    static void Main() {
+// Nhập vào hai số thực a và b
+        Console.Write("Nhập số thực a: ");
+        double a = double.Parse(Console.ReadLine());
+        Console.Write("Nhập số thực b: ");
+        double b = double.Parse(Console.ReadLine());
         
-        <span style="color: green;">// Nhập vào hai số thực a và b</span>
-        <span style="color: blue;">System.out</span>.print(<span style="color: brown;">"Nhập số thực a: "</span>);
-        <span style="color: blue;">double</span> a = double.Parse(Console.ReadLine());
-        <span style="color: blue;">System.out</span>.print(<span style="color: brown;">"Nhập số thực b: "</span>);
-        <span style="color: blue;">double</span> b = double.Parse(Console.ReadLine());
-        
-        <span style="color: green;">// Kiểm tra dấu của hai số</span>
+        // Kiểm tra dấu của hai số
         if (a * b > 0) {
-            <span style="color: blue;">System.out</span>.println(<span style="color: brown;">"Cả hai số cùng dấu"</span>);
-        } <span style="color: purple;">else</span> {
-            <span style="color: blue;">System.out</span>.println(<span style="color: brown;">"Hai số khác dấu"</span>);
+            Console.WriteLine("Cả hai số cùng dấu");
+        } else {
+            Console.WriteLine("Hai số khác dấu");
         }
         
 }
@@ -1151,9 +1153,8 @@ in "Tháng [tháng] thuộc quý [quý]"
             <strong>Nhập tháng từ người dùng</strong>
             <div id="step7-1" class="toggle-step">
                 Sử dụng <code>Console.ReadLine()</code> để nhập tháng từ người dùng.
-                <pre><span style="color: #a64d79;">Console.ReadLine()</span> <span style="color: black;">scanner</span> = <span style="color: #a64d79;">new</span> <span style="color: #a64d79;">Console.ReadLine()</span>(<span style="color: #0099cc;">System.in</span>);
-<span style="color: #a64d79;">System.out</span>.<span style="color: black;">print</span>(<span style="color: #66cc66;">"Nhập tháng (1-12): "</span>);
-<span style="color: black;">int</span> <span style="color: black;">thang</span> = <span style="color: black;">scanner.nextInt</span>();</pre>
+                <pre>Console.Write("Nhập tháng (1-12): ");
+int thang = int.Parse(Console.ReadLine());</pre>
             </div>
         </li>
         <li>
@@ -1162,16 +1163,16 @@ in "Tháng [tháng] thuộc quý [quý]"
             <div id="step7-2" class="toggle-step">
                 Sử dụng câu lệnh <code>if</code> để xác định quý của tháng.
                 <pre>
-<span style="color: #a64d79;">if</span> (<span style="color: black;">thang >= 1</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 3</span>) {
-    <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 1"</span>);
-} <span style="color: #a64d79;">else if</span> (<span style="color: black;">thang >= 4</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 6</span>) {
-    <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 2"</span>);
-} <span style="color: #a64d79;">else if</span> (<span style="color: black;">thang >= 7</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 9</span>) {
-    <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 3"</span>);
-} <span style="color: #a64d79;">else if</span> (<span style="color: black;">thang >= 10</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 12</span>) {
-    <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 4"</span>);
-} <span style="color: #a64d79;">else</span> {
-    <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng không hợp lệ"</span>);
+if (thang >= 1 && thang <= 3) {
+    Console.WriteLine("Tháng " + thang + " thuộc quý 1");
+} else if (thang >= 4 && thang <= 6) {
+    Console.WriteLine("Tháng " + thang + " thuộc quý 2");
+} else if (thang >= 7 && thang <= 9) {
+    Console.WriteLine("Tháng " + thang + " thuộc quý 3");
+} else if (thang >= 10 && thang <= 12) {
+    Console.WriteLine("Tháng " + thang + " thuộc quý 4");
+} else {
+    Console.WriteLine("Tháng không hợp lệ");
 }</pre>
             </div>
         </li>
@@ -1180,24 +1181,22 @@ in "Tháng [tháng] thuộc quý [quý]"
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step7-3" class="toggle-step">
                 <pre>
-<span style="color: #a64d79;">import</span> <span style="color: #a64d79;">java.util.Console.ReadLine()</span>;
+using System;
+class XacDinhQuy {
+    static void Main() {
+Console.Write("Nhập tháng (1-12): ");
+        int thang = int.Parse(Console.ReadLine());
 
-<span style="color: #a64d79;">public</span> <span style="color: #a64d79;">class</span> <span style="color: black;">XacDinhQuy</span> {
-    <span style="color: #a64d79;">static void</span> <span style="color: black;">main</span>(<span style="color: #a64d79;">string</span>[] <span style="color: black;">args</span>) {
-        <span style="color: black;">Console.ReadLine() scanner</span> = <span style="color: black;">new Console.ReadLine()(System.in</span>);
-        <span style="color: #a64d79;">System.out</span>.<span style="color: black;">print</span>(<span style="color: #66cc66;">"Nhập tháng (1-12): "</span>);
-        <span style="color: black;">int thang</span> = <span style="color: black;">scanner.nextInt</span>();
-
-        <span style="color: #a64d79;">if</span> (<span style="color: black;">thang >= 1</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 3</span>) {
-            <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 1"</span>);
-        } <span style="color: #a64d79;">else if</span> (<span style="color: black;">thang >= 4</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 6</span>) {
-            <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 2"</span>);
-        } <span style="color: #a64d79;">else if</span> (<span style="color: black;">thang >= 7</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 9</span>) {
-            <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 3"</span>);
-        } <span style="color: #a64d79;">else if</span> (<span style="color: black;">thang >= 10</span> <span style="color: black;">&&</span> <span style="color: black;">thang <= 12</span>) {
-            <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng "</span> + <span style="color: black;">thang</span> + <span style="color: #66cc66;">" thuộc quý 4"</span>);
-        } <span style="color: #a64d79;">else</span> {
-            <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tháng không hợp lệ"</span>);
+        if (thang >= 1 && thang <= 3) {
+            Console.WriteLine("Tháng " + thang + " thuộc quý 1");
+        } else if (thang >= 4 && thang <= 6) {
+            Console.WriteLine("Tháng " + thang + " thuộc quý 2");
+        } else if (thang >= 7 && thang <= 9) {
+            Console.WriteLine("Tháng " + thang + " thuộc quý 3");
+        } else if (thang >= 10 && thang <= 12) {
+            Console.WriteLine("Tháng " + thang + " thuộc quý 4");
+        } else {
+            Console.WriteLine("Tháng không hợp lệ");
         }
     }
 }
@@ -1491,8 +1490,8 @@ int n = 1;</code></pre>
         <li><span id="arrow-10-1" class="arrow-button" onclick="toggleStepContent('step-10-1', 'arrow-10-1')">▶</span> <strong>Khởi tạo vòng lặp for</strong>
             <div id="step-10-1" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: #800080;">for</span> (<span style="color: #000000;">char</span> c = <span style="color: #000080;">'A'</span>; c <= <span style="color: #000080;">'Z'</span>; c++) {
-    <span style="color: #000000;">Console.Write</span>(c + <span style="color: #66cc66;">" "</span>);
+for (char c = 'A'; c <= 'Z'; c++) {
+    Console.Write(c + " ");
 }
                 </code></pre>
             </div>
@@ -1799,8 +1798,8 @@ end for
             <strong>Dùng vòng lặp <code>for</code> để in các số lẻ</strong>
             <div id="step13-1" class="toggle-step">
                 <pre><code class="java">
-for (<span style="color:purple;">int</span> i = <span style="color:blue;">1</span>; i &lt; <span style="color:blue;">100</span>; i += <span style="color:blue;">2</span>) {
-    <span style="color:purple;">System.out</span>.print(i + <span style="color:green;">", "</span>);
+for (int i = 1; i &lt; 100; i += 2) {
+    Console.Write(i + ", ");
 }
                 </code></pre>
             </div>
@@ -1810,11 +1809,11 @@ for (<span style="color:purple;">int</span> i = <span style="color:blue;">1</spa
             <strong>Kết hợp tất cả trong phương thức <code>main</code></strong>
             <div id="step13-2" class="toggle-step">
                 <pre><code class="java">
-<span style="color:purple;">public class</span> OddNumbers {
-    <span style="color:purple;">static void</span> main(<span style="color:purple;">string[]</span> args) {
-        <span style="color:green;">// In các số lẻ từ 1 đến 99</span>
-        for (<span style="color:purple;">int</span> i = <span style="color:blue;">1</span>; i &lt; <span style="color:blue;">100</span>; i += <span style="color:blue;">2</span>) {
-            <span style="color:purple;">System.out</span>.print(i + <span style="color:green;">", "</span>);
+class OddNumbers {
+    static void Main() {
+        // In các số lẻ từ 1 đến 99
+        for (int i = 1; i &lt; 100; i += 2) {
+            Console.Write(i + ", ");
         }
     }
 }
@@ -1895,16 +1894,13 @@ print(a)
             <strong>Nhập vào hai số nguyên dương a và b</strong>
             <div id="step14-1" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: purple;">public class</span> GCD {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: purple;">string[]</span> args) {
-        <span style="color: purple;">Console.ReadLine()</span> scanner = <span style="color: purple;">new</span> Console.ReadLine()(<span style="color: purple;">System.in</span>);
-        
-        <span style="color: green;">// Nhập hai số nguyên dương a và b</span>
-        Console.Write(<span style="color: green;">"Nhập số a: "</span>);
+using System;
+class GCD {
+    static void Main() {
+// Nhập hai số nguyên dương a và b
+        Console.Write("Nhập số a: ");
         int a = int.Parse(Console.ReadLine());
-        Console.Write(<span style="color: green;">"Nhập số b: "</span>);
+        Console.Write("Nhập số b: ");
         int b = int.Parse(Console.ReadLine());
     }
 }
@@ -1916,7 +1912,7 @@ print(a)
             <strong>Sử dụng thuật toán Euclid để tìm UCLN</strong>
             <div id="step14-2" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">while</span> (b != 0) {
+while (b != 0) {
     int temp = b;
     b = a % b;
     a = temp;
@@ -1929,7 +1925,7 @@ print(a)
             <strong>In ra kết quả</strong>
             <div id="step14-3" class="toggle-step">
                 <pre><code class="code-java">
-Console.WriteLine(<span style="color: green;">"Ước số chung lớn nhất là: "</span> + a);
+Console.WriteLine("Ước số chung lớn nhất là: " + a);
                 </code></pre>
             </div>
         </li>
@@ -1938,26 +1934,23 @@ Console.WriteLine(<span style="color: green;">"Ước số chung lớn nhất l�
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step14-4" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: purple;">public class</span> GCD {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: purple;">string[]</span> args) {
-        Console.ReadLine() scanner = <span style="color: purple;">new</span> Console.ReadLine()(<span style="color: purple;">System.in</span>);
-        
-        <span style="color: green;">// Nhập hai số nguyên dương a và b</span>
-        Console.Write(<span style="color: green;">"Nhập số a: "</span>);
+using System;
+class GCD {
+    static void Main() {
+// Nhập hai số nguyên dương a và b
+        Console.Write("Nhập số a: ");
         int a = int.Parse(Console.ReadLine());
-        Console.Write(<span style="color: green;">"Nhập số b: "</span>);
+        Console.Write("Nhập số b: ");
         int b = int.Parse(Console.ReadLine());
 
-        <span style="color: green;">// Tìm UCLN bằng thuật toán Euclid</span>
-        <span style="color: purple;">while</span> (b != 0) {
+        // Tìm UCLN bằng thuật toán Euclid
+        while (b != 0) {
             int temp = b;
             b = a % b;
             a = temp;
         }
 
-        Console.WriteLine(<span style="color: green;">"Ước số chung lớn nhất là: "</span> + a);
+        Console.WriteLine("Ước số chung lớn nhất là: " + a);
 }
 }
                 </code></pre>
@@ -2037,8 +2030,8 @@ else
             <strong>Kiểm tra nếu n nhỏ hơn 2</strong>
             <div id="step15-1" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">if</span> (n < 2) {
-    Console.WriteLine(<span style="color: green;">"Không phải là số nguyên tố"</span>);
+if (n < 2) {
+    Console.WriteLine("Không phải là số nguyên tố");
 }
                 </code></pre>
             </div>
@@ -2048,11 +2041,11 @@ else
             <strong>Sử dụng vòng lặp kiểm tra ước số</strong>
             <div id="step15-2" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">bool</span> isPrime = <span style="color: purple;">true</span>;
-for (<span style="color: purple;">int</span> i = 2; i <= Math.Sqrt(n); i++) {
-    <span style="color: purple;">if</span> (n % i == 0) {
-        isPrime = <span style="color: purple;">false</span>;
-        <span style="color: purple;">break</span>;
+bool isPrime = true;
+for (int i = 2; i <= Math.Sqrt(n); i++) {
+    if (n % i == 0) {
+        isPrime = false;
+        break;
     }
 }
                 </code></pre>
@@ -2063,7 +2056,7 @@ for (<span style="color: purple;">int</span> i = 2; i <= Math.Sqrt(n); i++) {
             <strong>In kết quả</strong>
             <div id="step15-3" class="toggle-step">
                 <pre><code class="code-java">
-Console.WriteLine(n + (isPrime ? <span style="color: green;">" là số nguyên tố"</span> : <span style="color: green;">" không phải là số nguyên tố"</span>));
+Console.WriteLine(n + (isPrime ? " là số nguyên tố" : " không phải là số nguyên tố"));
                 </code></pre>
             </div>
         </li>
@@ -2072,29 +2065,26 @@ Console.WriteLine(n + (isPrime ? <span style="color: green;">" là số nguyên 
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step15-4" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
+using System;
+class PrimeCheck {
+    static void Main() {
+Console.Write("Nhập số nguyên dương n: ");
+        int n = int.Parse(Console.ReadLine());
 
-<span style="color: purple;">public class</span> PrimeCheck {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: purple;">string[]</span> args) {
-        Console.ReadLine() scanner = <span style="color: purple;">new</span> Console.ReadLine()(<span style="color: green;">System.in</span>);
-        
-        Console.Write(<span style="color: green;">"Nhập số nguyên dương n: "</span>);
-        <span style="color: purple;">int</span> n = int.Parse(Console.ReadLine());
+        bool isPrime = true;
 
-        <span style="color: purple;">bool</span> isPrime = <span style="color: purple;">true</span>;
-
-        <span style="color: purple;">if</span> (n < 2) {
-            isPrime = <span style="color: purple;">false</span>;
-        } <span style="color: purple;">else</span> {
-            for (<span style="color: purple;">int</span> i = 2; i <= Math.Sqrt(n); i++) {
-                <span style="color: purple;">if</span> (n % i == 0) {
-                    isPrime = <span style="color: purple;">false</span>;
-                    <span style="color: purple;">break</span>;
+        if (n < 2) {
+            isPrime = false;
+        } else {
+            for (int i = 2; i <= Math.Sqrt(n); i++) {
+                if (n % i == 0) {
+                    isPrime = false;
+                    break;
                 }
             }
         }
 
-        Console.WriteLine(n + (isPrime ? <span style="color: green;">" là số nguyên tố"</span> : <span style="color: green;">" không phải là số nguyên tố"</span>));
+        Console.WriteLine(n + (isPrime ? " là số nguyên tố" : " không phải là số nguyên tố"));
 }
 }
                 </code></pre>
@@ -2191,12 +2181,12 @@ for (int i = 1; i < 100; i += 2) {
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step16-3" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">public class</span> OddNumbers {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: purple;">string[]</span> args) {
-        <span style="color: green;">// In ra tất cả các số lẻ nhỏ hơn 100, bỏ qua 5, 7, 93</span>
-        <span style="color: purple;">for</span> (<span style="color: purple;">int</span> i = 1; i < <span style="color: blue;">100</span>; i += <span style="color: blue;">2</span>) {
-            <span style="color: purple;">if</span> (i != <span style="color: blue;">5</span> && i != <span style="color: blue;">7</span> && i != <span style="color: blue;">93</span>) {
-                <span style="color: black;">Console.Write</span>(i + <span style="color: green;">" "</span>);
+class OddNumbers {
+    static void Main() {
+        // In ra tất cả các số lẻ nhỏ hơn 100, bỏ qua 5, 7, 93
+        for (int i = 1; i < 100; i += 2) {
+            if (i != 5 && i != 7 && i != 93) {
+                Console.Write(i + " ");
             }
         }
     }
@@ -2258,30 +2248,26 @@ for (int i = 1; i < 100; i += 2) {
 <div id="content-17-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code:</h3>
     <pre><code class="code-java">
-<span style="color: #a64d79;">import</span> <span style="color: #a64d79;">java.util.Console.ReadLine()</span>;
+using System;
+class AbsoluteValue {
+    static void Main() {
+Console.Write("Nhập số thực a: ");
+        double a = double.Parse(Console.ReadLine());
+        
+        Console.Write("Nhập số thực b: ");
+        double b = double.Parse(Console.ReadLine());
+        
+        Console.Write("Nhập số thực c: ");
+        double c = double.Parse(Console.ReadLine());
+        
+        // Thay thế số âm bằng giá trị tuyệt đối
+        a = Math.Abs(a);
+        b = Math.Abs(b);
+        c = Math.Abs(c);
 
-<span style="color: #a64d79;">public class</span> <span style="color: black;">AbsoluteValue</span> {
-    <span style="color: #a64d79;">static void</span> <span style="color: black;">main</span>(<span style="color: #a64d79;">string</span>[] <span style="color: black;">args</span>) {
-        <span style="color: black;">Console.ReadLine()</span> scanner = <span style="color: #a64d79;">new</span> <span style="color: black;">Console.ReadLine()</span>(<span style="color: #0099cc;">System.in</span>);
-
-        <span style="color: #a64d79;">System.out</span>.print(<span style="color: #66cc66;">"Nhập số thực a: "</span>);
-        <span style="color: black;">double a</span> = scanner.<span style="color: black;">nextDouble</span>();
+        Console.WriteLine("Giá trị tuyệt đối của các số là: " + a + ", " + b + ", " + c);
         
-        <span style="color: #a64d79;">System.out</span>.print(<span style="color: #66cc66;">"Nhập số thực b: "</span>);
-        <span style="color: black;">double b</span> = scanner.<span style="color: black;">nextDouble</span>();
-        
-        <span style="color: #a64d79;">System.out</span>.print(<span style="color: #66cc66;">"Nhập số thực c: "</span>);
-        <span style="color: black;">double c</span> = scanner.<span style="color: black;">nextDouble</span>();
-        
-        <span style="color: green;">// Thay thế số âm bằng giá trị tuyệt đối</span>
-        a = <span style="color: #a64d79;">Math.abs</span>(a);
-        b = <span style="color: #a64d79;">Math.abs</span>(b);
-        c = <span style="color: #a64d79;">Math.abs</span>(c);
-
-        <span style="color: #a64d79;">System.out</span>.println(<span style="color: #66cc66;">"Giá trị tuyệt đối của các số là: "</span> + a + <span style="color: #66cc66;">", "</span> + b + <span style="color: #66cc66;">", "</span> + c);
-        
-        scanner.<span style="color: black;">close</span>();
-    }
+}
 }
 </code></pre>
 </div>
@@ -2507,13 +2493,12 @@ else
             <strong>Nhập vào 3 cạnh a, b, c của tam giác</strong>
             <div id="step1-19" class="toggle-step" style="display: none;">
                 <pre><code class="code-java">
-<span style="color: #a64d79;">Console.ReadLine()</span> scanner = <span style="color: #a64d79;">new</span> Console.ReadLine()(<span style="color: #0099cc;">System.in</span>);
-<span style="color: #a64d79;">System.out</span>.<span style="color: black;">print</span>(<span style="color: #66cc66;">"Nhập cạnh a: "</span>);
-<span style="color: black;">double a</span> = scanner.<span style="color: black;">nextDouble</span>();
-<span style="color: #a64d79;">System.out</span>.<span style="color: black;">print</span>(<span style="color: #66cc66;">"Nhập cạnh b: "</span>);
-<span style="color: black;">double b</span> = scanner.<span style="color: black;">nextDouble</span>();
-<span style="color: #a64d79;">System.out</span>.<span style="color: black;">print</span>(<span style="color: #66cc66;">"Nhập cạnh c: "</span>);
-<span style="color: black;">double c</span> = scanner.<span style="color: black;">nextDouble</span>();
+Console.Write("Nhập cạnh a: ");
+double a = double.Parse(Console.ReadLine());
+Console.Write("Nhập cạnh b: ");
+double b = double.Parse(Console.ReadLine());
+Console.Write("Nhập cạnh c: ");
+double c = double.Parse(Console.ReadLine());
                 </code></pre>
             </div>
         </li>
@@ -2522,20 +2507,20 @@ else
             <strong>Kiểm tra điều kiện và xác định loại tam giác</strong>
             <div id="step2-19" class="toggle-step" style="display: none;">
                 <pre><code class="code-java">
-<span style="color: green;">// Kiểm tra điều kiện tam giác hợp lệ</span>
+// Kiểm tra điều kiện tam giác hợp lệ
 if (a + b > c && a + c > b && b + c > a) {
-    <span style="color: green;">// Xác định loại tam giác</span>
+    // Xác định loại tam giác
     if (a == b && b == c) {
-        <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tam giác đều"</span>);
+        Console.WriteLine("Tam giác đều");
     } else if (a == b || b == c || a == c) {
-        <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tam giác cân"</span>);
+        Console.WriteLine("Tam giác cân");
     } else if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a) {
-        <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tam giác vuông"</span>);
+        Console.WriteLine("Tam giác vuông");
     } else {
-        <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Tam giác thường"</span>);
+        Console.WriteLine("Tam giác thường");
     }
 } else {
-    <span style="color: #a64d79;">System.out</span>.<span style="color: black;">println</span>(<span style="color: #66cc66;">"Không phải là tam giác"</span>);
+    Console.WriteLine("Không phải là tam giác");
 }
                 </code></pre>
             </div>
@@ -2545,30 +2530,27 @@ if (a + b > c && a + c > b && b + c > a) {
             <strong>Kết hợp tất cả trong phương thức <code>main</code></strong>
             <div id="step3-19" class="toggle-step" style="display: none;">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: purple;">public class</span> <span style="color: black;">TriangleType</span> {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: purple;">string[]</span> args) {
-        <span style="color: black;">Console.ReadLine() scanner</span> = <span style="color: purple;">new Console.ReadLine()(System.in</span>);
+using System;
+class TriangleType {
+    static void Main() {
+// Nhập các cạnh a, b, c
+        double a = double.Parse(Console.ReadLine());
+        double b = double.Parse(Console.ReadLine());
+        double c = double.Parse(Console.ReadLine());
         
-        <span style="color: green;">// Nhập các cạnh a, b, c</span>
-        <span style="color: black;">double a</span> = scanner.<span style="color: black;">nextDouble</span>();
-        <span style="color: black;">double b</span> = scanner.<span style="color: black;">nextDouble</span>();
-        <span style="color: black;">double c</span> = scanner.<span style="color: black;">nextDouble</span>();
-        
-        <span style="color: green;">// Kiểm tra và xác định loại tam giác</span>
+        // Kiểm tra và xác định loại tam giác
         if (a + b > c && a + c > b && b + c > a) {
             if (a == b && b == c) {
-                <span style="color: black;">Console.WriteLine</span>("Tam giác đều");
+                Console.WriteLine("Tam giác đều");
             } else if (a == b || b == c || a == c) {
-                <span style="color: black;">Console.WriteLine</span>("Tam giác cân");
+                Console.WriteLine("Tam giác cân");
             } else if (a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a) {
-                <span style="color: black;">Console.WriteLine</span>("Tam giác vuông");
+                Console.WriteLine("Tam giác vuông");
             } else {
-                <span style="color: black;">Console.WriteLine</span>("Tam giác thường");
+                Console.WriteLine("Tam giác thường");
             }
         } else {
-            <span style="color: black;">Console.WriteLine</span>("Không phải là tam giác");
+            Console.WriteLine("Không phải là tam giác");
         }
 
 }
@@ -3223,11 +3205,10 @@ print(day, month, year)
             <strong>Nhập ngày, tháng, năm từ người dùng</strong>
             <div id="step24-1" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">Console.ReadLine()</span> scanner = <span style="color: purple;">new</span> Console.ReadLine()(<span style="color: blue;">System.in</span>);
-<span style="color: green;">// Nhập ngày, tháng, năm</span>
-<span style="color: blue;">int</span> day = int.Parse(Console.ReadLine());
-<span style="color: blue;">int</span> month = int.Parse(Console.ReadLine());
-<span style="color: blue;">int</span> year = int.Parse(Console.ReadLine());
+// Nhập ngày, tháng, năm
+int day = int.Parse(Console.ReadLine());
+int month = int.Parse(Console.ReadLine());
+int year = int.Parse(Console.ReadLine());
                 </code></pre>
             </div>
         </li>
@@ -3236,12 +3217,12 @@ print(day, month, year)
             <strong>Xác định số ngày tối đa trong tháng</strong>
             <div id="step24-2" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: blue;">int</span> maxDays;
-<span style="color: purple;">if</span> (month == 2) {
+int maxDays;
+if (month == 2) {
     maxDays = (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) ? 29 : 28;
-} <span style="color: purple;">else if</span> (month == 4 || month == 6 || month == 9 || month == 11) {
+} else if (month == 4 || month == 6 || month == 9 || month == 11) {
     maxDays = 30;
-} <span style="color: purple;">else</span> {
+} else {
     maxDays = 31;
 }
                 </code></pre>
@@ -3252,14 +3233,14 @@ print(day, month, year)
             <strong>Xác định ngày kế tiếp</strong>
             <div id="step24-3" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">if</span> (day < maxDays) {
+if (day < maxDays) {
     day++;
-} <span style="color: purple;">else</span> {
+} else {
     day = 1;
-    <span style="color: purple;">if</span> (month == 12) {
+    if (month == 12) {
         month = 1;
         year++;
-    } <span style="color: purple;">else</span> {
+    } else {
         month++;
     }
 }
@@ -3271,42 +3252,39 @@ print(day, month, year)
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step24-4" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
+using System;
+class NextDayCalculator {
+    static void Main() {
+// Nhập ngày, tháng, năm
+        int day = int.Parse(Console.ReadLine());
+        int month = int.Parse(Console.ReadLine());
+        int year = int.Parse(Console.ReadLine());
 
-<span style="color: purple;">public class</span> NextDayCalculator {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: blue;">string[]</span> args) {
-        <span style="color: purple;">Console.ReadLine()</span> scanner = <span style="color: purple;">new</span> <span style="color: blue;">Console.ReadLine()(System.in</span>);
-        
-        <span style="color: green;">// Nhập ngày, tháng, năm</span>
-        <span style="color: purple;">int</span> day = int.Parse(Console.ReadLine());
-        <span style="color: purple;">int</span> month = int.Parse(Console.ReadLine());
-        <span style="color: purple;">int</span> year = int.Parse(Console.ReadLine());
-
-        <span style="color: green;">// Xác định số ngày tối đa trong tháng</span>
-        <span style="color: purple;">int</span> maxDays;
-        <span style="color: purple;">if</span> (month == 2) {
+        // Xác định số ngày tối đa trong tháng
+        int maxDays;
+        if (month == 2) {
             maxDays = (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) ? 29 : 28;
-        } <span style="color: purple;">else if</span> (month == 4 || month == 6 || month == 9 || month == 11) {
+        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
             maxDays = 30;
-        } <span style="color: purple;">else</span> {
+        } else {
             maxDays = 31;
         }
 
-        <span style="color: green;">// Tìm ngày kế tiếp</span>
-        <span style="color: purple;">if</span> (day < maxDays) {
+        // Tìm ngày kế tiếp
+        if (day < maxDays) {
             day++;
-        } <span style="color: purple;">else</span> {
+        } else {
             day = 1;
-            <span style="color: purple;">if</span> (month == 12) {
+            if (month == 12) {
                 month = 1;
                 year++;
-            } <span style="color: purple;">else</span> {
+            } else {
                 month++;
             }
         }
 
-        <span style="color: green;">// In ra ngày kế tiếp</span>
-        <span style="color: blue;">System.out</span>.println(<span style="color: brown;">"Ngày kế tiếp là: "</span> + day + <span style="color: brown;">"/"</span> + month + <span style="color: brown;">"/"</span> + year);
+        // In ra ngày kế tiếp
+        Console.WriteLine("Ngày kế tiếp là: " + day + "/" + month + "/" + year);
 
 }
 }
@@ -3394,11 +3372,10 @@ print(day, month, year)
             <strong>Nhập ngày, tháng, năm từ người dùng</strong>
             <div id="step25-1" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">Console.ReadLine()</span> scanner = <span style="color: purple;">new</span> Console.ReadLine()(<span style="color: blue;">System.in</span>);
-<span style="color: green;">// Nhập ngày, tháng, năm</span>
-<span style="color: blue;">int</span> day = int.Parse(Console.ReadLine());
-<span style="color: blue;">int</span> month = int.Parse(Console.ReadLine());
-<span style="color: blue;">int</span> year = int.Parse(Console.ReadLine());
+// Nhập ngày, tháng, năm
+int day = int.Parse(Console.ReadLine());
+int month = int.Parse(Console.ReadLine());
+int year = int.Parse(Console.ReadLine());
                 </code></pre>
             </div>
         </li>
@@ -3407,16 +3384,16 @@ print(day, month, year)
             <strong>Xác định ngày trước đó</strong>
             <div id="step25-2" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">if</span> (day == 1) {
-    <span style="color: purple;">if</span> (month == 1) {
+if (day == 1) {
+    if (month == 1) {
         day = 31;
         month = 12;
         year--;
-    } <span style="color: purple;">else</span> {
+    } else {
         month--;
-        day = <span style="color: black;">determineMaxDays(month, year)</span>;
+        day = determineMaxDays(month, year);
     }
-} <span style="color: purple;">else</span> {
+} else {
     day--;
 }
                 </code></pre>
@@ -3427,7 +3404,7 @@ print(day, month, year)
             <strong>In ra kết quả</strong>
             <div id="step25-3" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: blue;">System.out</span>.println(<span style="color: brown;">"Ngày trước đó là: "</span> + day + <span style="color: brown;">"/"</span> + month + <span style="color: brown;">"/"</span> + year);
+Console.WriteLine("Ngày trước đó là: " + day + "/" + month + "/" + year);
                 </code></pre>
             </div>
         </li>
@@ -3436,43 +3413,40 @@ print(day, month, year)
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step25-4" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
+using System;
+class PreviousDayCalculator {
+    static void Main() {
+// Nhập ngày, tháng, năm
+        int day = int.Parse(Console.ReadLine());
+        int month = int.Parse(Console.ReadLine());
+        int year = int.Parse(Console.ReadLine());
 
-<span style="color: purple;">public class</span> PreviousDayCalculator {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: blue;">string[]</span> args) {
-        <span style="color: purple;">Console.ReadLine()</span> scanner = <span style="color: purple;">new</span> <span style="color: blue;">Console.ReadLine()(System.in)</span>;
-        
-        <span style="color: green;">// Nhập ngày, tháng, năm</span>
-        <span style="color: blue;">int</span> day = int.Parse(Console.ReadLine());
-        <span style="color: blue;">int</span> month = int.Parse(Console.ReadLine());
-        <span style="color: blue;">int</span> year = int.Parse(Console.ReadLine());
-
-        <span style="color: green;">// Xác định ngày trước đó</span>
-        <span style="color: purple;">if</span> (day == 1) {
-            <span style="color: purple;">if</span> (month == 1) {
+        // Xác định ngày trước đó
+        if (day == 1) {
+            if (month == 1) {
                 day = 31;
                 month = 12;
                 year--;
-            } <span style="color: purple;">else</span> {
+            } else {
                 month--;
-                day = <span style="color: black;">determineMaxDays(month, year)</span>;
+                day = determineMaxDays(month, year);
             }
-        } <span style="color: purple;">else</span> {
+        } else {
             day--;
         }
 
-        <span style="color: green;">// In kết quả</span>
-        <span style="color: blue;">System.out</span>.println(<span style="color: brown;">"Ngày trước đó là: "</span> + day + <span style="color: brown;">"/"</span> + month + <span style="color: brown;">"/"</span> + year);
+        // In kết quả
+        Console.WriteLine("Ngày trước đó là: " + day + "/" + month + "/" + year);
 
 }
 
-    <span style="color: purple;">private static int</span> determineMaxDays(<span style="color: blue;">int</span> month, <span style="color: blue;">int</span> year) {
-        <span style="color: purple;">if</span> (month == 2) {
-            <span style="color: purple;">return</span> (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) ? 29 : 28;
-        } <span style="color: purple;">else if</span> (month == 4 || month == 6 || month == 9 || month == 11) {
-            <span style="color: purple;">return</span> 30;
-        } <span style="color: purple;">else</span> {
-            <span style="color: purple;">return</span> 31;
+    private static int determineMaxDays(int month, int year) {
+        if (month == 2) {
+            return (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) ? 29 : 28;
+        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+            return 30;
+        } else {
+            return 31;
         }
     }
 }
@@ -3551,17 +3525,15 @@ in ra kết quả
             <strong>Nhập ngày, tháng, năm từ người dùng</strong>
             <div id="step26-1" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: purple;">public class</span> DayOfYearCalculator {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: purple;">string[]</span> args) {
-        <span style="color: black;">Console.ReadLine() scanner</span> = <span style="color: purple;">new</span> Console.ReadLine()(System.in);
-        <span style="color: black;">Console.Write("Nhập ngày: ");</span>
-        <span style="color: black;">int day = int.Parse(Console.ReadLine());</span>
-        <span style="color: black;">Console.Write("Nhập tháng: ");</span>
-        <span style="color: black;">int month = int.Parse(Console.ReadLine());</span>
-        <span style="color: black;">Console.Write("Nhập năm: ");</span>
-        <span style="color: black;">int year = int.Parse(Console.ReadLine());</span>
+using System;
+class DayOfYearCalculator {
+    static void Main() {
+Console.Write("Nhập ngày: ");
+        int day = int.Parse(Console.ReadLine());
+        Console.Write("Nhập tháng: ");
+        int month = int.Parse(Console.ReadLine());
+        Console.Write("Nhập năm: ");
+        int year = int.Parse(Console.ReadLine());
 }
 }
                 </code></pre>
@@ -3573,7 +3545,7 @@ in ra kết quả
             <div id="step26-2" class="toggle-step">
                 <p>Sử dụng điều kiện để xác định xem năm có nhuận hay không.</p>
                 <pre><code class="code-java">
-<span style="color: black;">bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);</span>
+bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
                 </code></pre>
             </div>
         </li>
@@ -3583,7 +3555,7 @@ in ra kết quả
             <div id="step26-3" class="toggle-step">
                 <p>Tạo mảng lưu số ngày của mỗi tháng, tùy thuộc vào năm nhuận hay không.</p>
                 <pre><code class="code-java">
-<span style="color: black;">int[] daysInMonth = {31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};</span>
+int[] daysInMonth = {31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
                 </code></pre>
             </div>
         </li>
@@ -3593,10 +3565,10 @@ in ra kết quả
             <div id="step26-4" class="toggle-step">
                 <p>Dùng vòng lặp để cộng dồn số ngày của các tháng trước tháng hiện tại và cộng thêm ngày trong tháng hiện tại.</p>
                 <pre><code class="code-java">
-<span style="color: black;">int dayOfYear = day;</span>
-<span style="color: green;">// Cộng dồn số ngày từ các tháng trước</span>
-<span style="color: purple;">for</span> (<span style="color: black;">int i = 0; i < month - 1; i++</span>) {
-    <span style="color: black;">dayOfYear += daysInMonth[i];</span>
+int dayOfYear = day;
+// Cộng dồn số ngày từ các tháng trước
+for (int i = 0; i < month - 1; i++) {
+    dayOfYear += daysInMonth[i];
 }
                 </code></pre>
             </div>
@@ -3606,7 +3578,7 @@ in ra kết quả
             <strong>In ra kết quả</strong>
             <div id="step26-5" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: black;">Console.WriteLine("Ngày " + day + "/" + month + "/" + year + " là ngày thứ " + dayOfYear + " trong năm.");</span>
+Console.WriteLine("Ngày " + day + "/" + month + "/" + year + " là ngày thứ " + dayOfYear + " trong năm.");
                 </code></pre>
             </div>
         </li>
@@ -3615,27 +3587,24 @@ in ra kết quả
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step26-6" class="toggle-step">
                 <pre><code class="code-java">
-<span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: purple;">public class</span> DayOfYearCalculator {
-    <span style="color: purple;">static void</span> <span style="color: black;">main</span>(<span style="color: purple;">string[]</span> args) {
-        <span style="color: black;">Console.ReadLine() scanner</span> = <span style="color: purple;">new</span> Console.ReadLine()(System.in);
+using System;
+class DayOfYearCalculator {
+    static void Main() {
+Console.Write("Nhập ngày: ");
+        int day = int.Parse(Console.ReadLine());
+        Console.Write("Nhập tháng: ");
+        int month = int.Parse(Console.ReadLine());
+        Console.Write("Nhập năm: ");
+        int year = int.Parse(Console.ReadLine());
+bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        int[] daysInMonth = {31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
         
-        <span style="color: black;">Console.Write("Nhập ngày: ");</span>
-        <span style="color: black;">int day = int.Parse(Console.ReadLine());</span>
-        <span style="color: black;">Console.Write("Nhập tháng: ");</span>
-        <span style="color: black;">int month = int.Parse(Console.ReadLine());</span>
-        <span style="color: black;">Console.Write("Nhập năm: ");</span>
-        <span style="color: black;">int year = int.Parse(Console.ReadLine());</span>
-<span style="color: black;">bool isLeapYear = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);</span>
-        <span style="color: black;">int[] daysInMonth = {31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};</span>
-        
-        <span style="color: black;">int dayOfYear = day;</span>
-        <span style="color: purple;">for</span> (<span style="color: black;">int i = 0; i < month - 1; i++</span>) {
-            <span style="color: black;">dayOfYear += daysInMonth[i];</span>
+        int dayOfYear = day;
+        for (int i = 0; i < month - 1; i++) {
+            dayOfYear += daysInMonth[i];
         }
         
-        <span style="color: black;">Console.WriteLine("Ngày " + day + "/" + month + "/" + year + " là ngày thứ " + dayOfYear + " trong năm.");</span>
+        Console.WriteLine("Ngày " + day + "/" + month + "/" + year + " là ngày thứ " + dayOfYear + " trong năm.");
     }
 }
                 </code></pre>
@@ -3870,12 +3839,11 @@ else
             <strong>Nhập số nguyên và kiểm tra điều kiện</strong>
             <div id="step28-1" class="toggle-step">
                 <pre><code class="java">
-<span style="color: #7f0055;">Console.ReadLine()</span> scanner = <span style="color: #7f0055;">new</span> <span style="color: #7f0055;">Console.ReadLine()</span>(<span style="color: #2a00ff;">System.in</span>);
-<span style="color: #2a00ff;">System.out</span>.print(<span style="color: #2a00ff;">"Nhập số nguyên có 3 chữ số: "</span>);
-<span style="color: #000000;">int n = int.Parse(Console.ReadLine());</span>
+Console.Write("Nhập số nguyên có 3 chữ số: ");
+int n = int.Parse(Console.ReadLine());
 if (n < 100 || n > 999) {
-    <span style="color: #2a00ff;">System.out</span>.println(<span style="color: #2a00ff;">"Số không hợp lệ"</span>);
-    <span style="color: #7f0055;">return</span>;
+    Console.WriteLine("Số không hợp lệ");
+    return;
 }</code></pre>
             </div>
         </li>
@@ -3884,9 +3852,9 @@ if (n < 100 || n > 999) {
             <strong>Phân tách số thành hàng trăm, hàng chục, và hàng đơn vị</strong>
             <div id="step28-2" class="toggle-step">
                 <pre><code class="java">
-<span style="color: #000000;">int tram = n / 100;</span>
-<span style="color: #000000;">int chuc = (n % 100) / 10;</span>
-<span style="color: #000000;">int donVi = n % 10;</span></code></pre>
+int tram = n / 100;
+int chuc = (n % 100) / 10;
+int donVi = n % 10;</code></pre>
             </div>
         </li>
         <li>
@@ -3894,14 +3862,14 @@ if (n < 100 || n > 999) {
             <strong>Áp dụng các quy tắc đọc số</strong>
             <div id="step28-3" class="toggle-step">
                 <pre><code class="java">
-<span style="color: #000000;">string ketQua = "";</span>
-if (tram == 1) ketQua += <span style="color: #2a00ff;">"Một trăm "</span>;
+string ketQua = "";
+if (tram == 1) ketQua += "Một trăm ";
 // Các điều kiện khác...
-if (chuc == 0) ketQua += <span style="color: #2a00ff;">"lẻ "</span>;
+if (chuc == 0) ketQua += "lẻ ";
 // Các điều kiện khác...
-if (donVi == 5) ketQua += <span style="color: #2a00ff;">"năm"</span>;
+if (donVi == 5) ketQua += "năm";
 // Các điều kiện khác...
-<span style="color: #2a00ff;">System.out</span>.println(ketQua);</code></pre>
+Console.WriteLine(ketQua);</code></pre>
             </div>
         </li>
         <li>
@@ -3909,27 +3877,25 @@ if (donVi == 5) ketQua += <span style="color: #2a00ff;">"năm"</span>;
             <strong>Kết hợp toàn bộ mã chương trình</strong>
             <div id="step28-4" class="toggle-step">
                 <pre><code class="java">
-<span style="color: #7f0055;">import</span> java.util.Console.ReadLine();
-
-<span style="color: #7f0055;">public class</span> DocSo {
-    <span style="color: #7f0055;">static void</span> <span style="color: #7f0055;">main</span>(<span style="color: #7f0055;">string</span>[] args) {
-        <span style="color: #7f0055;">Console.ReadLine()</span> scanner = <span style="color: #7f0055;">new</span> Console.ReadLine()(<span style="color: #2a00ff;">System.in</span>);
-        <span style="color: #2a00ff;">System.out</span>.print(<span style="color: #2a00ff;">"Nhập số nguyên có 3 chữ số: "</span>);
-        <span style="color: #000000;">int n = int.Parse(Console.ReadLine());</span>
+using System;
+class DocSo {
+    static void Main() {
+Console.Write("Nhập số nguyên có 3 chữ số: ");
+        int n = int.Parse(Console.ReadLine());
 
         if (n < 100 || n > 999) {
-            <span style="color: #2a00ff;">System.out</span>.println(<span style="color: #2a00ff;">"Số không hợp lệ"</span>);
-            <span style="color: #7f0055;">return</span>;
+            Console.WriteLine("Số không hợp lệ");
+            return;
         }
 
-        <span style="color: #000000;">int tram = n / 100;</span>
-        <span style="color: #000000;">int chuc = (n % 100) / 10;</span>
-        <span style="color: #000000;">int donVi = n % 10;</span>
-        <span style="color: #000000;">string ketQua = "";</span>
+        int tram = n / 100;
+        int chuc = (n % 100) / 10;
+        int donVi = n % 10;
+        string ketQua = "";
 
-        if (tram == 1) ketQua += <span style="color: #2a00ff;">"Một trăm "</span>;
+        if (tram == 1) ketQua += "Một trăm ";
         // Các điều kiện đọc số cho hàng trăm, chục, đơn vị
-        <span style="color: #2a00ff;">System.out</span>.println(ketQua);
+        Console.WriteLine(ketQua);
 
 }
 }</code></pre>
@@ -4014,7 +3980,7 @@ print("Kết quả của x^y là:", result)
             <strong>Khởi tạo biến <code>result</code></strong>
             <div id="step29-1" class="toggle-step">
                 <p>Khởi tạo một biến <code>result</code> với giá trị ban đầu là 1. Biến này sẽ lưu kết quả của phép tính \( x^y \).</p>
-                <pre><code class="code-java"><span style="color: black;">int</span> result = <span style="color: blue;">1</span>;</code></pre>
+                <pre><code class="code-java">int result = 1;</code></pre>
             </div>
         </li>
         <li>
@@ -4023,7 +3989,7 @@ print("Kết quả của x^y là:", result)
             <div id="step29-2" class="toggle-step">
                 <ul>
                     <li>Chạy vòng lặp từ <code>i = 1</code> đến <code>y</code>, trong mỗi lần lặp, nhân <code>result</code> với <code>x</code>:
-                    <pre><code class="code-java"><span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">1</span>; i <= y; i++) {
+                    <pre><code class="code-java">for (int i = 1; i <= y; i++) {
     result *= x;
 }</code></pre>
                     </li>
@@ -4042,25 +4008,22 @@ print("Kết quả của x^y là:", result)
             <span id="arrow29-4" class="arrow-button" onclick="toggleStepContent('step29-4', 'arrow29-4')">▶</span>
             <strong>Mã chương trình đầy đủ</strong>
             <div id="step29-4" class="toggle-step">
-                <pre><code class="code-java"><span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: purple;">public class</span> PowerCalculator {
-    <span style="color: purple;">static void</span> main(string[] args) {
-        Console.ReadLine() scanner = <span style="color: purple;">new</span> Console.ReadLine()(System.in);
+                <pre><code class="code-java">using System;
+class PowerCalculator {
+    static void Main() {
+Console.Write("Nhập cơ số x: ");
+        int x = int.Parse(Console.ReadLine());
         
-        Console.Write(<span style="color: green;">"Nhập cơ số x: "</span>);
-        <span style="color: black;">int</span> x = int.Parse(Console.ReadLine());
+        Console.Write("Nhập số mũ y: ");
+        int y = int.Parse(Console.ReadLine());
         
-        Console.Write(<span style="color: green;">"Nhập số mũ y: "</span>);
-        <span style="color: black;">int</span> y = int.Parse(Console.ReadLine());
+        int result = 1;
         
-        <span style="color: black;">int</span> result = <span style="color: blue;">1</span>;
-        
-        <span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">1</span>; i <= y; i++) {
+        for (int i = 1; i <= y; i++) {
             result *= x;
         }
         
-        Console.WriteLine(<span style="color: green;">"Kết quả của "</span> + x + <span style="color: green;">"^"</span> + y + <span style="color: green;">" là: "</span> + result);
+        Console.WriteLine("Kết quả của " + x + "^" + y + " là: " + result);
         
 }
 }</code></pre>
@@ -4140,15 +4103,15 @@ end for
             <span id="arrow30-1" class="arrow-button" onclick="toggleStepContent('step30-1', 'arrow30-1')">▶</span>
             <strong>Thiết lập vòng lặp ngoài để duyệt từng số từ 2 đến 9</strong>
             <div id="step30-1" class="toggle-step">
-                <pre><code class="code-java"><span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">2</span>; i <= <span style="color: blue;">9</span>; i++) {</code></pre>
+                <pre><code class="code-java">for (int i = 2; i <= 9; i++) {</code></pre>
             </div>
         </li>
         <li>
             <span id="arrow30-2" class="arrow-button" onclick="toggleStepContent('step30-2', 'arrow30-2')">▶</span> 
             <strong>Dùng vòng lặp bên trong để tính và in bảng cửu chương</strong>
             <div id="step30-2" class="toggle-step">
-                <pre><code class="code-java">    <span style="color: purple;">for</span> (<span style="color: black;">int</span> j = <span style="color: blue;">1</span>; j <= <span style="color: blue;">9</span>; j++) {
-        Console.WriteLine(i + <span style="color: green;">" x "</span> + j + <span style="color: green;">" = "</span> + (i * j));
+                <pre><code class="code-java">    for (int j = 1; j <= 9; j++) {
+        Console.WriteLine(i + " x " + j + " = " + (i * j));
     }
 }</code></pre>
             </div>
@@ -4157,15 +4120,15 @@ end for
             <span id="arrow30-3" class="arrow-button" onclick="toggleStepContent('step30-3', 'arrow30-3')">▶</span> 
             <strong>Kết hợp tất cả trong phương thức <code>main</code></strong>
             <div id="step30-3" class="toggle-step">
-                <pre><code class="code-java"><span style="color: purple;">public class</span> MultiplicationTable {
-    <span style="color: purple;">static void</span> main(string[] args) {
-        <span style="color: green;">// Vòng lặp ngoài cho từng bảng cửu chương</span>
-        <span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">2</span>; i <= <span style="color: blue;">9</span>; i++) {
-            <span style="color: green;">// Vòng lặp trong cho từng phép nhân trong bảng</span>
-            <span style="color: purple;">for</span> (<span style="color: black;">int</span> j = <span style="color: blue;">1</span>; j <= <span style="color: blue;">9</span>; j++) {
-                Console.WriteLine(i + <span style="color: green;">" x "</span> + j + <span style="color: green;">" = "</span> + (i * j));
+                <pre><code class="code-java">class MultiplicationTable {
+    static void Main() {
+        // Vòng lặp ngoài cho từng bảng cửu chương
+        for (int i = 2; i <= 9; i++) {
+            // Vòng lặp trong cho từng phép nhân trong bảng
+            for (int j = 1; j <= 9; j++) {
+                Console.WriteLine(i + " x " + j + " = " + (i * j));
             }
-            Console.WriteLine(); <span style="color: green;">// Dòng trống sau mỗi bảng</span>
+            Console.WriteLine(); // Dòng trống sau mỗi bảng
         }
     }
 }</code></pre>
@@ -4251,12 +4214,12 @@ end for
             <span id="arrow31-1" class="arrow-button" onclick="toggleStepContent('step31-1', 'arrow31-1')">▶</span>
             <strong>Thiết lập ba vòng lặp để duyệt các tổ hợp</strong>
             <div id="step31-1" class="toggle-step">
-                <pre><code class="code-java"><span style="color: purple;">for</span> (<span style="color: black;">int</span> x = <span style="color: blue;">0</span>; x <= <span style="color: blue;">200</span>; x++) {
-    <span style="color: purple;">for</span> (<span style="color: black;">int</span> y = <span style="color: blue;">0</span>; y <= <span style="color: blue;">100</span>; y++) {
-        <span style="color: purple;">for</span> (<span style="color: black;">int</span> z = <span style="color: blue;">0</span>; z <= <span style="color: blue;">40</span>; z++) {
-            <span style="color: green;">// Kiểm tra tổng tiền của tổ hợp</span>
-            <span style="color: purple;">if</span> (x * <span style="color: blue;">1000</span> + y * <span style="color: blue;">2000</span> + z * <span style="color: blue;">5000</span> == <span style="color: blue;">200000</span>) {
-                Console.WriteLine(<span style="color: green;">"Phương án: 1000 x "</span> + x + <span style="color: green;">" + 2000 x "</span> + y + <span style="color: green;">" + 5000 x "</span> + z);
+                <pre><code class="code-java">for (int x = 0; x <= 200; x++) {
+    for (int y = 0; y <= 100; y++) {
+        for (int z = 0; z <= 40; z++) {
+            // Kiểm tra tổng tiền của tổ hợp
+            if (x * 1000 + y * 2000 + z * 5000 == 200000) {
+                Console.WriteLine("Phương án: 1000 x " + x + " + 2000 x " + y + " + 5000 x " + z);
             }
         }
     }
@@ -4267,14 +4230,14 @@ end for
             <span id="arrow31-2" class="arrow-button" onclick="toggleStepContent('step31-2', 'arrow31-2')">▶</span> 
             <strong>Mã chương trình đầy đủ</strong>
             <div id="step31-2" class="toggle-step">
-                <pre><code class="code-java"><span style="color: purple;">public class</span> CurrencyCombinations {
-    <span style="color: purple;">static void</span> main(string[] args) {
-        <span style="color: green;">// Duyệt qua tất cả các số lượng của ba loại tiền</span>
-        <span style="color: purple;">for</span> (<span style="color: black;">int</span> x = <span style="color: blue;">0</span>; x <= <span style="color: blue;">200</span>; x++) {
-            <span style="color: purple;">for</span> (<span style="color: black;">int</span> y = <span style="color: blue;">0</span>; y <= <span style="color: blue;">100</span>; y++) {
-                <span style="color: purple;">for</span> (<span style="color: black;">int</span> z = <span style="color: blue;">0</span>; z <= <span style="color: blue;">40</span>; z++) {
-                    <span style="color: purple;">if</span> (x * <span style="color: blue;">1000</span> + y * <span style="color: blue;">2000</span> + z * <span style="color: blue;">5000</span> == <span style="color: blue;">200000</span>) {
-                        Console.WriteLine(<span style="color: green;">"Phương án: 1000 x "</span> + x + <span style="color: green;">" + 2000 x "</span> + y + <span style="color: green;">" + 5000 x "</span> + z);
+                <pre><code class="code-java">class CurrencyCombinations {
+    static void Main() {
+        // Duyệt qua tất cả các số lượng của ba loại tiền
+        for (int x = 0; x <= 200; x++) {
+            for (int y = 0; y <= 100; y++) {
+                for (int z = 0; z <= 40; z++) {
+                    if (x * 1000 + y * 2000 + z * 5000 == 200000) {
+                        Console.WriteLine("Phương án: 1000 x " + x + " + 2000 x " + y + " + 5000 x " + z);
                     }
                 }
             }
@@ -4401,13 +4364,11 @@ for i từ 1 đến h do
             <strong>Nhập chiều cao tam giác</strong>
             <div id="step32-1" class="toggle-step">
                 <p>Chúng ta sử dụng lớp <code>Console.ReadLine()</code> để nhập chiều cao <code>h</code> từ bàn phím, làm tham số cho độ cao của tam giác.</p>
-                <pre><code class="code-java"><span style="color: purple;">import</span> java.util.Console.ReadLine();
-
-<span style="color: purple;">public class</span> TrianglePatterns {
-    <span style="color: purple;">static void</span> main(string[] args) {
-        Console.ReadLine() scanner = <span style="color: purple;">new</span> Console.ReadLine()(System.in);
-        Console.Write(<span style="color: green;">"Nhập chiều cao h: "</span>);
-        <span style="color: black;">int</span> h = int.Parse(Console.ReadLine());
+                <pre><code class="code-java">using System;
+class TrianglePatterns {
+    static void Main() {
+Console.Write("Nhập chiều cao h: ");
+        int h = int.Parse(Console.ReadLine());
                 </code></pre>
             </div>
         </li>
@@ -4418,9 +4379,9 @@ for i từ 1 đến h do
             <div id="step32-2" class="toggle-step">
                 <p>Với tam giác cân đặc, mỗi dòng có số khoảng trắng trước <code>*</code> giảm dần và số lượng <code>*</code> tăng dần. Sử dụng <code>String.repeat</code> để in các khoảng trắng và ký tự <code>*</code>.</p>
                 <pre><code class="code-java">
-Console.WriteLine(<span style="color: green;">"Tam giác cân đặc:"</span>);
-<span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">1</span>; i <= h; i++) {
-    Console.Writef(<span style="color: green;">"%s%s\n"</span>, " ".repeat(h - i), "*".repeat(2 * i - 1));
+Console.WriteLine("Tam giác cân đặc:");
+for (int i = 1; i <= h; i++) {
+    Console.Writef("%s%s\n", " ".repeat(h - i), "*".repeat(2 * i - 1));
 }
                 </code></pre>
             </div>
@@ -4432,12 +4393,12 @@ Console.WriteLine(<span style="color: green;">"Tam giác cân đặc:"</span>);
             <div id="step32-3" class="toggle-step">
                 <p>Với tam giác cân rỗng, in dòng đầu và dòng cuối bằng ký tự <code>*</code>. Các dòng còn lại in ký tự <code>*</code> ở đầu và cuối, khoảng trống ở giữa.</p>
                 <pre><code class="code-java">
-Console.WriteLine(<span style="color: green;">"Tam giác cân rỗng:"</span>);
-<span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">1</span>; i <= h; i++) {
-    <span style="color: purple;">if</span> (i == <span style="color: blue;">1</span> || i == h) {
-        Console.Writef(<span style="color: green;">"%s%s\n"</span>, " ".repeat(h - i), "*".repeat(2 * i - 1));
-    } <span style="color: purple;">else</span> {
-        Console.Writef(<span style="color: green;">"%s*%s*\n"</span>, " ".repeat(h - i), " ".repeat(2 * i - 3));
+Console.WriteLine("Tam giác cân rỗng:");
+for (int i = 1; i <= h; i++) {
+    if (i == 1 || i == h) {
+        Console.Writef("%s%s\n", " ".repeat(h - i), "*".repeat(2 * i - 1));
+    } else {
+        Console.Writef("%s*%s*\n", " ".repeat(h - i), " ".repeat(2 * i - 3));
     }
 }
                 </code></pre>
@@ -4450,8 +4411,8 @@ Console.WriteLine(<span style="color: green;">"Tam giác cân rỗng:"</span>);
             <div id="step32-4" class="toggle-step">
                 <p>Với tam giác vuông cân đặc, mỗi dòng chứa số lượng ký tự <code>*</code> bằng số dòng đó. Sử dụng <code>String.repeat</code> để in.</p>
                 <pre><code class="code-java">
-Console.WriteLine(<span style="color: green;">"Tam giác vuông cân đặc:"</span>);
-<span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">1</span>; i <= h; i++) {
+Console.WriteLine("Tam giác vuông cân đặc:");
+for (int i = 1; i <= h; i++) {
     Console.WriteLine("*".repeat(i));
 }
                 </code></pre>
@@ -4464,12 +4425,12 @@ Console.WriteLine(<span style="color: green;">"Tam giác vuông cân đặc:"</s
             <div id="step32-5" class="toggle-step">
                 <p>Với tam giác vuông cân rỗng, in dòng đầu và dòng cuối bằng ký tự <code>*</code>. Các dòng còn lại in ký tự <code>*</code> ở đầu và cuối, khoảng trống ở giữa.</p>
                 <pre><code class="code-java">
-Console.WriteLine(<span style="color: green;">"Tam giác vuông cân rỗng:"</span>);
-<span style="color: purple;">for</span> (<span style="color: black;">int</span> i = <span style="color: blue;">1</span>; i <= h; i++) {
-    <span style="color: purple;">if</span> (i == <span style="color: blue;">1</span> || i == h) {
+Console.WriteLine("Tam giác vuông cân rỗng:");
+for (int i = 1; i <= h; i++) {
+    if (i == 1 || i == h) {
         Console.WriteLine("*".repeat(i));
-    } <span style="color: purple;">else</span> {
-        Console.Writef(<span style="color: green;">"*%s*\n"</span>, " ".repeat(i - 2));
+    } else {
+        Console.Writef("*%s*\n", " ".repeat(i - 2));
     }
 }
                 </code></pre>
