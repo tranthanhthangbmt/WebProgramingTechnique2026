@@ -234,6 +234,14 @@
       .diff-medium { background: #fef9c3; color: #854d0e; }
       .diff-hard { background: #fee2e2; color: #991b1b; }
       .button-container button.active-tab { background: #2563eb !important; color: #fff !important; border-color: #2563eb !important; }
+      @media (max-width: 768px) {
+        body { padding: 10px; }
+        #score-display, #timer-display { position: static !important; display: inline-block; margin: 0 6px 10px 0; padding: 6px 12px; font-size: 0.82rem; border-radius: 20px; }
+        .session-filter-bar { position: static !important; flex-wrap: nowrap !important; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; padding: 8px; gap: 6px; margin-bottom: 12px; }
+        .sess-btn { flex: 0 0 auto; font-size: 0.8rem; padding: 5px 10px; }
+        .cs-header { padding: 12px 14px; }
+        .cs-header h1 { font-size: 1.1rem; }
+      }
     </style>
     <div class="cs-header">
       <h1>💻 Hướng Dẫn Giải 63 Bài Tập Kỹ Thuật Lập Trình — C# (.NET 8)</h1>
@@ -4631,6 +4639,8 @@ Console.Write("Nhập chiều dài m: ");
 
 
 
+
+
 <!-----------Bài 34----------------->
 <div class="exercise-row" data-diff="easy">
     <input type="checkbox" id="completed-34" data-points="2" onclick="updateTotalScore()">
@@ -4665,7 +4675,10 @@ Console.Write("Nhập chiều dài m: ");
 </div>
 <div id="content-34-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap hoTen, mssv -&gt; In ra dinh dang -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap hoTen, mssv
+  In ra dinh dang
+KET THUC</pre>
 </div>
 <div id="content-34-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -4715,7 +4728,10 @@ class StudentProfile {
 </div>
 <div id="content-35-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; In tieu de -&gt; In dong du lieu -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  In tieu de
+  In dong du lieu
+KET THUC</pre>
 </div>
 <div id="content-35-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -4764,7 +4780,11 @@ class ReceiptFormat {
 </div>
 <div id="content-36-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap a, b -&gt; Tinh +,-,*,/ -&gt; In ket qua -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap a, b
+  Tinh +,-,*,/
+  In ket qua
+KET THUC</pre>
 </div>
 <div id="content-36-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -4817,7 +4837,11 @@ class BasicArithmetic {
 </div>
 <div id="content-37-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap r -&gt; NEU r &lt;= 0 bao loi -&gt; Tinh C, S -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap r
+  NEU r &lt;= 0 bao loi
+  Tinh C, S
+KET THUC</pre>
 </div>
 <div id="content-37-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -4867,7 +4891,10 @@ class CircleCalc {
 </div>
 <div id="content-38-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap n -&gt; NEU n % 2 == 0 in Chan NGUOC LAI in Le -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap n
+  NEU n % 2 == 0 in Chan NGUOC LAI in Le
+KET THUC</pre>
 </div>
 <div id="content-38-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -4916,7 +4943,11 @@ class ParitySafe {
 </div>
 <div id="content-39-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap total -&gt; Tinh h, m, s -&gt; In HH:MM:SS -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap total
+  Tinh h, m, s
+  In HH:MM:SS
+KET THUC</pre>
 </div>
 <div id="content-39-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -4967,7 +4998,11 @@ class TimeConverter {
 </div>
 <div id="content-40-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap a, b -&gt; Hoan doi -&gt; In a, b -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap a, b
+  Hoan doi
+  In a, b
+KET THUC</pre>
 </div>
 <div id="content-40-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5016,7 +5051,11 @@ class SwapDemo {
 </div>
 <div id="content-41-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap C -&gt; F = C * 9.0 / 5.0 + 32 -&gt; In F -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap C
+  F = C * 9.0 / 5.0 + 32
+  In F
+KET THUC</pre>
 </div>
 <div id="content-41-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5065,7 +5104,12 @@ class TempConvert {
 </div>
 <div id="content-42-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap n, k -&gt; Kiem tra bit -&gt; Bat bit -&gt; In ket qua -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap n, k
+  Kiem tra bit
+  Bat bit
+  In ket qua
+KET THUC</pre>
 </div>
 <div id="content-42-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5115,7 +5159,11 @@ class BitwiseDemo {
 </div>
 <div id="content-43-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap P, r, n -&gt; Tinh lai kep -&gt; In A -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap P, r, n
+  Tinh lai kep
+  In A
+KET THUC</pre>
 </div>
 <div id="content-43-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5166,7 +5214,11 @@ class CompoundInterest {
 </div>
 <div id="content-44-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap n -&gt; Tach a, b, c -&gt; Tong = a+b+c -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap n
+  Tach a, b, c
+  Tong = a+b+c
+KET THUC</pre>
 </div>
 <div id="content-44-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5216,7 +5268,9 @@ class Sum3Digits {
 </div>
 <div id="content-45-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; try { checked { a + 1 } } catch Overflow -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  try { checked { a + 1 } } catch Overflow
+KET THUC</pre>
 </div>
 <div id="content-45-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5269,7 +5323,11 @@ class CheckedOverflowDemo {
 </div>
 <div id="content-46-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Ham Square -&gt; Ham Cube -&gt; Goi trong Main -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Ham Square
+  Ham Cube
+  Goi trong Main
+KET THUC</pre>
 </div>
 <div id="content-46-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5317,7 +5375,10 @@ class StaticMethodsDemo {
 </div>
 <div id="content-47-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Ham RollDice -&gt; Goi 3 lan -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Ham RollDice
+  Goi 3 lan
+KET THUC</pre>
 </div>
 <div id="content-47-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5365,7 +5426,11 @@ class DiceRoll {
 </div>
 <div id="content-48-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Enum GradeLevel -&gt; Ham GetLabel -&gt; Main -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Enum GradeLevel
+  Ham GetLabel
+  Main
+KET THUC</pre>
 </div>
 <div id="content-48-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5417,7 +5482,11 @@ class EnumDemo {
 </div>
 <div id="content-49-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; x = 10 -&gt; Goi Modify(x) -&gt; In x trong/ngoai -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  x = 10
+  Goi Modify(x)
+  In x trong/ngoai
+KET THUC</pre>
 </div>
 <div id="content-49-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5467,7 +5536,11 @@ class ScopeDemo {
 </div>
 <div id="content-50-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Ham Distance -&gt; Tinh can bac hai -&gt; In ket qua -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Ham Distance
+  Tinh can bac hai
+  In ket qua
+KET THUC</pre>
 </div>
 <div id="content-50-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5516,7 +5589,11 @@ class Distance2D {
 </div>
 <div id="content-51-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; d1, d2 = Roll() -&gt; Phan loai -&gt; In ket qua -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  d1, d2 = Roll()
+  Phan loai
+  In ket qua
+KET THUC</pre>
 </div>
 <div id="content-51-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5567,7 +5644,11 @@ class TwoDiceGame {
 </div>
 <div id="content-52-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; x=10, y=25 -&gt; Swap(ref x, ref y) -&gt; In x, y -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  x=10, y=25
+  Swap(ref x, ref y)
+  In x, y
+KET THUC</pre>
 </div>
 <div id="content-52-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5617,7 +5698,12 @@ class RefSwapDemo {
 </div>
 <div id="content-53-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; TryDivMod -&gt; Neu b==0 false -&gt; Gan q, r -&gt; true -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  TryDivMod
+  Neu b==0 false
+  Gan q, r
+  true
+KET THUC</pre>
 </div>
 <div id="content-53-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5669,7 +5755,10 @@ class OutDivMod {
 </div>
 <div id="content-54-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; 3 ham Area cung ten -&gt; Goi thu trong Main -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  3 ham Area cung ten
+  Goi thu trong Main
+KET THUC</pre>
 </div>
 <div id="content-54-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5718,7 +5807,10 @@ class AreaOverload {
 </div>
 <div id="content-55-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Ham Generic &lt;T&gt; -&gt; Goi voi int va string -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Ham Generic &lt;T&gt;
+  Goi voi int va string
+KET THUC</pre>
 </div>
 <div id="content-55-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5766,7 +5858,10 @@ class GenericDemo {
 </div>
 <div id="content-56-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; NEU n&lt;=1 tra 1 -&gt; NGUOC LAI n * Fact(n-1) -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  NEU n&lt;=1 tra 1
+  NGUOC LAI n * Fact(n-1)
+KET THUC</pre>
 </div>
 <div id="content-56-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5815,7 +5910,11 @@ class RecursionBasics {
 </div>
 <div id="content-57-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Base Case -&gt; Goi de quy -&gt; In ket qua -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Base Case
+  Goi de quy
+  In ket qua
+KET THUC</pre>
 </div>
 <div id="content-57-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5864,7 +5963,11 @@ class RecursionAdvanced {
 </div>
 <div id="content-58-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap kwh -&gt; Tinh luy tien 4 bac -&gt; In tien -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap kwh
+  Tinh luy tien 4 bac
+  In tien
+KET THUC</pre>
 </div>
 <div id="content-58-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5916,7 +6019,12 @@ class ElectricityBill {
 </div>
 <div id="content-59-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Nhap w, h -&gt; Guard &lt;= 0 -&gt; Tinh BMI -&gt; Xep loai -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Nhap w, h
+  Guard &lt;= 0
+  Tinh BMI
+  Xep loai
+KET THUC</pre>
 </div>
 <div id="content-59-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -5969,7 +6077,12 @@ class BmiCheck {
 </div>
 <div id="content-60-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Guard 1 -&gt; Guard 2 -&gt; Guard 3 -&gt; Ket qua -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Guard 1
+  Guard 2
+  Guard 3
+  Ket qua
+KET THUC</pre>
 </div>
 <div id="content-60-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -6020,7 +6133,11 @@ class ScholarshipGuard {
 </div>
 <div id="content-61-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; switch(op) -&gt; case +,-,*,/ -&gt; default bao loi -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  switch(op)
+  case +,-,*,/
+  default bao loi
+KET THUC</pre>
 </div>
 <div id="content-61-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -6074,7 +6191,11 @@ class CharCalcSwitch {
 </div>
 <div id="content-62-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; Chuan hoa -&gt; baseFee = switch -&gt; Nhan cao diem -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  Chuan hoa
+  baseFee = switch
+  Nhan cao diem
+KET THUC</pre>
 </div>
 <div id="content-62-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
@@ -6126,7 +6247,12 @@ class BotTollSwitch {
 </div>
 <div id="content-63-pseudocode" class="content-section">
     <h3>Pseudocode và Phân tích:</h3>
-    <pre>BAT DAU -&gt; unit = GetDrinkPrice -&gt; extra = GetSizeSurcharge -&gt; Guard -&gt; Tinh tong -&gt; KET THUC</pre>
+    <pre>BAT DAU
+  unit = GetDrinkPrice
+  extra = GetSizeSurcharge
+  Guard
+  Tinh tong
+KET THUC</pre>
 </div>
 <div id="content-63-huong-dan-viet-code" class="content-section">
     <h3>Hướng dẫn viết code C# (.NET 8):</h3>
