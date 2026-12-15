@@ -2960,3 +2960,30 @@ if (typeof window !== 'undefined') {
   window.generateInteractiveWorkspace = generateInteractiveWorkspace;
   window.getStoredExerciseSubmissions = getStoredExerciseSubmissions;
 }
+
+// Buổi 10 Self-Review
+if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
+  INTERACTIVE_EXERCISES['10'] = [
+    {
+      id: 'b10-sr1',
+      title: 'Điền vào chỗ trống: Vòng lặp do...while & while',
+      prompt: 'Hoàn thiện vòng lặp kiểm tra nhập liệu điểm hợp lệ [0, 10]:',
+      blanks: ['do', 'while'],
+      template: '___ { Console.Write("Nhap diem: "); } ___ (diem < 0 || diem > 10);'
+    },
+    {
+      id: 'b10-sr2',
+      title: 'Điền vào chỗ trống: break & continue',
+      prompt: 'Dùng từ khóa phù hợp để bỏ qua số chẵn và dừng khi gặp số âm:',
+      blanks: ['continue', 'break'],
+      template: 'if (x % 2 == 0) ___; if (x < 0) ___;'
+    },
+    {
+      id: 'b10-sr3',
+      title: 'Điền vào chỗ trống: Vòng lặp for chuẩn',
+      prompt: 'Duyệt i từ 1 đến n (bao gồm n):',
+      blanks: ['int i = 1', 'i <= n', 'i++'],
+      template: 'for (___; ___; ___) { sum += i; }'
+    }
+  ];
+}

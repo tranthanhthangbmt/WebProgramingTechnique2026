@@ -1,0 +1,848 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\definecolor{UniNavy}{RGB}{15, 23, 42}
+\definecolor{CSharpBlue}{RGB}{37, 99, 235}
+\definecolor{CSharpPurple}{RGB}{126, 34, 206}
+\definecolor{SoftBg}{RGB}{248, 250, 252}
+\definecolor{WarnRed}{RGB}{220, 38, 38}
+\definecolor{OkGreen}{RGB}{22, 163, 74}
+
+\setbeamercolor{palette primary}{bg=UniNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=CSharpBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=CSharpPurple,fg=white}
+\setbeamercolor{frametitle}{bg=UniNavy,fg=white}
+\setbeamercolor{block title}{bg=CSharpBlue,fg=white}
+\setbeamercolor{block body}{bg=SoftBg,fg=UniNavy}
+\setbeamercolor{block title alerted}{bg=WarnRed,fg=white}
+\setbeamercolor{block body alerted}{bg=SoftBg,fg=UniNavy}
+\setbeamercolor{block title example}{bg=OkGreen,fg=white}
+\setbeamercolor{block body example}{bg=SoftBg,fg=UniNavy}
+
+\lstdefinelanguage{CSharp}{
+  morekeywords={using,namespace,class,static,void,int,double,decimal,bool,string,char,const,if,else,switch,case,default,break,continue,return,for,while,do,foreach,in,out,ref,true,false,null,var},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+\lstset{
+  language=CSharp,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{CSharpBlue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{OkGreen},
+  backgroundcolor=\color{SoftBg},
+  frame=single,
+  rulecolor=\color{lightgray},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+\title[Buổi 10: Vòng Lặp C\# (.NET 8)]{Chương 4 (Phần 3): Cấu Trúc Lặp\\(\texttt{while}, \texttt{do...while}, \texttt{for}, \texttt{break} \& \texttt{continue})}
+\subtitle{Học phần: Kỹ thuật Lập trình (4 Tín chỉ) — Đề cương CNTT.2026.27 (Mục 4.7–4.11)}
+\author[Khoa CNTT — ĐH Đông Á]{Khoa Công nghệ Thông tin — Trường Đại học Đông Á (UDA)}
+\date[IT26M — 2026]{Lớp IT26M • Khóa 2026 • Thời lượng: 135 phút (3 Tiết)}
+
+\begin{document}
+
+% ==================== SLIDE 01 ====================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ==================== SLIDE 02 ====================
+\begin{frame}{Động Lực Bài Học: Tại Sao Cần Vòng Lặp (Iteration)?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Hạn chế ở Buổi 08–09 (Chạy 1 lượt)}
+        \begin{itemize}
+          \item Chương trình chỉ chạy từ trên xuống 1 lần rồi tự tắt.
+          \item Ở Mini-Lab Quầy Đồ Uống Buổi 09, nếu quán có 10 khách mua liên tiếp, chẳng lẽ phải tắt bật app 10 lần?
+          \item Tính tổng $1 + 2 + \dots + 1000$ không thể viết 1000 dòng lệnh cộng!
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Sức mạnh của Vòng lặp (Iteration)}
+        \begin{itemize}
+          \item Thực thi lặp lại một khối lệnh hàng triệu lần trong tích tắc.
+          \item Giữ Menu chạy liên tục cho tới khi người dùng chọn \texttt{0} (Thoát).
+          \item Nền tảng cho xử lý Mảng, Chuỗi, File và Collections ở các buổi sau.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 03 ====================
+\begin{frame}{Mục Tiêu Bài Học (CLOs 10.1–10.4) \& Tiến Trình 135 Phút}
+  \begin{block}{4 Chuẩn đầu ra Buổi 10 (Đề cương Mục 4.7–4.11)}
+    \begin{itemize}
+      \item \textbf{CLO 10.1:} Trình bày cú pháp, Flowchart / UML Activity và luồng chạy của \texttt{while}, \texttt{do...while}, \texttt{for}.
+      \item \textbf{CLO 10.2:} Chọn đúng mô hình: Biết trước số lần (\texttt{for}), Lính canh (\texttt{while}), Chạy ít nhất 1 lần (\texttt{do...while}).
+      \item \textbf{CLO 10.3:} Phân biệt \texttt{break} vs \texttt{continue}; nhận diện lỗi Lặp vô tận và Off-by-One.
+      \item \textbf{CLO 10.4:} Cài đặt Tính tổng/tích, Lãi kép, Số nguyên tố, Tách chữ số \& Vòng lặp lồng nhau.
+    \end{itemize}
+  \end{block}
+  \begin{table}
+    \centering\small
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Tiết 1 (45')} & \textbf{Tiết 2 (45')} & \textbf{Tiết 3 (45')} \\
+      \midrule
+      \texttt{while} (Counter/Sentinel) \& \texttt{do...while} & \texttt{for}, \texttt{break} vs \texttt{continue} \& Nested & Case Study, Mini-Lab Menu Lặp \& Ôn thi \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ==================== SLIDE 04 ====================
+\begin{frame}[fragile]{Mục 4.8: Vòng Lặp \texttt{while} \& 4 Mảnh Ghép Sống Còn}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{lstlisting}
+// 1. Khoi tao bien dieu khien
+int i = 1;
+// 2. Dieu kien lap (kiem tra TRUOC)
+while (i <= 5)
+{
+    // 3. Than vong lap
+    Console.Write(i + " ");
+    // 4. Cap nhat bien dieu khien
+    i++;
+}
+// Output: 1 2 3 4 5
+      \end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Nguyên lý Tiền kiểm (Pre-test)}
+        \begin{itemize}
+          \item Kiểm tra điều kiện \textbf{trước} mỗi lượt.
+          \item Nếu điều kiện sai ngay từ đầu $\to$ thân vòng lặp chạy \textbf{0 lần}.
+          \item Bắt buộc đủ 4 mảnh ghép: Khởi tạo, Điều kiện, Thân, Cập nhật.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 05 ====================
+\begin{frame}{Sơ Đồ Khối Flowchart \& UML Activity Cho \texttt{while} (Fig. 5.7)}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Luồng điều khiển \texttt{while (condition)}}
+        \begin{enumerate}
+          \item Đi vào hình thoi kiểm tra \texttt{condition}.
+          \item Nhánh \textbf{Đúng (True)}: Thực hiện Thân vòng lặp $\to$ quay mũi tên ngược lên trước hình thoi.
+          \item Nhánh \textbf{Sai (False)}: Thoát khỏi vòng lặp, đi tiếp lệnh phía dưới.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{Mẹo vẽ thi CLO3}
+        \begin{itemize}
+          \item Luôn gắn nhãn \textbf{Đúng / Sai} trên 2 mũi tên ra từ hình thoi.
+          \item Mũi tên quay vòng phải chỉ lên \textbf{trước} khối điều kiện, không bỏ lửng.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 06 ====================
+\begin{frame}[fragile]{Mô Hình 1: Counter-Controlled Iteration (Biết Trước N Lần)}
+  \begin{lstlisting}
+// Tinh tong S(n) = 1 + 2 + ... + n bang while (Deitel Fig. 5.9)
+Console.Write("Nhap n: ");
+int n = int.Parse(Console.ReadLine());
+int sum = 0;
+int i = 1;
+while (i <= n)
+{
+    sum += i;
+    i++;
+}
+Console.WriteLine($"Tong S({n}) = {sum}");
+  \end{lstlisting}
+  \begin{block}{Đặc trưng}
+    Dùng biến đếm \texttt{i} tăng đều sau mỗi lượt cho tới khi đạt ngưỡng \texttt{n}.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 07 ====================
+\begin{frame}[fragile]{Mô Hình 2: Sentinel-Controlled Iteration (Giá Trị Lính Canh)}
+  \begin{lstlisting}
+// Nhap diem lien tuc den khi nhap -1 de dung (Deitel Fig. 5.10-5.11)
+int total = 0, count = 0;
+Console.Write("Nhap diem (-1 de dung): ");
+int grade = int.Parse(Console.ReadLine());
+while (grade != -1)
+{
+    total += grade;
+    count++;
+    Console.Write("Nhap diem tiep (-1 de dung): ");
+    grade = int.Parse(Console.ReadLine());
+}
+  \end{lstlisting}
+  \begin{block}{Khi nào dùng?}
+    Khi \textbf{chưa biết trước} số lượng phần tử đầu vào; dùng giá trị đặc biệt (\texttt{-1}, \texttt{0}, \texttt{"exit"}) làm cờ dừng.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 08 ====================
+\begin{frame}[fragile]{Bẫy Tử Huyệt \#1: Vòng Lặp Vô Tận (Ngân Hàng CLO2 \#5)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Lỗi quên cập nhật biến điều khiển}
+        \begin{lstlisting}
+int i = 1;
+while (i <= 5)
+{
+    Console.WriteLine(i);
+    // QUEN i++; -> i mai bang 1!
+}
+        \end{lstlisting}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Phân tích lỗi logic (CLO2 \#5)}
+        \begin{itemize}
+          \item Điều kiện \texttt{i <= 5} luôn đúng vĩnh viễn.
+          \item Chương trình treo, ngốn 100\% CPU (Infinite Loop).
+          \item Tương tự nếu cập nhật sai hướng (vd \texttt{i--} thay vì \texttt{i++}).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 09 ====================
+\begin{frame}[fragile]{Bẫy Tử Huyệt \#2: Chia Cho 0 Trong Vòng Lặp Sentinel}
+  \begin{lstlisting}
+// Neu nguoi dung nhap -1 ngay lan dau -> count == 0!
+if (count != 0)
+{
+    double average = (double)total / count;
+    Console.WriteLine($"Diem trung binh ({count} mon): {average:F2}");
+}
+else
+{
+    Console.WriteLine("Chua co diem nao duoc nhap!");
+}
+  \end{lstlisting}
+  \begin{alertblock}{Lưu ý Deitel Fig. 5.11}
+    Luôn kiểm tra \texttt{count != 0} trước khi chia và ép kiểu \texttt{(double)total / count} để tránh mất phần thập phân.
+  \end{alertblock}
+\end{frame}
+
+% ==================== SLIDE 10 ====================
+\begin{frame}[fragile]{Mục 4.9: Vòng Lặp \texttt{do...while} (Hậu Kiểm — Fig. 6.7–6.8)}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{lstlisting}
+int i = 1;
+do
+{
+    Console.Write(i + " ");
+    i++;
+} while (i <= 5); // BAT BUOC CO DAU ';'
+// Output: 1 2 3 4 5
+      \end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Đặc trưng Post-test}
+        \begin{itemize}
+          \item Chạy thân vòng lặp \textbf{trước}, kiểm tra điều kiện \textbf{sau}.
+          \item Đảm bảo chạy \textbf{tối thiểu 1 lần} dù điều kiện sai ngay từ đầu.
+          \item \textbf{Bẫy cú pháp:} Hay quên dấu chấm phẩy \texttt{;} sau \texttt{while(...);}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 11 ====================
+\begin{frame}[fragile]{Ứng Dụng Vàng Của \texttt{do...while}: Menu Lặp \& Ép Nhập Liệu}
+  \begin{lstlisting}
+int choice;
+do
+{
+    Console.WriteLine("1. Tinh tong | 2. Kiem tra SNT | 0. Thoat");
+    Console.Write("Chon: ");
+    if (!int.TryParse(Console.ReadLine(), out choice)) choice = -1;
+    // Xu ly switch(choice) ...
+} while (choice != 0);
+  \end{lstlisting}
+  \begin{exampleblock}{Tại sao chọn \texttt{do...while}?}
+    Menu luôn cần hiển thị ít nhất 1 lần cho người dùng chọn trước khi xét điều kiện lặp lại \texttt{choice != 0}.
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 12 ====================
+\begin{frame}[fragile]{Ép Nhập Dữ Liệu Hợp Lệ (Input Validation) Với \texttt{do...while}}
+  \begin{lstlisting}
+double gpa;
+bool ok;
+do
+{
+    Console.Write("Nhap GPA [0..10]: ");
+    ok = double.TryParse(Console.ReadLine(), out gpa) && gpa >= 0 && gpa <= 10;
+    if (!ok) Console.WriteLine("Sai! Vui long nhap lai.");
+} while (!ok);
+  \end{lstlisting}
+  \begin{block}{Lợi ích thực tế}
+    Kết hợp \texttt{TryParse} (Buổi 7–8) với \texttt{do...while} giúp chương trình không bao giờ crash khi người dùng gõ chữ hoặc số âm.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 13 ====================
+\begin{frame}[fragile]{Đối Chiếu Nhanh: \texttt{while} vs \texttt{do...while}}
+  \begin{table}
+    \centering\small
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Tiêu chí} & \textbf{\texttt{while (cond)}} & \textbf{\texttt{do \{ ... \} while (cond);}} \\
+      \midrule
+      Thời điểm kiểm tra & Trước khi vào thân (Pre-test) & Sau khi chạy thân (Post-test) \\
+      Số lần chạy tối thiểu & \textbf{0 lần} (nếu sai ngay đầu) & \textbf{1 lần} (luôn chạy ít nhất 1 lượt) \\
+      Dấu chấm phẩy \texttt{;} & Không đặt sau \texttt{while(cond)} & \textbf{Bắt buộc} có \texttt{;} cuối \texttt{while(cond);} \\
+      Ứng dụng điển hình & Đọc file, Sentinel \texttt{-1}, đếm & Menu lặp, ép nhập liệu hợp lệ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ==================== SLIDE 14 ====================
+\begin{frame}[fragile]{Checkpoint Tiết 1 (10 Phút): Trace Tay Vòng Lặp \texttt{while}}
+  \begin{lstlisting}
+int n = 4729, count = 0, sumDigits = 0;
+while (n > 0)
+{
+    sumDigits += n % 10;
+    n /= 10;
+    count++;
+}
+Console.WriteLine($"So chu so = {count}, Tong chu so = {sumDigits}");
+  \end{lstlisting}
+  \begin{block}{Hãy điền bảng Trace tay từng bước}
+    Lượt 1: \texttt{n=472, sum=9, count=1} $\to$ Lượt 2: \texttt{n=47, sum=11, count=2} $\to$ Lượt 3: \texttt{n=4, sum=15, count=3} $\to$ Lượt 4: \texttt{n=0, sum=22, count=4}.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 15 ====================
+\begin{frame}{Tổng Kết Tiết 1 \& Cầu Nối Sang Tiết 2}
+  \begin{block}{3 Điểm chốt Tiết 1}
+    \begin{itemize}
+      \item Vòng lặp \texttt{while}: Tiền kiểm (0 hoặc nhiều lần), hợp với Sentinel \texttt{-1} và bắt buộc cập nhật biến điều khiển.
+      \item Vòng lặp \texttt{do...while}: Hậu kiểm (ít nhất 1 lần), hợp với Menu lặp và Input Validation.
+      \item Luôn kiểm tra \texttt{count != 0} trước khi chia trung bình.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Tiết 2 sắp tới}
+    Giải phẫu vòng lặp \texttt{for (init; cond; update)}, Bảng lãi kép, \texttt{break} vs \texttt{continue} và Vòng lặp lồng nhau!
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 16 ====================
+\begin{frame}[fragile]{Mục 4.7: Giải Phẫu Vòng Lặp \texttt{for} (Deitel Fig. 6.2–6.3)}
+  \begin{lstlisting}
+//   (1) Khoi tao  (2) Dieu kien  (4) Cap nhat
+for (int i = 1;    i <= 5;        i++)
+{
+    // (3) Than vong lap
+    Console.Write(i + " ");
+}
+// Thu tu thuc thi: (1) -> (2) -> (3) -> (4) -> (2) -> (3) -> (4)...
+  \end{lstlisting}
+  \begin{block}{4 vùng trong tiêu đề \texttt{for}}
+    Gom trọn Khởi tạo, Điều kiện và Cập nhật lên cùng 1 dòng tiêu đề giúp rất khó bị quên cập nhật biến đếm như \texttt{while}.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 17 ====================
+\begin{frame}{Sơ Đồ UML Activity Diagram Cho \texttt{for} (Fig. 6.4)}
+  \begin{block}{Luồng thực thi chuẩn của \texttt{for}}
+    \begin{enumerate}
+      \item Thực hiện \textbf{Khởi tạo} (\texttt{int i = 1}) đúng 1 lần duy nhất.
+      \item Kiểm tra \textbf{Điều kiện} (\texttt{i <= 5}): nếu Sai $\to$ thoát vòng lặp.
+      \item Nếu Đúng $\to$ chạy \textbf{Thân vòng lặp}.
+      \item Thực hiện \textbf{Cập nhật} (\texttt{i++}) rồi quay lại Bước 2.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 18 ====================
+\begin{frame}[fragile]{Phạm Vi Biến Đếm \& Bước Nhảy Linh Hoạt Trong \texttt{for}}
+  \begin{lstlisting}
+// Dem nguoc tu 10 ve 1
+for (int i = 10; i >= 1; i--) Console.Write(i + " ");
+
+// Buoc nhay chan: 2, 4, 6, 8, 10
+for (int i = 2; i <= 10; i += 2) Console.Write(i + " ");
+  \end{lstlisting}
+  \begin{alertblock}{Lỗi phạm vi biến đếm (Scope)}
+    Biến \texttt{i} khai báo trong \texttt{for (int i = 0; ...)} chỉ tồn tại bên trong vòng lặp \texttt{for}; ra ngoài dấu \texttt{\}} sẽ báo lỗi \texttt{CS0103}.
+  \end{alertblock}
+\end{frame}
+
+% ==================== SLIDE 19 ====================
+\begin{frame}[fragile]{Lỗi Lệch 1 Đơn Vị (Off-by-One: \texttt{<} vs \texttt{<=})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Chạy thiếu 1 lượt (9 lần)}
+        \begin{lstlisting}
+for (int i = 1; i < 10; i++)
+    sum += i; // Chi cong 1..9!
+        \end{lstlisting}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Chạy đủ 10 lượt}
+        \begin{lstlisting}
+for (int i = 1; i <= 10; i++)
+    sum += i; // Cong du 1..10!
+        \end{lstlisting}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \begin{block}{Quy tắc kiểm tra nhanh}
+    Từ \texttt{0} đến \texttt{n - 1} dùng \texttt{< n} (đúng \texttt{n} lượt). Từ \texttt{1} đến \texttt{n} dùng \texttt{<= n} (đúng \texttt{n} lượt).
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 20 ====================
+\begin{frame}[fragile]{Ví Dụ Giáo Trình: Tính Tổng Các Số Chẵn (Fig. 6.5)}
+  \begin{lstlisting}
+int sumEven = 0;
+for (int number = 2; number <= 20; number += 2)
+{
+    sumEven += number;
+}
+Console.WriteLine($"Tong cac so chan 2..20 = {sumEven}"); // 110
+  \end{lstlisting}
+  \begin{block}{Tối ưu bước nhảy}
+    Tăng \texttt{number += 2} giúp giảm một nửa số lần lặp so với chạy từng bước \texttt{1} rồi kiểm tra \texttt{if (number \% 2 == 0)}.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 21 ====================
+\begin{frame}[fragile]{Case Study Giáo Trình: Bảng Lãi Kép 10 Năm (Fig. 6.6)}
+  \begin{lstlisting}
+decimal principal = 1000.00m;
+double rate = 0.05;
+Console.WriteLine($"{"Nam",4}{"So du cuoi nam",20}");
+for (int year = 1; year <= 10; year++)
+{
+    decimal amount = principal * (decimal)Math.Pow(1.0 + rate, year);
+    Console.WriteLine($"{year,4}{amount,20:N2}");
+}
+  \end{lstlisting}
+  \begin{block}{Kỹ thuật căn lề cột}
+    \texttt{\{year,4\}} căn phải 4 ký tự; \texttt{\{amount,20:N2\}} căn phải 20 ký tự với 2 số lẻ thập phân.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 22 ====================
+\begin{frame}[fragile]{Mục 4.10: Câu Lệnh \texttt{break} Trong Vòng Lặp (Fig. 6.13)}
+  \begin{lstlisting}
+for (int count = 1; count <= 10; count++)
+{
+    if (count == 5)
+        break; // Thoat HAN khoi vong lap ngay lap tuc!
+    Console.Write($"{count} ");
+}
+// Output: 1 2 3 4
+  \end{lstlisting}
+  \begin{block}{Ứng dụng thực tế của \texttt{break}}
+    Dừng tìm kiếm ngay khi vừa thấy phần tử đầu tiên thỏa mãn (ví dụ tìm ước số để kết luận không phải số nguyên tố).
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 23 ====================
+\begin{frame}[fragile]{Mục 4.11: Câu Lệnh \texttt{continue} Trong Vòng Lặp (Fig. 6.14)}
+  \begin{lstlisting}
+for (int count = 1; count <= 10; count++)
+{
+    if (count == 5)
+        continue; // Bo qua phan du luot 5, nhay sang count++ (6)!
+    Console.Write($"{count} ");
+}
+// Output: 1 2 3 4 6 7 8 9 10
+  \end{lstlisting}
+  \begin{block}{Vai trò của \texttt{continue}}
+    Không thoát vòng lặp mà chỉ bỏ qua phần lệnh phía dưới của \textbf{lượt hiện tại}, chuyển sang lượt kế tiếp.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 24 ====================
+\begin{frame}[fragile]{Cảnh Báo Tử Huyệt: \texttt{continue} Trong \texttt{while} Dễ Lặp Vô Tận!}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Bẫy lặp vô tận}
+        \begin{lstlisting}
+int i = 0;
+while (i < 10)
+{
+    if (i == 5) continue; // TREO!
+    Console.Write(i);
+    i++; // Khong bao gio chay khi i==5
+}
+        \end{lstlisting}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Cách khắc phục}
+        \begin{itemize}
+          \item Với \texttt{for}, \texttt{continue} tự nhảy lên phần cập nhật \texttt{i++} nên rất an toàn.
+          \item Với \texttt{while}, phải cập nhật \texttt{i++} \textbf{trước} lệnh \texttt{continue}.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 25 ====================
+\begin{frame}{Đáp Án Chuẩn Thi CLO2 \#3: Phân Biệt \texttt{break} vs \texttt{continue}}
+  \begin{table}
+    \centering\small
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Tiêu chí} & \textbf{\texttt{break}} & \textbf{\texttt{continue}} \\
+      \midrule
+      Tác động luồng & Chấm dứt \textbf{toàn bộ} vòng lặp ngay & Chỉ bỏ qua \textbf{lượt hiện tại} \\
+      Vị trí nhảy tới & Lệnh ngay sau dấu \texttt{\}} của vòng lặp & Phần kiểm tra/cập nhật lượt tiếp theo \\
+      Dùng trong \texttt{switch} & Bắt buộc kết thúc mỗi \texttt{case} & Không dùng cho \texttt{switch} \\
+      Rủi ro với \texttt{while} & An toàn (thoát hẳn) & Dễ lặp vô tận nếu bỏ qua bước \texttt{i++} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ==================== SLIDE 26 ====================
+\begin{frame}{Đáp Án Chuẩn Thi CLO2 \#2: Khi Nào Dùng \texttt{for}, \texttt{while}, \texttt{do...while}?}
+  \begin{table}
+    \centering\small
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Loại vòng lặp} & \textbf{Điều kiện chọn chuẩn mực} & \textbf{Ví dụ điển hình} \\
+      \midrule
+      \texttt{for} & Biết trước số lần lặp hoặc có biến đếm chạy đều & Tổng $1..N$, Bảng cửu chương, Lãi kép \\
+      \texttt{while} & Chưa biết số lần lặp; có thể chạy 0 lần (tiền kiểm) & Nhập tới \texttt{-1}, tách chữ số \texttt{n > 0} \\
+      \texttt{do...while} & Chưa biết số lần nhưng \textbf{phải chạy ít nhất 1 lần} & Menu lặp, ép nhập liệu hợp lệ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ==================== SLIDE 27 ====================
+\begin{frame}[fragile]{Vòng Lặp Lồng Nhau (Nested Loops) — Khái Niệm}
+  \begin{lstlisting}
+// Vong ngoai dieu khien SO DONG (i), vong trong dieu khien SO COT (j)
+for (int i = 1; i <= 3; i++)
+{
+    for (int j = 1; j <= 5; j++)
+    {
+        Console.Write("* ");
+    }
+    Console.WriteLine(); // Xuong dong sau khi in xong 1 hang
+}
+  \end{lstlisting}
+  \begin{block}{Nguyên lý nhân}
+    Vòng ngoài chạy $M$ lần, vòng trong chạy $N$ lần $\implies$ tổng số lượt thực thi bên trong là $M \times N$.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 28 ====================
+\begin{frame}[fragile]{4 Bẫy Lỗi Kinh Điển Với Vòng Lặp (CLO2 \& CLO5)}
+  \begin{enumerate}
+    \item \textbf{Dấu \texttt{;} sau \texttt{for (int i = 0; i < 5; i++);} :} Tạo vòng lặp rỗng, thân \texttt{\{\}} phía dưới chỉ chạy đúng 1 lần!
+    \item \textbf{Sửa biến đếm \texttt{i} trong thân \texttt{for}:} Gây nhảy cóc hoặc lặp vô tận khó kiểm soát.
+    \item \textbf{Khởi tạo biến tổng/tích sai chỗ:} Đặt \texttt{int sum = 0;} bên trong vòng lặp khiến \texttt{sum} bị reset về 0 mỗi lượt!
+    \item \textbf{So sánh số thực trong điều kiện lặp:} Tránh \texttt{for (double x = 0.1; x != 1.0; x += 0.1)} vì sai số IEEE-754.
+  \end{enumerate}
+\end{frame}
+
+% ==================== SLIDE 29 ====================
+\begin{frame}[fragile]{Checkpoint Tiết 2 (8 Phút): Trace Bẫy Dấu \texttt{;} \& \texttt{continue}}
+  \begin{lstlisting}
+int sum = 0;
+for (int i = 1; i <= 6; i++)
+{
+    if (i % 2 == 0) continue;
+    if (i == 5) break;
+    sum += i;
+}
+Console.WriteLine($"sum = {sum}");
+  \end{lstlisting}
+  \begin{exampleblock}{Đáp án Trace nhanh}
+    \texttt{i=1}: cộng 1 (\texttt{sum=1}); \texttt{i=2}: \texttt{continue}; \texttt{i=3}: cộng 3 (\texttt{sum=4}); \texttt{i=4}: \texttt{continue}; \texttt{i=5}: \texttt{break} $\implies$ In \texttt{sum = 4}.
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 30 ====================
+\begin{frame}{Tổng Kết Tiết 2 \& Cầu Nối Sang Tiết 3}
+  \begin{block}{Điểm nhấn Tiết 2}
+    \begin{itemize}
+      \item \texttt{for}: Gọn 4 phần trên 1 dòng, hợp lặp đếm biết trước số lượt.
+      \item \texttt{break} (thoát hẳn) vs \texttt{continue} (bỏ qua lượt hiện tại).
+      \item Nắm chắc Bảng chọn 3 vòng lặp (CLO2 \#2) và Nested Loops.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Tiết 3: Thực chiến Case Study \& Mini-Lab}
+    Xây dựng Kiểm tra Số Nguyên Tố, In Tam Giác Sao, và Mini-Lab Menu Lặp \texttt{do...while} + \texttt{switch}!
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 31 ====================
+\begin{frame}[fragile]{Case Study 1: Kiểm Tra Số Nguyên Tố Tối Ưu ($\sqrt{n}$ + \texttt{break})}
+  \begin{lstlisting}
+static bool IsPrime(int n)
+{
+    if (n < 2) return false;
+    if (n == 2) return true;
+    if (n % 2 == 0) return false;
+    for (int i = 3; i * i <= n; i += 2)
+    {
+        if (n % i == 0) return false; // Dung ngay khi thay uoc!
+    }
+    return true;
+}
+  \end{lstlisting}
+  \begin{block}{Tối ưu thuật toán}
+    Chỉ cần kiểm tra tới $\sqrt{n}$ (\texttt{i * i <= n}) và nhảy bước lẻ \texttt{i += 2}, giảm thời gian chạy từ $O(n)$ xuống $O(\sqrt{n})$.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 32 ====================
+\begin{frame}[fragile]{Case Study 2: Tìm Ước Chung Lớn Nhất (Thuật Toán Euclid)}
+  \begin{lstlisting}
+static int Gcd(int a, int b)
+{
+    a = Math.Abs(a);
+    b = Math.Abs(b);
+    while (b != 0)
+    {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+  \end{lstlisting}
+  \begin{block}{Tại sao dùng \texttt{while}?}
+    Không biết trước cần bao nhiêu bước chia lấy dư để \texttt{b} về \texttt{0}, nên \texttt{while (b != 0)} là lựa chọn tự nhiên nhất.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 33 ====================
+\begin{frame}[fragile]{Case Study 3: In Tam Giác Vuông Cân \& Tam Giác Cân (Nested \texttt{for})}
+  \begin{lstlisting}
+static void PrintRightTriangle(int h)
+{
+    for (int i = 1; i <= h; i++)
+    {
+        for (int j = 1; j <= i; j++)
+            Console.Write("* ");
+        Console.WriteLine();
+    }
+}
+  \end{lstlisting}
+  \begin{block}{Quy luật chỉ số}
+    Dòng thứ \texttt{i} in đúng \texttt{i} dấu sao (\texttt{j} chạy từ \texttt{1} tới \texttt{i}).
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 34 ====================
+\begin{frame}[fragile]{Case Study 4: In Bảng Cửu Chương 2..9}
+  \begin{lstlisting}
+for (int i = 2; i <= 9; i++)
+{
+    Console.WriteLine($"--- Bang cuu chuong {i} ---");
+    for (int j = 1; j <= 10; j++)
+    {
+        Console.WriteLine($"{i} x {j,2} = {i * j,2}");
+    }
+}
+  \end{lstlisting}
+  \begin{block}{Ghi nhớ}
+    Vòng ngoài chạy 8 bảng (\texttt{2..9}), mỗi bảng chạy vòng trong 10 phép nhân (\texttt{1..10}).
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 35 ====================
+\begin{frame}[fragile]{Case Study 5: Phân Tích Kết Quả Thi (Sentinel \texttt{-1})}
+  \begin{lstlisting}
+int passed = 0, failed = 0, count = 0;
+while (true)
+{
+    Console.Write("Nhap ket qua (1=Dat, 2=Rot, -1=Dung): ");
+    if (!int.TryParse(Console.ReadLine(), out int res)) continue;
+    if (res == -1) break;
+    if (res == 1) { passed++; count++; }
+    else if (res == 2) { failed++; count++; }
+    else Console.WriteLine("Chi nhap 1, 2 hoac -1!");
+}
+Console.WriteLine($"Tong={count} | Dat={passed} | Rot={failed}");
+  \end{lstlisting}
+\end{frame}
+
+% ==================== SLIDE 36 ====================
+\begin{frame}{Mini-Lab Tại Lớp (20 Phút): Hệ Thống Menu Lặp \texttt{do...while} + \texttt{switch}}
+  \begin{block}{Yêu cầu kiến trúc Boss–Worker (.NET 8)}
+    \begin{itemize}
+      \item \textbf{Main():} Dùng \texttt{do...while (choice != 0)} giữ Menu chạy liên tục nhiều lượt, đọc bằng \texttt{int.TryParse}.
+      \item \textbf{Chức năng 1:} Tính tổng lũy thừa $S(n) = 1^3 + 2^3 + \dots + n^3$ (\texttt{long SumCubes(int n)}).
+      \item \textbf{Chức năng 2:} Kiểm tra Số Nguyên Tố \texttt{bool IsPrime(int n)} và liệt kê các SNT $\le N$.
+      \item \textbf{Chức năng 3:} Đảo ngược số nguyên dương \texttt{int ReverseInt(int n)} (vd \texttt{1234 -> 4321}).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 37 ====================
+\begin{frame}{Mini-Lab — Bảng Test Cases Kiểm Thử Bắt Buộc}
+  \begin{table}
+    \centering\small
+    \begin{tabular}{llll}
+      \toprule
+      \textbf{Test Case} & \textbf{Hàm kiểm thử} & \textbf{Đầu vào} & \textbf{Kết quả mong đợi} \\
+      \midrule
+      TC 01 & \texttt{SumCubes(n)} & \texttt{n = 3} & \texttt{36} ($1 + 8 + 27$) \\
+      TC 02 & \texttt{SumCubes(n)} & \texttt{n = 0} & \texttt{0} (hoặc Guard báo lỗi) \\
+      TC 03 & \texttt{IsPrime(n)} & \texttt{n = 1, 2, 17, 25} & \texttt{False, True, True, False} \\
+      TC 04 & \texttt{ReverseInt(n)} & \texttt{n = 12340} & \texttt{4321} \\
+      TC 05 & Menu \texttt{choice} & Nhập chữ \texttt{"abc"} & Báo lỗi, không crash, hiện lại Menu \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ==================== SLIDE 38 ====================
+\begin{frame}[fragile]{Mini-Lab — Lời Giải Mẫu (P1): Các Hàm Worker}
+  \begin{lstlisting}
+static long SumCubes(int n)
+{
+    if (n < 1) return 0;
+    long sum = 0;
+    for (int i = 1; i <= n; i++) sum += (long)i * i * i;
+    return sum;
+}
+
+static int ReverseInt(int n)
+{
+    int rev = 0;
+    while (n > 0)
+    {
+        rev = rev * 10 + (n % 10);
+        n /= 10;
+    }
+    return rev;
+}
+  \end{lstlisting}
+\end{frame}
+
+% ==================== SLIDE 39 ====================
+\begin{frame}[fragile]{Mini-Lab — Lời Giải Mẫu (P2): Vòng Lặp Menu \texttt{do...while}}
+  \begin{lstlisting}
+int choice;
+do
+{
+    Console.WriteLine("\n1. SumCubes | 2. IsPrime | 3. ReverseInt | 0. Thoat");
+    Console.Write("Chon: ");
+    if (!int.TryParse(Console.ReadLine(), out choice)) choice = -1;
+    switch (choice)
+    {
+        case 1: Console.WriteLine($"SumCubes(3) = {SumCubes(3)}"); break;
+        case 2: Console.WriteLine($"IsPrime(17) = {IsPrime(17)}"); break;
+        case 3: Console.WriteLine($"Reverse(12340) = {ReverseInt(12340)}"); break;
+        case 0: Console.WriteLine("Tam biet!"); break;
+        default: Console.WriteLine("Lua chon khong hop le!"); break;
+    }
+} while (choice != 0);
+  \end{lstlisting}
+\end{frame}
+
+% ==================== SLIDE 40 ====================
+\begin{frame}[fragile]{Bài Toán Kinh Điển: Đổi Tiền 200,000đ (3 Vòng Lặp Lồng)}
+  \begin{lstlisting}
+int count = 0;
+for (int i = 0; i <= 200; i++)          // To 1,000d
+    for (int j = 0; j <= 100; j++)      // To 2,000d
+        for (int k = 0; k <= 40; k++)   // To 5,000d
+            if (i * 1000 + j * 2000 + k * 5000 == 200000)
+                count++;
+Console.WriteLine($"Tong so phuong an: {count}");
+  \end{lstlisting}
+  \begin{block}{Tối ưu hiệu năng}
+    Có thể bỏ vòng lặp \texttt{k} và kiểm tra trực tiếp \texttt{rem >= 0 \&\& rem \% 5000 == 0} để giảm từ $O(N^3)$ xuống $O(N^2)$!
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 41 ====================
+\begin{frame}{Ngân Hàng Đề Thi Cuối Kỳ (CLO2 \#2, \#3, \#5)}
+  \begin{block}{3 Câu hỏi Tự luận BẮT BUỘC ôn kỹ}
+    \begin{enumerate}
+      \item \textbf{CLO2 Câu 2:} Trình bày khi nào nên sử dụng vòng lặp \texttt{for}, \texttt{while} và \texttt{do...while} (kèm ví dụ).
+      \item \textbf{CLO2 Câu 3:} Phân biệt \texttt{break} và \texttt{continue} trong vòng lặp (kèm ví dụ trace kết quả).
+      \item \textbf{CLO2 Câu 5:} Phân tích lỗi logic có thể xảy ra khi viết vòng lặp không cập nhật biến điều khiển.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 42 ====================
+\begin{frame}{Mẹo Ăn Trọn Điểm Kiểm Thử Vòng Lặp (CLO5)}
+  \begin{itemize}
+    \item \textbf{Kiểm tra biên 0 và 1:} Chạy thử \texttt{n = 0}, \texttt{n = 1} xem vòng lặp có chạy đúng 0 hoặc 1 lần không.
+    \item \textbf{Kiểm tra Off-by-One:} Soi kỹ dấu \texttt{<} hay \texttt{<=} ở điều kiện dừng.
+    \item \textbf{Kiểm tra tràn số:} Với tích giai thừa \texttt{n!} hoặc tổng lập phương, luôn dùng kiểu \texttt{long} thay vì \texttt{int}.
+    \item \textbf{Kiểm tra chia cho 0:} Ở bài toán Sentinel, luôn kiểm tra \texttt{count > 0} trước khi tính trung bình.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 43 ====================
+\begin{frame}{Bài Tập Về Nhà (3 Cấp Độ)}
+  \begin{itemize}
+    \item \textbf{Mức Dễ (★☆☆):} In bảng cửu chương $2..9$; tính tổng các số lẻ nhỏ hơn $N$; đếm chữ số của $n$.
+    \item \textbf{Mức Trung bình (★★☆):} Tìm $n$ nhỏ nhất sao cho $1 + 2 + \dots + n > 10000$; kiểm tra số hoàn hảo; tìm UCLN \& BCNN.
+    \item \textbf{Mức Khó (★★★):} In tam giác cân rỗng chiều cao $h$; phân tích thừa số nguyên tố của $n$ (vd $60 = 2^2 \times 3 \times 5$).
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 44 ====================
+\begin{frame}{Checklist Tự Đánh Giá CLOs Buổi 10}
+  \begin{itemize}
+    \item[$\checkmark$] \textbf{CLO 10.1:} Vẽ được Flowchart / UML và viết đúng cú pháp \texttt{while}, \texttt{do...while}, \texttt{for}.
+    \item[$\checkmark$] \textbf{CLO 10.2:} Chọn đúng loại vòng lặp cho bài toán đếm, Sentinel và Input Validation.
+    \item[$\checkmark$] \textbf{CLO 10.3:} Phân biệt rõ \texttt{break} vs \texttt{continue}, tránh lỗi Infinite Loop và Off-by-One.
+    \item[$\checkmark$] \textbf{CLO 10.4:} Hoàn thành Mini-Lab Menu Lặp \texttt{do...while} + \texttt{switch} đạt 5/5 Test Cases.
+  \end{itemize}
+\end{frame}
+
+% ==================== SLIDE 45 ====================
+\begin{frame}{Tổng Kết Buổi 10 \& Cầu Nối Sang Buổi 11 (Lab 02)}
+  \begin{block}{3 Khẩu hiệu vàng Buổi 10}
+    \begin{itemize}
+      \item \textbf{Right Loop:} Biết trước số lần $\to$ \texttt{for}; Lính canh $\to$ \texttt{while}; Ít nhất 1 lần $\to$ \texttt{do...while}.
+      \item \textbf{Safe Loop:} Luôn cập nhật biến điều khiển, soi kỹ \texttt{<} vs \texttt{<=}, không đặt \texttt{;} sau \texttt{for/while}.
+      \item \textbf{Clean Architecture:} Dùng \texttt{do...while} bọc ngoài \texttt{switch} gọi các hàm Worker \texttt{static}.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Đón chờ Buổi 11: Thực hành Lab 02}
+    Hàm mô-đun kết hợp Vòng lặp lồng nhau nâng cao và Luyện tập tổng hợp trước Kiểm tra Giữa kỳ (Buổi 12)!
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

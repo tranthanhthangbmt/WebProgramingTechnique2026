@@ -1461,3 +1461,103 @@ if (typeof window !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { EXERCISES_CHAPTER_01, EXERCISES_CHAPTER_02, EXERCISES_CHAPTER_03, EXERCISES_CHAPTER_04, EXERCISES_CHAPTER_04_LAB, EXERCISES_CHAPTER_05, EXERCISES_BUOI_06, EXERCISES_BUOI_07, EXERCISES_BUOI_08, EXERCISES_BUOI_09 };
 }
+
+
+const EXERCISES_BUOI_10 = [
+  {
+    "id": "b10-ex1",
+    "title": "Bài 1: Tính tổng S = 1 + 2 + ... + n",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Tính tổng S = 1 + 2 + ... + n.",
+    "hint": "Dùng vòng lặp for hoặc while với biến tích lũy sum = 0.",
+    "sampleCode": "// Tính tổng S = 1 + 2 + ... + n\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 1: Tính tổng S = 1 + 2 + ... + n\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex2",
+    "title": "Bài 2: Kiểm tra nhập điểm [0, 10] với do...while",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Kiểm tra nhập điểm [0, 10] với do...while.",
+    "hint": "Dùng do { ... } while (diem < 0 || diem > 10);",
+    "sampleCode": "// Kiểm tra nhập điểm [0, 10] với do...while\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 2: Kiểm tra nhập điểm [0, 10] với do...while\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex3",
+    "title": "Bài 3: Vòng lặp Sentinel (-1 để dừng)",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Vòng lặp Sentinel (-1 để dừng).",
+    "hint": "Đọc số trong while(true), nếu x == -1 thì break.",
+    "sampleCode": "// Vòng lặp Sentinel (-1 để dừng)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 3: Vòng lặp Sentinel (-1 để dừng)\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex4",
+    "title": "Bài 4: Tính giai thừa n!",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Tính giai thừa n!.",
+    "hint": "Dùng kiểu long gt = 1; nhân dồn từ 1 đến n.",
+    "sampleCode": "// Tính giai thừa n!\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 4: Tính giai thừa n!\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex5",
+    "title": "Bài 5: Đếm số lượng chữ số và tổng chữ số của n",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Đếm số lượng chữ số và tổng chữ số của n.",
+    "hint": "Dùng while (n > 0) { sum += n % 10; n /= 10; count++; }",
+    "sampleCode": "// Đếm số lượng chữ số và tổng chữ số của n\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 5: Đếm số lượng chữ số và tổng chữ số của n\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex6",
+    "title": "Bài 6: Tìm số đảo ngược và kiểm tra đối xứng",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Tìm số đảo ngược và kiểm tra đối xứng.",
+    "hint": "rev = rev * 10 + n % 10.",
+    "sampleCode": "// Tìm số đảo ngược và kiểm tra đối xứng\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 6: Tìm số đảo ngược và kiểm tra đối xứng\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex7",
+    "title": "Bài 7: Tính tổng các số lẻ không chia hết cho 3",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Tính tổng các số lẻ không chia hết cho 3.",
+    "hint": "Dùng continue khi i % 2 == 0 || i % 3 == 0.",
+    "sampleCode": "// Tính tổng các số lẻ không chia hết cho 3\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 7: Tính tổng các số lẻ không chia hết cho 3\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex8",
+    "title": "Bài 8: Kiểm tra số nguyên tố tối ưu với break",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Kiểm tra số nguyên tố tối ưu với break.",
+    "hint": "Duyệt i từ 2 đến i * i <= n; nếu n % i == 0 thì break.",
+    "sampleCode": "// Kiểm tra số nguyên tố tối ưu với break\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 8: Kiểm tra số nguyên tố tối ưu với break\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex9",
+    "title": "Bài 9: Tìm UCLN (Euclid) và BCNN",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Tìm UCLN (Euclid) và BCNN.",
+    "hint": "while (b != 0) { int r = a % b; a = b; b = r; }",
+    "sampleCode": "// Tìm UCLN (Euclid) và BCNN\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 9: Tìm UCLN (Euclid) và BCNN\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex10",
+    "title": "Bài 10: In n số Fibonacci đầu tiên",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: In n số Fibonacci đầu tiên.",
+    "hint": "Dùng 2 biến f0 = 0, f1 = 1 và cập nhật trong vòng lặp.",
+    "sampleCode": "// In n số Fibonacci đầu tiên\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 10: In n số Fibonacci đầu tiên\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex11",
+    "title": "Bài 11: Vẽ tam giác sao vuông & cân bằng vòng lặp lồng",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Vẽ tam giác sao vuông & cân bằng vòng lặp lồng.",
+    "hint": "Vòng ngoài i = 1..h, vòng trong j = 1..i.",
+    "sampleCode": "// Vẽ tam giác sao vuông & cân bằng vòng lặp lồng\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 11: Vẽ tam giác sao vuông & cân bằng vòng lặp lồng\");\n    }\n}"
+  },
+  {
+    "id": "b10-ex12",
+    "title": "Bài 12: Mini-Lab: Menu lặp do...while + switch",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu: Mini-Lab: Menu lặp do...while + switch.",
+    "hint": "Hiển thị menu và lặp lại đến khi chọn 0.",
+    "sampleCode": "// Mini-Lab: Menu lặp do...while + switch\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 12: Mini-Lab: Menu lặp do...while + switch\");\n    }\n}"
+  }
+];

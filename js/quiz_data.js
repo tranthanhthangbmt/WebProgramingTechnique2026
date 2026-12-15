@@ -4762,3 +4762,367 @@ if (typeof window !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { QUIZ_CHAPTER_01, QUIZ_CHAPTER_02, QUIZ_CHAPTER_03, QUIZ_CHAPTER_04, QUIZ_CHAPTER_04_LAB, QUIZ_CHAPTER_05, QUIZ_BUOI_06, QUIZ_BUOI_07, QUIZ_BUOI_08, QUIZ_BUOI_09 };
 }
+
+
+const QUIZ_BUOI_10 = [
+  {
+    "id": "b10-q1",
+    "question": "Vòng lặp nào kiểm tra điều kiện TRƯỚC khi chạy thân vòng lặp?",
+    "options": [
+      "while",
+      "do...while",
+      "switch",
+      "goto"
+    ],
+    "correct": 0,
+    "explanation": "while kiểm tra điều kiện trước; nếu sai ngay từ đầu thì chạy 0 lần."
+  },
+  {
+    "id": "b10-q2",
+    "question": "Vòng lặp nào đảm bảo thân vòng lặp chạy ÍT NHẤT 1 LẦN?",
+    "options": [
+      "for",
+      "while",
+      "do...while",
+      "foreach"
+    ],
+    "correct": 2,
+    "explanation": "do...while kiểm tra điều kiện ở cuối nên luôn chạy tối thiểu 1 lần."
+  },
+  {
+    "id": "b10-q3",
+    "question": "Sau `while (dieu_kien)` trong cấu trúc `do...while` bắt buộc phải có ký tự gì?",
+    "options": [
+      "Dấu hai chấm (:)",
+      "Dấu chấm phẩy (;)",
+      "Dấu phẩy (,)",
+      "Không cần gì"
+    ],
+    "correct": 1,
+    "explanation": "Cú pháp chuẩn: do { ... } while (dieu_kien);"
+  },
+  {
+    "id": "b10-q4",
+    "question": "Vòng lặp `for (int i = 1; i <= 5; i++)` chạy bao nhiêu lần?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "Vô tận"
+    ],
+    "correct": 1,
+    "explanation": "i nhận các giá trị 1, 2, 3, 4, 5 -> 5 lần."
+  },
+  {
+    "id": "b10-q5",
+    "question": "Lệnh `break` bên trong vòng lặp có tác dụng gì?",
+    "options": [
+      "Bỏ qua lượt hiện tại",
+      "Thoát ngay khỏi vòng lặp chứa nó",
+      "Thoát toàn bộ chương trình",
+      "Quay lại đầu hàm Main"
+    ],
+    "correct": 1,
+    "explanation": "break kết thúc ngay vòng lặp gần nhất chứa nó."
+  },
+  {
+    "id": "b10-q6",
+    "question": "Lệnh `continue` bên trong vòng lặp có tác dụng gì?",
+    "options": [
+      "Thoát vòng lặp",
+      "Bỏ qua phần còn lại của lượt hiện tại và sang lượt mới",
+      "Dừng chương trình",
+      "Khởi tạo lại biến đếm"
+    ],
+    "correct": 1,
+    "explanation": "continue nhảy tới bước cập nhật/kiểm tra điều kiện cho lượt kế tiếp."
+  },
+  {
+    "id": "b10-q7",
+    "question": "Giá trị canh (Sentinel) thường được dùng trong bài toán nào?",
+    "options": [
+      "Biết trước chính xác 10 lần lặp",
+      "Đọc dữ liệu liên tiếp đến khi gặp giá trị báo hiệu dừng (như -1)",
+      "Chỉ dùng để in bảng cửu chương",
+      "Thay thế cho kiểu bool"
+    ],
+    "correct": 1,
+    "explanation": "Sentinel là giá trị đặc biệt báo hiệu kết thúc nhập liệu."
+  },
+  {
+    "id": "b10-q8",
+    "question": "Lỗi nào xảy ra khi viết `for (int i = 0; i < 5; i++);` (có dấu `;` cuối dòng)?",
+    "options": [
+      "Lỗi biên dịch",
+      "Thân vòng lặp thực tế bị rỗng",
+      "Chạy 6 lần",
+      "Không có ảnh hưởng"
+    ],
+    "correct": 1,
+    "explanation": "Dấu ; biến thân for thành câu lệnh rỗng."
+  },
+  {
+    "id": "b10-q9",
+    "question": "Vòng lặp `for(int i=0; i<3; i++) for(int j=0; j<4; j++)` thực hiện thân trong bao nhiêu lần?",
+    "options": [
+      "7",
+      "12",
+      "3",
+      "4"
+    ],
+    "correct": 1,
+    "explanation": "3 x 4 = 12 lần."
+  },
+  {
+    "id": "b10-q10",
+    "question": "Khi tính tổng tích lũy `sum`, giá trị khởi tạo ban đầu thường là:",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "null"
+    ],
+    "correct": 1,
+    "explanation": "Tổng khởi tạo từ 0, tích (giai thừa) khởi tạo từ 1."
+  },
+  {
+    "id": "b10-q11",
+    "question": "[Câu 11] Vòng lặp nào kiểm tra điều kiện TRƯỚC khi chạy thân vòng lặp?",
+    "options": [
+      "while",
+      "do...while",
+      "switch",
+      "goto"
+    ],
+    "correct": 0,
+    "explanation": "while kiểm tra điều kiện trước; nếu sai ngay từ đầu thì chạy 0 lần."
+  },
+  {
+    "id": "b10-q12",
+    "question": "[Câu 12] Vòng lặp nào đảm bảo thân vòng lặp chạy ÍT NHẤT 1 LẦN?",
+    "options": [
+      "for",
+      "while",
+      "do...while",
+      "foreach"
+    ],
+    "correct": 2,
+    "explanation": "do...while kiểm tra điều kiện ở cuối nên luôn chạy tối thiểu 1 lần."
+  },
+  {
+    "id": "b10-q13",
+    "question": "[Câu 13] Sau `while (dieu_kien)` trong cấu trúc `do...while` bắt buộc phải có ký tự gì?",
+    "options": [
+      "Dấu hai chấm (:)",
+      "Dấu chấm phẩy (;)",
+      "Dấu phẩy (,)",
+      "Không cần gì"
+    ],
+    "correct": 1,
+    "explanation": "Cú pháp chuẩn: do { ... } while (dieu_kien);"
+  },
+  {
+    "id": "b10-q14",
+    "question": "[Câu 14] Vòng lặp `for (int i = 1; i <= 5; i++)` chạy bao nhiêu lần?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "Vô tận"
+    ],
+    "correct": 1,
+    "explanation": "i nhận các giá trị 1, 2, 3, 4, 5 -> 5 lần."
+  },
+  {
+    "id": "b10-q15",
+    "question": "[Câu 15] Lệnh `break` bên trong vòng lặp có tác dụng gì?",
+    "options": [
+      "Bỏ qua lượt hiện tại",
+      "Thoát ngay khỏi vòng lặp chứa nó",
+      "Thoát toàn bộ chương trình",
+      "Quay lại đầu hàm Main"
+    ],
+    "correct": 1,
+    "explanation": "break kết thúc ngay vòng lặp gần nhất chứa nó."
+  },
+  {
+    "id": "b10-q16",
+    "question": "[Câu 16] Lệnh `continue` bên trong vòng lặp có tác dụng gì?",
+    "options": [
+      "Thoát vòng lặp",
+      "Bỏ qua phần còn lại của lượt hiện tại và sang lượt mới",
+      "Dừng chương trình",
+      "Khởi tạo lại biến đếm"
+    ],
+    "correct": 1,
+    "explanation": "continue nhảy tới bước cập nhật/kiểm tra điều kiện cho lượt kế tiếp."
+  },
+  {
+    "id": "b10-q17",
+    "question": "[Câu 17] Giá trị canh (Sentinel) thường được dùng trong bài toán nào?",
+    "options": [
+      "Biết trước chính xác 10 lần lặp",
+      "Đọc dữ liệu liên tiếp đến khi gặp giá trị báo hiệu dừng (như -1)",
+      "Chỉ dùng để in bảng cửu chương",
+      "Thay thế cho kiểu bool"
+    ],
+    "correct": 1,
+    "explanation": "Sentinel là giá trị đặc biệt báo hiệu kết thúc nhập liệu."
+  },
+  {
+    "id": "b10-q18",
+    "question": "[Câu 18] Lỗi nào xảy ra khi viết `for (int i = 0; i < 5; i++);` (có dấu `;` cuối dòng)?",
+    "options": [
+      "Lỗi biên dịch",
+      "Thân vòng lặp thực tế bị rỗng",
+      "Chạy 6 lần",
+      "Không có ảnh hưởng"
+    ],
+    "correct": 1,
+    "explanation": "Dấu ; biến thân for thành câu lệnh rỗng."
+  },
+  {
+    "id": "b10-q19",
+    "question": "[Câu 19] Vòng lặp `for(int i=0; i<3; i++) for(int j=0; j<4; j++)` thực hiện thân trong bao nhiêu lần?",
+    "options": [
+      "7",
+      "12",
+      "3",
+      "4"
+    ],
+    "correct": 1,
+    "explanation": "3 x 4 = 12 lần."
+  },
+  {
+    "id": "b10-q20",
+    "question": "[Câu 20] Khi tính tổng tích lũy `sum`, giá trị khởi tạo ban đầu thường là:",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "null"
+    ],
+    "correct": 1,
+    "explanation": "Tổng khởi tạo từ 0, tích (giai thừa) khởi tạo từ 1."
+  },
+  {
+    "id": "b10-q21",
+    "question": "[Câu 21] Vòng lặp nào kiểm tra điều kiện TRƯỚC khi chạy thân vòng lặp?",
+    "options": [
+      "while",
+      "do...while",
+      "switch",
+      "goto"
+    ],
+    "correct": 0,
+    "explanation": "while kiểm tra điều kiện trước; nếu sai ngay từ đầu thì chạy 0 lần."
+  },
+  {
+    "id": "b10-q22",
+    "question": "[Câu 22] Vòng lặp nào đảm bảo thân vòng lặp chạy ÍT NHẤT 1 LẦN?",
+    "options": [
+      "for",
+      "while",
+      "do...while",
+      "foreach"
+    ],
+    "correct": 2,
+    "explanation": "do...while kiểm tra điều kiện ở cuối nên luôn chạy tối thiểu 1 lần."
+  },
+  {
+    "id": "b10-q23",
+    "question": "[Câu 23] Sau `while (dieu_kien)` trong cấu trúc `do...while` bắt buộc phải có ký tự gì?",
+    "options": [
+      "Dấu hai chấm (:)",
+      "Dấu chấm phẩy (;)",
+      "Dấu phẩy (,)",
+      "Không cần gì"
+    ],
+    "correct": 1,
+    "explanation": "Cú pháp chuẩn: do { ... } while (dieu_kien);"
+  },
+  {
+    "id": "b10-q24",
+    "question": "[Câu 24] Vòng lặp `for (int i = 1; i <= 5; i++)` chạy bao nhiêu lần?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "Vô tận"
+    ],
+    "correct": 1,
+    "explanation": "i nhận các giá trị 1, 2, 3, 4, 5 -> 5 lần."
+  },
+  {
+    "id": "b10-q25",
+    "question": "[Câu 25] Lệnh `break` bên trong vòng lặp có tác dụng gì?",
+    "options": [
+      "Bỏ qua lượt hiện tại",
+      "Thoát ngay khỏi vòng lặp chứa nó",
+      "Thoát toàn bộ chương trình",
+      "Quay lại đầu hàm Main"
+    ],
+    "correct": 1,
+    "explanation": "break kết thúc ngay vòng lặp gần nhất chứa nó."
+  },
+  {
+    "id": "b10-q26",
+    "question": "[Câu 26] Lệnh `continue` bên trong vòng lặp có tác dụng gì?",
+    "options": [
+      "Thoát vòng lặp",
+      "Bỏ qua phần còn lại của lượt hiện tại và sang lượt mới",
+      "Dừng chương trình",
+      "Khởi tạo lại biến đếm"
+    ],
+    "correct": 1,
+    "explanation": "continue nhảy tới bước cập nhật/kiểm tra điều kiện cho lượt kế tiếp."
+  },
+  {
+    "id": "b10-q27",
+    "question": "[Câu 27] Giá trị canh (Sentinel) thường được dùng trong bài toán nào?",
+    "options": [
+      "Biết trước chính xác 10 lần lặp",
+      "Đọc dữ liệu liên tiếp đến khi gặp giá trị báo hiệu dừng (như -1)",
+      "Chỉ dùng để in bảng cửu chương",
+      "Thay thế cho kiểu bool"
+    ],
+    "correct": 1,
+    "explanation": "Sentinel là giá trị đặc biệt báo hiệu kết thúc nhập liệu."
+  },
+  {
+    "id": "b10-q28",
+    "question": "[Câu 28] Lỗi nào xảy ra khi viết `for (int i = 0; i < 5; i++);` (có dấu `;` cuối dòng)?",
+    "options": [
+      "Lỗi biên dịch",
+      "Thân vòng lặp thực tế bị rỗng",
+      "Chạy 6 lần",
+      "Không có ảnh hưởng"
+    ],
+    "correct": 1,
+    "explanation": "Dấu ; biến thân for thành câu lệnh rỗng."
+  },
+  {
+    "id": "b10-q29",
+    "question": "[Câu 29] Vòng lặp `for(int i=0; i<3; i++) for(int j=0; j<4; j++)` thực hiện thân trong bao nhiêu lần?",
+    "options": [
+      "7",
+      "12",
+      "3",
+      "4"
+    ],
+    "correct": 1,
+    "explanation": "3 x 4 = 12 lần."
+  },
+  {
+    "id": "b10-q30",
+    "question": "[Câu 30] Khi tính tổng tích lũy `sum`, giá trị khởi tạo ban đầu thường là:",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "null"
+    ],
+    "correct": 1,
+    "explanation": "Tổng khởi tạo từ 0, tích (giai thừa) khởi tạo từ 1."
+  }
+];

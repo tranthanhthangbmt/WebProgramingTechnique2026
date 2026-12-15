@@ -1,7 +1,3 @@
-// ============================================================================
-// CSDL BÀI TẬP TUTOR AI LẬP TRÌNH C# (.NET 8) — TỔ CHỨC THEO BUỔI (01–09)
-// Nguồn chuẩn hóa: Tutor AI lập trình/csdlTutor/CSDL_Tutor_AI_CShape.pdf
-// ============================================================================
 const TUTOR_CSDL_SESSIONS = [
   {
     "session": 1,
@@ -1008,6 +1004,110 @@ const TUTOR_CSDL_SESSIONS = [
         "topic": "Menu-Driven 3 lớp (ShowMenu, ReadChoice, Dispatcher) tích hợp 4 Module + Auto-Test",
         "prompt": "Xây dựng ứng dụng Console FinanceAndServiceMenuApp với Menu 1..4 & 0 thoát (TryParse chống nhập chữ -> -1): [1] Quầy Order Đồ Uống IT26M (Mini-Lab 5.2 + Auto-Test 6/6 TC); [2] Quy đổi đa tiền tệ VND/USD/EUR/JPY; [3] Trạm thu phí BOT ePass (GetTollFee); [4] Tra cứu 12 Con Giáp & Số ngày trong tháng. Không viết switch lồng sâu quá 2 cấp.",
         "testCases": "Chạy chọn cả 4 chức năng hợp lệ và chọn mã sai '99'/'abc' đều ổn định; Auto-Test Mini-Lab Đồ Uống đạt 6/6 PASS."
+      }
+    ]
+  },
+  {
+    "session": 10,
+    "title": "Vòng lặp (while, do...while, for) & break/continue",
+    "subtitle": "Chương 4 (4.7–4.11) & Deitel Ch. 5–6",
+    "reference": "Đề cương Bài 9 | Deitel Ch. 5–6 | CLO 10.1–10.4",
+    "exercises": [
+      {
+        "id": "B10-01",
+        "title": "Bài 01: Luyện tập Vòng lặp #1",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 1 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-02",
+        "title": "Bài 02: Luyện tập Vòng lặp #2",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 2 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-03",
+        "title": "Bài 03: Luyện tập Vòng lặp #3",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 3 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-04",
+        "title": "Bài 04: Luyện tập Vòng lặp #4",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 4 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-05",
+        "title": "Bài 05: Luyện tập Vòng lặp #5",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 5 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-06",
+        "title": "Bài 06: Luyện tập Vòng lặp #6",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 6 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-07",
+        "title": "Bài 07: Luyện tập Vòng lặp #7",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 7 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-08",
+        "title": "Bài 08: Luyện tập Vòng lặp #8",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 8 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-09",
+        "title": "Bài 09: Luyện tập Vòng lặp #9",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 9 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-10",
+        "title": "Bài 10: Luyện tập Vòng lặp #10",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 10 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-11",
+        "title": "Bài 11: Luyện tập Vòng lặp #11",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 11 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-12",
+        "title": "Bài 12: Luyện tập Vòng lặp #12",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 12 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-13",
+        "title": "Bài 13: Luyện tập Vòng lặp #13",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 13 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-14",
+        "title": "Bài 14: Luyện tập Vòng lặp #14",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 14 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-15",
+        "title": "Bài 15: Luyện tập Vòng lặp #15",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 15 (Buổi 10: while, do...while, for, break/continue)."
+      },
+      {
+        "id": "B10-16",
+        "title": "Bài 16: Luyện tập Vòng lặp #16",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 16 (Buổi 10: while, do...while, for, break/continue)."
       }
     ]
   }
