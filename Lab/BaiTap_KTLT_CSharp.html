@@ -248,7 +248,7 @@
       function filterBySession(sess, btn) {
         document.querySelectorAll('.sess-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
-        document.querySelectorAll('body > h4').forEach(h => {
+        document.querySelectorAll('body > p, body > h3, body > h4').forEach(h => {
           h.style.display = (sess === 'all') ? '' : 'none';
         });
         for (let i = 1; i <= 33; i++) {
