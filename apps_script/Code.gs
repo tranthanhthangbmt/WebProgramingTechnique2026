@@ -74,6 +74,29 @@ function doPost(e) {
     const name = String(data.name || '').trim();
     const action = String(data.action || 'log_activity');
 
+    if (action === 'midterm_submit') {
+      const ssMid = SpreadsheetApp.openById(SPREADSHEET_ID);
+      const mSheet = getOrCreateSheet(ssMid, 'Diem_Giua_Ky', [
+        'Thời gian nộp', 'Họ và tên sinh viên', 'Mã sinh viên (MSSV)', 'Lớp sinh hoạt',
+        'Lần thi', 'Điểm (Thang 10)', 'Số câu đúng', 'Tổng số câu',
+        'Thời gian làm bài', 'Tỷ lệ hoàn thành', 'Số lần rời màn hình (Vi phạm)'
+      ]);
+      mSheet.appendRow([
+        data.submitTime || Utilities.formatDate(new Date(), 'GMT+7', 'dd/MM/yyyy HH:mm:ss'),
+        data.fullName || '',
+        data.studentId || '',
+        data.className || '',
+        'Lần ' + (data.attemptNumber || 1),
+        Number(data.score10 || 0),
+        Number(data.correctCount || 0),
+        Number(data.totalQuestions || 70),
+        data.timeSpent || '',
+        data.completionRate || '',
+        Number(data.violations || 0)
+      ]);
+      return jsonResponse({ ok: true, sheet: 'Diem_Giua_Ky' });
+    }
+
     if (!email || !email.endsWith(ALLOWED_DOMAIN)) {
       return jsonResponse({ ok: false, error: 'Email khong thuoc mien @donga.edu.vn' });
     }
