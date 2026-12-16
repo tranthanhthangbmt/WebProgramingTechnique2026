@@ -405,8 +405,10 @@
       document.getElementById('resTime').textContent = timeSpent;
       document.getElementById('resViolations').textContent = violations;
 
+      const learner = (typeof getStoredLearner === 'function') ? getStoredLearner() : null;
       const payload = {
         action: 'midterm_submit',
+        email: (learner && learner.email) ? learner.email : (studentMeta.studentId + '@donga.edu.vn'),
         submitTime: new Date().toLocaleString('vi-VN'),
         fullName: studentMeta.fullName,
         studentId: studentMeta.studentId,
