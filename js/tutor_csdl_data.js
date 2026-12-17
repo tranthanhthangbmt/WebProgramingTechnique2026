@@ -1110,5 +1110,109 @@ const TUTOR_CSDL_SESSIONS = [
         "prompt": "Viết chương trình C# (.NET 8) giải bài toán vòng lặp số 16 (Buổi 10: while, do...while, for, break/continue)."
       }
     ]
+  },
+  {
+    "session": 11,
+    "title": "Lab 02: Hàm mô-đun (ref/out, Generic), Vòng lặp lồng & Debugger",
+    "subtitle": "Deitel Ch. 5–7 Case Studies & Bài tập tổng hợp trước Giữa kỳ",
+    "reference": "Đề cương Lab 02 | Deitel Ch. 5–7 | CLO 11.1–11.3",
+    "exercises": [
+      {
+        "id": "B11-01",
+        "title": "Bài 01: Thực hành Lab 02 #1",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 1 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-02",
+        "title": "Bài 02: Thực hành Lab 02 #2",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 2 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-03",
+        "title": "Bài 03: Thực hành Lab 02 #3",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 3 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-04",
+        "title": "Bài 04: Thực hành Lab 02 #4",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 4 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-05",
+        "title": "Bài 05: Thực hành Lab 02 #5",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 5 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-06",
+        "title": "Bài 06: Thực hành Lab 02 #6",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 6 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-07",
+        "title": "Bài 07: Thực hành Lab 02 #7",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 7 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-08",
+        "title": "Bài 08: Thực hành Lab 02 #8",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 8 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-09",
+        "title": "Bài 09: Thực hành Lab 02 #9",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 9 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-10",
+        "title": "Bài 10: Thực hành Lab 02 #10",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 10 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-11",
+        "title": "Bài 11: Thực hành Lab 02 #11",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 11 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-12",
+        "title": "Bài 12: Thực hành Lab 02 #12",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 12 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-13",
+        "title": "Bài 13: Thực hành Lab 02 #13",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 13 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-14",
+        "title": "Bài 14: Thực hành Lab 02 #14",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 14 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-15",
+        "title": "Bài 15: Thực hành Lab 02 #15",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 15 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      },
+      {
+        "id": "B11-16",
+        "title": "Bài 16: Thực hành Lab 02 #16",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 16 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
+      }
+    ]
   }
 ];

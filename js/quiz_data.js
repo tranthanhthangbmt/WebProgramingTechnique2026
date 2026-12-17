@@ -5126,3 +5126,367 @@ const QUIZ_BUOI_10 = [
     "explanation": "Tổng khởi tạo từ 0, tích (giai thừa) khởi tạo từ 1."
   }
 ];
+
+
+const QUIZ_BUOI_11 = [
+  {
+    "id": "b11-q1",
+    "question": "Phím tắt nào trong Visual Studio dùng để đặt/gỡ Breakpoint?",
+    "options": [
+      "F5",
+      "F9",
+      "F10",
+      "F11"
+    ],
+    "correct": 1,
+    "explanation": "F9 dùng để đặt/bỏ Breakpoint (điểm dừng màu đỏ)."
+  },
+  {
+    "id": "b11-q2",
+    "question": "Phím F10 (Step Over) khác F11 (Step Into) ở điểm nào?",
+    "options": [
+      "F10 chạy qua lời gọi hàm, F11 chui vào bên trong hàm",
+      "F10 thoát hàm, F11 dừng chương trình",
+      "Giống hệt nhau",
+      "F10 chỉ dùng cho vòng lặp"
+    ],
+    "correct": 0,
+    "explanation": "Step Over (F10) đi qua hàm, Step Into (F11) đi vào từng dòng bên trong hàm."
+  },
+  {
+    "id": "b11-q3",
+    "question": "Cửa sổ nào trong VS Debugger hiển thị chuỗi các hàm đang gọi nhau từ Main()?",
+    "options": [
+      "Watch",
+      "Call Stack",
+      "Output",
+      "Error List"
+    ],
+    "correct": 1,
+    "explanation": "Call Stack hiển thị ngăn xếp lời gọi hàm hiện tại."
+  },
+  {
+    "id": "b11-q4",
+    "question": "Tham số `out` trong C# bắt buộc điều gì bên trong hàm được gọi?",
+    "options": [
+      "Không cần gán giá trị",
+      "Phải gán giá trị trước khi thoát khỏi hàm",
+      "Chỉ dùng cho kiểu string",
+      "Phải khởi tạo trước khi truyền vào"
+    ],
+    "correct": 1,
+    "explanation": "Tham số out bắt buộc phải được gán giá trị bên trong hàm trước khi return."
+  },
+  {
+    "id": "b11-q5",
+    "question": "Tham số `ref` trong C# yêu cầu biến truyền vào phải:",
+    "options": [
+      "Chưa được khởi tạo",
+      "Đã được khởi tạo giá trị trước khi truyền",
+      "Là hằng số const",
+      "Là kiểu void"
+    ],
+    "correct": 1,
+    "explanation": "Biến truyền cho ref phải được gán giá trị trước khi gọi hàm."
+  },
+  {
+    "id": "b11-q6",
+    "question": "Kiểu dữ liệu nào nên dùng cho bài toán Lịch trả nợ vay ngân hàng (tiền tệ VNĐ)?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal (128-bit) tránh sai số nhị phân của dấu phẩy động."
+  },
+  {
+    "id": "b11-q7",
+    "question": "Trong tam giác cân đặc chiều cao h, dòng thứ i (1 <= i <= h) có bao nhiêu dấu sao?",
+    "options": [
+      "i",
+      "2 * i",
+      "2 * i - 1",
+      "h - i"
+    ],
+    "correct": 2,
+    "explanation": "Dòng i có (h - i) khoảng trắng và (2 * i - 1) dấu sao."
+  },
+  {
+    "id": "b11-q8",
+    "question": "Hàm Generic `Swap<T>(ref T a, ref T b)` mang lại lợi ích gì?",
+    "options": [
+      "Chỉ chạy nhanh hơn với int",
+      "Hoán đổi được mọi kiểu dữ liệu mà không cần viết lại hàm",
+      "Tự động sắp xếp mảng",
+      "Thay thế cho vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Generic <T> giúp tái sử dụng logic cho nhiều kiểu dữ liệu khác nhau."
+  },
+  {
+    "id": "b11-q9",
+    "question": "Trong trò chơi Craps (Deitel Fig. 7.8), tổng 2 xúc xắc bằng 7 ở lượt ĐẦU TIÊN thì:",
+    "options": [
+      "Thua ngay",
+      "Thắng ngay (Won)",
+      "Tiếp tục tung",
+      "Hòa"
+    ],
+    "correct": 1,
+    "explanation": "Lượt đầu tung được 7 hoặc 11 là thắng ngay."
+  },
+  {
+    "id": "b11-q10",
+    "question": "Lỗi Off-by-One trong vòng lặp lồng nhau thường do:",
+    "options": [
+      "Quên dấu ;",
+      "Nhầm lẫn giữa < và <= ở điều kiện biên",
+      "Dùng sai kiểu bool",
+      "Thiếu using System"
+    ],
+    "correct": 1,
+    "explanation": "Nhầm < và <= làm vòng lặp chạy thiếu hoặc thừa 1 lượt."
+  },
+  {
+    "id": "b11-q11",
+    "question": "[Câu 11] Phím tắt nào trong Visual Studio dùng để đặt/gỡ Breakpoint?",
+    "options": [
+      "F5",
+      "F9",
+      "F10",
+      "F11"
+    ],
+    "correct": 1,
+    "explanation": "F9 dùng để đặt/bỏ Breakpoint (điểm dừng màu đỏ)."
+  },
+  {
+    "id": "b11-q12",
+    "question": "[Câu 12] Phím F10 (Step Over) khác F11 (Step Into) ở điểm nào?",
+    "options": [
+      "F10 chạy qua lời gọi hàm, F11 chui vào bên trong hàm",
+      "F10 thoát hàm, F11 dừng chương trình",
+      "Giống hệt nhau",
+      "F10 chỉ dùng cho vòng lặp"
+    ],
+    "correct": 0,
+    "explanation": "Step Over (F10) đi qua hàm, Step Into (F11) đi vào từng dòng bên trong hàm."
+  },
+  {
+    "id": "b11-q13",
+    "question": "[Câu 13] Cửa sổ nào trong VS Debugger hiển thị chuỗi các hàm đang gọi nhau từ Main()?",
+    "options": [
+      "Watch",
+      "Call Stack",
+      "Output",
+      "Error List"
+    ],
+    "correct": 1,
+    "explanation": "Call Stack hiển thị ngăn xếp lời gọi hàm hiện tại."
+  },
+  {
+    "id": "b11-q14",
+    "question": "[Câu 14] Tham số `out` trong C# bắt buộc điều gì bên trong hàm được gọi?",
+    "options": [
+      "Không cần gán giá trị",
+      "Phải gán giá trị trước khi thoát khỏi hàm",
+      "Chỉ dùng cho kiểu string",
+      "Phải khởi tạo trước khi truyền vào"
+    ],
+    "correct": 1,
+    "explanation": "Tham số out bắt buộc phải được gán giá trị bên trong hàm trước khi return."
+  },
+  {
+    "id": "b11-q15",
+    "question": "[Câu 15] Tham số `ref` trong C# yêu cầu biến truyền vào phải:",
+    "options": [
+      "Chưa được khởi tạo",
+      "Đã được khởi tạo giá trị trước khi truyền",
+      "Là hằng số const",
+      "Là kiểu void"
+    ],
+    "correct": 1,
+    "explanation": "Biến truyền cho ref phải được gán giá trị trước khi gọi hàm."
+  },
+  {
+    "id": "b11-q16",
+    "question": "[Câu 16] Kiểu dữ liệu nào nên dùng cho bài toán Lịch trả nợ vay ngân hàng (tiền tệ VNĐ)?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal (128-bit) tránh sai số nhị phân của dấu phẩy động."
+  },
+  {
+    "id": "b11-q17",
+    "question": "[Câu 17] Trong tam giác cân đặc chiều cao h, dòng thứ i (1 <= i <= h) có bao nhiêu dấu sao?",
+    "options": [
+      "i",
+      "2 * i",
+      "2 * i - 1",
+      "h - i"
+    ],
+    "correct": 2,
+    "explanation": "Dòng i có (h - i) khoảng trắng và (2 * i - 1) dấu sao."
+  },
+  {
+    "id": "b11-q18",
+    "question": "[Câu 18] Hàm Generic `Swap<T>(ref T a, ref T b)` mang lại lợi ích gì?",
+    "options": [
+      "Chỉ chạy nhanh hơn với int",
+      "Hoán đổi được mọi kiểu dữ liệu mà không cần viết lại hàm",
+      "Tự động sắp xếp mảng",
+      "Thay thế cho vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Generic <T> giúp tái sử dụng logic cho nhiều kiểu dữ liệu khác nhau."
+  },
+  {
+    "id": "b11-q19",
+    "question": "[Câu 19] Trong trò chơi Craps (Deitel Fig. 7.8), tổng 2 xúc xắc bằng 7 ở lượt ĐẦU TIÊN thì:",
+    "options": [
+      "Thua ngay",
+      "Thắng ngay (Won)",
+      "Tiếp tục tung",
+      "Hòa"
+    ],
+    "correct": 1,
+    "explanation": "Lượt đầu tung được 7 hoặc 11 là thắng ngay."
+  },
+  {
+    "id": "b11-q20",
+    "question": "[Câu 20] Lỗi Off-by-One trong vòng lặp lồng nhau thường do:",
+    "options": [
+      "Quên dấu ;",
+      "Nhầm lẫn giữa < và <= ở điều kiện biên",
+      "Dùng sai kiểu bool",
+      "Thiếu using System"
+    ],
+    "correct": 1,
+    "explanation": "Nhầm < và <= làm vòng lặp chạy thiếu hoặc thừa 1 lượt."
+  },
+  {
+    "id": "b11-q21",
+    "question": "[Câu 21] Phím tắt nào trong Visual Studio dùng để đặt/gỡ Breakpoint?",
+    "options": [
+      "F5",
+      "F9",
+      "F10",
+      "F11"
+    ],
+    "correct": 1,
+    "explanation": "F9 dùng để đặt/bỏ Breakpoint (điểm dừng màu đỏ)."
+  },
+  {
+    "id": "b11-q22",
+    "question": "[Câu 22] Phím F10 (Step Over) khác F11 (Step Into) ở điểm nào?",
+    "options": [
+      "F10 chạy qua lời gọi hàm, F11 chui vào bên trong hàm",
+      "F10 thoát hàm, F11 dừng chương trình",
+      "Giống hệt nhau",
+      "F10 chỉ dùng cho vòng lặp"
+    ],
+    "correct": 0,
+    "explanation": "Step Over (F10) đi qua hàm, Step Into (F11) đi vào từng dòng bên trong hàm."
+  },
+  {
+    "id": "b11-q23",
+    "question": "[Câu 23] Cửa sổ nào trong VS Debugger hiển thị chuỗi các hàm đang gọi nhau từ Main()?",
+    "options": [
+      "Watch",
+      "Call Stack",
+      "Output",
+      "Error List"
+    ],
+    "correct": 1,
+    "explanation": "Call Stack hiển thị ngăn xếp lời gọi hàm hiện tại."
+  },
+  {
+    "id": "b11-q24",
+    "question": "[Câu 24] Tham số `out` trong C# bắt buộc điều gì bên trong hàm được gọi?",
+    "options": [
+      "Không cần gán giá trị",
+      "Phải gán giá trị trước khi thoát khỏi hàm",
+      "Chỉ dùng cho kiểu string",
+      "Phải khởi tạo trước khi truyền vào"
+    ],
+    "correct": 1,
+    "explanation": "Tham số out bắt buộc phải được gán giá trị bên trong hàm trước khi return."
+  },
+  {
+    "id": "b11-q25",
+    "question": "[Câu 25] Tham số `ref` trong C# yêu cầu biến truyền vào phải:",
+    "options": [
+      "Chưa được khởi tạo",
+      "Đã được khởi tạo giá trị trước khi truyền",
+      "Là hằng số const",
+      "Là kiểu void"
+    ],
+    "correct": 1,
+    "explanation": "Biến truyền cho ref phải được gán giá trị trước khi gọi hàm."
+  },
+  {
+    "id": "b11-q26",
+    "question": "[Câu 26] Kiểu dữ liệu nào nên dùng cho bài toán Lịch trả nợ vay ngân hàng (tiền tệ VNĐ)?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal (128-bit) tránh sai số nhị phân của dấu phẩy động."
+  },
+  {
+    "id": "b11-q27",
+    "question": "[Câu 27] Trong tam giác cân đặc chiều cao h, dòng thứ i (1 <= i <= h) có bao nhiêu dấu sao?",
+    "options": [
+      "i",
+      "2 * i",
+      "2 * i - 1",
+      "h - i"
+    ],
+    "correct": 2,
+    "explanation": "Dòng i có (h - i) khoảng trắng và (2 * i - 1) dấu sao."
+  },
+  {
+    "id": "b11-q28",
+    "question": "[Câu 28] Hàm Generic `Swap<T>(ref T a, ref T b)` mang lại lợi ích gì?",
+    "options": [
+      "Chỉ chạy nhanh hơn với int",
+      "Hoán đổi được mọi kiểu dữ liệu mà không cần viết lại hàm",
+      "Tự động sắp xếp mảng",
+      "Thay thế cho vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Generic <T> giúp tái sử dụng logic cho nhiều kiểu dữ liệu khác nhau."
+  },
+  {
+    "id": "b11-q29",
+    "question": "[Câu 29] Trong trò chơi Craps (Deitel Fig. 7.8), tổng 2 xúc xắc bằng 7 ở lượt ĐẦU TIÊN thì:",
+    "options": [
+      "Thua ngay",
+      "Thắng ngay (Won)",
+      "Tiếp tục tung",
+      "Hòa"
+    ],
+    "correct": 1,
+    "explanation": "Lượt đầu tung được 7 hoặc 11 là thắng ngay."
+  },
+  {
+    "id": "b11-q30",
+    "question": "[Câu 30] Lỗi Off-by-One trong vòng lặp lồng nhau thường do:",
+    "options": [
+      "Quên dấu ;",
+      "Nhầm lẫn giữa < và <= ở điều kiện biên",
+      "Dùng sai kiểu bool",
+      "Thiếu using System"
+    ],
+    "correct": 1,
+    "explanation": "Nhầm < và <= làm vòng lặp chạy thiếu hoặc thừa 1 lượt."
+  }
+];

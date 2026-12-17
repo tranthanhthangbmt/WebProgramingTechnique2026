@@ -2987,3 +2987,11 @@ if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
     }
   ];
 }
+
+if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
+  INTERACTIVE_EXERCISES['11'] = [
+    { id: 'b11-sr1', title: 'Điền vào chỗ trống: Hàm out', prompt: 'Hoàn thiện hàm trả về đồng thời count và sum:', blanks: ['out', 'out'], template: 'static void Analyze(int a, int b, ___ int count, ___ int sum) { count = 0; sum = 0; }' },
+    { id: 'b11-sr2', title: 'Điền vào chỗ trống: Tam giác cân', prompt: 'Công thức số khoảng trắng và dấu sao ở dòng i:', blanks: ['h - i', '2 * i - 1'], template: 'Console.Write(new string(\' \', ___)); Console.WriteLine(new string(\'*\', ___));' },
+    { id: 'b11-sr3', title: 'Điền vào chỗ trống: Rút tiền ATM', prompt: 'Truyền số dư dạng tham chiếu và phí dạng đầu ra:', blanks: ['ref', 'out'], template: 'bool ok = Withdraw(___ balance, 500000m, ___ decimal fee);' }
+  ];
+}

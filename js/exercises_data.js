@@ -1561,3 +1561,103 @@ const EXERCISES_BUOI_10 = [
     "sampleCode": "// Mini-Lab: Menu lặp do...while + switch\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Bai 12: Mini-Lab: Menu lặp do...while + switch\");\n    }\n}"
   }
 ];
+
+
+const EXERCISES_BUOI_11 = [
+  {
+    "id": "b11-ex1",
+    "title": "Bài 1: Hàm IsPrime(n) & AnalyzePrimes(a, b, out count, out sum)",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Hàm IsPrime(n) & AnalyzePrimes(a, b, out count, out sum).",
+    "hint": "Dùng vòng lặp i*i <= n và khởi tạo count=0, sum=0 trong hàm.",
+    "sampleCode": "// Hàm IsPrime(n) & AnalyzePrimes(a, b, out count, out sum)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 1\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex2",
+    "title": "Bài 2: Hàm IsPerfect(n) & liệt kê số hoàn hảo [1, 10000]",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Hàm IsPerfect(n) & liệt kê số hoàn hảo [1, 10000].",
+    "hint": "Tổng các ước thực sự từ 1 đến n/2 bằng chính n.",
+    "sampleCode": "// Hàm IsPerfect(n) & liệt kê số hoàn hảo [1, 10000]\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 2\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex3",
+    "title": "Bài 3: Hàm Simplify(ref int tu, ref int mau) rút gọn phân số",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Hàm Simplify(ref int tu, ref int mau) rút gọn phân số.",
+    "hint": "Dùng Euclid GCD và chuẩn hóa dấu mẫu dương.",
+    "sampleCode": "// Hàm Simplify(ref int tu, ref int mau) rút gọn phân số\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 3\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex4",
+    "title": "Bài 4: Hàm Generic Swap<T> & Clamp<T>",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Hàm Generic Swap<T> & Clamp<T>.",
+    "hint": "Dùng where T : IComparable<T> cho Clamp<T>.",
+    "sampleCode": "// Hàm Generic Swap<T> & Clamp<T>\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 4\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex5",
+    "title": "Bài 5: Vẽ tam giác cân đặc & rỗng chiều cao h",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Vẽ tam giác cân đặc & rỗng chiều cao h.",
+    "hint": "space = h - i, star = 2 * i - 1.",
+    "sampleCode": "// Vẽ tam giác cân đặc & rỗng chiều cao h\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 5\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex6",
+    "title": "Bài 6: Vẽ hình thoi (Diamond) bằng dấu sao (*)",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Vẽ hình thoi (Diamond) bằng dấu sao (*).",
+    "hint": "Ghép nửa trên (1..h) và nửa dưới (h-1..1).",
+    "sampleCode": "// Vẽ hình thoi (Diamond) bằng dấu sao (*)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 6\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex7",
+    "title": "Bài 7: Lập bảng Lịch trả nợ vay theo dư nợ giảm dần (decimal)",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Lập bảng Lịch trả nợ vay theo dư nợ giảm dần (decimal).",
+    "hint": "Gốc = P/n, Lãi = Dư nợ * (r/12/100).",
+    "sampleCode": "// Lập bảng Lịch trả nợ vay theo dư nợ giảm dần (decimal)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 7\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex8",
+    "title": "Bài 8: Mô phỏng trò chơi Craps (enum + switch + while)",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Mô phỏng trò chơi Craps (enum + switch + while).",
+    "hint": "Dùng enum GameStatus { Continue, Won, Lost }.",
+    "sampleCode": "// Mô phỏng trò chơi Craps (enum + switch + while)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 8\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex9",
+    "title": "Bài 9: Hàm Login(correctPin, maxAttempts) cho ATM",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Hàm Login(correctPin, maxAttempts) cho ATM.",
+    "hint": "Dùng vòng lặp đếm tối đa 3 lần nhập sai PIN.",
+    "sampleCode": "// Hàm Login(correctPin, maxAttempts) cho ATM\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 9\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex10",
+    "title": "Bài 10: Hàm Withdraw(ref decimal balance, decimal amount, out decimal fee)",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Hàm Withdraw(ref decimal balance, decimal amount, out decimal fee).",
+    "hint": "Kiểm tra bội 50.000đ và balance >= amount + fee.",
+    "sampleCode": "// Hàm Withdraw(ref decimal balance, decimal amount, out decimal fee)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 10\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex11",
+    "title": "Bài 11: Hệ thống ATM hoàn chỉnh (Menu do...while + switch)",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Hệ thống ATM hoàn chỉnh (Menu do...while + switch).",
+    "hint": "Kết hợp Login, Withdraw, Deposit và thống kê cuối phiên.",
+    "sampleCode": "// Hệ thống ATM hoàn chỉnh (Menu do...while + switch)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 11\");\n    }\n}"
+  },
+  {
+    "id": "b11-ex12",
+    "title": "Bài 12: Thực hành Debugger (F9, F10, F11) sửa lỗi Off-by-One",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Lab 02: Thực hành Debugger (F9, F10, F11) sửa lỗi Off-by-One.",
+    "hint": "Đặt Breakpoint và theo dõi biến i, j trong Watch.",
+    "sampleCode": "// Thực hành Debugger (F9, F10, F11) sửa lỗi Off-by-One\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 12\");\n    }\n}"
+  }
+];

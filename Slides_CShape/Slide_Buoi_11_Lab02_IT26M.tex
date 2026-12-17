@@ -1,0 +1,378 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{udaBlue}{RGB}{29,78,216}
+\definecolor{udaTeal}{RGB}{13,148,136}
+\setbeamercolor{structure}{fg=udaBlue}
+\setbeamercolor{frametitle}{bg=udaBlue,fg=white}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  keywordstyle=\color{udaBlue}\bfseries,
+  commentstyle=\color{udaTeal}
+}
+\title[Buổi 11: Lab 02 — Hàm, Vòng lặp \& Debug]{BUỔI 11: THỰC HÀNH LAB 02 — THUẬT TOÁN, HÀM MÔ-ĐUN, VÒNG LẶP LỒNG \& DEBUGGER}
+\author[Khoa CNTT — ĐH Đông Á]{Khoa Công nghệ Thông tin — Đại học Đông Á (IT26M)}
+\date{Kỹ thuật Lập trình C\# (.NET 8) — 135 phút}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{Mục tiêu Buổi 11 (CLO 11.1 – 11.3)}
+\begin{itemize}
+  \item CLO 11.1: Phân rã bài toán trung bình thành nhiều Hàm static (ref/out, Generic <T>).
+  \item CLO 11.2: Cài đặt thành thạo Vòng lặp lồng nhau, phối hợp switch, break, continue.
+  \item CLO 11.3: Sử dụng thành thạo Visual Studio Debugger (F9, F10, F11, Watch) để tìm lỗi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lộ trình 135 phút (3 Tiết Phòng Máy)}
+\begin{itemize}
+  \item Tiết 1 (00'–45'): Chuẩn hóa Debugger \& Giai đoạn 1 — Hàm mô-đun + ref/out (Bài 1–3).
+  \item Tiết 2 (45'–90'): Giai đoạn 2 — Vòng lặp lồng nhau, Lịch trả nợ \& Craps (Bài 4–5).
+  \item Tiết 3 (90'–135'): Giai đoạn 3 — Thử thách ATM Lab 02, Chấm Rubric \& Ôn tập Giữa kỳ.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Nguyên tắc vận hành Lab 02: Design -> Debug -> Verify}
+\begin{itemize}
+  \item Pha 1 (Design): Phác thảo Lưu đồ / Mã giả trước khi gõ code.
+  \item Pha 2 (Debug): Cài đặt Hàm mô-đun, đặt Breakpoint (F9) kiểm tra từng bước.
+  \item Pha 3 (Verify): Chạy đủ Test Cases biên (0, số âm, biên trên/dưới).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Visual Studio Debugger — Breakpoint (F9)}
+\begin{itemize}
+  \item Nhấn F9 tại dòng code nghi ngờ để đặt/bỏ điểm dừng (chấm đỏ).
+  \item Chạy chương trình ở chế độ Debug (F5) để tạm dừng đúng tại Breakpoint.
+  \item Giúp quan sát trạng thái thực tế của toàn bộ biến mà không cần in Console tràn lan.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Điều khiển thực thi: F10 (Step Over) vs F11 (Step Into)}
+\begin{itemize}
+  \item F10 (Step Over): Chạy từng dòng, đi QUA lời gọi hàm (không chui vào trong hàm).
+  \item F11 (Step Into): Chui VÀO BÊN TRONG hàm đang gọi để kiểm tra từng dòng của hàm đó.
+  \item Shift + F11 (Step Out): Thoát nhanh khỏi hàm hiện tại về nơi gọi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cửa sổ Locals, Watch \& Call Stack}
+\begin{itemize}
+  \item Locals: Tự động hiển thị mọi biến cục bộ và tham số trong phạm vi hiện tại.
+  \item Watch: Tự gõ biểu thức cần theo dõi (ví dụ: i * i <= n, a \% b).
+  \item Call Stack: Xem chuỗi các hàm đang gọi nhau từ Main() xuống.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 1 (Có hướng dẫn): Phân tích Số nguyên tố \& Số hoàn hảo}
+\begin{itemize}
+  \item Yêu cầu: Nhập đoạn [A, B], đếm và tính tổng các số nguyên tố, số hoàn hảo.
+  \item Phân rã hàm: IsPrime(int n), IsPerfect(int n).
+  \item Dùng tham số out để trả về đồng thời (count, sum).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 1 — Hàm IsPrime(int n) tối ưu}
+\begin{itemize}
+  \item Kiểm tra n < 2 -> false.
+  \item Duyệt i từ 2 đến i * i <= n; nếu n \% i == 0 -> return false.
+  \item Tránh lặp đến n - 1 để giảm độ phức tạp từ O(n) xuống O(sqrt(n)).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 1 — Hàm AnalyzeRange với out}
+\begin{itemize}
+  \item static void AnalyzePrimes(int a, int b, out int count, out int sum)
+  \item Khởi tạo count = 0; sum = 0; ngay đầu hàm (bắt buộc với out).
+  \item Duyệt for (int x = a; x <= b; x++) và gọi IsPrime(x).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 2 (Tự code): Rút gọn Phân số dùng ref}
+\begin{itemize}
+  \item Viết hàm Gcd(int a, int b) bằng thuật toán Euclid (while b != 0).
+  \item Viết hàm Simplify(ref int tu, ref int mau) chia cả tử và mẫu cho GCD.
+  \item Xử lý chuẩn hóa dấu: nếu mau < 0 thì đổi dấu cả tử và mẫu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 3 (Tự code): Hàm Generic Swap<T> \& Clamp<T>}
+\begin{itemize}
+  \item Swap<T>(ref T a, ref T b): hoán đổi hai biến bất kỳ kiểu T.
+  \item Clamp<T>(T val, T min, T max) where T : IComparable<T>.
+  \item Giúp tái sử dụng code cho int, double, decimal, string.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Gỡ lỗi thường gặp ở Tiết 1 (ref / out)}
+\begin{itemize}
+  \item CS0177: Quên gán giá trị cho tham số out trước khi thoát hàm.
+  \item CS0165: Truyền biến chưa khởi tạo vào tham số ref.
+  \item Quên từ khóa ref/out ở cả nơi định nghĩa hàm lẫn nơi gọi hàm.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Case Study SGK (Deitel Fig. 5.13): Lồng while + if-else}
+\begin{itemize}
+  \item Bài toán: Nhập kết quả thi của 10 sinh viên (1 = Đạt, 2 = Rớt).
+  \item Dùng while (studentCounter <= 10) kết hợp if-else đếm passes, failures.
+  \item Nếu passes > 8 -> in 'Bonus to instructor!'.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Tiết 1: Tư duy Hàm mô-đun}
+\begin{itemize}
+  \item Mỗi hàm chỉ nên làm MỘT nhiệm vụ rõ ràng (Single Responsibility).
+  \item Ưu tiên return cho 1 kết quả, out cho nhiều kết quả, ref khi sửa trực tiếp.
+  \item Sẵn sàng bước sang Tiết 2: Vòng lặp lồng nhau.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chuyển tiếp Tiết 2: Vòng lặp lồng nhau \& Tài chính}
+\begin{itemize}
+  \item Tiết 2 tập trung vào công thức chỉ số hàng/cột (i, j).
+  \item Ứng dụng vào vẽ hình học, bảng lịch trả nợ vay và trò chơi Craps.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 4 (Có hướng dẫn): Ma trận hình học dấu sao (*)}
+\begin{itemize}
+  \item Vòng lặp ngoài i = 1..h điều khiển số dòng.
+  \item Vòng lặp trong 1: in khoảng trắng (space).
+  \item Vòng lặp trong 2: in dấu sao (star).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Công thức Tam giác cân đặc chiều cao h}
+\begin{itemize}
+  \item Dòng thứ i (1 <= i <= h):
+  \item Số khoảng trắng = h - i.
+  \item Số dấu sao = 2 * i - 1.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Công thức Tam giác cân rỗng \& Hình thoi}
+\begin{itemize}
+  \item Tam giác rỗng: chỉ in '*' tại j == 1, j == 2*i - 1, hoặc i == h.
+  \item Hình thoi: ghép nửa trên (i = 1..h) và nửa dưới (i = h-1..1).
+  \item Dùng Debugger F10 quan sát biến i, j ở từng dòng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 5A: Lịch trả nợ vay theo Dư nợ giảm dần}
+\begin{itemize}
+  \item Đầu vào: Số tiền vay P (decimal), Lãi suất năm r\%, Số tháng n.
+  \item Gốc hàng tháng = P / n (cố định).
+  \item Lãi tháng k = Dư nợ còn lại * (r / 12 / 100).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Vì sao dùng decimal cho bài toán Tài chính?}
+\begin{itemize}
+  \item Kiểu double có sai số nhị phân (ví dụ 0.1 + 0.2 != 0.3).
+  \item Kiểu decimal (128-bit) tính chính xác thập phân cho tiền tệ VNĐ.
+  \item Định dạng đẹp bằng :N0 hoặc :N2 trong Console.WriteLine.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài 5B (Deitel Fig. 7.8): Trò chơi Xúc xắc Craps}
+\begin{itemize}
+  \item Dùng enum GameStatus { Continue, Won, Lost }.
+  \item Lượt đầu: tổng 7 hoặc 11 -> Won; tổng 2, 3, 12 -> Lost.
+  \item Các tổng khác (4,5,6,8,9,10) -> lưu thành myPoint và lặp while.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Vòng lặp while trong Craps}
+\begin{itemize}
+  \item while (gameStatus == GameStatus.Continue)
+  \item Tung lại 2 xúc xắc: nếu sum == myPoint -> Won; nếu sum == 7 -> Lost.
+  \item Minh họa sự kết hợp nhuần nhuyễn giữa enum, switch, Random và while.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lỗi Off-by-One trong Vòng lặp lồng nhau}
+\begin{itemize}
+  \item Nhầm i < h với i <= h làm thiếu 1 dòng.
+  \item Nhầm 2 * i với 2 * i - 1 làm lệch tâm tam giác.
+  \item Cách kiểm tra nhanh: thử tay với h = 3 trước khi chạy.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tối ưu hiển thị bảng bằng String Interpolation}
+\begin{itemize}
+  \item \$"{thang,5} | {goc,12:N0} | {lai,12:N0} | {duNo,14:N0}"
+  \item Canh lề phải với số dương (,12), canh lề trái với số âm (,-12).
+  \item Giúp bảng Lịch trả nợ thẳng hàng chuyên nghiệp.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Tiết 2: Làm chủ Vòng lặp lồng nhau}
+\begin{itemize}
+  \item Luôn xác định rõ vai trò của vòng ngoài (dòng/tháng) và vòng trong (cột/lượt).
+  \item Sử dụng decimal cho tiền tệ và enum cho trạng thái trò chơi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chuyển tiếp Tiết 3: Thử thách Lab 02 \& Ôn tập Giữa kỳ}
+\begin{itemize}
+  \item Tiết 3: Xây dựng Hệ thống Quản lý Giao dịch ATM hoàn chỉnh.
+  \item Chấm điểm tại chỗ theo Rubric 4 tiêu chí (thang 10).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Đề bài Thử thách Lab 02: Hệ thống ATM IT26M}
+\begin{itemize}
+  \item Số dư ban đầu: 5.000.000 VNĐ, mã PIN chuẩn: '1234'.
+  \item Đăng nhập: cho phép nhập sai PIN tối đa 3 lần (vòng lặp), sai 3 lần -> khóa thẻ.
+  \item Sau khi vào: Menu lặp do...while + switch (1. Xem số dư, 2. Rút tiền, 3. Nạp tiền, 0. Thoát).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Yêu cầu Hàm mô-đun cho ATM}
+\begin{itemize}
+  \item Login(string correctPin, int maxAttempts): trả về bool.
+  \item Withdraw(ref decimal balance, decimal amount, out decimal fee): phí 1.100đ, kiểm tra bội 50.000đ và đủ số dư.
+  \item Deposit(ref decimal balance, decimal amount): kiểm tra amount > 0.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kiểm tra biên (Edge Cases) cho ATM}
+\begin{itemize}
+  \item Rút số tiền âm hoặc 0 -> từ chối.
+  \item Rút số tiền không phải bội của 50.000 -> từ chối.
+  \item Rút đúng bằng số dư -> lưu ý phải đủ cả balance >= amount + fee!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thống kê cuối phiên giao dịch ATM}
+\begin{itemize}
+  \item Dùng biến đếm totalTx và biến tích lũy totalWithdrawn.
+  \item Khi chọn 0 (Thoát), in tổng số giao dịch thành công và số dư cuối.
+  \item Đây là mẫu bài tập tổng hợp sát đề thi thực hành.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rubric chấm điểm Lab 02 (Thang 10)}
+\begin{itemize}
+  \item 1. Biên dịch \& chạy đúng luồng Menu + Đăng nhập PIN (3.0 điểm).
+  \item 2. Dùng đúng Hàm ref/out + Kiểm tra bội 50.000 \& phí (3.0 điểm).
+  \item 3. Chống lỗi nhập liệu (TryParse, số âm, tràn số dư) (2.0 điểm).
+  \item 4. Code sạch, đặt tên chuẩn, thông báo rõ ràng (2.0 điểm).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ôn tập Giữa kỳ (Buổi 12) — Cấu trúc đề thi}
+\begin{itemize}
+  \item Hình thức: Trắc nghiệm trực tuyến trên cổng học tập (midterm.html).
+  \item Số lượng: 70 câu hỏi / 40 phút (mỗi sinh viên một mã đề riêng).
+  \item Phạm vi: Từ Buổi 1 đến Buổi 10 (KHÔNG bao gồm phần Đệ quy).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trọng tâm ôn tập: Buổi 1–3 (Kiến trúc, .NET, Console)}
+\begin{itemize}
+  \item Chu trình biên dịch C\#: Source -> CSC -> MSIL/DLL -> CLR JIT -> Native Code.
+  \item Phân biệt Write vs WriteLine, int.Parse vs int.TryParse.
+  \item Quy tắc đặt tên biến (camelCase) và hằng số (const).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trọng tâm ôn tập: Buổi 4–5 (Kiểu dữ liệu, Toán tử, Ép kiểu)}
+\begin{itemize}
+  \item Phân biệt Value Type (int, double, struct) và Reference Type (string, array).
+  \item Toán tử chia nguyên (/) vs chia dư (\%), ++i vs i++.
+  \item Ép kiểu ngầm định (implicit) vs tường minh (explicit cast).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trọng tâm ôn tập: Buổi 6–7 (Hàm, ref/out, Enum)}
+\begin{itemize}
+  \item Phạm vi biến (scope) và từ khóa static.
+  \item Khác biệt cốt lõi giữa ref (phải gán trước) và out (phải gán trong hàm).
+  \item Khai báo và sử dụng enum.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trọng tâm ôn tập: Buổi 8–9 (Lưu đồ, If-Else, Switch-Case)}
+\begin{itemize}
+  \item Ký hiệu chuẩn Lưu đồ: Oval (Start/End), Hình bình hành (I/O), Hình thoi (Condition).
+  \item Short-circuit evaluation (\&\&, ||) và lỗi Dangling-else.
+  \item Luật No Implicit Fall-Through (CS0163) trong switch C\#.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trọng tâm ôn tập: Buổi 10 (Vòng lặp while, do...while, for)}
+\begin{itemize}
+  \item So sánh while (0..n lần) vs do...while (1..n lần, có dấu ; cuối).
+  \item Vòng lặp Sentinel (-1 để dừng), biến đếm \& biến tích lũy.
+  \item Tác dụng của break (thoát lặp) và continue (qua lượt mới).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mẹo làm bài thi Trắc nghiệm 70 câu / 40 phút}
+\begin{itemize}
+  \item Tốc độ trung bình: ~34 giây/câu; câu khó đánh dấu làm sau.
+  \item Đọc kỹ đề có bẫy dấu chấm phẩy `;` sau for/while hay không.
+  \item Không rời tab trình duyệt trong lúc thi để tránh ghi nhận vi phạm.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Buổi 11 — Lab 02}
+\begin{itemize}
+  \item Đã rèn luyện trọn vẹn quy trình: Design -> Debug (F9/F10/F11) -> Verify.
+  \item Kết hợp thành thạo Hàm mô-đun (ref/out, Generic) với Vòng lặp lồng nhau.
+  \item Chúc các em ôn tập tốt và đạt điểm cao trong bài Kiểm tra Giữa kỳ!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành bổ sung \#40}
+\begin{itemize}
+  \item Kiểm tra lại toàn bộ Test Case biên trước khi nộp bài.
+  \item Sử dụng Debugger F9/F10/F11 để xác minh giá trị biến.
+  \item Ôn tập kỹ ngân hàng câu hỏi Buổi 1–10 trên cổng học tập.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành bổ sung \#41}
+\begin{itemize}
+  \item Kiểm tra lại toàn bộ Test Case biên trước khi nộp bài.
+  \item Sử dụng Debugger F9/F10/F11 để xác minh giá trị biến.
+  \item Ôn tập kỹ ngân hàng câu hỏi Buổi 1–10 trên cổng học tập.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành bổ sung \#42}
+\begin{itemize}
+  \item Kiểm tra lại toàn bộ Test Case biên trước khi nộp bài.
+  \item Sử dụng Debugger F9/F10/F11 để xác minh giá trị biến.
+  \item Ôn tập kỹ ngân hàng câu hỏi Buổi 1–10 trên cổng học tập.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành bổ sung \#43}
+\begin{itemize}
+  \item Kiểm tra lại toàn bộ Test Case biên trước khi nộp bài.
+  \item Sử dụng Debugger F9/F10/F11 để xác minh giá trị biến.
+  \item Ôn tập kỹ ngân hàng câu hỏi Buổi 1–10 trên cổng học tập.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành bổ sung \#44}
+\begin{itemize}
+  \item Kiểm tra lại toàn bộ Test Case biên trước khi nộp bài.
+  \item Sử dụng Debugger F9/F10/F11 để xác minh giá trị biến.
+  \item Ôn tập kỹ ngân hàng câu hỏi Buổi 1–10 trên cổng học tập.
+\end{itemize}
+\end{frame}
+
+\end{document}
