@@ -7,7 +7,7 @@ const LEARNER_CONFIG = {
   // Thay bằng Google OAuth Client ID thật từ Google Cloud Console:
   GOOGLE_CLIENT_ID: '434340719082-vutio93tse688iqsafec15aaamr3sg0j.apps.googleusercontent.com',
   // Thay bằng URL Web App (/exec) sau khi Deploy apps_script/Code.gs:
-  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzWPdXCdPumVycC1Y-P6Te3Osd0wdbL1LULeFIaWcpSTxa7DgGpBvrlUXXUTr_xbu3F1g/exec',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwv5sKPJXf4zqaKj0eFydGkBHnuA1lOtHX1zioPA0imPmttciknC9sGgePG_kKa6yma5Q/exec',
   ALLOWED_DOMAIN: '@donga.edu.vn',
   STORAGE_AUTH_KEY: 'uda_ktlt_learner_auth_v1',
   STORAGE_ACTIVITY_KEY: 'uda_ktlt_learner_activity_v1',
