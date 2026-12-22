@@ -1214,5 +1214,317 @@ const TUTOR_CSDL_SESSIONS = [
         "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 02 số 16 (Buổi 11: Hàm ref/out, Generic, Vòng lặp lồng nhau, ATM)."
       }
     ]
+  },
+  {
+    "session": 13,
+    "title": "Mảng (Array) 1D/2D & Thuật toán Tìm kiếm, Sắp xếp",
+    "subtitle": "Chương 5 (Mục 4.1) & Deitel Ch. 8, 18, 21.3",
+    "reference": "Đề cương Bài 11 | Deitel Ch. 8 & 18 | CLO 13.1–13.4",
+    "exercises": [
+      {
+        "id": "B13-01",
+        "title": "Bài 01: Luyện tập Mảng & Thuật toán #1",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 1 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-02",
+        "title": "Bài 02: Luyện tập Mảng & Thuật toán #2",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 2 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-03",
+        "title": "Bài 03: Luyện tập Mảng & Thuật toán #3",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 3 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-04",
+        "title": "Bài 04: Luyện tập Mảng & Thuật toán #4",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 4 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-05",
+        "title": "Bài 05: Luyện tập Mảng & Thuật toán #5",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 5 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-06",
+        "title": "Bài 06: Luyện tập Mảng & Thuật toán #6",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 6 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-07",
+        "title": "Bài 07: Luyện tập Mảng & Thuật toán #7",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 7 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-08",
+        "title": "Bài 08: Luyện tập Mảng & Thuật toán #8",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 8 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-09",
+        "title": "Bài 09: Luyện tập Mảng & Thuật toán #9",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 9 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-10",
+        "title": "Bài 10: Luyện tập Mảng & Thuật toán #10",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 10 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-11",
+        "title": "Bài 11: Luyện tập Mảng & Thuật toán #11",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 11 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-12",
+        "title": "Bài 12: Luyện tập Mảng & Thuật toán #12",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 12 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-13",
+        "title": "Bài 13: Luyện tập Mảng & Thuật toán #13",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 13 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-14",
+        "title": "Bài 14: Luyện tập Mảng & Thuật toán #14",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 14 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-15",
+        "title": "Bài 15: Luyện tập Mảng & Thuật toán #15",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 15 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      },
+      {
+        "id": "B13-16",
+        "title": "Bài 16: Luyện tập Mảng & Thuật toán #16",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Mảng số 16 (Buổi 13: Mảng 1D/2D, foreach, Search/Sort)."
+      }
+    ]
+  },
+  {
+    "session": 14,
+    "title": "Chuỗi (string, StringBuilder, char) & Ngoại lệ (try-catch)",
+    "subtitle": "Chương 5 (Mục 4.2) & Deitel Ch. 13, 16",
+    "reference": "Đề cương Bài 11 (P2) | Deitel Ch. 13 & 16 | CLO 14.1–14.4",
+    "exercises": [
+      {
+        "id": "B14-01",
+        "title": "Bài 01: Luyện tập Chuỗi & Ngoại lệ #1",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 1 (Buổi 14)."
+      },
+      {
+        "id": "B14-02",
+        "title": "Bài 02: Luyện tập Chuỗi & Ngoại lệ #2",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 2 (Buổi 14)."
+      },
+      {
+        "id": "B14-03",
+        "title": "Bài 03: Luyện tập Chuỗi & Ngoại lệ #3",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 3 (Buổi 14)."
+      },
+      {
+        "id": "B14-04",
+        "title": "Bài 04: Luyện tập Chuỗi & Ngoại lệ #4",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 4 (Buổi 14)."
+      },
+      {
+        "id": "B14-05",
+        "title": "Bài 05: Luyện tập Chuỗi & Ngoại lệ #5",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 5 (Buổi 14)."
+      },
+      {
+        "id": "B14-06",
+        "title": "Bài 06: Luyện tập Chuỗi & Ngoại lệ #6",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 6 (Buổi 14)."
+      },
+      {
+        "id": "B14-07",
+        "title": "Bài 07: Luyện tập Chuỗi & Ngoại lệ #7",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 7 (Buổi 14)."
+      },
+      {
+        "id": "B14-08",
+        "title": "Bài 08: Luyện tập Chuỗi & Ngoại lệ #8",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 8 (Buổi 14)."
+      },
+      {
+        "id": "B14-09",
+        "title": "Bài 09: Luyện tập Chuỗi & Ngoại lệ #9",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 9 (Buổi 14)."
+      },
+      {
+        "id": "B14-10",
+        "title": "Bài 10: Luyện tập Chuỗi & Ngoại lệ #10",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 10 (Buổi 14)."
+      },
+      {
+        "id": "B14-11",
+        "title": "Bài 11: Luyện tập Chuỗi & Ngoại lệ #11",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 11 (Buổi 14)."
+      },
+      {
+        "id": "B14-12",
+        "title": "Bài 12: Luyện tập Chuỗi & Ngoại lệ #12",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 12 (Buổi 14)."
+      },
+      {
+        "id": "B14-13",
+        "title": "Bài 13: Luyện tập Chuỗi & Ngoại lệ #13",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 13 (Buổi 14)."
+      },
+      {
+        "id": "B14-14",
+        "title": "Bài 14: Luyện tập Chuỗi & Ngoại lệ #14",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 14 (Buổi 14)."
+      },
+      {
+        "id": "B14-15",
+        "title": "Bài 15: Luyện tập Chuỗi & Ngoại lệ #15",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 15 (Buổi 14)."
+      },
+      {
+        "id": "B14-16",
+        "title": "Bài 16: Luyện tập Chuỗi & Ngoại lệ #16",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài tập Chuỗi & Ngoại lệ số 16 (Buổi 14)."
+      }
+    ]
+  },
+  {
+    "session": 15,
+    "title": "Lab 03: Mảng song song, Ma trận 2D, Chuỗi & Ngoại lệ",
+    "subtitle": "Deitel Ch. 8, 13, 16, 18 — Thực hành Tổng hợp",
+    "reference": "Đề cương Lab 03 | CLO 15.1–15.3",
+    "exercises": [
+      {
+        "id": "B15-01",
+        "title": "Bài 01: Thực hành Lab 03 #1",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 1 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-02",
+        "title": "Bài 02: Thực hành Lab 03 #2",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 2 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-03",
+        "title": "Bài 03: Thực hành Lab 03 #3",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 3 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-04",
+        "title": "Bài 04: Thực hành Lab 03 #4",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 4 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-05",
+        "title": "Bài 05: Thực hành Lab 03 #5",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 5 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-06",
+        "title": "Bài 06: Thực hành Lab 03 #6",
+        "level": "Cơ bản",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 6 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-07",
+        "title": "Bài 07: Thực hành Lab 03 #7",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 7 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-08",
+        "title": "Bài 08: Thực hành Lab 03 #8",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 8 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-09",
+        "title": "Bài 09: Thực hành Lab 03 #9",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 9 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-10",
+        "title": "Bài 10: Thực hành Lab 03 #10",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 10 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-11",
+        "title": "Bài 11: Thực hành Lab 03 #11",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 11 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-12",
+        "title": "Bài 12: Thực hành Lab 03 #12",
+        "level": "Trung bình",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 12 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-13",
+        "title": "Bài 13: Thực hành Lab 03 #13",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 13 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-14",
+        "title": "Bài 14: Thực hành Lab 03 #14",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 14 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-15",
+        "title": "Bài 15: Thực hành Lab 03 #15",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 15 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      },
+      {
+        "id": "B15-16",
+        "title": "Bài 16: Thực hành Lab 03 #16",
+        "level": "Nâng cao",
+        "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 16 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
+      }
+    ]
   }
 ];

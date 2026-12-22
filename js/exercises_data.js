@@ -1661,3 +1661,303 @@ const EXERCISES_BUOI_11 = [
     "sampleCode": "// Thực hành Debugger (F9, F10, F11) sửa lỗi Off-by-One\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Lab 02 - Bai 12\");\n    }\n}"
   }
 ];
+
+
+const EXERCISES_BUOI_13 = [
+  {
+    "id": "b13-ex1",
+    "title": "Bài 1: Nhập mảng N số nguyên, tìm Min/Max và tính Trung bình cộng",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Nhập mảng N số nguyên, tìm Min/Max và tính Trung bình cộng.",
+    "hint": "Dùng foreach hoặc for, khởi tạo max = a[0], min = a[0].",
+    "sampleCode": "// Nhập mảng N số nguyên, tìm Min/Max và tính Trung bình cộng\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 1\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex2",
+    "title": "Bài 2: Đếm số lượng phần tử chẵn, lẻ, dương, âm trong mảng",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Đếm số lượng phần tử chẵn, lẻ, dương, âm trong mảng.",
+    "hint": "Duyệt foreach và tăng 4 biến đếm tương ứng.",
+    "sampleCode": "// Đếm số lượng phần tử chẵn, lẻ, dương, âm trong mảng\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 2\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex3",
+    "title": "Bài 3: Dùng mảng tần suất (Histogram) đếm điểm khảo sát 1..5",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Dùng mảng tần suất (Histogram) đếm điểm khảo sát 1..5.",
+    "hint": "Khai báo int[] freq = new int[6]; rồi freq[val]++;",
+    "sampleCode": "// Dùng mảng tần suất (Histogram) đếm điểm khảo sát 1..5\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 3\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex4",
+    "title": "Bài 4: Hàm Average(params double[] nums) tính trung bình linh hoạt",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Hàm Average(params double[] nums) tính trung bình linh hoạt.",
+    "hint": "Kiểm tra nums.Length == 0 trước khi chia.",
+    "sampleCode": "// Hàm Average(params double[] nums) tính trung bình linh hoạt\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 4\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex5",
+    "title": "Bài 5: Hàm LinearSearch(int[] a, int key) & CountOccurrences",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Hàm LinearSearch(int[] a, int key) & CountOccurrences.",
+    "hint": "Duyệt i = 0..a.Length-1, trả về i nếu a[i] == key, ngược lại -1.",
+    "sampleCode": "// Hàm LinearSearch(int[] a, int key) & CountOccurrences\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 5\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex6",
+    "title": "Bài 6: Hàm ReverseInPlace(int[] a) đảo ngược mảng tại chỗ",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Hàm ReverseInPlace(int[] a) đảo ngược mảng tại chỗ.",
+    "hint": "Hoán đổi a[i] với a[n - 1 - i] với i < n / 2.",
+    "sampleCode": "// Hàm ReverseInPlace(int[] a) đảo ngược mảng tại chỗ\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 6\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex7",
+    "title": "Bài 7: Tìm phần tử lớn thứ 2 trong mảng bằng 1 vòng lặp",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Tìm phần tử lớn thứ 2 trong mảng bằng 1 vòng lặp.",
+    "hint": "Duy trì max1 và max2, cập nhật khi gặp giá trị lớn hơn.",
+    "sampleCode": "// Tìm phần tử lớn thứ 2 trong mảng bằng 1 vòng lặp\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 7\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex8",
+    "title": "Bài 8: Cài đặt SelectionSort(int[] a) & BubbleSort(int[] a)",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Cài đặt SelectionSort(int[] a) & BubbleSort(int[] a).",
+    "hint": "Dùng 2 vòng lặp lồng nhau và hoán vị phần tử.",
+    "sampleCode": "// Cài đặt SelectionSort(int[] a) & BubbleSort(int[] a)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 8\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex9",
+    "title": "Bài 9: Cài đặt BinarySearch(int[] sorted, int key)",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Cài đặt BinarySearch(int[] sorted, int key).",
+    "hint": "Dùng low = 0, high = a.Length - 1, mid = low + (high - low) / 2.",
+    "sampleCode": "// Cài đặt BinarySearch(int[] sorted, int key)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 9\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex10",
+    "title": "Bài 10: Loại bỏ phần tử trùng lặp trong mảng (RemoveDuplicates)",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Loại bỏ phần tử trùng lặp trong mảng (RemoveDuplicates).",
+    "hint": "Kiểm tra phần tử đã xuất hiện chưa trước khi đưa vào mảng kết quả.",
+    "sampleCode": "// Loại bỏ phần tử trùng lặp trong mảng (RemoveDuplicates)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 10\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex11",
+    "title": "Bài 11: Phân tích Ma trận Điểm 2D (int[,] / double[,]) bằng GetLength",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Phân tích Ma trận Điểm 2D (int[,] / double[,]) bằng GetLength.",
+    "hint": "Dùng GetLength(0) cho số SV và GetLength(1) cho số đầu điểm.",
+    "sampleCode": "// Phân tích Ma trận Điểm 2D (int[,] / double[,]) bằng GetLength\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 11\");\n    }\n}"
+  },
+  {
+    "id": "b13-ex12",
+    "title": "Bài 12: Mô phỏng tung 2 xúc xắc 36.000 lần (Deitel 8.17)",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện bài tập Buổi 13: Mô phỏng tung 2 xúc xắc 36.000 lần (Deitel 8.17).",
+    "hint": "Dùng Random và mảng int[] freq = new int[13] thống kê tổng 2..12.",
+    "sampleCode": "// Mô phỏng tung 2 xúc xắc 36.000 lần (Deitel 8.17)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 13 - Bai 12\");\n    }\n}"
+  }
+];
+
+
+const EXERCISES_BUOI_14 = [
+  {
+    "id": "b14-ex1",
+    "title": "Bài 1: Đếm nguyên âm, phụ âm, chữ số trong chuỗi",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Đếm nguyên âm, phụ âm, chữ số trong chuỗi.",
+    "hint": "Dùng foreach và char.IsLetter, char.IsDigit.",
+    "sampleCode": "// Đếm nguyên âm, phụ âm, chữ số trong chuỗi\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 1\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex2",
+    "title": "Bài 2: Đếm số từ trong câu bằng Split",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Đếm số từ trong câu bằng Split.",
+    "hint": "Dùng StringSplitOptions.RemoveEmptyEntries.",
+    "sampleCode": "// Đếm số từ trong câu bằng Split\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 2\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex3",
+    "title": "Bài 3: Chuẩn hóa họ tên nhiều khoảng trắng thừa",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Chuẩn hóa họ tên nhiều khoảng trắng thừa.",
+    "hint": "Trim().ToLower().Split() rồi viết hoa chữ cái đầu.",
+    "sampleCode": "// Chuẩn hóa họ tên nhiều khoảng trắng thừa\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 3\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex4",
+    "title": "Bài 4: Kiểm tra chuỗi đối xứng (Palindrome)",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Kiểm tra chuỗi đối xứng (Palindrome).",
+    "hint": "Dùng 2 con trỏ đầu và cuối tiến vào giữa.",
+    "sampleCode": "// Kiểm tra chuỗi đối xứng (Palindrome)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 4\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex5",
+    "title": "Bài 5: Đếm tần suất xuất hiện từng ký tự",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Đếm tần suất xuất hiện từng ký tự.",
+    "hint": "Dùng mảng int[256] hoặc đếm từng ký tự phân biệt.",
+    "sampleCode": "// Đếm tần suất xuất hiện từng ký tự\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 5\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex6",
+    "title": "Bài 6: Nén chuỗi bằng StringBuilder (\"aaabbc\" -> \"a3b2c1\")",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Nén chuỗi bằng StringBuilder (\"aaabbc\" -> \"a3b2c1\").",
+    "hint": "Duyệt chuỗi và Append ký tự kèm số đếm liên tiếp.",
+    "sampleCode": "// Nén chuỗi bằng StringBuilder (\"aaabbc\" -> \"a3b2c1\")\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 6\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex7",
+    "title": "Bài 7: Kiểm tra Email hợp lệ (@donga.edu.vn)",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Kiểm tra Email hợp lệ (@donga.edu.vn).",
+    "hint": "Dùng EndsWith, IndexOf(\"@\") và kiểm tra khoảng trắng.",
+    "sampleCode": "// Kiểm tra Email hợp lệ (@donga.edu.vn)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 7\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex8",
+    "title": "Bài 8: Trích xuất tên tệp và phần mở rộng từ đường dẫn",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Trích xuất tên tệp và phần mở rộng từ đường dẫn.",
+    "hint": "Dùng LastIndexOf('/') và Substring.",
+    "sampleCode": "// Trích xuất tên tệp và phần mở rộng từ đường dẫn\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 8\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex9",
+    "title": "Bài 9: Bộ kiểm định Mật khẩu mạnh (Password Validator)",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Bộ kiểm định Mật khẩu mạnh (Password Validator).",
+    "hint": "Kiểm tra >= 8 ký tự, chữ hoa, thường, số, ký tự đặc biệt.",
+    "sampleCode": "// Bộ kiểm định Mật khẩu mạnh (Password Validator)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 9\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex10",
+    "title": "Bài 10: Máy tính cầm tay an toàn với try-catch",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Máy tính cầm tay an toàn với try-catch.",
+    "hint": "Bắt FormatException và DivideByZeroException.",
+    "sampleCode": "// Máy tính cầm tay an toàn với try-catch\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 10\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex11",
+    "title": "Bài 11: Truy cập mảng an toàn bắt IndexOutOfRangeException",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Truy cập mảng an toàn bắt IndexOutOfRangeException.",
+    "hint": "Bọc truy cập chỉ số trong try-catch-finally.",
+    "sampleCode": "// Truy cập mảng an toàn bắt IndexOutOfRangeException\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 11\");\n    }\n}"
+  },
+  {
+    "id": "b14-ex12",
+    "title": "Bài 12: Sinh Email & Password tạm cho danh sách SV",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 14: Sinh Email & Password tạm cho danh sách SV.",
+    "hint": "Kết hợp Split, bỏ dấu và StringBuilder.",
+    "sampleCode": "// Sinh Email & Password tạm cho danh sách SV\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 14 - Bai 12\");\n    }\n}"
+  }
+];
+
+
+const EXERCISES_BUOI_15 = [
+  {
+    "id": "b15-ex1",
+    "title": "Bài 1: Quản lý Bảng điểm IT26M bằng Mảng Song Song",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Quản lý Bảng điểm IT26M bằng Mảng Song Song.",
+    "hint": "Dùng 2 mảng string[] names và double[] scores.",
+    "sampleCode": "// Quản lý Bảng điểm IT26M bằng Mảng Song Song\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 1\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex2",
+    "title": "Bài 2: Sắp xếp giảm dần Mảng Song Song & In Top 3",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Sắp xếp giảm dần Mảng Song Song & In Top 3.",
+    "hint": "Khi swap scores phải swap đồng thời names.",
+    "sampleCode": "// Sắp xếp giảm dần Mảng Song Song & In Top 3\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 2\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex3",
+    "title": "Bài 3: Tìm kiếm sinh viên theo tên con (OrdinalIgnoreCase)",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Tìm kiếm sinh viên theo tên con (OrdinalIgnoreCase).",
+    "hint": "Dùng Contains(key, StringComparison.OrdinalIgnoreCase).",
+    "sampleCode": "// Tìm kiếm sinh viên theo tên con (OrdinalIgnoreCase)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 3\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex4",
+    "title": "Bài 4: Vẽ sơ đồ ghế Rạp chiếu phim 2D (char[5,8])",
+    "level": "Cơ bản",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Vẽ sơ đồ ghế Rạp chiếu phim 2D (char[5,8]).",
+    "hint": "Khởi tạo 'O', in đánh số hàng và cột.",
+    "sampleCode": "// Vẽ sơ đồ ghế Rạp chiếu phim 2D (char[5,8])\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 4\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex5",
+    "title": "Bài 5: Đặt vé rạp 2D & Bắt IndexOutOfRangeException",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Đặt vé rạp 2D & Bắt IndexOutOfRangeException.",
+    "hint": "Bọc đặt ghế trong try-catch để chống tọa độ ngoài rạp.",
+    "sampleCode": "// Đặt vé rạp 2D & Bắt IndexOutOfRangeException\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 5\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex6",
+    "title": "Bài 6: Phân tích đoạn văn & Đếm tổng số từ",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Phân tích đoạn văn & Đếm tổng số từ.",
+    "hint": "Split theo dấu câu và RemoveEmptyEntries.",
+    "sampleCode": "// Phân tích đoạn văn & Đếm tổng số từ\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 6\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex7",
+    "title": "Bài 7: Đếm tần suất từ bằng 2 mảng song song",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Đếm tần suất từ bằng 2 mảng song song.",
+    "hint": "uniqueWords[] và counts[].",
+    "sampleCode": "// Đếm tần suất từ bằng 2 mảng song song\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 7\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex8",
+    "title": "Bài 8: Chuẩn hóa danh sách 5 họ tên lộn xộn",
+    "level": "Trung bình",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Chuẩn hóa danh sách 5 họ tên lộn xộn.",
+    "hint": "Viết hoa chữ cái đầu mỗi từ.",
+    "sampleCode": "// Chuẩn hóa danh sách 5 họ tên lộn xộn\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 8\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex9",
+    "title": "Bài 9: Loại bỏ dấu Tiếng Việt để tạo Email @donga.edu.vn",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Loại bỏ dấu Tiếng Việt để tạo Email @donga.edu.vn.",
+    "hint": "Dùng Normalize(FormD) hoặc bảng thay thế ký tự.",
+    "sampleCode": "// Loại bỏ dấu Tiếng Việt để tạo Email @donga.edu.vn\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 9\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex10",
+    "title": "Bài 10: Sinh Mật khẩu ngẫu nhiên 8 ký tự bằng StringBuilder",
+    "level": "Khá",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Sinh Mật khẩu ngẫu nhiên 8 ký tự bằng StringBuilder.",
+    "hint": "Dùng Random chọn ký tự từ bảng chữ hoa/thường/số/đặc biệt.",
+    "sampleCode": "// Sinh Mật khẩu ngẫu nhiên 8 ký tự bằng StringBuilder\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 10\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex11",
+    "title": "Bài 11: Thử thách Lab 03: Tách chuỗi CSV đơn hàng bẩn",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Thử thách Lab 03: Tách chuỗi CSV đơn hàng bẩn.",
+    "hint": "Split('|') và Trim() từng trường dữ liệu.",
+    "sampleCode": "// Thử thách Lab 03: Tách chuỗi CSV đơn hàng bẩn\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 11\");\n    }\n}"
+  },
+  {
+    "id": "b15-ex12",
+    "title": "Bài 12: Tính tổng doanh thu hợp lệ & Xếp hạng sản phẩm",
+    "level": "Nâng cao",
+    "description": "Viết chương trình C# (.NET 8) thực hiện yêu cầu Buổi 15: Tính tổng doanh thu hợp lệ & Xếp hạng sản phẩm.",
+    "hint": "Dùng try-catch cho từng dòng và decimal cho tiền tệ.",
+    "sampleCode": "// Tính tổng doanh thu hợp lệ & Xếp hạng sản phẩm\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 12\");\n    }\n}"
+  }
+];

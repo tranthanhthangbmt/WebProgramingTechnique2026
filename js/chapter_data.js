@@ -215,6 +215,66 @@ const CHAPTER_METADATA = {
     "docsHtml": "<h3 class=\"resource-section-title\">📖 Tài liệu & Slide Buổi 11</h3><div class=\"doc-grid\"><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📽️</div><h4>Slide Bài Giảng Buổi 11 (45 Slides)</h4><p>Slide XeLaTeX Beamer Lab 02: Debugger, ref/out, Generic, Vòng lặp lồng, ATM & Ôn tập Giữa kỳ.</p></div><div class=\"doc-meta\"><span>PDF • 45 Trang</span><a href=\"./Slides_CShape/Slide_Buoi_11_Lab02_IT26M.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Slide</a></div></div><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📘</div><h4>Hướng Dẫn Thực Hành Buổi 11 (Lab 02)</h4><p>Tài liệu Lab 02: Debugger, 6 ví dụ .NET 8, 12 bài tập & Rubric 10đ.</p></div><div class=\"doc-meta\"><span>PDF • Lab 11</span><a href=\"./Lab/Huong-Dan-Thuc-Hanh-Lap-Trinh-CSharp-Buoi-11.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Lab PDF</a></div></div></div>",
     "codesHtml": "<h3 class=\"resource-section-title\">💻 6 Mã nguồn mẫu C# (.NET 8) — Buổi 11</h3><div class=\"code-grid\"><div class=\"code-card\"><h4>1. IsPrime & out</h4><pre><code>static bool IsPrime(int n) { if (n &lt; 2) return false; for (int i = 2; i * i &lt;= n; i++) if (n % i == 0) return false; return true; }</code></pre></div><div class=\"code-card\"><h4>2. Simplify(ref tu, ref mau)</h4><pre><code>int g = Gcd(tu, mau); tu /= g; mau /= g;</code></pre></div><div class=\"code-card\"><h4>3. Generic Swap&lt;T&gt;</h4><pre><code>static void Swap&lt;T&gt;(ref T a, ref T b) { T t = a; a = b; b = t; }</code></pre></div><div class=\"code-card\"><h4>4. Tam giác cân (*)</h4><pre><code>for (int i = 1; i &lt;= h; i++) { Console.Write(new string(' ', h - i)); Console.WriteLine(new string('*', 2 * i - 1)); }</code></pre></div><div class=\"code-card\"><h4>5. Lịch trả nợ (decimal)</h4><pre><code>decimal lai = duNo * (12m / 12m / 100m); duNo -= goc;</code></pre></div><div class=\"code-card\"><h4>6. ATM Withdraw</h4><pre><code>if (amount % 50000m == 0 &amp;&amp; balance &gt;= amount + fee) balance -= (amount + fee);</code></pre></div></div>"
   },
+  "13": {
+    "id": 13,
+    "title": "Buổi 13: Mảng (Array) 1D/2D & Thuật toán Tìm kiếm, Sắp xếp",
+    "heroTitle": "BUỔI 13: CẤU TRÚC DỮ LIỆU MẢNG (ARRAY) & THUẬT TOÁN TÌM KIẾM, SẮP XẾP",
+    "heroDesc": "Triển khai Chương 5 (Mục 4.1) & Deitel Ch. 8, 18: Mảng 1 chiều trên Heap, foreach, truyền mảng vào hàm, params, Linear/Binary Search, Selection/Bubble Sort và Mảng 2 chiều Rectangular [,], Jagged [][].",
+    "pills": [
+      "⏱️ Thời lượng: 3 Tiết (135')",
+      "🎯 4 Chuẩn đầu ra (CLO 13.1 – 13.4)",
+      "🎬 45 Slide HD & Kịch bản Thầy Trò",
+      "📝 30 Câu Trắc nghiệm & 12 Bài tập"
+    ],
+    "totalSlides": 45,
+    "videoDir": "VideoCShape/Buổi 13",
+    "slidePdf": "./Slides_CShape/Slide_Buoi_13_Mang_Array_IT26M.pdf",
+    "slideName": "Slide_Buoi_13_Mang_Array_IT26M.pdf",
+    "scriptFile": "./VideoCShape/Buổi 13/script.txt",
+    "overviewHtml": "<div class=\"overview-card\"><h3>🎯 Mục tiêu Buổi 13</h3><ul><li>Hiểu bản chất vùng nhớ Heap, chỉ số <code>0..Length-1</code> &amp; <code>IndexOutOfRangeException</code>.</li><li>Thành thạo <code>for</code> vs <code>foreach</code>, truyền mảng vào hàm và từ khóa <code>params</code>.</li><li>Cài đặt Linear Search, Binary Search, Selection/Bubble Sort &amp; <code>Array.Sort()</code>.</li><li>Dùng mảng 2 chiều Rectangular <code>int[,]</code> (<code>GetLength</code>) &amp; Jagged <code>int[][]</code>.</li></ul></div>",
+    "docsHtml": "<h3 class=\"resource-section-title\">📖 Tài liệu & Slide Buổi 13</h3><div class=\"doc-grid\"><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📽️</div><h4>Slide Bài Giảng Buổi 13 (45 Slides)</h4><p>Slide XeLaTeX Beamer chi tiết: Mảng 1D, Heap, foreach, Search/Sort, Mảng 2D &amp; Mini-Lab.</p></div><div class=\"doc-meta\"><span>PDF • 45 Trang</span><a href=\"./Slides_CShape/Slide_Buoi_13_Mang_Array_IT26M.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Slide</a></div></div><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📘</div><h4>Hướng Dẫn Thực Hành Buổi 13</h4><p>Tài liệu Lab 4 phần: Lý thuyết, 6 ví dụ .NET 8, 16 bài tập phân tầng, Mini-Lab &amp; Rubric.</p></div><div class=\"doc-meta\"><span>PDF • Lab 13</span><a href=\"./Lab/Huong-Dan-Thuc-Hanh-Lap-Trinh-CSharp-Buoi-13.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Lab PDF</a></div></div></div>",
+    "codesHtml": "<h3 class=\"resource-section-title\">💻 6 Mã nguồn mẫu C# (.NET 8) — Buổi 13</h3><div class=\"code-grid\"><div class=\"code-card\"><h4>1. Min/Max/TB (foreach)</h4><pre><code>int[] a = {75, 92, 48};\nint max = a[0];\nforeach (int x in a) if (x &gt; max) max = x;</code></pre></div><div class=\"code-card\"><h4>2. Truyền mảng vào hàm</h4><pre><code>static void DoubleAll(int[] b) { for (int i = 0; i &lt; b.Length; i++) b[i] *= 2; }</code></pre></div><div class=\"code-card\"><h4>3. Tham số params</h4><pre><code>static double Avg(params double[] n) { double s = 0; foreach (var x in n) s += x; return s / n.Length; }</code></pre></div><div class=\"code-card\"><h4>4. Selection Sort</h4><pre><code>for (int i = 0; i &lt; a.Length - 1; i++) { int m = i; for (int j = i + 1; j &lt; a.Length; j++) if (a[j] &lt; a[m]) m = j; (a[i], a[m]) = (a[m], a[i]); }</code></pre></div><div class=\"code-card\"><h4>5. Binary Search</h4><pre><code>int mid = low + (high - low) / 2;\nif (a[mid] == key) return mid;</code></pre></div><div class=\"code-card\"><h4>6. Ma trận 2D [,]</h4><pre><code>for (int r = 0; r &lt; g.GetLength(0); r++) for (int c = 0; c &lt; g.GetLength(1); c++) sum += g[r, c];</code></pre></div></div>"
+  },
+  "14": {
+    "id": 14,
+    "title": "Buổi 14: Chuỗi (string, StringBuilder, char) & Ngoại lệ try-catch",
+    "heroTitle": "BUỔI 14: XỬ LÝ CHUỖI (STRING, STRINGBUILDER, CHAR) & NGOẠI LỆ CƠ BẢN",
+    "heroDesc": "Triển khai Chương 5 (Mục 4.2) & Deitel Ch. 13, 16: Tính bất biến của string, phân biệt với char[], Split/Trim/Replace, tối ưu hiệu năng StringBuilder và phòng thủ try-catch-finally.",
+    "pills": [
+      "⏱️ Thời lượng: 3 Tiết (135')",
+      "🎯 4 Chuẩn đầu ra (CLO 14.1 – 14.4)",
+      "🎬 45 Slide HD & Kịch bản Thầy Trò",
+      "📝 30 Câu Trắc nghiệm & 12 Bài tập"
+    ],
+    "totalSlides": 45,
+    "videoDir": "VideoCShape/Buổi 14",
+    "slidePdf": "./Slides_CShape/Slide_Buoi_14_Chuoi_NgoaiLe_IT26M.pdf",
+    "slideName": "Slide_Buoi_14_Chuoi_NgoaiLe_IT26M.pdf",
+    "scriptFile": "./VideoCShape/Buổi 14/script.txt",
+    "overviewHtml": "<div class=\"overview-card\"><h3>🎯 Mục tiêu Buổi 14</h3><ul><li>Hiểu bản chất bất biến (Immutable) của <code>string</code> và phân biệt với <code>char[]</code>.</li><li>Thành thạo <code>Split</code>, <code>Trim</code>, <code>Replace</code>, <code>Substring</code>, <code>IsNullOrWhiteSpace</code>.</li><li>Dùng <code>StringBuilder</code> tối ưu hiệu năng ghép chuỗi.</li><li>Xử lý ngoại lệ bằng <code>try-catch-finally</code> và toán tử <code>?.</code>, <code>??</code>.</li></ul></div>",
+    "docsHtml": "<h3 class=\"resource-section-title\">📖 Tài liệu & Slide Buổi 14</h3><div class=\"doc-grid\"><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📽️</div><h4>Slide Bài Giảng Buổi 14 (45 Slides)</h4><p>Slide XeLaTeX Beamer chi tiết: string, char[], StringBuilder &amp; try-catch-finally.</p></div><div class=\"doc-meta\"><span>PDF • 45 Trang</span><a href=\"./Slides_CShape/Slide_Buoi_14_Chuoi_NgoaiLe_IT26M.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Slide</a></div></div><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📘</div><h4>Hướng Dẫn Thực Hành Buổi 14</h4><p>Tài liệu Lab: Lý thuyết, 6 ví dụ .NET 8 &amp; 12 bài tập thực hành.</p></div><div class=\"doc-meta\"><span>PDF • Lab 14</span><a href=\"./Lab/Huong-Dan-Thuc-Hanh-Lap-Trinh-CSharp-Buoi-14.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Lab PDF</a></div></div></div>",
+    "codesHtml": "<h3 class=\"resource-section-title\">💻 Mã nguồn mẫu C# (.NET 8) — Buổi 14</h3><div class=\"code-grid\"><div class=\"code-card\"><h4>1. Chuẩn hóa Họ Tên</h4><pre><code>string[] p = raw.Trim().ToLower().Split(' ', StringSplitOptions.RemoveEmptyEntries);</code></pre></div><div class=\"code-card\"><h4>2. StringBuilder</h4><pre><code>var sb = new StringBuilder(); sb.Append(\"Hello\");</code></pre></div><div class=\"code-card\"><h4>3. try-catch-finally</h4><pre><code>try { int a = int.Parse(s); } catch (FormatException) { } finally { }</code></pre></div></div>"
+  },
+  "15": {
+    "id": 15,
+    "title": "Buổi 15: Thực hành Lab 03 — Mảng song song, Chuỗi & Ngoại lệ",
+    "heroTitle": "BUỔI 15: THỰC HÀNH LAB 03 — MẢNG SONG SONG, RẠP 2D & XỬ LÝ CSV BẨN",
+    "heroDesc": "Giờ Thực hành Phòng máy 3/5: Tổng hợp Mảng 1D/2D (Parallel Arrays, char[5,8]), Phân tích văn bản, Chuẩn hóa hồ sơ Email/Password và Bóc tách đơn hàng CSV bẩn bằng try-catch.",
+    "pills": [
+      "⏱️ Thời lượng: 3 Tiết (135')",
+      "🎯 3 Chuẩn đầu ra (CLO 15.1 – 15.3)",
+      "🎬 45 Slide HD & Kịch bản Thầy Trò",
+      "📝 30 Câu Trắc nghiệm & 12 Bài tập"
+    ],
+    "totalSlides": 45,
+    "videoDir": "VideoCShape/Buổi 15",
+    "slidePdf": "./Slides_CShape/Slide_Buoi_15_Lab03_Mang_Chuoi_IT26M.pdf",
+    "slideName": "Slide_Buoi_15_Lab03_Mang_Chuoi_IT26M.pdf",
+    "scriptFile": "./VideoCShape/Buổi 15/script.txt",
+    "overviewHtml": "<div class=\"overview-card\"><h3>🎯 Mục tiêu Buổi 15 (Lab 03)</h3><ul><li>Quản lý cặp dữ liệu bằng Mảng song song (<code>names[]</code>, <code>scores[]</code>).</li><li>Xây dựng sơ đồ ghế Rạp chiếu phim 2D <code>char[5, 8]</code> có <code>try-catch</code>.</li><li>Phân tích văn bản, đếm tần suất từ &amp; sinh Email <code>@donga.edu.vn</code>.</li><li>Hoàn thành Thử thách phân tích đơn hàng CSV bẩn theo Rubric 10đ.</li></ul></div>",
+    "docsHtml": "<h3 class=\"resource-section-title\">📖 Tài liệu & Slide Buổi 15</h3><div class=\"doc-grid\"><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📽️</div><h4>Slide Bài Giảng Buổi 15 (45 Slides)</h4><p>Slide XeLaTeX Beamer Lab 03: Parallel Arrays, Rạp 2D, Text Analytics &amp; CSV Cleaner.</p></div><div class=\"doc-meta\"><span>PDF • 45 Trang</span><a href=\"./Slides_CShape/Slide_Buoi_15_Lab03_Mang_Chuoi_IT26M.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Slide</a></div></div><div class=\"doc-card\"><div><div class=\"doc-type-icon\">📘</div><h4>Hướng Dẫn Thực Hành Buổi 15 (Lab 03)</h4><p>Tài liệu Lab 03: 4 bài Lab trọng tâm &amp; Rubric chấm điểm 10đ.</p></div><div class=\"doc-meta\"><span>PDF • Lab 15</span><a href=\"./Lab/Huong-Dan-Thuc-Hanh-Lap-Trinh-CSharp-Buoi-15.pdf\" target=\"_blank\" class=\"btn-doc\">Mở Lab PDF</a></div></div></div>",
+    "codesHtml": "<h3 class=\"resource-section-title\">💻 Mã nguồn mẫu C# (.NET 8) — Buổi 15</h3><div class=\"code-grid\"><div class=\"code-card\"><h4>1. Swap Mảng song song</h4><pre><code>(scores[i], scores[j]) = (scores[j], scores[i]);\n(names[i], names[j]) = (names[j], names[i]);</code></pre></div><div class=\"code-card\"><h4>2. Bắt lỗi Rạp 2D</h4><pre><code>try { seats[r, c] = 'X'; } catch (IndexOutOfRangeException) { }</code></pre></div><div class=\"code-card\"><h4>3. Tách CSV bẩn</h4><pre><code>string[] f = line.Split('|');\ndecimal price = decimal.Parse(f[2].Trim());</code></pre></div></div>"
+  },
   "19": {
     "id": 19,
     "title": "Buổi 19: Thực hành Lab 04 & Cầu nối OOP (Chương 4 - Classes, Objects & Methods)",

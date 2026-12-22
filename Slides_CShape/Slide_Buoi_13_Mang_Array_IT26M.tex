@@ -1,0 +1,377 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{udaBlue}{RGB}{29,78,216}
+\definecolor{udaTeal}{RGB}{13,148,136}
+\setbeamercolor{structure}{fg=udaBlue}
+\setbeamercolor{frametitle}{bg=udaBlue,fg=white}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  keywordstyle=\color{udaBlue}\bfseries,
+  commentstyle=\color{udaTeal}
+}
+\title[Buổi 13: Mảng (Array) \& Thuật toán]{BUỔI 13: CHƯƠNG 5 — CẤU TRÚC DỮ LIỆU MẢNG (ARRAY) \& THUẬT TOÁN TÌM KIẾM, SẮP XẾP}
+\author[Khoa CNTT — ĐH Đông Á]{Khoa Công nghệ Thông tin — Đại học Đông Á (IT26M)}
+\date{Kỹ thuật Lập trình C\# (.NET 8) — 135 phút}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{Động lực: Vì sao cần Cấu trúc Dữ liệu Mảng?}
+\begin{itemize}
+  \item Lưu điểm 3 sinh viên: dùng 3 biến diem1, diem2, diem3 thì được.
+  \item Lưu điểm 100 sinh viên để tìm Max, tính TB, sắp xếp thứ hạng: biến đơn BẤT LỰC!
+  \item Giải pháp: Mảng (Array) — gom nhiều phần tử cùng kiểu vào một tên biến duy nhất.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mục tiêu Buổi 13 (CLO 13.1 – 13.4)}
+\begin{itemize}
+  \item CLO 13.1: Hiểu vùng nhớ liên tiếp trên Heap, chỉ số 0..Length-1 \& IndexOutOfRangeException.
+  \item CLO 13.2: Khai báo, khởi tạo mảng 1D; phân biệt for vs foreach; truyền mảng vào hàm.
+  \item CLO 13.3: Dùng mảng 2D Rectangular [,], Jagged [][] và tham số params.
+  \item CLO 13.4: Cài đặt Linear Search, Binary Search, Selection/Bubble Sort \& Array.Sort().
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lộ trình 135 phút (3 Tiết)}
+\begin{itemize}
+  \item Tiết 1 (00'–45'): Mảng 1D, Bộ nhớ Stack/Heap, foreach, truyền mảng \& params.
+  \item Tiết 2 (45'–90'): Tìm kiếm (Linear/Binary), Sắp xếp (Selection/Bubble) \& Big-O.
+  \item Tiết 3 (90'–135'): Mảng 2 chiều Rectangular/Jagged \& Mini-Lab Bảng điểm.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bản chất Mảng (Array) trong C\# (.NET 8)}
+\begin{itemize}
+  \item Tập hợp các phần tử CÙNG KIỂU dữ liệu nằm LIÊN TIẾP nhau trên bộ nhớ Heap.
+  \item Kích thước cố định (fixed-size) ngay tại thời điểm cấp phát bằng toán tử new.
+  \item Thuộc tính arr.Length trả về tổng số phần tử của mảng (kiểu int).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cú pháp Khai báo, Cấp phát \& Khởi tạo nhanh}
+\begin{itemize}
+  \item Khai báo \& cấp phát: int[] scores = new int[5]; (mặc định bằng 0).
+  \item Khởi tạo tường minh: int[] a = { 10, 20, 30, 40 };
+  \item Giá trị mặc định: số = 0, bool = false, string/object = null.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mô hình Bộ nhớ Stack vs Heap (Fig. 8.1)}
+\begin{itemize}
+  \item Biến tham chiếu scores nằm trên Stack, chứa ĐỊA CHỈ vùng nhớ đầu mảng.
+  \item 5 ô nhớ liên tiếp nằm trên Heap, đánh chỉ số từ 0 đến 4 (Length - 1).
+  \item Do nằm liên tiếp, truy cập arr[i] đạt tốc độ tức thời O(1).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Quy tắc Chỉ số 0-based \& Lỗi IndexOutOfRangeException}
+\begin{itemize}
+  \item Phần tử đầu tiên là arr[0], phần tử cuối cùng là arr[arr.Length - 1].
+  \item Bẫy kinh điển: viết i <= arr.Length trong vòng lặp for!
+  \item Truy cập ngoài [0, Length - 1] sẽ ném ngoại lệ IndexOutOfRangeException.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Duyệt mảng bằng for (Đáp án CLO4 \#4)}
+\begin{itemize}
+  \item Cú pháp: for (int i = 0; i < arr.Length; i++) { ... }
+  \item Ưu điểm: Biết chính xác chỉ số i và CÓ THỂ GÁN LẠI giá trị arr[i] = ...;
+  \item Bắt buộc dùng for khi cần sửa phần tử, duyệt ngược, hoặc so sánh arr[i] với arr[i+1].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Duyệt mảng bằng foreach (Fig. 8.6)}
+\begin{itemize}
+  \item Cú pháp: foreach (int x in arr) { sum += x; }
+  \item Ưu điểm: Ngắn gọn, sạch sẽ, không bao giờ bị lỗi vượt biên chỉ số.
+  \item Hạn chế (Read-only): Biến lặp x chỉ để ĐỌC, không thể gán x = 0 để sửa mảng gốc!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kỹ thuật Bộ đếm Tần suất (Histogram - Fig. 8.9)}
+\begin{itemize}
+  \item Bài toán: Khảo sát 20 sinh viên chấm điểm từ 1..5, đếm mỗi mức có bao nhiêu lượt.
+  \item Dùng chính giá trị câu trả lời làm chỉ số mảng: frequency[responses[i]]++;
+  \item Kết hợp vẽ biểu đồ cột dấu sao (*) (Fig. 8.7) cực kỳ trực quan.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Truyền Cả Mảng vào Hàm static (Fig. 8.13)}
+\begin{itemize}
+  \item Khai báo: static void ModifyArray(int[] b) { b[0] *= 2; }
+  \item Vì biến b nhận bản sao ĐỊA CHỈ trỏ cùng tới mảng trên Heap:
+  \item Mọi thay đổi phần tử b[i] bên trong hàm SẼ LÀM THAY ĐỔI MẢNG GỐC!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Truyền Một Phần Tử vào Hàm (Pass-by-Value)}
+\begin{itemize}
+  \item Khai báo: static void ModifyElement(int e) { e *= 2; }
+  \item Khi gọi ModifyElement(arr[3]), C\# chỉ truyền BẢN SAO giá trị kiểu int.
+  \item Thay đổi e trong hàm KHÔNG ảnh hưởng tới arr[3] bên ngoài (trừ khi dùng ref).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tham số độ dài tùy biến: params (Fig. 8.23)}
+\begin{itemize}
+  \item Cú pháp: static double Average(params double[] numbers)
+  \item Cho phép gọi linh hoạt: Average(8, 9) hoặc Average(7, 8, 9, 10).
+  \item Lưu ý: Từ khóa params phải nằm ở vị trí CUỐI CÙNG trong danh sách tham số.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bẫy truyền ref Mảng vs Truyền thường (Fig. 8.25)}
+\begin{itemize}
+  \item Truyền thường (int[] a): sửa được a[i], nhưng gán a = new int[3] KHÔNG đổi mảng gốc.
+  \item Truyền ref (ref int[] a): cho phép hàm con cấp phát mảng mới và gán lại cho biến gốc.
+  \item Checkpoint 1: Nếu không cần đổi kích thước mảng gốc, KHÔNG cần dùng ref int[].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Tiết 1: Nền tảng Mảng 1 chiều}
+\begin{itemize}
+  \item Mảng nằm trên Heap, chỉ số 0..Length-1, dùng for để sửa và foreach để đọc.
+  \item Truyền mảng vào hàm sửa được phần tử gốc vì cùng trỏ tới 1 vùng Heap.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mở Tiết 2: Các thao tác chuẩn trên Mảng 1D}
+\begin{itemize}
+  \item Tìm Min/Max: giả sử max = arr[0], duyệt i = 1..Length-1 để cập nhật.
+  \item Tính Tổng / Trung bình: dùng biến tích lũy sum (double/long để tránh tràn).
+  \item Đảo ngược mảng tại chỗ (In-place Reverse): hoán đổi arr[i] với arr[n - 1 - i].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tìm kiếm Tuyến tính — Linear Search (Fig. 18.2)}
+\begin{itemize}
+  \item Ý tưởng: Duyệt tuần tự từ đầu đến cuối mảng, gặp arr[i] == key thì trả về i.
+  \item Nếu hết mảng không thấy -> trả về -1.
+  \item Ưu điểm: Chạy được trên MỌI mảng (không cần sắp xếp trước). Độ phức tạp: O(n).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tìm kiếm Nhị phân — Binary Search (Fig. 18.3)}
+\begin{itemize}
+  \item ĐIỀU KIỆN TIÊN QUYẾT: Mảng BẮT BUỘC PHẢI ĐƯỢC SẮP XẾP trước!
+  \item Ý tưởng Chia để trị: So sánh key với phần tử ở giữa mid = low + (high - low) / 2.
+  \item Nếu key < arr[mid] -> tìm nửa trái (high = mid - 1); ngược lại -> tìm nửa phải.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trace tay Binary Search — Sức mạnh O(log n)}
+\begin{itemize}
+  \item Ví dụ mảng đã sắp: [10, 20, 30, 40, 50, 60, 70], tìm key = 50.
+  \item Bước 1: low=0, high=6 -> mid=3 (arr[3]=40 < 50) -> low=4.
+  \item Bước 2: low=4, high=6 -> mid=5 (arr[5]=60 > 50) -> high=4.
+  \item Bước 3: low=4, high=4 -> mid=4 (arr[4]=50 == 50) -> Trả về index 4!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thuật toán Hoán vị \& Selection Sort (Fig. 18.4)}
+\begin{itemize}
+  \item Ý tưởng Selection Sort: Mỗi lượt i tìm vị trí minIdx nhỏ nhất trong đoạn [i..n-1].
+  \item Đổi chỗ arr[i] và arr[minIdx] để đưa phần tử nhỏ nhất về đúng vị trí i.
+  \item Cần 2 vòng lặp lồng nhau: i từ 0..n-2, j từ i+1..n-1.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trace Selection Sort từng bước}
+\begin{itemize}
+  \item Mảng ban đầu: [64, 25, 12, 22, 11].
+  \item Lượt i=0: min=11 (idx 4) -> đổi chỗ với 64 -> [11, 25, 12, 22, 64].
+  \item Lượt i=1: min=12 (idx 2) -> đổi chỗ với 25 -> [11, 12, 25, 22, 64].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thuật toán Nổi bọt — Bubble Sort}
+\begin{itemize}
+  \item Ý tưởng: So sánh từng cặp kề nhau arr[j] và arr[j+1], nếu nghịch thế thì đổi chỗ.
+  \item Sau mỗi lượt i, phần tử lớn nhất sẽ 'nổi' về cuối mảng.
+  \item Tối ưu: Dùng cờ bool swapped để dừng sớm nếu mảng đã sắp xếp.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thuật toán Chèn — Insertion Sort (Fig. 18.5)}
+\begin{itemize}
+  \item Ý tưởng giống xếp bài Tây: lấy phần tử key = arr[i], chèn vào đúng chỗ trong đoạn đã sắp [0..i-1].
+  \item Rất nhanh O(n) khi mảng gần như đã được sắp xếp sẵn.
+  \item Cùng thuộc nhóm O(n\^{}2) ở trường hợp trung bình/xấu nhất.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Đánh giá Hiệu năng Big-O (Fig. 18.7)}
+\begin{itemize}
+  \item O(1): Truy cập arr[i] tức thời.
+  \item O(log n): Binary Search — 1 triệu phần tử chỉ tối đa ~20 phép so sánh!
+  \item O(n): Linear Search, tìm Min/Max.
+  \item O(n\^{}2): Selection Sort, Bubble Sort, Insertion Sort.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lớp tiện ích System.Array trong .NET (Fig. 21.3)}
+\begin{itemize}
+  \item Array.Sort(arr): Sắp xếp tăng dần cực nhanh O(n log n).
+  \item Array.Reverse(arr): Đảo ngược toàn bộ mảng.
+  \item Array.IndexOf(arr, key) \& Array.BinarySearch(arr, key).
+  \item Array.Copy(src, dst, len): Sao chép mảng sang vùng nhớ mới.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kỹ thuật mở rộng: Tìm số lớn thứ 2 \& Chèn/Xóa tĩnh}
+\begin{itemize}
+  \item Tìm lớn thứ 2: duy trì đồng thời 2 biến max1 và max2 trong 1 vòng lặp O(n).
+  \item Chèn phần tử vào mảng tĩnh: dịch các phần tử từ cuối về phải rồi gán.
+  \item Xóa phần tử tại vị trí k: dịch các phần tử từ k+1 về trái 1 bước.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kết hợp Generic <T> để in mọi loại Mảng}
+\begin{itemize}
+  \item static void PrintArray<T>(T[] arr) { Console.WriteLine(string.Join(", ", arr)); }
+  \item Áp dụng được cho int[], double[], string[] mà không cần viết trùng code.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bẫy thuật toán \& Checkpoint 2}
+\begin{itemize}
+  \item Bẫy 1: Quên điều kiện j < arr.Length - 1 - i trong Bubble Sort gây tràn chỉ số j+1.
+  \item Bẫy 2: Gọi BinarySearch khi mảng chưa sắp xếp -> trả về kết quả sai!
+  \item Bẫy 3: Tính mid = (low + high) / 2 dễ tràn int -> luôn dùng low + (high - low) / 2.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mở Tiết 3: Dữ liệu dạng Bảng (Mảng 2 Chiều)}
+\begin{itemize}
+  \item Ví dụ: Bảng điểm 30 sinh viên x 5 môn học, ma trận ảnh, bàn cờ.
+  \item C\# cung cấp 2 loại mảng 2 chiều: Rectangular [,] và Jagged [][].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mảng 2 Chiều Hình chữ nhật — Rectangular (Fig. 8.17)}
+\begin{itemize}
+  \item Khai báo: int[,] matrix = new int[3, 4]; (3 dòng, 4 cột).
+  \item Khởi tạo nhanh: int[,] m = { {1, 2}, {3, 4}, {5, 6} };
+  \item Truy cập phần tử dòng r, cột c: matrix[r, c].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Duyệt Ma trận bằng GetLength(0) \& GetLength(1)}
+\begin{itemize}
+  \item matrix.GetLength(0): Lấy số DÒNG (chiều thứ 0).
+  \item matrix.GetLength(1): Lấy số CỘT (chiều thứ 1).
+  \item Lưu ý: matrix.Length trả về TỔNG số ô (dòng x cột), KHÔNG phải số dòng!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mảng Răng cưa — Jagged Array (Fig. 8.18)}
+\begin{itemize}
+  \item Khai báo: int[][] jagged = new int[3][]; (mảng gồm 3 mảng con).
+  \item Mỗi hàng có thể có độ dài khác nhau: jagged[0] = new int[2]; jagged[1] = new int[5];
+  \item Duyệt bằng jagged.Length (số hàng) và jagged[r].Length (độ dài hàng r).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{So sánh Rectangular [,] vs Jagged [][]}
+\begin{itemize}
+  \item Rectangular [,]: Các hàng dài bằng nhau, bộ nhớ cấp phát thành 1 khối liên tiếp.
+  \item Jagged [][]: Mỗi hàng dài ngắn tùy ý, tiết kiệm bộ nhớ khi dữ liệu thưa.
+  \item Đa số bài toán ma trận toán học \& bảng điểm dùng Rectangular [,].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Case Study: Bảng điểm Ma trận Sinh viên (Fig. 8.20)}
+\begin{itemize}
+  \item Hàng r đại diện cho Sinh viên thứ r, cột c là điểm bài thi thứ c.
+  \item Tính điểm trung bình từng sinh viên (theo hàng) và trung bình từng bài thi (theo cột).
+  \item Áp dụng string interpolation \$"{grades[r, c],6:F1}" để căn cột thẳng hàng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{4 Bẫy kinh điển khi lập trình Mảng trong C\#}
+\begin{itemize}
+  \item 1. Vượt biên <= Length gây IndexOutOfRangeException.
+  \item 2. Quên cấp phát new cho từng hàng con trong Jagged Array gây NullReferenceException.
+  \item 3. Sửa biến lặp trong foreach (lỗi biên dịch CS1656).
+  \item 4. Sao chép mảng bằng b = a làm 2 biến trỏ chung 1 vùng nhớ (phải dùng Array.Copy).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mini-Lab tại lớp (20 phút): Phân tích Bảng điểm}
+\begin{itemize}
+  \item Yêu cầu 1 (1D): Nhập N điểm sinh viên, tìm Max, Min, tính TB lớp.
+  \item Yêu cầu 2 (1D): Viết hàm SelectionSortDesc() sắp xếp điểm giảm dần.
+  \item Yêu cầu 3 (2D): Nhập ma trận 3x4 điểm thi, in điểm TB từng sinh viên.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Test Cases kiểm thử Mini-Lab}
+\begin{itemize}
+  \item Mảng 1D mẫu: { 75, 92, 48, 85, 64, 92, 55 } -> Max=92, Min=48.
+  \item Tìm 85 bằng BinarySearch trên mảng tăng dần -> index = 4.
+  \item Ma trận 2D: { {8.5, 9.0, 7.5}, {6.0, 7.0, 6.5} } -> SV1 TB=8.33, SV2 TB=6.50.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Hướng dẫn hàm SelectionSortDesc \& BinarySearch}
+\begin{itemize}
+  \item SelectionSortDesc: chỉ cần đổi dấu so sánh arr[j] > arr[maxIdx].
+  \item BinarySearch: kiểm tra while (low <= high) và trả về -1 nếu không thấy.
+  \item Luôn tách thành các hàm static riêng biệt để dễ kiểm thử.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài tập về nhà chuẩn CLO4 + CLO6 (3 Bài)}
+\begin{itemize}
+  \item Bài 1: Viết hàm RemoveDuplicates(int[] a) loại bỏ phần tử trùng lặp.
+  \item Bài 2: Cộng và Nhân 2 ma trận số nguyên A và B.
+  \item Bài 3 (Deitel 8.17): Mô phỏng tung 2 xúc xắc 36.000 lần, thống kê tần suất tổng 2..12.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Buổi 13 \& Cầu nối sang Buổi 14}
+\begin{itemize}
+  \item Đã làm chủ Mảng 1D, 2D ([,], [][]), truyền mảng vào hàm \& thuật toán Search/Sort.
+  \item Buổi 14 tiếp theo: Xử lý Chuỗi (string, StringBuilder) \& Bắt ngoại lệ (try-catch).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục 1: So sánh Array vs List<T> (Định hướng)}
+\begin{itemize}
+  \item Array (Mảng tĩnh): kích thước cố định, tốc độ nhanh nhất, ít tốn RAM.
+  \item List<T> (Buổi 16): mảng động tự co giãn kích thước (Add, Remove).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục 2: Đọc/Ghi Mảng an toàn với int.TryParse}
+\begin{itemize}
+  \item Khi nhập n phần tử từ bàn phím, dùng do...while + int.TryParse để chống crash.
+  \item Kiểm tra điều kiện 1 <= n <= 100 trước khi cấp phát new int[n].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục 3: Thuật toán Đếm số lần xuất hiện (CountOccurrences)}
+\begin{itemize}
+  \item static int CountOccurrences(int[] a, int x): duyệt foreach, tăng count nếu item == x.
+  \item Ứng dụng: đếm số sinh viên đạt điểm giỏi (>= 8.0) trong lớp.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục 4: Tính tổng Đường chéo chính \& phụ Ma trận vuông}
+\begin{itemize}
+  \item Đường chéo chính: phần tử a[i, i] (i từ 0..n-1).
+  \item Đường chéo phụ: phần tử a[i, n - 1 - i] (i từ 0..n-1).
+\end{itemize}
+\end{frame}
+
+\end{document}

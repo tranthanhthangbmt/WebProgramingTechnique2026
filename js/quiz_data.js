@@ -5490,3 +5490,1095 @@ const QUIZ_BUOI_11 = [
     "explanation": "Nhầm < và <= làm vòng lặp chạy thiếu hoặc thừa 1 lượt."
   }
 ];
+
+
+const QUIZ_BUOI_13 = [
+  {
+    "id": "b13-q1",
+    "question": "Trong C#, chỉ số của phần tử đầu tiên và cuối cùng trong mảng `arr` lần lượt là:",
+    "options": [
+      "1 và arr.Length",
+      "0 và arr.Length - 1",
+      "0 và arr.Length",
+      "1 và arr.Length - 1"
+    ],
+    "correct": 1,
+    "explanation": "C# đánh chỉ số mảng 0-based từ 0 đến Length - 1."
+  },
+  {
+    "id": "b13-q2",
+    "question": "Truy cập phần tử nằm ngoài phạm vi `[0, arr.Length - 1]` sẽ gây ra ngoại lệ nào?",
+    "options": [
+      "NullReferenceException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "FormatException"
+    ],
+    "correct": 1,
+    "explanation": "Vượt biên chỉ số mảng ném IndexOutOfRangeException."
+  },
+  {
+    "id": "b13-q3",
+    "question": "Điểm khác biệt chính giữa `for` và `foreach` khi duyệt mảng là:",
+    "options": [
+      "foreach sửa được phần tử gốc, for thì không",
+      "for có chỉ số i và sửa được phần tử gốc, foreach chỉ đọc (read-only)",
+      "foreach chạy chậm hơn O(n^2)",
+      "Không có sự khác biệt"
+    ],
+    "correct": 1,
+    "explanation": "Biến lặp trong foreach chỉ đọc; muốn gán arr[i] = ... phải dùng for."
+  },
+  {
+    "id": "b13-q4",
+    "question": "Khi truyền một mảng `int[] a` vào hàm `static void F(int[] b)`, việc thay đổi `b[0] = 99` sẽ:",
+    "options": [
+      "Không ảnh hưởng mảng gốc",
+      "Làm thay đổi trực tiếp a[0] của mảng gốc trên Heap",
+      "Gây lỗi biên dịch",
+      "Chỉ đổi khi thêm từ khóa out"
+    ],
+    "correct": 1,
+    "explanation": "Biến tham chiếu b trỏ cùng tới vùng nhớ mảng trên Heap của a."
+  },
+  {
+    "id": "b13-q5",
+    "question": "Từ khóa `params` trong khai báo hàm `static double Avg(params double[] a)` có tác dụng gì?",
+    "options": [
+      "Cho phép truyền số lượng đối số tùy ý",
+      "Bắt buộc truyền đúng 2 phần tử",
+      "Tự động sắp xếp mảng",
+      "Chuyển mảng sang kiểu string"
+    ],
+    "correct": 0,
+    "explanation": "params cho phép truyền 0, 1 hoặc nhiều đối số rời rạc hay cả mảng."
+  },
+  {
+    "id": "b13-q6",
+    "question": "Điều kiện tiên quyết để chạy thuật toán Tìm kiếm Nhị phân (Binary Search) là:",
+    "options": [
+      "Mảng có độ dài chẵn",
+      "Mảng đã được sắp xếp theo thứ tự",
+      "Mảng chỉ chứa số dương",
+      "Mảng phải là mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Binary Search chỉ hoạt động đúng trên mảng đã sắp xếp."
+  },
+  {
+    "id": "b13-q7",
+    "question": "Độ phức tạp thời gian của Tìm kiếm Nhị phân (Binary Search) là:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correct": 1,
+    "explanation": "Mỗi bước chia đôi phạm vi tìm kiếm nên độ phức tạp là O(log n)."
+  },
+  {
+    "id": "b13-q8",
+    "question": "Thuật toán Selection Sort (Sắp xếp Chọn) và Bubble Sort có độ phức tạp trung bình là:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correct": 3,
+    "explanation": "Cả hai đều dùng 2 vòng lặp lồng nhau nên có độ phức tạp O(n^2)."
+  },
+  {
+    "id": "b13-q9",
+    "question": "Để lấy SỐ DÒNG và SỐ CỘT của mảng 2 chiều chữ nhật `int[,] m`, ta dùng:",
+    "options": [
+      "m.Length và m.Rank",
+      "m.GetLength(0) và m.GetLength(1)",
+      "m.Rows và m.Cols",
+      "m[0].Length và m.Length"
+    ],
+    "correct": 1,
+    "explanation": "GetLength(0) trả về số dòng, GetLength(1) trả về số cột."
+  },
+  {
+    "id": "b13-q10",
+    "question": "Sự khác nhau giữa `int[,]` (Rectangular) và `int[][]` (Jagged Array) là:",
+    "options": [
+      "int[][] là mảng các mảng, mỗi hàng có thể dài ngắn khác nhau",
+      "int[,] mỗi hàng dài ngắn khác nhau",
+      "int[][] chỉ chứa được 2 phần tử",
+      "Không khác nhau"
+    ],
+    "correct": 0,
+    "explanation": "Jagged Array là mảng răng cưa cho phép độ dài từng hàng khác nhau."
+  },
+  {
+    "id": "b13-q11",
+    "question": "[Câu 11] Trong C#, chỉ số của phần tử đầu tiên và cuối cùng trong mảng `arr` lần lượt là:",
+    "options": [
+      "1 và arr.Length",
+      "0 và arr.Length - 1",
+      "0 và arr.Length",
+      "1 và arr.Length - 1"
+    ],
+    "correct": 1,
+    "explanation": "C# đánh chỉ số mảng 0-based từ 0 đến Length - 1."
+  },
+  {
+    "id": "b13-q12",
+    "question": "[Câu 12] Truy cập phần tử nằm ngoài phạm vi `[0, arr.Length - 1]` sẽ gây ra ngoại lệ nào?",
+    "options": [
+      "NullReferenceException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "FormatException"
+    ],
+    "correct": 1,
+    "explanation": "Vượt biên chỉ số mảng ném IndexOutOfRangeException."
+  },
+  {
+    "id": "b13-q13",
+    "question": "[Câu 13] Điểm khác biệt chính giữa `for` và `foreach` khi duyệt mảng là:",
+    "options": [
+      "foreach sửa được phần tử gốc, for thì không",
+      "for có chỉ số i và sửa được phần tử gốc, foreach chỉ đọc (read-only)",
+      "foreach chạy chậm hơn O(n^2)",
+      "Không có sự khác biệt"
+    ],
+    "correct": 1,
+    "explanation": "Biến lặp trong foreach chỉ đọc; muốn gán arr[i] = ... phải dùng for."
+  },
+  {
+    "id": "b13-q14",
+    "question": "[Câu 14] Khi truyền một mảng `int[] a` vào hàm `static void F(int[] b)`, việc thay đổi `b[0] = 99` sẽ:",
+    "options": [
+      "Không ảnh hưởng mảng gốc",
+      "Làm thay đổi trực tiếp a[0] của mảng gốc trên Heap",
+      "Gây lỗi biên dịch",
+      "Chỉ đổi khi thêm từ khóa out"
+    ],
+    "correct": 1,
+    "explanation": "Biến tham chiếu b trỏ cùng tới vùng nhớ mảng trên Heap của a."
+  },
+  {
+    "id": "b13-q15",
+    "question": "[Câu 15] Từ khóa `params` trong khai báo hàm `static double Avg(params double[] a)` có tác dụng gì?",
+    "options": [
+      "Cho phép truyền số lượng đối số tùy ý",
+      "Bắt buộc truyền đúng 2 phần tử",
+      "Tự động sắp xếp mảng",
+      "Chuyển mảng sang kiểu string"
+    ],
+    "correct": 0,
+    "explanation": "params cho phép truyền 0, 1 hoặc nhiều đối số rời rạc hay cả mảng."
+  },
+  {
+    "id": "b13-q16",
+    "question": "[Câu 16] Điều kiện tiên quyết để chạy thuật toán Tìm kiếm Nhị phân (Binary Search) là:",
+    "options": [
+      "Mảng có độ dài chẵn",
+      "Mảng đã được sắp xếp theo thứ tự",
+      "Mảng chỉ chứa số dương",
+      "Mảng phải là mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Binary Search chỉ hoạt động đúng trên mảng đã sắp xếp."
+  },
+  {
+    "id": "b13-q17",
+    "question": "[Câu 17] Độ phức tạp thời gian của Tìm kiếm Nhị phân (Binary Search) là:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correct": 1,
+    "explanation": "Mỗi bước chia đôi phạm vi tìm kiếm nên độ phức tạp là O(log n)."
+  },
+  {
+    "id": "b13-q18",
+    "question": "[Câu 18] Thuật toán Selection Sort (Sắp xếp Chọn) và Bubble Sort có độ phức tạp trung bình là:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correct": 3,
+    "explanation": "Cả hai đều dùng 2 vòng lặp lồng nhau nên có độ phức tạp O(n^2)."
+  },
+  {
+    "id": "b13-q19",
+    "question": "[Câu 19] Để lấy SỐ DÒNG và SỐ CỘT của mảng 2 chiều chữ nhật `int[,] m`, ta dùng:",
+    "options": [
+      "m.Length và m.Rank",
+      "m.GetLength(0) và m.GetLength(1)",
+      "m.Rows và m.Cols",
+      "m[0].Length và m.Length"
+    ],
+    "correct": 1,
+    "explanation": "GetLength(0) trả về số dòng, GetLength(1) trả về số cột."
+  },
+  {
+    "id": "b13-q20",
+    "question": "[Câu 20] Sự khác nhau giữa `int[,]` (Rectangular) và `int[][]` (Jagged Array) là:",
+    "options": [
+      "int[][] là mảng các mảng, mỗi hàng có thể dài ngắn khác nhau",
+      "int[,] mỗi hàng dài ngắn khác nhau",
+      "int[][] chỉ chứa được 2 phần tử",
+      "Không khác nhau"
+    ],
+    "correct": 0,
+    "explanation": "Jagged Array là mảng răng cưa cho phép độ dài từng hàng khác nhau."
+  },
+  {
+    "id": "b13-q21",
+    "question": "[Câu 21] Trong C#, chỉ số của phần tử đầu tiên và cuối cùng trong mảng `arr` lần lượt là:",
+    "options": [
+      "1 và arr.Length",
+      "0 và arr.Length - 1",
+      "0 và arr.Length",
+      "1 và arr.Length - 1"
+    ],
+    "correct": 1,
+    "explanation": "C# đánh chỉ số mảng 0-based từ 0 đến Length - 1."
+  },
+  {
+    "id": "b13-q22",
+    "question": "[Câu 22] Truy cập phần tử nằm ngoài phạm vi `[0, arr.Length - 1]` sẽ gây ra ngoại lệ nào?",
+    "options": [
+      "NullReferenceException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "FormatException"
+    ],
+    "correct": 1,
+    "explanation": "Vượt biên chỉ số mảng ném IndexOutOfRangeException."
+  },
+  {
+    "id": "b13-q23",
+    "question": "[Câu 23] Điểm khác biệt chính giữa `for` và `foreach` khi duyệt mảng là:",
+    "options": [
+      "foreach sửa được phần tử gốc, for thì không",
+      "for có chỉ số i và sửa được phần tử gốc, foreach chỉ đọc (read-only)",
+      "foreach chạy chậm hơn O(n^2)",
+      "Không có sự khác biệt"
+    ],
+    "correct": 1,
+    "explanation": "Biến lặp trong foreach chỉ đọc; muốn gán arr[i] = ... phải dùng for."
+  },
+  {
+    "id": "b13-q24",
+    "question": "[Câu 24] Khi truyền một mảng `int[] a` vào hàm `static void F(int[] b)`, việc thay đổi `b[0] = 99` sẽ:",
+    "options": [
+      "Không ảnh hưởng mảng gốc",
+      "Làm thay đổi trực tiếp a[0] của mảng gốc trên Heap",
+      "Gây lỗi biên dịch",
+      "Chỉ đổi khi thêm từ khóa out"
+    ],
+    "correct": 1,
+    "explanation": "Biến tham chiếu b trỏ cùng tới vùng nhớ mảng trên Heap của a."
+  },
+  {
+    "id": "b13-q25",
+    "question": "[Câu 25] Từ khóa `params` trong khai báo hàm `static double Avg(params double[] a)` có tác dụng gì?",
+    "options": [
+      "Cho phép truyền số lượng đối số tùy ý",
+      "Bắt buộc truyền đúng 2 phần tử",
+      "Tự động sắp xếp mảng",
+      "Chuyển mảng sang kiểu string"
+    ],
+    "correct": 0,
+    "explanation": "params cho phép truyền 0, 1 hoặc nhiều đối số rời rạc hay cả mảng."
+  },
+  {
+    "id": "b13-q26",
+    "question": "[Câu 26] Điều kiện tiên quyết để chạy thuật toán Tìm kiếm Nhị phân (Binary Search) là:",
+    "options": [
+      "Mảng có độ dài chẵn",
+      "Mảng đã được sắp xếp theo thứ tự",
+      "Mảng chỉ chứa số dương",
+      "Mảng phải là mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Binary Search chỉ hoạt động đúng trên mảng đã sắp xếp."
+  },
+  {
+    "id": "b13-q27",
+    "question": "[Câu 27] Độ phức tạp thời gian của Tìm kiếm Nhị phân (Binary Search) là:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correct": 1,
+    "explanation": "Mỗi bước chia đôi phạm vi tìm kiếm nên độ phức tạp là O(log n)."
+  },
+  {
+    "id": "b13-q28",
+    "question": "[Câu 28] Thuật toán Selection Sort (Sắp xếp Chọn) và Bubble Sort có độ phức tạp trung bình là:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correct": 3,
+    "explanation": "Cả hai đều dùng 2 vòng lặp lồng nhau nên có độ phức tạp O(n^2)."
+  },
+  {
+    "id": "b13-q29",
+    "question": "[Câu 29] Để lấy SỐ DÒNG và SỐ CỘT của mảng 2 chiều chữ nhật `int[,] m`, ta dùng:",
+    "options": [
+      "m.Length và m.Rank",
+      "m.GetLength(0) và m.GetLength(1)",
+      "m.Rows và m.Cols",
+      "m[0].Length và m.Length"
+    ],
+    "correct": 1,
+    "explanation": "GetLength(0) trả về số dòng, GetLength(1) trả về số cột."
+  },
+  {
+    "id": "b13-q30",
+    "question": "[Câu 30] Sự khác nhau giữa `int[,]` (Rectangular) và `int[][]` (Jagged Array) là:",
+    "options": [
+      "int[][] là mảng các mảng, mỗi hàng có thể dài ngắn khác nhau",
+      "int[,] mỗi hàng dài ngắn khác nhau",
+      "int[][] chỉ chứa được 2 phần tử",
+      "Không khác nhau"
+    ],
+    "correct": 0,
+    "explanation": "Jagged Array là mảng răng cưa cho phép độ dài từng hàng khác nhau."
+  }
+];
+
+
+const QUIZ_BUOI_14 = [
+  {
+    "id": "b14-q1",
+    "question": "Điểm khác biệt cốt lõi giữa `string` và `char[]` trong C# là:",
+    "options": [
+      "string là mutable, char[] là immutable",
+      "string là bất biến (immutable), char[] có thể sửa từng phần tử tại chỗ",
+      "char[] không dùng được vòng lặp for",
+      "Không khác nhau"
+    ],
+    "correct": 1,
+    "explanation": "string không thể gán s[0] = 'A', còn char[] sửa trực tiếp được."
+  },
+  {
+    "id": "b14-q2",
+    "question": "Vì sao nên dùng `StringBuilder` khi nối chuỗi nhiều lần trong vòng lặp?",
+    "options": [
+      "StringBuilder tạo bản sao mới mỗi lần nối",
+      "StringBuilder dùng vùng đệm mutable trên Heap, tránh tạo rác bộ nhớ O(n^2)",
+      "StringBuilder tự động mã hóa chuỗi",
+      "Vì string không hỗ trợ toán tử +"
+    ],
+    "correct": 1,
+    "explanation": "StringBuilder chỉnh sửa trực tiếp trên buffer nên nhanh hơn rất nhiều."
+  },
+  {
+    "id": "b14-q3",
+    "question": "Phương thức nào kiểm tra chuỗi null, rỗng \"\" hoặc chỉ gồm toàn khoảng trắng \"   \"?",
+    "options": [
+      "string.IsEmpty()",
+      "string.IsNullOrEmpty()",
+      "string.IsNullOrWhiteSpace()",
+      "string.IsBlank()"
+    ],
+    "correct": 2,
+    "explanation": "IsNullOrWhiteSpace kiểm tra cả null, \"\" và chuỗi chỉ chứa whitespace."
+  },
+  {
+    "id": "b14-q4",
+    "question": "Trong cấu trúc `try - catch - finally`, khối `finally` được thực thi khi nào?",
+    "options": [
+      "Chỉ khi không có lỗi",
+      "Chỉ khi có ngoại lệ xảy ra",
+      "Luôn luôn chạy dù có ngoại lệ hay không",
+      "Chỉ chạy khi dùng return"
+    ],
+    "correct": 2,
+    "explanation": "Khối finally luôn chạy để dọn dẹp tài nguyên."
+  },
+  {
+    "id": "b14-q5",
+    "question": "Thứ tự đặt nhiều khối `catch` trong C# phải tuân theo quy tắc:",
+    "options": [
+      "Đặt catch (Exception) tổng quát lên đầu tiên",
+      "Đặt các lớp Exception cụ thể (con) lên trước, Exception tổng quát ở cuối",
+      "Thứ tự nào cũng được",
+      "Chỉ được phép có 1 khối catch"
+    ],
+    "correct": 1,
+    "explanation": "Nếu đặt catch (Exception) lên đầu sẽ gây lỗi biên dịch vì che khuất các lớp con."
+  },
+  {
+    "id": "b14-q6",
+    "question": "[Câu 6] Điểm khác biệt cốt lõi giữa `string` và `char[]` trong C# là:",
+    "options": [
+      "string là mutable, char[] là immutable",
+      "string là bất biến (immutable), char[] có thể sửa từng phần tử tại chỗ",
+      "char[] không dùng được vòng lặp for",
+      "Không khác nhau"
+    ],
+    "correct": 1,
+    "explanation": "string không thể gán s[0] = 'A', còn char[] sửa trực tiếp được."
+  },
+  {
+    "id": "b14-q7",
+    "question": "[Câu 7] Vì sao nên dùng `StringBuilder` khi nối chuỗi nhiều lần trong vòng lặp?",
+    "options": [
+      "StringBuilder tạo bản sao mới mỗi lần nối",
+      "StringBuilder dùng vùng đệm mutable trên Heap, tránh tạo rác bộ nhớ O(n^2)",
+      "StringBuilder tự động mã hóa chuỗi",
+      "Vì string không hỗ trợ toán tử +"
+    ],
+    "correct": 1,
+    "explanation": "StringBuilder chỉnh sửa trực tiếp trên buffer nên nhanh hơn rất nhiều."
+  },
+  {
+    "id": "b14-q8",
+    "question": "[Câu 8] Phương thức nào kiểm tra chuỗi null, rỗng \"\" hoặc chỉ gồm toàn khoảng trắng \"   \"?",
+    "options": [
+      "string.IsEmpty()",
+      "string.IsNullOrEmpty()",
+      "string.IsNullOrWhiteSpace()",
+      "string.IsBlank()"
+    ],
+    "correct": 2,
+    "explanation": "IsNullOrWhiteSpace kiểm tra cả null, \"\" và chuỗi chỉ chứa whitespace."
+  },
+  {
+    "id": "b14-q9",
+    "question": "[Câu 9] Trong cấu trúc `try - catch - finally`, khối `finally` được thực thi khi nào?",
+    "options": [
+      "Chỉ khi không có lỗi",
+      "Chỉ khi có ngoại lệ xảy ra",
+      "Luôn luôn chạy dù có ngoại lệ hay không",
+      "Chỉ chạy khi dùng return"
+    ],
+    "correct": 2,
+    "explanation": "Khối finally luôn chạy để dọn dẹp tài nguyên."
+  },
+  {
+    "id": "b14-q10",
+    "question": "[Câu 10] Thứ tự đặt nhiều khối `catch` trong C# phải tuân theo quy tắc:",
+    "options": [
+      "Đặt catch (Exception) tổng quát lên đầu tiên",
+      "Đặt các lớp Exception cụ thể (con) lên trước, Exception tổng quát ở cuối",
+      "Thứ tự nào cũng được",
+      "Chỉ được phép có 1 khối catch"
+    ],
+    "correct": 1,
+    "explanation": "Nếu đặt catch (Exception) lên đầu sẽ gây lỗi biên dịch vì che khuất các lớp con."
+  },
+  {
+    "id": "b14-q11",
+    "question": "[Câu 11] Điểm khác biệt cốt lõi giữa `string` và `char[]` trong C# là:",
+    "options": [
+      "string là mutable, char[] là immutable",
+      "string là bất biến (immutable), char[] có thể sửa từng phần tử tại chỗ",
+      "char[] không dùng được vòng lặp for",
+      "Không khác nhau"
+    ],
+    "correct": 1,
+    "explanation": "string không thể gán s[0] = 'A', còn char[] sửa trực tiếp được."
+  },
+  {
+    "id": "b14-q12",
+    "question": "[Câu 12] Vì sao nên dùng `StringBuilder` khi nối chuỗi nhiều lần trong vòng lặp?",
+    "options": [
+      "StringBuilder tạo bản sao mới mỗi lần nối",
+      "StringBuilder dùng vùng đệm mutable trên Heap, tránh tạo rác bộ nhớ O(n^2)",
+      "StringBuilder tự động mã hóa chuỗi",
+      "Vì string không hỗ trợ toán tử +"
+    ],
+    "correct": 1,
+    "explanation": "StringBuilder chỉnh sửa trực tiếp trên buffer nên nhanh hơn rất nhiều."
+  },
+  {
+    "id": "b14-q13",
+    "question": "[Câu 13] Phương thức nào kiểm tra chuỗi null, rỗng \"\" hoặc chỉ gồm toàn khoảng trắng \"   \"?",
+    "options": [
+      "string.IsEmpty()",
+      "string.IsNullOrEmpty()",
+      "string.IsNullOrWhiteSpace()",
+      "string.IsBlank()"
+    ],
+    "correct": 2,
+    "explanation": "IsNullOrWhiteSpace kiểm tra cả null, \"\" và chuỗi chỉ chứa whitespace."
+  },
+  {
+    "id": "b14-q14",
+    "question": "[Câu 14] Trong cấu trúc `try - catch - finally`, khối `finally` được thực thi khi nào?",
+    "options": [
+      "Chỉ khi không có lỗi",
+      "Chỉ khi có ngoại lệ xảy ra",
+      "Luôn luôn chạy dù có ngoại lệ hay không",
+      "Chỉ chạy khi dùng return"
+    ],
+    "correct": 2,
+    "explanation": "Khối finally luôn chạy để dọn dẹp tài nguyên."
+  },
+  {
+    "id": "b14-q15",
+    "question": "[Câu 15] Thứ tự đặt nhiều khối `catch` trong C# phải tuân theo quy tắc:",
+    "options": [
+      "Đặt catch (Exception) tổng quát lên đầu tiên",
+      "Đặt các lớp Exception cụ thể (con) lên trước, Exception tổng quát ở cuối",
+      "Thứ tự nào cũng được",
+      "Chỉ được phép có 1 khối catch"
+    ],
+    "correct": 1,
+    "explanation": "Nếu đặt catch (Exception) lên đầu sẽ gây lỗi biên dịch vì che khuất các lớp con."
+  },
+  {
+    "id": "b14-q16",
+    "question": "[Câu 16] Điểm khác biệt cốt lõi giữa `string` và `char[]` trong C# là:",
+    "options": [
+      "string là mutable, char[] là immutable",
+      "string là bất biến (immutable), char[] có thể sửa từng phần tử tại chỗ",
+      "char[] không dùng được vòng lặp for",
+      "Không khác nhau"
+    ],
+    "correct": 1,
+    "explanation": "string không thể gán s[0] = 'A', còn char[] sửa trực tiếp được."
+  },
+  {
+    "id": "b14-q17",
+    "question": "[Câu 17] Vì sao nên dùng `StringBuilder` khi nối chuỗi nhiều lần trong vòng lặp?",
+    "options": [
+      "StringBuilder tạo bản sao mới mỗi lần nối",
+      "StringBuilder dùng vùng đệm mutable trên Heap, tránh tạo rác bộ nhớ O(n^2)",
+      "StringBuilder tự động mã hóa chuỗi",
+      "Vì string không hỗ trợ toán tử +"
+    ],
+    "correct": 1,
+    "explanation": "StringBuilder chỉnh sửa trực tiếp trên buffer nên nhanh hơn rất nhiều."
+  },
+  {
+    "id": "b14-q18",
+    "question": "[Câu 18] Phương thức nào kiểm tra chuỗi null, rỗng \"\" hoặc chỉ gồm toàn khoảng trắng \"   \"?",
+    "options": [
+      "string.IsEmpty()",
+      "string.IsNullOrEmpty()",
+      "string.IsNullOrWhiteSpace()",
+      "string.IsBlank()"
+    ],
+    "correct": 2,
+    "explanation": "IsNullOrWhiteSpace kiểm tra cả null, \"\" và chuỗi chỉ chứa whitespace."
+  },
+  {
+    "id": "b14-q19",
+    "question": "[Câu 19] Trong cấu trúc `try - catch - finally`, khối `finally` được thực thi khi nào?",
+    "options": [
+      "Chỉ khi không có lỗi",
+      "Chỉ khi có ngoại lệ xảy ra",
+      "Luôn luôn chạy dù có ngoại lệ hay không",
+      "Chỉ chạy khi dùng return"
+    ],
+    "correct": 2,
+    "explanation": "Khối finally luôn chạy để dọn dẹp tài nguyên."
+  },
+  {
+    "id": "b14-q20",
+    "question": "[Câu 20] Thứ tự đặt nhiều khối `catch` trong C# phải tuân theo quy tắc:",
+    "options": [
+      "Đặt catch (Exception) tổng quát lên đầu tiên",
+      "Đặt các lớp Exception cụ thể (con) lên trước, Exception tổng quát ở cuối",
+      "Thứ tự nào cũng được",
+      "Chỉ được phép có 1 khối catch"
+    ],
+    "correct": 1,
+    "explanation": "Nếu đặt catch (Exception) lên đầu sẽ gây lỗi biên dịch vì che khuất các lớp con."
+  },
+  {
+    "id": "b14-q21",
+    "question": "[Câu 21] Điểm khác biệt cốt lõi giữa `string` và `char[]` trong C# là:",
+    "options": [
+      "string là mutable, char[] là immutable",
+      "string là bất biến (immutable), char[] có thể sửa từng phần tử tại chỗ",
+      "char[] không dùng được vòng lặp for",
+      "Không khác nhau"
+    ],
+    "correct": 1,
+    "explanation": "string không thể gán s[0] = 'A', còn char[] sửa trực tiếp được."
+  },
+  {
+    "id": "b14-q22",
+    "question": "[Câu 22] Vì sao nên dùng `StringBuilder` khi nối chuỗi nhiều lần trong vòng lặp?",
+    "options": [
+      "StringBuilder tạo bản sao mới mỗi lần nối",
+      "StringBuilder dùng vùng đệm mutable trên Heap, tránh tạo rác bộ nhớ O(n^2)",
+      "StringBuilder tự động mã hóa chuỗi",
+      "Vì string không hỗ trợ toán tử +"
+    ],
+    "correct": 1,
+    "explanation": "StringBuilder chỉnh sửa trực tiếp trên buffer nên nhanh hơn rất nhiều."
+  },
+  {
+    "id": "b14-q23",
+    "question": "[Câu 23] Phương thức nào kiểm tra chuỗi null, rỗng \"\" hoặc chỉ gồm toàn khoảng trắng \"   \"?",
+    "options": [
+      "string.IsEmpty()",
+      "string.IsNullOrEmpty()",
+      "string.IsNullOrWhiteSpace()",
+      "string.IsBlank()"
+    ],
+    "correct": 2,
+    "explanation": "IsNullOrWhiteSpace kiểm tra cả null, \"\" và chuỗi chỉ chứa whitespace."
+  },
+  {
+    "id": "b14-q24",
+    "question": "[Câu 24] Trong cấu trúc `try - catch - finally`, khối `finally` được thực thi khi nào?",
+    "options": [
+      "Chỉ khi không có lỗi",
+      "Chỉ khi có ngoại lệ xảy ra",
+      "Luôn luôn chạy dù có ngoại lệ hay không",
+      "Chỉ chạy khi dùng return"
+    ],
+    "correct": 2,
+    "explanation": "Khối finally luôn chạy để dọn dẹp tài nguyên."
+  },
+  {
+    "id": "b14-q25",
+    "question": "[Câu 25] Thứ tự đặt nhiều khối `catch` trong C# phải tuân theo quy tắc:",
+    "options": [
+      "Đặt catch (Exception) tổng quát lên đầu tiên",
+      "Đặt các lớp Exception cụ thể (con) lên trước, Exception tổng quát ở cuối",
+      "Thứ tự nào cũng được",
+      "Chỉ được phép có 1 khối catch"
+    ],
+    "correct": 1,
+    "explanation": "Nếu đặt catch (Exception) lên đầu sẽ gây lỗi biên dịch vì che khuất các lớp con."
+  },
+  {
+    "id": "b14-q26",
+    "question": "[Câu 26] Điểm khác biệt cốt lõi giữa `string` và `char[]` trong C# là:",
+    "options": [
+      "string là mutable, char[] là immutable",
+      "string là bất biến (immutable), char[] có thể sửa từng phần tử tại chỗ",
+      "char[] không dùng được vòng lặp for",
+      "Không khác nhau"
+    ],
+    "correct": 1,
+    "explanation": "string không thể gán s[0] = 'A', còn char[] sửa trực tiếp được."
+  },
+  {
+    "id": "b14-q27",
+    "question": "[Câu 27] Vì sao nên dùng `StringBuilder` khi nối chuỗi nhiều lần trong vòng lặp?",
+    "options": [
+      "StringBuilder tạo bản sao mới mỗi lần nối",
+      "StringBuilder dùng vùng đệm mutable trên Heap, tránh tạo rác bộ nhớ O(n^2)",
+      "StringBuilder tự động mã hóa chuỗi",
+      "Vì string không hỗ trợ toán tử +"
+    ],
+    "correct": 1,
+    "explanation": "StringBuilder chỉnh sửa trực tiếp trên buffer nên nhanh hơn rất nhiều."
+  },
+  {
+    "id": "b14-q28",
+    "question": "[Câu 28] Phương thức nào kiểm tra chuỗi null, rỗng \"\" hoặc chỉ gồm toàn khoảng trắng \"   \"?",
+    "options": [
+      "string.IsEmpty()",
+      "string.IsNullOrEmpty()",
+      "string.IsNullOrWhiteSpace()",
+      "string.IsBlank()"
+    ],
+    "correct": 2,
+    "explanation": "IsNullOrWhiteSpace kiểm tra cả null, \"\" và chuỗi chỉ chứa whitespace."
+  },
+  {
+    "id": "b14-q29",
+    "question": "[Câu 29] Trong cấu trúc `try - catch - finally`, khối `finally` được thực thi khi nào?",
+    "options": [
+      "Chỉ khi không có lỗi",
+      "Chỉ khi có ngoại lệ xảy ra",
+      "Luôn luôn chạy dù có ngoại lệ hay không",
+      "Chỉ chạy khi dùng return"
+    ],
+    "correct": 2,
+    "explanation": "Khối finally luôn chạy để dọn dẹp tài nguyên."
+  },
+  {
+    "id": "b14-q30",
+    "question": "[Câu 30] Thứ tự đặt nhiều khối `catch` trong C# phải tuân theo quy tắc:",
+    "options": [
+      "Đặt catch (Exception) tổng quát lên đầu tiên",
+      "Đặt các lớp Exception cụ thể (con) lên trước, Exception tổng quát ở cuối",
+      "Thứ tự nào cũng được",
+      "Chỉ được phép có 1 khối catch"
+    ],
+    "correct": 1,
+    "explanation": "Nếu đặt catch (Exception) lên đầu sẽ gây lỗi biên dịch vì che khuất các lớp con."
+  }
+];
+
+
+const QUIZ_BUOI_15 = [
+  {
+    "id": "b15-q1",
+    "question": "Khi sắp xếp Mảng Song Song (`names[]` và `scores[]`) theo điểm giảm dần, ta phải:",
+    "options": [
+      "Chỉ hoán đổi scores[i] và scores[j]",
+      "Hoán đổi đồng bộ cả scores[i]<->scores[j] lẫn names[i]<->names[j]",
+      "Xóa mảng names[] trước khi sắp xếp",
+      "Chuyển sang dùng mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Phải hoán đổi đồng bộ để giữ đúng cặp (Tên, Điểm)."
+  },
+  {
+    "id": "b15-q2",
+    "question": "Trong bài toán đặt vé rạp chiếu phim `char[5, 8]`, nhập tọa độ `(9, 9)` sẽ phát sinh ngoại lệ nào?",
+    "options": [
+      "FormatException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "NullReferenceException"
+    ],
+    "correct": 1,
+    "explanation": "Chỉ số 9 vượt quá kích thước 5x8 gây IndexOutOfRangeException."
+  },
+  {
+    "id": "b15-q3",
+    "question": "Khi tách các trường dữ liệu từ dòng `\"SP01 | Ban phim | 1500000 | 2\"`, ta dùng:",
+    "options": [
+      "line.Substring(\"|\")",
+      "line.Split('|') kết hợp Trim()",
+      "line.Replace('|', ' ')",
+      "line.IndexOf('|')"
+    ],
+    "correct": 1,
+    "explanation": "Split('|') tách thành mảng các trường và Trim() làm sạch khoảng trắng hai đầu."
+  },
+  {
+    "id": "b15-q4",
+    "question": "Để tránh 1 dòng CSV bị lỗi làm dừng toàn bộ chương trình xử lý lô đơn hàng, ta nên:",
+    "options": [
+      "Bỏ qua không kiểm tra",
+      "Bọc logic parse từng dòng trong khối try-catch bên trong vòng lặp",
+      "Dùng goto nhảy ra ngoài Main",
+      "Đặt try-catch bên ngoài vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Đặt try-catch cho từng dòng giúp ghi nhận lỗi dòng đó rồi tiếp tục dòng kế tiếp."
+  },
+  {
+    "id": "b15-q5",
+    "question": "Kiểu dữ liệu nào chuẩn nhất để cộng dồn doanh thu tiền tệ VNĐ?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal tránh sai số nhị phân cho các phép tính tài chính."
+  },
+  {
+    "id": "b15-q6",
+    "question": "[Câu 6] Khi sắp xếp Mảng Song Song (`names[]` và `scores[]`) theo điểm giảm dần, ta phải:",
+    "options": [
+      "Chỉ hoán đổi scores[i] và scores[j]",
+      "Hoán đổi đồng bộ cả scores[i]<->scores[j] lẫn names[i]<->names[j]",
+      "Xóa mảng names[] trước khi sắp xếp",
+      "Chuyển sang dùng mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Phải hoán đổi đồng bộ để giữ đúng cặp (Tên, Điểm)."
+  },
+  {
+    "id": "b15-q7",
+    "question": "[Câu 7] Trong bài toán đặt vé rạp chiếu phim `char[5, 8]`, nhập tọa độ `(9, 9)` sẽ phát sinh ngoại lệ nào?",
+    "options": [
+      "FormatException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "NullReferenceException"
+    ],
+    "correct": 1,
+    "explanation": "Chỉ số 9 vượt quá kích thước 5x8 gây IndexOutOfRangeException."
+  },
+  {
+    "id": "b15-q8",
+    "question": "[Câu 8] Khi tách các trường dữ liệu từ dòng `\"SP01 | Ban phim | 1500000 | 2\"`, ta dùng:",
+    "options": [
+      "line.Substring(\"|\")",
+      "line.Split('|') kết hợp Trim()",
+      "line.Replace('|', ' ')",
+      "line.IndexOf('|')"
+    ],
+    "correct": 1,
+    "explanation": "Split('|') tách thành mảng các trường và Trim() làm sạch khoảng trắng hai đầu."
+  },
+  {
+    "id": "b15-q9",
+    "question": "[Câu 9] Để tránh 1 dòng CSV bị lỗi làm dừng toàn bộ chương trình xử lý lô đơn hàng, ta nên:",
+    "options": [
+      "Bỏ qua không kiểm tra",
+      "Bọc logic parse từng dòng trong khối try-catch bên trong vòng lặp",
+      "Dùng goto nhảy ra ngoài Main",
+      "Đặt try-catch bên ngoài vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Đặt try-catch cho từng dòng giúp ghi nhận lỗi dòng đó rồi tiếp tục dòng kế tiếp."
+  },
+  {
+    "id": "b15-q10",
+    "question": "[Câu 10] Kiểu dữ liệu nào chuẩn nhất để cộng dồn doanh thu tiền tệ VNĐ?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal tránh sai số nhị phân cho các phép tính tài chính."
+  },
+  {
+    "id": "b15-q11",
+    "question": "[Câu 11] Khi sắp xếp Mảng Song Song (`names[]` và `scores[]`) theo điểm giảm dần, ta phải:",
+    "options": [
+      "Chỉ hoán đổi scores[i] và scores[j]",
+      "Hoán đổi đồng bộ cả scores[i]<->scores[j] lẫn names[i]<->names[j]",
+      "Xóa mảng names[] trước khi sắp xếp",
+      "Chuyển sang dùng mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Phải hoán đổi đồng bộ để giữ đúng cặp (Tên, Điểm)."
+  },
+  {
+    "id": "b15-q12",
+    "question": "[Câu 12] Trong bài toán đặt vé rạp chiếu phim `char[5, 8]`, nhập tọa độ `(9, 9)` sẽ phát sinh ngoại lệ nào?",
+    "options": [
+      "FormatException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "NullReferenceException"
+    ],
+    "correct": 1,
+    "explanation": "Chỉ số 9 vượt quá kích thước 5x8 gây IndexOutOfRangeException."
+  },
+  {
+    "id": "b15-q13",
+    "question": "[Câu 13] Khi tách các trường dữ liệu từ dòng `\"SP01 | Ban phim | 1500000 | 2\"`, ta dùng:",
+    "options": [
+      "line.Substring(\"|\")",
+      "line.Split('|') kết hợp Trim()",
+      "line.Replace('|', ' ')",
+      "line.IndexOf('|')"
+    ],
+    "correct": 1,
+    "explanation": "Split('|') tách thành mảng các trường và Trim() làm sạch khoảng trắng hai đầu."
+  },
+  {
+    "id": "b15-q14",
+    "question": "[Câu 14] Để tránh 1 dòng CSV bị lỗi làm dừng toàn bộ chương trình xử lý lô đơn hàng, ta nên:",
+    "options": [
+      "Bỏ qua không kiểm tra",
+      "Bọc logic parse từng dòng trong khối try-catch bên trong vòng lặp",
+      "Dùng goto nhảy ra ngoài Main",
+      "Đặt try-catch bên ngoài vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Đặt try-catch cho từng dòng giúp ghi nhận lỗi dòng đó rồi tiếp tục dòng kế tiếp."
+  },
+  {
+    "id": "b15-q15",
+    "question": "[Câu 15] Kiểu dữ liệu nào chuẩn nhất để cộng dồn doanh thu tiền tệ VNĐ?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal tránh sai số nhị phân cho các phép tính tài chính."
+  },
+  {
+    "id": "b15-q16",
+    "question": "[Câu 16] Khi sắp xếp Mảng Song Song (`names[]` và `scores[]`) theo điểm giảm dần, ta phải:",
+    "options": [
+      "Chỉ hoán đổi scores[i] và scores[j]",
+      "Hoán đổi đồng bộ cả scores[i]<->scores[j] lẫn names[i]<->names[j]",
+      "Xóa mảng names[] trước khi sắp xếp",
+      "Chuyển sang dùng mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Phải hoán đổi đồng bộ để giữ đúng cặp (Tên, Điểm)."
+  },
+  {
+    "id": "b15-q17",
+    "question": "[Câu 17] Trong bài toán đặt vé rạp chiếu phim `char[5, 8]`, nhập tọa độ `(9, 9)` sẽ phát sinh ngoại lệ nào?",
+    "options": [
+      "FormatException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "NullReferenceException"
+    ],
+    "correct": 1,
+    "explanation": "Chỉ số 9 vượt quá kích thước 5x8 gây IndexOutOfRangeException."
+  },
+  {
+    "id": "b15-q18",
+    "question": "[Câu 18] Khi tách các trường dữ liệu từ dòng `\"SP01 | Ban phim | 1500000 | 2\"`, ta dùng:",
+    "options": [
+      "line.Substring(\"|\")",
+      "line.Split('|') kết hợp Trim()",
+      "line.Replace('|', ' ')",
+      "line.IndexOf('|')"
+    ],
+    "correct": 1,
+    "explanation": "Split('|') tách thành mảng các trường và Trim() làm sạch khoảng trắng hai đầu."
+  },
+  {
+    "id": "b15-q19",
+    "question": "[Câu 19] Để tránh 1 dòng CSV bị lỗi làm dừng toàn bộ chương trình xử lý lô đơn hàng, ta nên:",
+    "options": [
+      "Bỏ qua không kiểm tra",
+      "Bọc logic parse từng dòng trong khối try-catch bên trong vòng lặp",
+      "Dùng goto nhảy ra ngoài Main",
+      "Đặt try-catch bên ngoài vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Đặt try-catch cho từng dòng giúp ghi nhận lỗi dòng đó rồi tiếp tục dòng kế tiếp."
+  },
+  {
+    "id": "b15-q20",
+    "question": "[Câu 20] Kiểu dữ liệu nào chuẩn nhất để cộng dồn doanh thu tiền tệ VNĐ?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal tránh sai số nhị phân cho các phép tính tài chính."
+  },
+  {
+    "id": "b15-q21",
+    "question": "[Câu 21] Khi sắp xếp Mảng Song Song (`names[]` và `scores[]`) theo điểm giảm dần, ta phải:",
+    "options": [
+      "Chỉ hoán đổi scores[i] và scores[j]",
+      "Hoán đổi đồng bộ cả scores[i]<->scores[j] lẫn names[i]<->names[j]",
+      "Xóa mảng names[] trước khi sắp xếp",
+      "Chuyển sang dùng mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Phải hoán đổi đồng bộ để giữ đúng cặp (Tên, Điểm)."
+  },
+  {
+    "id": "b15-q22",
+    "question": "[Câu 22] Trong bài toán đặt vé rạp chiếu phim `char[5, 8]`, nhập tọa độ `(9, 9)` sẽ phát sinh ngoại lệ nào?",
+    "options": [
+      "FormatException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "NullReferenceException"
+    ],
+    "correct": 1,
+    "explanation": "Chỉ số 9 vượt quá kích thước 5x8 gây IndexOutOfRangeException."
+  },
+  {
+    "id": "b15-q23",
+    "question": "[Câu 23] Khi tách các trường dữ liệu từ dòng `\"SP01 | Ban phim | 1500000 | 2\"`, ta dùng:",
+    "options": [
+      "line.Substring(\"|\")",
+      "line.Split('|') kết hợp Trim()",
+      "line.Replace('|', ' ')",
+      "line.IndexOf('|')"
+    ],
+    "correct": 1,
+    "explanation": "Split('|') tách thành mảng các trường và Trim() làm sạch khoảng trắng hai đầu."
+  },
+  {
+    "id": "b15-q24",
+    "question": "[Câu 24] Để tránh 1 dòng CSV bị lỗi làm dừng toàn bộ chương trình xử lý lô đơn hàng, ta nên:",
+    "options": [
+      "Bỏ qua không kiểm tra",
+      "Bọc logic parse từng dòng trong khối try-catch bên trong vòng lặp",
+      "Dùng goto nhảy ra ngoài Main",
+      "Đặt try-catch bên ngoài vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Đặt try-catch cho từng dòng giúp ghi nhận lỗi dòng đó rồi tiếp tục dòng kế tiếp."
+  },
+  {
+    "id": "b15-q25",
+    "question": "[Câu 25] Kiểu dữ liệu nào chuẩn nhất để cộng dồn doanh thu tiền tệ VNĐ?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal tránh sai số nhị phân cho các phép tính tài chính."
+  },
+  {
+    "id": "b15-q26",
+    "question": "[Câu 26] Khi sắp xếp Mảng Song Song (`names[]` và `scores[]`) theo điểm giảm dần, ta phải:",
+    "options": [
+      "Chỉ hoán đổi scores[i] và scores[j]",
+      "Hoán đổi đồng bộ cả scores[i]<->scores[j] lẫn names[i]<->names[j]",
+      "Xóa mảng names[] trước khi sắp xếp",
+      "Chuyển sang dùng mảng 2 chiều"
+    ],
+    "correct": 1,
+    "explanation": "Phải hoán đổi đồng bộ để giữ đúng cặp (Tên, Điểm)."
+  },
+  {
+    "id": "b15-q27",
+    "question": "[Câu 27] Trong bài toán đặt vé rạp chiếu phim `char[5, 8]`, nhập tọa độ `(9, 9)` sẽ phát sinh ngoại lệ nào?",
+    "options": [
+      "FormatException",
+      "IndexOutOfRangeException",
+      "DivideByZeroException",
+      "NullReferenceException"
+    ],
+    "correct": 1,
+    "explanation": "Chỉ số 9 vượt quá kích thước 5x8 gây IndexOutOfRangeException."
+  },
+  {
+    "id": "b15-q28",
+    "question": "[Câu 28] Khi tách các trường dữ liệu từ dòng `\"SP01 | Ban phim | 1500000 | 2\"`, ta dùng:",
+    "options": [
+      "line.Substring(\"|\")",
+      "line.Split('|') kết hợp Trim()",
+      "line.Replace('|', ' ')",
+      "line.IndexOf('|')"
+    ],
+    "correct": 1,
+    "explanation": "Split('|') tách thành mảng các trường và Trim() làm sạch khoảng trắng hai đầu."
+  },
+  {
+    "id": "b15-q29",
+    "question": "[Câu 29] Để tránh 1 dòng CSV bị lỗi làm dừng toàn bộ chương trình xử lý lô đơn hàng, ta nên:",
+    "options": [
+      "Bỏ qua không kiểm tra",
+      "Bọc logic parse từng dòng trong khối try-catch bên trong vòng lặp",
+      "Dùng goto nhảy ra ngoài Main",
+      "Đặt try-catch bên ngoài vòng lặp"
+    ],
+    "correct": 1,
+    "explanation": "Đặt try-catch cho từng dòng giúp ghi nhận lỗi dòng đó rồi tiếp tục dòng kế tiếp."
+  },
+  {
+    "id": "b15-q30",
+    "question": "[Câu 30] Kiểu dữ liệu nào chuẩn nhất để cộng dồn doanh thu tiền tệ VNĐ?",
+    "options": [
+      "float",
+      "double",
+      "decimal",
+      "byte"
+    ],
+    "correct": 2,
+    "explanation": "decimal tránh sai số nhị phân cho các phép tính tài chính."
+  }
+];

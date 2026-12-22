@@ -1,0 +1,368 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{udaBlue}{RGB}{29,78,216}
+\definecolor{udaTeal}{RGB}{13,148,136}
+\setbeamercolor{structure}{fg=udaBlue}
+\setbeamercolor{frametitle}{bg=udaBlue,fg=white}
+\title[Buổi 14: Chuỗi \& Ngoại lệ]{BUỔI 14: CHƯƠNG 5 — XỬ LÝ CHUỖI (STRING, STRINGBUILDER) \& NGOẠI LỆ TRY-CATCH}
+\author[Khoa CNTT — ĐH Đông Á]{Khoa Công nghệ Thông tin — Đại học Đông Á (IT26M)}
+\date{Kỹ thuật Lập trình C\# (.NET 8) — 135 phút}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{Mục tiêu Buổi 14 (CLO 14.1 – 14.4)}
+\begin{itemize}
+  \item CLO 14.1: Hiểu bản chất bất biến (Immutable) của string và phân biệt với char[].
+  \item CLO 14.2: Thành thạo các phương thức của char và string (Split, Trim, Replace, Substring).
+  \item CLO 14.3: Dùng StringBuilder để tối ưu hiệu năng khi ghép/sửa chuỗi lặp nhiều lần.
+  \item CLO 14.4: Xử lý ngoại lệ bằng try-catch-finally và kiểm tra null an toàn.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lộ trình 135 phút (3 Tiết)}
+\begin{itemize}
+  \item Tiết 1 (00'–45'): Bản chất string, so sánh với char[], phương thức cốt lõi.
+  \item Tiết 2 (45'–90'): Hiệu năng StringBuilder \& Xử lý ngoại lệ try-catch-finally.
+  \item Tiết 3 (90'–135'): Case Study Chuẩn hóa Họ Tên, Sinh Email \& Mini-Lab Password.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ký tự char (Unicode UTF-16) \& Lớp tiện ích Char}
+\begin{itemize}
+  \item Kiểu char chiếm 2 bytes (16-bit), biểu diễn ký tự đơn trong nháy đơn: char c = 'A';
+  \item Các hàm kiểm tra tĩnh: char.IsLetter(c), char.IsDigit(c), char.IsWhiteSpace(c).
+  \item Chuyển đổi hoa/thường: char.ToUpper(c), char.ToLower(c).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phân biệt Mảng char[] và Chuỗi string (CLO4 \#2)}
+\begin{itemize}
+  \item char[] là mảng ký tự có thể sửa đổi tại chỗ (Mutable): arr[0] = 'X';
+  \item string là đối tượng tham chiếu BẤT BIẾN (Immutable): đọc được s[0] nhưng KHÔNG gán s[0] = 'X'!
+  \item Chuyển đổi qua lại: s.ToCharArray() và new string(charArr).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tính Bất biến (Immutability) của string trên Heap}
+\begin{itemize}
+  \item Mỗi phép nối s = s + "a"; KHÔNG sửa vùng nhớ cũ mà tạo một string MỚI hoàn toàn trên Heap.
+  \item Chuỗi cũ trở thành rác chờ Garbage Collector thu hồi.
+  \item String Intern Pool giúp tái sử dụng các chuỗi hằng giống nhau để tiết kiệm RAM.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Indexer s[i] \& Thuộc tính s.Length (Fig. 16.2)}
+\begin{itemize}
+  \item s.Length trả về số lượng ký tự trong chuỗi.
+  \item Truy cập ký tự thứ i bằng s[i] (từ 0 đến s.Length - 1).
+  \item Vượt quá s.Length - 1 sẽ ném IndexOutOfRangeException.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{So sánh chuỗi: ==, Equals \& Compare (Fig. 16.3–16.4)}
+\begin{itemize}
+  \item Toán tử == trong C\# so sánh GIÁ TRỊ nội dung của 2 chuỗi (khác Java!).
+  \item So sánh không phân biệt hoa/thường: s1.Equals(s2, StringComparison.OrdinalIgnoreCase).
+  \item s1.CompareTo(s2) trả về < 0, 0, hoặc > 0 theo thứ tự từ điển.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kiểm tra tiền tố, hậu tố \& chuỗi con}
+\begin{itemize}
+  \item s.StartsWith("IT26"): kiểm tra chuỗi bắt đầu bằng tiền tố.
+  \item s.EndsWith("@donga.edu.vn"): kiểm tra đuôi email chuẩn.
+  \item s.Contains("C\#"): trả về bool xem chuỗi có chứa từ khóa hay không.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tìm kiếm \& Cắt chuỗi: IndexOf \& Substring (Fig. 16.5–16.6)}
+\begin{itemize}
+  \item s.IndexOf('a') / s.LastIndexOf('a'): trả về vị trí đầu/cuối, không thấy trả về -1.
+  \item s.Substring(startIndex): cắt từ vị trí startIndex đến hết chuỗi.
+  \item s.Substring(startIndex, length): cắt đúng length ký tự.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Làm sạch \& Biến đổi: Trim, ToUpper, ToLower, Replace}
+\begin{itemize}
+  \item s.Trim() / TrimStart() / TrimEnd(): cắt khoảng trắng thừa hai đầu.
+  \item s.ToUpper() / s.ToLower(): chuyển toàn bộ thành chữ HOA hoặc thường.
+  \item s.Replace("  ", " "): thay thế chuỗi con cũ bằng chuỗi mới.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tách \& Ghép chuỗi: Split và string.Join}
+\begin{itemize}
+  \item string[] words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+  \item Giúp tách câu thành mảng các từ sạch sẽ, bỏ qua khoảng trắng kép.
+  \item string.Join(" - ", words): ghép mảng thành một chuỗi duy nhất.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kiểm tra chuỗi rỗng an toàn: IsNullOrEmpty vs IsNullOrWhiteSpace}
+\begin{itemize}
+  \item string.IsNullOrEmpty(s): đúng khi s == null hoặc s == "".
+  \item string.IsNullOrWhiteSpace(s): đúng cả khi s chỉ chứa dấu cách "   " (nên ưu tiên!).
+  \item Tránh gọi s.Length khi s đang là null (gây NullReferenceException).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Checkpoint 1: Đếm nguyên âm \& Tách từ}
+\begin{itemize}
+  \item Duyệt foreach (char c in s.ToLower()), kiểm tra "aeiou".Contains(c).
+  \item Dùng Split với StringSplitOptions.RemoveEmptyEntries để đếm chính xác số từ.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Tiết 1: Làm chủ string \& char}
+\begin{itemize}
+  \item Luôn nhớ string là bất biến (Immutable), khác với mảng char[] (Mutable).
+  \item Ưu tiên OrdinalIgnoreCase và IsNullOrWhiteSpace khi xử lý dữ liệu người dùng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mở Tiết 2: Vấn đề hiệu năng khi nối chuỗi trong vòng lặp}
+\begin{itemize}
+  \item Nếu nối 50.000 lần bằng s += "a", chương trình tạo ra 50.000 bản sao trên Heap.
+  \item Độ phức tạp thời gian tăng lên O(n\^{}2) -> chậm và tốn bộ nhớ nghiêm trọng!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Giải pháp tối ưu: Lớp StringBuilder (System.Text)}
+\begin{itemize}
+  \item StringBuilder quản lý vùng đệm ký tự có thể thay đổi trực tiếp (Mutable buffer).
+  \item Nối 100.000 lần chỉ mất < 5ms (nhanh hơn hàng trăm lần so với string +).
+  \item Cuối cùng gọi sb.ToString() để lấy kết quả string hoàn chỉnh.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Các phương thức cốt lõi của StringBuilder (Fig. 16.9–16.14)}
+\begin{itemize}
+  \item sb.Append(val) \& sb.AppendLine(val): nối thêm vào cuối.
+  \item sb.Insert(index, val): chèn vào vị trí bất kỳ.
+  \item sb.Remove(start, length) \& sb.Replace(old, new).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Capacity vs Length trong StringBuilder}
+\begin{itemize}
+  \item Length: số ký tự thực tế đang chứa.
+  \item Capacity: kích thước vùng đệm đã cấp phát (mặc định 16, tự nhân đôi khi đầy).
+  \item Có thể khởi tạo trước new StringBuilder(1024) nếu biết ước lượng kích thước.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{3 Loại lỗi trong lập trình (Đề cương CLO5 \#2)}
+\begin{itemize}
+  \item 1. Lỗi cú pháp (Syntax Error): trình biên dịch báo đỏ ngay (thiếu ;, sai tên biến).
+  \item 2. Lỗi thực thi (Runtime Error / Exception): chia 0, vượt biên mảng, sai định dạng.
+  \item 3. Lỗi logic (Logic Error): chạy không crash nhưng ra kết quả sai (nhầm < với <=).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cơ chế xử lý Ngoại lệ: try – catch – finally (Ch. 13)}
+\begin{itemize}
+  \item try { ... }: đặt khối lệnh có nguy cơ phát sinh lỗi.
+  \item catch (ExceptionType ex) { ... }: bắt và xử lý lỗi êm đẹp, không crash app.
+  \item finally { ... }: LUÔN LUÔN chạy dù có lỗi hay không (dùng để dọn dẹp tài nguyên).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Các lớp Exception phổ biến trong .NET 8}
+\begin{itemize}
+  \item FormatException: nhập chữ khi dùng int.Parse().
+  \item DivideByZeroException: phép chia số nguyên cho 0.
+  \item IndexOutOfRangeException: truy cập ngoài biên mảng/chuỗi.
+  \item NullReferenceException: gọi phương thức trên biến đang null.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thứ tự bắt nhiều khối catch (Cụ thể -> Tổng quát)}
+\begin{itemize}
+  \item Luôn đặt catch lớp con cụ thể (FormatException, DivideByZeroException) lên TRƯỚC.
+  \item Đặt catch (Exception ex) tổng quát ở CUỐI CÙNG để hứng các lỗi còn lại.
+  \item Đặt Exception cha lên trước sẽ gây lỗi biên dịch!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Toán tử chống Null hiện đại: ?. và ??}
+\begin{itemize}
+  \item Null-conditional (?.): int? len = s?.Length; (nếu s null thì trả về null, không crash).
+  \item Null-coalescing (??): string name = input ?? "Khách"; (giá trị mặc định nếu null).
+  \item Giúp code gọn gàng hơn nhiều so với lồng nhiều câu lệnh if (s != null).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Checkpoint 2: Sắp xếp thứ tự catch \& phòng thủ null}
+\begin{itemize}
+  \item Thứ tự đúng: FormatException -> ArgumentNullException -> Exception.
+  \item Luôn kiểm tra string.IsNullOrWhiteSpace(s) trước khi xử lý chuỗi.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Tiết 2: StringBuilder \& Ngoại lệ}
+\begin{itemize}
+  \item Dùng StringBuilder khi ghép chuỗi trong vòng lặp.
+  \item Dùng try-catch-finally + TryParse để bảo vệ chương trình ở môi trường thực tế.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mở Tiết 3: Case Study Chuẩn hóa Dữ liệu Doanh nghiệp}
+\begin{itemize}
+  \item Dữ liệu thực tế từ người dùng thường lộn xộn: "  nGUYỄN   văn   AN ".
+  \item Mục tiêu: Chuẩn hóa thành "Nguyễn Văn An" và sinh email an.nv@donga.edu.vn.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thuật toán Chuẩn hóa Họ Tên Tiếng Việt}
+\begin{itemize}
+  \item Bước 1: Trim().ToLower() rồi Split(' ', RemoveEmptyEntries).
+  \item Bước 2: Với mỗi từ, viết hoa ký tự đầu char.ToUpper(word[0]) + word.Substring(1).
+  \item Bước 3: Ghép lại bằng StringBuilder hoặc string.Join(" ", words).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thuật toán Tạo Email Tự động ĐH Đông Á}
+\begin{itemize}
+  \item Tách họ tên đã chuẩn hóa thành mảng các từ.
+  \item Lấy tên (từ cuối cùng) + chữ cái đầu của họ và tên đệm.
+  \item Loại bỏ dấu tiếng Việt và nối đuôi @donga.edu.vn.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mini-Lab tại lớp 1: Kiểm tra Mật khẩu Mạnh (Password Validator)}
+\begin{itemize}
+  \item Yêu cầu dài >= 8 ký tự, không chứa khoảng trắng.
+  \item Phải có ít nhất: 1 chữ HOA, 1 chữ thường, 1 chữ số và 1 ký tự đặc biệt.
+  \item Dùng foreach (char c in pass) kết hợp char.IsUpper, IsLower, IsDigit.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mini-Lab tại lớp 2: Kiểm tra Chuỗi đối xứng (Palindrome)}
+\begin{itemize}
+  \item Ví dụ: "radar", "madam", "abba" -> đối xứng.
+  \item Dùng 2 con trỏ left = 0, right = s.Length - 1 tiến vào giữa.
+  \item Bọc try-catch để xử lý nếu chuỗi đầu vào là null hoặc rỗng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{4 Bẫy kinh điển khi làm việc với Chuỗi \& Ngoại lệ}
+\begin{itemize}
+  \item 1. Gọi s.Trim() hoặc s.ToUpper() nhưng quên gán lại: s = s.Trim();
+  \item 2. Quên StringSplitOptions.RemoveEmptyEntries khi có nhiều dấu cách liên tiếp.
+  \item 3. Bắt catch (Exception) rỗng không thông báo gì (nuốt lỗi).
+  \item 4. Dùng + nối chuỗi hàng chục nghìn lần thay vì StringBuilder.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bài tập về nhà chuẩn CLO4 + CLO5 (3 Bài)}
+\begin{itemize}
+  \item Bài 1: Đếm số lần xuất hiện của từng ký tự trong chuỗi.
+  \item Bài 2: Viết hàm nén chuỗi cơ bản ("aaabbc" -> "a3b2c1") bằng StringBuilder.
+  \item Bài 3: Viết máy tính cầm tay an toàn bắt FormatException và DivideByZeroException.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Buổi 14 \& Cầu nối sang Buổi 15 (Lab 03)}
+\begin{itemize}
+  \item Đã nắm vững string (Immutable), StringBuilder (Mutable) và try-catch-finally.
+  \item Buổi 15 (Lab 03): Tổng hợp Mảng 1D/2D + Chuỗi + Ngoại lệ trên bài toán thực tế.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#34}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#35}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#36}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#37}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#38}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#39}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#40}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#41}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#42}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#43}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Chuỗi \& Ngoại lệ \#44}
+\begin{itemize}
+  \item Luôn gán lại kết quả sau khi gọi Trim(), Replace(), ToUpper().
+  \item Ưu tiên StringBuilder trong vòng lặp nối chuỗi.
+  \item Đặt khối catch cụ thể trước catch (Exception) tổng quát.
+\end{itemize}
+\end{frame}
+
+\end{document}

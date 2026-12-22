@@ -2995,3 +2995,24 @@ if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
     { id: 'b11-sr3', title: 'Điền vào chỗ trống: Rút tiền ATM', prompt: 'Truyền số dư dạng tham chiếu và phí dạng đầu ra:', blanks: ['ref', 'out'], template: 'bool ok = Withdraw(___ balance, 500000m, ___ decimal fee);' }
   ];
 }
+
+if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
+  INTERACTIVE_EXERCISES['13'] = [
+    { id: 'b13-sr1', title: 'Điền vào chỗ trống: Duyệt mảng an toàn', prompt: 'Duyệt mảng 1 chiều không bị IndexOutOfRangeException:', blanks: ['0', 'arr.Length'], template: 'for (int i = ___; i < ___; i++) Console.WriteLine(arr[i]);' },
+    { id: 'b13-sr2', title: 'Điền vào chỗ trống: Mảng 2 chiều Rectangular', prompt: 'Lấy số dòng và số cột của ma trận m:', blanks: ['GetLength(0)', 'GetLength(1)'], template: 'int rows = m.___; int cols = m.___;' },
+    { id: 'b13-sr3', title: 'Điền vào chỗ trống: Binary Search', prompt: 'Tính chỉ số giữa tránh tràn số và cập nhật biên trái:', blanks: ['low + (high - low) / 2', 'mid + 1'], template: 'int mid = ___; if (a[mid] < key) low = ___;' }
+  ];
+}
+
+if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
+  INTERACTIVE_EXERCISES['14'] = [
+    { id: 'b14-sr1', title: 'Điền vào chỗ trống: Kiểm tra chuỗi an toàn', prompt: 'Kiểm tra chuỗi null, rỗng hoặc chỉ toàn khoảng trắng:', blanks: ['IsNullOrWhiteSpace'], template: 'if (string.___(input)) Console.WriteLine("Khong hop le");' },
+    { id: 'b14-sr2', title: 'Điền vào chỗ trống: StringBuilder', prompt: 'Nối chuỗi hiệu năng cao và xuất ra string:', blanks: ['StringBuilder', 'Append', 'ToString'], template: 'var sb = new ___(); sb.___("Hello"); string s = sb.___();' },
+    { id: 'b14-sr3', title: 'Điền vào chỗ trống: Bắt ngoại lệ', prompt: 'Bắt lỗi chia cho 0 và khối luôn chạy:', blanks: ['DivideByZeroException', 'finally'], template: 'try { int x = 10 / b; } catch (___ ex) { } ___ { Console.WriteLine("Done"); }' }
+  ];
+  INTERACTIVE_EXERCISES['15'] = [
+    { id: 'b15-sr1', title: 'Điền vào chỗ trống: Tách chuỗi CSV', prompt: 'Tách dòng đơn hàng theo dấu | và xóa khoảng trắng:', blanks: ['Split', 'Trim'], template: 'string[] f = line.___(\'|\'); string name = f[1].___();' },
+    { id: 'b15-sr2', title: 'Điền vào chỗ trống: Bảo vệ rạp 2D', prompt: 'Bắt lỗi nhập tọa độ ngoài phạm vi mảng 2D:', blanks: ['IndexOutOfRangeException'], template: 'try { seats[r, c] = \'X\'; } catch (___) { Console.WriteLine("Ngoai rap!"); }' },
+    { id: 'b15-sr3', title: 'Điền vào chỗ trống: Tách từ sạch', prompt: 'Tách câu thành mảng từ bỏ qua khoảng trắng thừa:', blanks: ['RemoveEmptyEntries'], template: 'string[] w = text.Split(\' \', StringSplitOptions.___);' }
+  ];
+}

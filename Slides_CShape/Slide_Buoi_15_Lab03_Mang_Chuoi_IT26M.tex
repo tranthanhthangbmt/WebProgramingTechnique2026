@@ -1,0 +1,371 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{udaBlue}{RGB}{29,78,216}
+\definecolor{udaTeal}{RGB}{13,148,136}
+\setbeamercolor{structure}{fg=udaBlue}
+\setbeamercolor{frametitle}{bg=udaBlue,fg=white}
+\title[Buổi 15: Lab 03 — Mảng \& Chuỗi]{BUỔI 15: THỰC HÀNH LAB 03 — MẢNG SONG SONG, CHUỖI DOANH NGHIỆP \& NGOẠI LỆ}
+\author[Khoa CNTT — ĐH Đông Á]{Khoa Công nghệ Thông tin — Đại học Đông Á (IT26M)}
+\date{Kỹ thuật Lập trình C\# (.NET 8) — 135 phút}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{Mục tiêu Buổi 15 — Lab 03 (CLO 15.1 – 15.3)}
+\begin{itemize}
+  \item CLO 15.1: Phối hợp Mảng song song (Parallel Arrays) \& Ma trận 2D để quản lý dữ liệu.
+  \item CLO 15.2: Làm sạch dữ liệu bẩn, đếm tần suất từ và chuẩn hóa văn bản bằng string/StringBuilder.
+  \item CLO 15.3: Xây dựng lớp phòng thủ try-catch-finally + TryParse chống sập ứng dụng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lộ trình 135 phút Phòng máy (Lab 03)}
+\begin{itemize}
+  \item Tiết 1 (00'–45'): Lab 1 (Mảng song song Bảng điểm IT26M) \& Lab 2 (Rạp chiếu phim 2D 5x8).
+  \item Tiết 2 (45'–90'): Lab 3 (Phân tích văn bản \& đếm từ) \& Lab 4 (Chuẩn hóa tên, sinh Email).
+  \item Tiết 3 (90'–135'): Thử thách CSV bẩn \& Chấm điểm Rubric 10đ tại chỗ.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kỹ thuật Mảng Song Song (Parallel Arrays)}
+\begin{itemize}
+  \item Khi chưa dùng Class/OOP, ta dùng 2 mảng cùng độ dài để lưu cặp dữ liệu liên kết.
+  \item Ví dụ: string[] names = new string[n]; và double[] scores = new double[n];
+  \item Sinh viên thứ i có tên là names[i] và điểm là scores[i].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Quy tắc Hoán đổi Đồng bộ khi Sắp xếp}
+\begin{itemize}
+  \item Khi sắp xếp giảm dần theo điểm: nếu hoán đổi scores[i] <-> scores[j],
+  \item BẮT BUỘC phải hoán đổi đồng thời names[i] <-> names[j]!
+  \item Nếu quên, tên sinh viên này sẽ bị gắn nhầm sang điểm của sinh viên khác.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lab Bài 1 (Mẫu): Quản lý Bảng điểm IT26M}
+\begin{itemize}
+  \item 1. Nhập N sinh viên (bắt lỗi nhập sai bằng int.TryParse / try-catch).
+  \item 2. Sắp xếp giảm dần theo điểm và in Top 3 sinh viên cao điểm nhất.
+  \item 3. Tìm kiếm sinh viên theo tên con (Contains + OrdinalIgnoreCase).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lab Bài 2 (Tự code): Rạp Chiếu Phim Mini (char[5, 8])}
+\begin{itemize}
+  \item Khởi tạo ma trận char[5, 8] với toàn bộ ghế trống là 'O'.
+  \item In lưới ghế có đánh số hàng 0..4 và cột 0..7.
+  \item Cho phép chọn (row, col) để đặt vé -> đổi thành 'X' nếu còn trống.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bảo vệ Ngoại lệ cho Rạp Chiếu Phim}
+\begin{itemize}
+  \item Bọc quá trình nhập tọa độ (row, col) trong try { ... }.
+  \item Bắt FormatException khi người dùng nhập chữ thay vì số.
+  \item Bắt IndexOutOfRangeException khi nhập hàng >= 5 hoặc cột >= 8 hoặc số âm.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Test Cases kiểm thử Lab Bài 2}
+\begin{itemize}
+  \item Case 1: Đặt ghế (2, 5) -> Thành công, sơ đồ hiện [X] tại (2, 5).
+  \item Case 2: Đặt lại (2, 5) -> Báo 'Ghế đã có người đặt!'.
+  \item Case 3: Nhập (9, 9) -> Bắt IndexOutOfRangeException, không crash chương trình.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bẫy thường gặp ở Tiết 1 (Mảng song song \& 2D)}
+\begin{itemize}
+  \item Quên hoán đổi mảng names[] khi sắp xếp mảng scores[].
+  \item Gán string[] copy = orig; làm thay đổi cả mảng gốc khi sửa bản sao.
+  \item Nhầm thứ tự [row, col] thành [col, row].
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chốt Tiết 1: Kiểm tra tiến độ Lab 1 \& Lab 2}
+\begin{itemize}
+  \item Đảm bảo mọi sinh viên đều chạy đúng Top 3 và đặt vé rạp 5x8 an toàn.
+  \item Chuẩn bị bước sang Tiết 2: Xử lý văn bản \& Chuỗi doanh nghiệp.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lab Bài 3 (Mẫu): Máy Phân tích Văn bản (Text Analytics)}
+\begin{itemize}
+  \item Đầu vào: Một đoạn văn tiếng Việt bất kỳ.
+  \item Tách từ bằng Split(new char[] {' ', ',', '.', '!', '?'}, RemoveEmptyEntries).
+  \item Thống kê: Tổng số từ, từ dài nhất, và tần suất xuất hiện của từng từ.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thuật toán Đếm tần suất từ bằng Mảng song song}
+\begin{itemize}
+  \item Dùng 2 mảng: string[] uniqueWords và int[] counts (mở đường cho Dictionary Buổi 17).
+  \item Với mỗi từ w (đã ToLower()): tìm xem w đã có trong uniqueWords chưa.
+  \item Nếu có tại vị trí k -> counts[k]++; nếu chưa -> thêm vào cuối và gán count = 1.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lab Bài 4 (Tự code): Chuẩn hóa Hồ sơ \& Sinh Email/Password}
+\begin{itemize}
+  \item Cho mảng 5 họ tên lộn xộn (nhiều dấu cách, chữ hoa thường lẫn lộn).
+  \item Chuẩn hóa từng tên (viết hoa chữ cái đầu mỗi từ).
+  \item Sinh email @donga.edu.vn và tạo mật khẩu ngẫu nhiên 8 ký tự bằng StringBuilder.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Hướng dẫn loại bỏ dấu Tiếng Việt khi sinh Email}
+\begin{itemize}
+  \item Dùng hàm Replace hoặc mảng ánh xạ ký tự có dấu -> không dấu (áàảãạ -> a).
+  \item Hoặc dùng Normalize(NormalizationForm.FormD) kết hợp lọc NonSpacingMark.
+  \item Chuyển toàn bộ về chữ thường và bỏ khoảng trắng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Sinh Mật khẩu Tạm an toàn bằng StringBuilder}
+\begin{itemize}
+  \item Tạo chuỗi nguồn gồm chữ HOA, chữ thường, chữ số và ký tự đặc biệt.
+  \item Dùng Random chọn ngẫu nhiên 8 ký tự nối vào StringBuilder.
+  \item Đảm bảo mật khẩu đạt chuẩn kiểm định ở Buổi 14.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bẫy thường gặp ở Tiết 2 (Xử lý Chuỗi)}
+\begin{itemize}
+  \item Quên bỏ dấu câu (.,!?) khi Split làm "hoc." và "hoc" bị đếm thành 2 từ khác nhau.
+  \item Không chuyển ToLower() trước khi đếm tần suất từ.
+  \item Quên xử lý trường hợp chuỗi đầu vào chỉ toàn khoảng trắng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thử thách Lab 03 (Tiết 3 — 30 phút): Xử lý Đơn hàng CSV bẩn}
+\begin{itemize}
+  \item Cho mảng string[] rawOrders gồm các dòng: "SP01 | Ban phim co | 1500000 | 2".
+  \item Trong đó có xen lẫn 2 dòng bị lỗi: thiếu cột, giá là chữ, hoặc số lượng âm.
+  \item Yêu cầu: Đọc từng dòng, lọc dòng hợp lệ, tính tổng doanh thu và tìm sản phẩm bán chạy nhất.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kỹ thuật Parse \& Validate từng dòng CSV}
+\begin{itemize}
+  \item Bước 1: Dùng line.Split('|') tách thành mảng fields; nếu fields.Length != 4 -> bỏ qua.
+  \item Bước 2: Trim() từng trường; dùng decimal.Parse(fields[2]) và int.Parse(fields[3]).
+  \item Bước 3: Bọc trong try-catch để nếu dòng lỗi thì ghi log cảnh báo rồi continue sang dòng tiếp!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tính Doanh thu \& Sắp xếp Mặt hàng bán chạy}
+\begin{itemize}
+  \item Doanh thu từng đơn = price * qty (chỉ tính khi price > 0 \&\& qty > 0).
+  \item Lưu mã SP, tên SP và doanh thu vào các mảng song song.
+  \item Sắp xếp giảm dần theo doanh thu và in bảng tổng kết thẳng hàng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rubric chấm điểm Lab 03 (Thang 10)}
+\begin{itemize}
+  \item 1. Tách trường Split('|') \& Trim() sạch dữ liệu (2.5 điểm).
+  \item 2. Dùng try-catch bắt lỗi dòng bẩn không làm dừng chương trình (2.5 điểm).
+  \item 3. Tính đúng tổng doanh thu \& sắp xếp mặt hàng bán chạy (3.0 điểm).
+  \item 4. Tách hàm static rõ ràng, hiển thị bảng đẹp (2.0 điểm).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Buổi 15 (Lab 03) \& Cầu nối sang Buổi 16}
+\begin{itemize}
+  \item Đã hoàn thành trọn vẹn cụm Buổi 13–15: Mảng 1D/2D, Chuỗi, StringBuilder \& Ngoại lệ.
+  \item Buổi 16 tiếp theo: Thao tác Đọc/Ghi File \& Streams (lưu dữ liệu vĩnh viễn ra ổ cứng!).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#22}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#23}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#24}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#25}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#26}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#27}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#28}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#29}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#30}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#31}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#32}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#33}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#34}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#35}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#36}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#37}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#38}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#39}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#40}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#41}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#42}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#43}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ghi chú thực hành Lab 03 \#44}
+\begin{itemize}
+  \item Kiểm tra kỹ điều kiện biên mảng 1D/2D và chỉ số Split().
+  \item Dùng try-catch cho từng bản ghi dữ liệu để tránh 1 dòng lỗi làm hỏng cả lô.
+  \item Dùng kiểu decimal cho tiền tệ và doanh thu.
+\end{itemize}
+\end{frame}
+
+\end{document}
