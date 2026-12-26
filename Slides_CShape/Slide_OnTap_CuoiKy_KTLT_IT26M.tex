@@ -1,0 +1,534 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{udaBlue}{RGB}{29,78,216}
+\definecolor{udaTeal}{RGB}{13,148,136}
+\setbeamercolor{structure}{fg=udaBlue}
+\setbeamercolor{frametitle}{bg=udaBlue,fg=white}
+\title[Ôn tập Cuối kỳ KTLT C\#]{ÔN TẬP THI KẾT THÚC HỌC PHẦN — KỸ THUẬT LẬP TRÌNH C\# (.NET 8)}
+\author[Khoa CNTT — ĐH Đông Á]{Khoa Công nghệ Thông tin — Đại học Đông Á (IT26M)}
+\date{Tài liệu Giảng dạy Ôn tập trên lớp (4 Phần x 15 Slides = 60 Slides)}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{Cấu trúc Đề thi Tự luận 75 phút (Được dùng tài liệu)}
+\begin{itemize}
+  \item Hình thức: Tự luận lập trình C\# trên giấy/máy, thời gian 75 phút.
+  \item Câu 1 (2.0đ — ~12'): Biểu diễn thuật toán (Input/Output, Lưu đồ, Mã giả).
+  \item Câu 2 (2.0đ — ~15'): Cấu trúc điều khiển \& Vòng lặp (do-while, if-else, for, switch).
+  \item Câu 3 (2.0đ — ~15'): Mảng 1D (int[]) HOẶC ArrayList HOẶC Stack.
+  \item Câu 4 (4.0đ — ~28'): Thiết kế 3 Hàm static + Main() quản lý danh sách.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chiến lược ăn trọn từng 0.25đ cho Sinh viên Yếu \& Trung bình}
+\begin{itemize}
+  \item Nguyên tắc 1: KHÔNG bỏ trống bất kỳ ý nhỏ (a, b, c, d) nào.
+  \item Nguyên tắc 2: Luôn viết đủ khung hàm, khai báo biến, vòng lặp, lệnh return.
+  \item Nguyên tắc 3: Ghi nhớ `using System.Collections;` cho ArrayList và Stack.
+  \item Nguyên tắc 4: Dành 5 phút cuối rà soát dấu `;`, ngoặc `\{ \}` và tên biến.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phần 1 — Câu 1 (2.0đ): Xác định Input \& Output (0.5đ)}
+\begin{itemize}
+  \item Input (Đầu vào): Ghi rõ tên biến và kiểu dữ liệu người dùng nhập.
+  \item Ví dụ: `a, b` (số nguyên), `diem` (số thực), `SoNgayTre` (số nguyên >= 0).
+  \item Output (Đầu ra): Ghi rõ giá trị cần tính hoặc thông báo kết quả xuất ra.
+  \item Mẹo: Đọc kỹ động từ 'nhập' (Input) và 'tính/hiển thị/xác định' (Output).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lưu đồ Thuật toán (Flowchart — 0.75đ): 5 Ký hiệu chuẩn}
+\begin{itemize}
+  \item Hình Oval (Bo tròn): Bắt đầu (Start) và Kết thúc (End).
+  \item Hình bình hành: Nhập dữ liệu (Input) và Xuất kết quả (Output).
+  \item Hình chữ nhật: Xử lý, tính toán, gán giá trị (Process).
+  \item Hình thoi: Kiểm tra điều kiện (Condition) — BẮT BUỘC ghi nhãn Đúng/Sai trên 2 mũi tên ra!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Mã giả (Pseudocode — 0.75đ): Khuôn mẫu chuẩn}
+\begin{itemize}
+  \item Mở đầu bằng `BẮT ĐẦU` và đóng bằng `KẾT THÚC`.
+  \item Nhập/Xuất dùng từ khóa `NHẬP ...`, `XUẤT ...`.
+  \item Rẽ nhánh dùng `NẾU <điều kiện> THÌ ... NGƯỢC LẠI ... KẾT THÚC NẾU`.
+  \item Gán giá trị dùng mũi tên `<-` hoặc dấu `=` (không cần viết `;` như C\#).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 1A: Thuật toán chia 2 số nguyên a / b (kiểm tra b = 0)}
+\begin{itemize}
+  \item Đề bài: Nhập 2 số nguyên a, b. Tính thương a/b; nếu b = 0 báo không thể chia.
+  \item Input: a, b (số nguyên). Output: Thương (số thực) hoặc thông báo lỗi.
+  \item Tinh chỉnh Bước 1 (Thô): Nhập a, b -> tính a / b -> Xuất (BỊ LỖI khi b = 0!).
+  \item Tinh chỉnh Bước 2: Thêm Hình thoi kiểm tra `b = 0 ?` trước khi thực hiện phép chia.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 1A — Lưu đồ \& Mã giả hoàn chỉnh}
+\begin{itemize}
+  \item Lưu đồ: (Bắt đầu) -> [Nhập a, b] -> <b = 0 ?>
+  \item   - Nhánh Đúng: [Xuất "Không thể thực hiện phép chia"] -> (Kết thúc).
+  \item   - Nhánh Sai: [thuong = (số thực) a / b] -> [Xuất thuong] -> (Kết thúc).
+  \item Mã giả: BẮT ĐẦU -> NHẬP a, b -> NẾU b = 0 THÌ XUẤT lỗi NGƯỢC LẠI thuong <- a/b; XUẤT thuong -> KẾT THÚC.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 1B: Tính tiền phạt trả sách / Thành tiền mua hàng}
+\begin{itemize}
+  \item Đề bài: Phạt 2.000đ/ngày trễ hạn. Nhập SoNgayTre (>= 0), tính TienPhat = SoNgayTre * 2000.
+  \item Input: SoNgayTre (số nguyên >= 0). Output: TienPhat (đồng).
+  \item Tinh chỉnh: Nếu SoNgayTre < 0 -> Xuất "Không hợp lệ"; ngược lại tính TienPhat.
+  \item Tương tự cho bài Thành tiền: ThanhTien = SoLuong * DonGia (kiểm tra SoLuong > 0).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 1B — Mã giả chuẩn cho bài Tính công thức có điều kiện}
+\begin{itemize}
+  \item BẮT ĐẦU
+  \item   NHẬP SoNgayTre
+  \item   NẾU SoNgayTre < 0 THÌ XUẤT "Số ngày trễ không hợp lệ"
+  \item   NGƯỢC LẠI TienPhat <- SoNgayTre * 2000; XUẤT TienPhat
+  \item KẾT THÚC
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 1C: Xếp loại học lực nhiều mức (Giỏi, Khá, TB, Yếu)}
+\begin{itemize}
+  \item Quy tắc: >= 8.0 (Giỏi), 6.5 đến < 8.0 (Khá), 5.0 đến < 6.5 (TB), < 5.0 (Yếu).
+  \item Input: diem (số thực thang 10). Output: Chuỗi xếp loại.
+  \item Mẹo tinh chỉnh: Xét từ cao xuống thấp (8.0 -> 6.5 -> 5.0) để điều kiện gọn nhất!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 1C — Mã giả \& Chuỗi Hình thoi nối tiếp}
+\begin{itemize}
+  \item BẮT ĐẦU -> NHẬP diem
+  \item NẾU diem >= 8.0 THÌ XUẤT "Giỏi"
+  \item NGƯỢC LẠI NẾU diem >= 6.5 THÌ XUẤT "Khá"
+  \item NGƯỢC LẠI NẾU diem >= 5.0 THÌ XUẤT "Trung bình" NGƯỢC LẠI XUẤT "Yếu"
+  \item KẾT THÚC
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lỗi hay mất điểm ở Câu 1 \& Cách khắc phục}
+\begin{itemize}
+  \item Lỗi 1: Dùng sai hình (ví dụ đặt lệnh Nhập trong Hình chữ nhật thay vì Hình bình hành).
+  \item Lỗi 2: Quên ghi chữ `Đúng` / `Sai` ở 2 nhánh ra của Hình thoi.
+  \item Lỗi 3: Các nhánh không nối tụ lại về hình Oval `Kết thúc`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 1 (Bài 1.1 \& 1.2)}
+\begin{itemize}
+  \item Bài 1.1 (10 phút): Viết Input/Output, Lưu đồ, Mã giả tính tiền điện (<=50 kWh: 1.800đ; >50 kWh: phần vượt 2.500đ).
+  \item Bài 1.2 (10 phút): Viết Input/Output, Lưu đồ, Mã giả kiểm tra năm nhuận (chia hết 400 hoặc chia hết 4 nhưng không chia hết 100).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chốt Phần 1 — Sẵn sàng sang Phần 2 (Câu 2)}
+\begin{itemize}
+  \item Đã nắm chắc 3 bước: Input/Output -> Lưu đồ 5 hình chuẩn -> Mã giả.
+  \item Chuyển sang Phần 2: Cấu trúc điều khiển \& Vòng lặp trong C\# (.NET 8).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phần 2 — Câu 2 (2.0đ): Các dạng bài thường gặp}
+\begin{itemize}
+  \item Dạng A: Nhập n > 0 bằng do...while, kiểm tra chẵn/lẻ hoặc chia hết 2 \& 3, tính tổng 1..n bằng for.
+  \item Dạng B: Menu lặp do...while kết hợp switch (chọn 1, 2, 3 thoát; khác 1..3 báo lỗi).
+  \item Dạng C: Nhập 5 số nguyên vào mảng bằng for, tính tổng \& kiểm tra tổng chẵn/lẻ.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Công thức 1 (Ăn 0.75đ): Ép nhập n > 0 bằng do...while}
+\begin{itemize}
+  \item int n;
+  \item do \{
+  \item     Console.Write("Nhap n (> 0): "); n = int.Parse(Console.ReadLine());
+  \item     if (n <= 0) Console.WriteLine("Khong hop le! Nhap lai.");
+  \item \} while (n <= 0);
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Công thức 2 (Ăn 0.5đ): Kiểm tra Chẵn/Lẻ \& Chia hết 2 và 3}
+\begin{itemize}
+  \item Chẵn/Lẻ: `if (n \% 2 == 0) ... else ...`
+  \item Chia hết đồng thời cho 2 và 3: `if (sum \% 2 == 0 \&\& sum \% 3 == 0)`
+  \item Lưu ý: Không dùng `=` thay cho `==` trong biểu thức điều kiện!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Công thức 3 (Ăn 0.75đ): Vòng lặp for tính tổng 1..n}
+\begin{itemize}
+  \item int sum = 0; // QUAN TRỌNG: phải khởi tạo sum = 0 trước vòng lặp!
+  \item for (int i = 1; i <= n; i++) \{
+  \item     sum += i;
+  \item \}
+  \item Console.WriteLine("Tong = " + sum);
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 2A — Tinh chỉnh từng bước bài Tổng 1..n \& Kiểm tra}
+\begin{itemize}
+  \item Bước 1 (Thô): Nhập n rồi chạy for tính tổng -> Mất điểm kiểm tra n <= 0.
+  \item Bước 2 (Tinh chỉnh): Bọc lệnh nhập trong `do \{ ... \} while (n <= 0);`.
+  \item Bước 3 (Hoàn thiện): Bổ sung kiểm tra chẵn/lẻ cho n và kiểm tra `sum \% 2 == 0 \&\& sum \% 3 == 0`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 2A — Code C\# (.NET 8) hoàn chỉnh}
+\begin{itemize}
+  \item int n; do \{ n = int.Parse(Console.ReadLine()); if (n <= 0) Console.WriteLine("Nhap lai"); \} while (n <= 0);
+  \item Console.WriteLine(n \% 2 == 0 ? "So chan" : "So le");
+  \item int sum = 0; for (int i = 1; i <= n; i++) sum += i;
+  \item Console.WriteLine((sum \% 2 == 0 \&\& sum \% 3 == 0) ? "Chia het 2 va 3" : "Khong chia het");
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Công thức 4 (Dạng B): Menu lặp do...while + switch}
+\begin{itemize}
+  \item Bọc toàn bộ phần in Menu và `switch (chon)` vào trong `do \{ ... \} while (chon != 3);`.
+  \item Mỗi `case 1:`, `case 2:`, `case 3:` BẮT BUỘC có `break;` ở cuối (tránh lỗi CS0163).
+  \item Nhánh `default:` in ra `"Lua chon khong hop le"` rồi `break;`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 2B — Code mẫu Menu 3 lựa chọn hoàn chỉnh}
+\begin{itemize}
+  \item int chon;
+  \item do \{
+  \item     Console.WriteLine("1. Xin chao  2. Chuc hoc tot  3. Thoat");
+  \item     chon = int.Parse(Console.ReadLine());
+  \item     switch (chon) \{ case 1: ... break; case 2: ... break; case 3: break; default: Console.WriteLine("Khong hop le"); break; \}
+  \item \} while (chon != 3);
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 2C (Dạng C): Nhập 5 số nguyên, tính tổng \& chẵn/lẻ}
+\begin{itemize}
+  \item Bước 1: Khai báo `int[] a = new int[5]; int sum = 0;`.
+  \item Bước 2: `for (int i = 0; i < 5; i++) \{ a[i] = int.Parse(Console.ReadLine()); sum += a[i]; \}`
+  \item Bước 3: `if (sum \% 2 == 0) Console.WriteLine("Tong chan"); else Console.WriteLine("Tong le");`
+\end{itemize}
+\end{frame}
+
+\begin{frame}{5 Lỗi hay gặp ở Câu 2 khiến sinh viên mất điểm}
+\begin{itemize}
+  \item 1. Quên dấu chấm phẩy `;` sau `while (n <= 0);` trong `do...while`.
+  \item 2. Quên khởi tạo `sum = 0;` trước vòng lặp `for`.
+  \item 3. Viết `for (int i = 1; i < n; i++)` làm thiếu phần tử `n` (phải là `i <= n`).
+  \item 4. Quên `break;` trong `switch-case`.
+  \item 5. Dùng `||` thay vì `\&\&` khi kiểm tra chia hết ĐỒNG THỜI cho 2 và 3.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 2 — Bài 2.1 (Mức Cơ bản)}
+\begin{itemize}
+  \item Đề bài: Dùng do-while nhập n > 0 (nếu <= 0 báo lỗi và nhập lại).
+  \item Tính tổng các số chẵn từ 2 đến n bằng vòng lặp for.
+  \item Kiểm tra tổng vừa tính có lớn hơn 50 hay không.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 2 — Bài 2.2 (Menu switch)}
+\begin{itemize}
+  \item Đề bài: Viết Menu lặp cho phép chọn: 1. Chu vi HCN, 2. Diện tích HCN, 3. Thoát.
+  \item Nếu chọn ngoài 1..3 thì thông báo "Lựa chọn không hợp lệ".
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 2 — Bài 2.3 (Mảng 6 số)}
+\begin{itemize}
+  \item Đề bài: Dùng vòng lặp for nhập 6 số nguyên vào mảng.
+  \item Đếm có bao nhiêu số dương (> 0) và kiểm tra số lượng đó là chẵn hay lẻ.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chữa nhanh Bài tập Phần 2 \& Check-list cú pháp}
+\begin{itemize}
+  \item Kiểm tra lại điều kiện dừng của `do...while` (điều kiện để LẶP LẠI là khi SAI: `n <= 0`).
+  \item Kiểm tra điều kiện thoát Menu (`chon != 3`).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chốt Phần 2 — Sẵn sàng sang Phần 3 (Câu 3)}
+\begin{itemize}
+  \item Đã làm chủ 3 dạng Câu 2: do-while + for, Menu switch, Nhập mảng 5 số.
+  \item Chuyển sang Phần 3: Mảng 1D, ArrayList và Stack.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phần 3 — Câu 3 (2.0đ): 3 Cấu trúc Dữ liệu trọng tâm}
+\begin{itemize}
+  \item 1. Mảng 1 chiều (`int[]`): độ dài cố định `.Length`, tìm `min`, `max`, `sum`.
+  \item 2. `ArrayList` (`using System.Collections;`): `.Add()`, `foreach`, `.IndexOf()`.
+  \item 3. `Stack` (`using System.Collections;`): `.Push()`, `.Contains()`, `.Pop()`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Bảng nhớ nhanh Thư viện \& Phương thức}
+\begin{itemize}
+  \item `int[] a = \{5, 8, 3\};` -> `a.Length` (không có dấu `()`).
+  \item `ArrayList ds = new ArrayList();` -> `ds.Add(x)`, `ds.Count`, `ds.IndexOf(key)`.
+  \item `Stack st = new Stack();` -> `st.Push(x)`, `st.Contains(x)`, `st.Pop()`.
+  \item LƯU Ý VÀNG: Quên `using System.Collections;` sẽ không dùng được ArrayList và Stack!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 3A: Mảng 1 chiều — Độ dài, Min, Max, Sum}
+\begin{itemize}
+  \item Cho `int[] a = \{ 5, 8, 3, 9, 6 \};`
+  \item Ý (a) (0.5đ): Khai báo mảng và in `a.Length` (= 5).
+  \item Ý (b) (1.5đ): Khởi tạo `min = a[0]`, `max = a[0]`, `sum = 0`.
+  \item Cảnh báo: KHÔNG gán `min = 0` vì nếu mảng toàn số dương thì `min` sẽ sai bằng 0!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 3A — Code C\# (.NET 8) hoàn chỉnh}
+\begin{itemize}
+  \item int[] a = \{ 5, 8, 3, 9, 6 \};
+  \item Console.WriteLine("Do dai: " + a.Length);
+  \item int min = a[0], max = a[0], sum = 0;
+  \item for (int i = 0; i < a.Length; i++) \{
+  \item     if (a[i] < min) min = a[i]; if (a[i] > max) max = a[i]; sum += a[i];
+  \item \}
+  \item Console.WriteLine(\$"Min=\{min\}, Max=\{max\}, Sum=\{sum\}");
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 3B: ArrayList — Thêm, Hiển thị \& Tìm vị trí}
+\begin{itemize}
+  \item Yêu cầu: Tạo ArrayList chứa "An", "Binh", "Cuong", hiển thị và tìm vị trí theo tên.
+  \item Bước 1: `ArrayList ds = new ArrayList(); ds.Add("An"); ...`
+  \item Bước 2: Dùng `foreach (string ten in ds)` in từng tên.
+  \item Bước 3: Dùng `int pos = ds.IndexOf(key);` (trả về >= 0 nếu thấy, -1 nếu không thấy).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 3B — Code C\# (.NET 8) hoàn chỉnh}
+\begin{itemize}
+  \item using System; using System.Collections;
+  \item ArrayList ds = new ArrayList() \{ "An", "Binh", "Cuong" \};
+  \item foreach (string s in ds) Console.WriteLine(s);
+  \item string key = Console.ReadLine();
+  \item int pos = ds.IndexOf(key);
+  \item if (pos >= 0) Console.WriteLine("Vi tri: " + pos); else Console.WriteLine("Khong tim thay");
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 3C: Stack — Push, Kiểm tra Contains \& Pop}
+\begin{itemize}
+  \item Stack hoạt động theo nguyên lý LIFO (Vào sau — Ra trước).
+  \item Bước 1: `Stack st = new Stack();` và `st.Push(...)` 3 phần tử theo đúng thứ tự đề bài.
+  \item Bước 2: Nhập `x`; kiểm tra `if (st.Contains(x))` báo `"Da ton tai"`, ngược lại `st.Push(x)`.
+  \item Bước 3: Kiểm tra `if (st.Count > 0)` rồi gọi `object top = st.Pop();` và in ra.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 3C — Code C\# (.NET 8) hoàn chỉnh}
+\begin{itemize}
+  \item using System; using System.Collections;
+  \item Stack st = new Stack();
+  \item st.Push("Laptop"); st.Push("Mouse"); st.Push("Keyboard");
+  \item string sp = Console.ReadLine();
+  \item if (st.Contains(sp)) Console.WriteLine("Da ton tai"); else st.Push(sp);
+  \item if (st.Count > 0) Console.WriteLine("Lay ra: " + st.Pop());
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phân biệt Stack.Pop() vs Stack.Peek()}
+\begin{itemize}
+  \item `Pop()`: Lấy phần tử trên đỉnh RA KHỎI Stack (Stack giảm 1 phần tử).
+  \item `Peek()`: Chỉ XEM phần tử trên đỉnh mà KHÔNG xóa khỏi Stack.
+  \item Đề thi thường yêu cầu 'lấy một phần tử ra khỏi Stack và hiển thị' -> phải dùng `Pop()`!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Lỗi hay mất điểm ở Câu 3}
+\begin{itemize}
+  \item 1. Gán `min = 0;` thay vì `min = a[0];`.
+  \item 2. Dùng `a.Length()` có ngoặc tròn (sai cú pháp, `Length` là thuộc tính).
+  \item 3. Quên kiểm tra `Contains()` trước khi `Push()` vào Stack.
+  \item 4. Nhầm thứ tự `Push()` (phần tử Push sau cùng sẽ là phần tử bị `Pop()` ra đầu tiên).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 3 — Bài 3.1 (Mảng số thực)}
+\begin{itemize}
+  \item Cho `double[] b = \{ 4.5, 7.0, 9.5, 3.0, 8.0 \};`
+  \item In độ dài mảng, tìm giá trị nhỏ nhất, lớn nhất và đếm số phần tử >= 5.0.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 3 — Bài 3.2 (ArrayList)}
+\begin{itemize}
+  \item Tạo ArrayList chứa 4 môn học: "Toan", "Ly", "Hoa", "Tin".
+  \item Hiển thị danh sách; nhập tên 1 môn và in ra vị trí (0-based) hoặc báo không thấy.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 3 — Bài 3.3 (Stack)}
+\begin{itemize}
+  \item Tạo Stack và Push lần lượt 3 mã SV: "SV01", "SV02", "SV03".
+  \item Nhập 1 mã SV: nếu chưa có thì Push, có rồi báo "Da ton tai". Sau đó Pop() và in ra.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kiểm tra chéo nhanh Câu 3 (5 phút)}
+\begin{itemize}
+  \item Nhớ viết `using System.Collections;` ở dòng đầu tiên.
+  \item Với ArrayList dùng `.Add()` và `.IndexOf()`; với Stack dùng `.Push()`, `.Contains()`, `.Pop()`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chốt Phần 3 — Sẵn sàng sang Phần 4 (Câu 4 — 4.0 điểm!)}
+\begin{itemize}
+  \item Đã nắm vững trọn bộ 3 cấu trúc dữ liệu của Câu 3.
+  \item Phần 4 tiếp theo chiếm 4.0/10 điểm — quyết định điểm Khá/Giỏi!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phần 4 — Câu 4 (4.0đ): Công thức 4 Hàm chuẩn}
+\begin{itemize}
+  \item Mọi đề Câu 4 đều có 4 ý (mỗi ý 1.0 điểm):
+  \item Ý (a): Hàm Nhập mảng n phần tử -> `static Kieu[] NhapMang(int n)`.
+  \item Ý (b): Hàm Tổng / Trung bình / Hiển thị -> nhận tham số `Kieu[] a`.
+  \item Ý (c): Hàm Đếm / Tìm Max Index / Tìm kiếm -> trả về `int`.
+  \item Ý (d): Hàm `Main()` -> nhập `n`, gọi (a), gọi (b), gọi (c) và in kết quả.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Quy tắc viết chữ ký Hàm static không bao giờ sai}
+\begin{itemize}
+  \item Hàm nhập mảng: `static double[] NhapDiem(int n)` (hoặc `int[]`, `string[]`).
+  \item Hàm tính trung bình: `static double TinhTB(double[] a)` -> có `return sum / a.Length;`.
+  \item Hàm hiển thị (không trả về): `static void HienThi(string[] a)` -> dùng `void`.
+  \item Hàm đếm / tìm vị trí: `static int DemDat(double[] a)` -> có `return count;` (hoặc `-1`).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 4A (Quản lý Điểm SV — 4.0đ): Bước 1 \& 2 (Hàm Nhập \& TB)}
+\begin{itemize}
+  \item static double[] NhapDiem(int n) \{
+  \item     double[] a = new double[n];
+  \item     for (int i = 0; i < n; i++) a[i] = double.Parse(Console.ReadLine());
+  \item     return a;
+  \item \}
+  \item static double TinhTB(double[] a) \{ double s=0; for(int i=0;i<a.Length;i++) s+=a[i]; return s/a.Length; \}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 4A: Bước 3 (Hàm Đếm >= 5.0 \& Main)}
+\begin{itemize}
+  \item static int DemDat(double[] a) \{
+  \item     int c = 0; for (int i = 0; i < a.Length; i++) if (a[i] >= 5.0) c++; return c;
+  \item \}
+  \item static void Main() \{
+  \item     int n = int.Parse(Console.ReadLine());
+  \item     double[] ds = NhapDiem(n);
+  \item     Console.WriteLine(\$"TB = \{TinhTB(ds):F2\}, Dat = \{DemDat(ds)\}");
+  \item \}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 4B (Quản lý Doanh thu n ngày — 4.0đ): Lưu ý 'ngày đầu tiên'}
+\begin{itemize}
+  \item Đề bài: n ngày (1 <= n <= 31). Nếu nhiều ngày cùng doanh thu cao nhất, lấy NGÀY ĐẦU TIÊN.
+  \item Tinh chỉnh: `int maxIdx = 0; for (int i = 1; i < dt.Length; i++) if (dt[i] > dt[maxIdx]) maxIdx = i;`
+  \item Dùng dấu `>` (KHÔNG dùng `>=`) để giữ nguyên chỉ số đầu tiên nếu bằng nhau!
+  \item Khi in ra cho người dùng nhớ cộng 1: `Ngay cao nhat: Ngay \{maxIdx + 1\}`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 4B — Khung 3 Hàm \& Main hoàn chỉnh}
+\begin{itemize}
+  \item static int[] NhapDoanhThu(int n) \{ ... return dt; \}
+  \item static long TinhTong(int[] dt) \{ long s = 0; for(int i=0;i<dt.Length;i++) s+=dt[i]; return s; \}
+  \item static int TimNgayMax(int[] dt) \{ int m=0; for(int i=1;i<dt.Length;i++) if(dt[i]>dt[m]) m=i; return m; \}
+  \item Main(): gọi `int[] dt = NhapDoanhThu(n); int idx = TimNgayMax(dt);` và in kết quả.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 4C (Quản lý Tên sách Thư viện string[] — 4.0đ)}
+\begin{itemize}
+  \item Ý (a): `static string[] NhapSach(int n)` -> đọc bằng `Console.ReadLine()`.
+  \item Ý (b): `static void HienThiSach(string[] books)` -> in danh sách.
+  \item Ý (c): `static int TimSach(string[] books, string key)` -> thấy trả về `i`, hết vòng lặp trả về `-1`.
+  \item Ý (d): Trong `Main()`, nếu `pos >= 0` in chỉ số `pos`, ngược lại in `"Khong tim thay"`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 4C — Code hàm Tìm kiếm chuẩn}
+\begin{itemize}
+  \item static int TimSach(string[] books, string key) \{
+  \item     for (int i = 0; i < books.Length; i++)
+  \item         if (books[i].Equals(key, StringComparison.OrdinalIgnoreCase)) return i;
+  \item     return -1;
+  \item \}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{4 Lỗi hay mất điểm ở Câu 4}
+\begin{itemize}
+  \item 1. Viết toàn bộ code vào trong `Main()` mà KHÔNG tách thành các hàm `static` -> Mất tới 3.0đ!
+  \item 2. Quên từ khóa `static` trước tên hàm nên `Main()` không gọi được.
+  \item 3. Quên lệnh `return` ở cuối hàm có kiểu trả về (`int`, `double`, `double[]`).
+  \item 4. Truyền sai tham số khi gọi hàm trong `Main()`.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 4 — Bài 4.1 (Quản lý Lương)}
+\begin{itemize}
+  \item Quản lý lương n nhân viên (`double[]`):
+  \item (a) Hàm nhập lương, (b) Hàm tính tổng quỹ lương, (c) Hàm đếm lương >= 10.000.000, (d) Main().
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Luyện tập tại lớp Phần 4 — Bài 4.2 (Quản lý Tên sinh viên)}
+\begin{itemize}
+  \item Quản lý danh sách n tên sinh viên (`string[]`):
+  \item (a) Hàm nhập danh sách, (b) Hàm hiển thị, (c) Hàm tìm tên trả về index hoặc -1, (d) Main().
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Đề thi thử Tổng hợp (75 phút) — Câu 1 \& Câu 2}
+\begin{itemize}
+  \item Câu 1 (2.0đ): Nhập chỉ số BMI. Phân loại < 18.5 (Gầy), 18.5–24.9 (BT), >= 25 (Thừa cân). Vẽ Lưu đồ \& Mã giả.
+  \item Câu 2 (2.0đ): Dùng do-while nhập n > 0; kiểm tra n chia hết cho 5 không; dùng for tính tổng chẵn 2..n.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Đề thi thử Tổng hợp (75 phút) — Câu 3 \& Câu 4}
+\begin{itemize}
+  \item Câu 3 (2.0đ): Tạo Stack gồm "Da Nang", "Ha Noi", "TP HCM". Nhập 1 TP (chưa có Push, có rồi báo tồn tại), sau đó Pop().
+  \item Câu 4 (4.0đ): Quản lý chiều cao n học sinh (`double[]`): Nhập mảng, Tính TB, Đếm >= 1.65m, Main().
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Checklist 5 điểm Rà soát trước khi nộp bài thi}
+\begin{itemize}
+  \item 1. Lưu đồ Câu 1 đủ Hình thoi (Đúng/Sai), Bình hành, Chữ nhật, Oval?
+  \item 2. Câu 2 \& 4 đã có kiểm tra `n <= 0` hoặc chia cho 0 chưa?
+  \item 3. Câu 3 đã ghi `using System.Collections;` cho ArrayList / Stack chưa?
+  \item 4. Câu 4 đã tách đủ hàm `static` và có `return` đầy đủ chưa?
+  \item 5. Đã kiểm tra đóng/mở ngoặc `\{ \}` và dấu `;` ở cuối câu lệnh chưa?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tổng kết Ôn tập — Chúc các em thi Cuối kỳ đạt kết quả cao!}
+\begin{itemize}
+  \item Sinh viên mức yếu nắm chắc Câu 1 (2đ) + Câu 2 (2đ) + Câu 3 (2đ) + khung Câu 4 (2đ) = 8.0 điểm!
+  \item Tận dụng tốt tài liệu giấy được phép mang vào phòng thi.
+  \item Bình tĩnh, đọc kỹ yêu cầu từng ý a, b, c, d và trình bày sạch sẽ.
+\end{itemize}
+\end{frame}
+
+\end{document}

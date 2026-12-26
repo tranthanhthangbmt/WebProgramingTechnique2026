@@ -6,7 +6,7 @@
 
 // State Management
 const savedChapter = parseInt(localStorage.getItem('activeChapter'), 10);
-const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 19];
+const VALID_CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 19, 20];
 const AppState = {
   currentTab: localStorage.getItem('activeTab') || 'overview',
   currentChapter: VALID_CHAPTERS.includes(savedChapter) ? savedChapter : 1,
@@ -486,7 +486,7 @@ function switchChapter(ch) {
   renderExerciseList();
 
   // Đồng bộ Buổi học ở mục Tutor AI nếu nằm trong Buổi 1..9 và không ở chế độ 'all'
-  if (chapterNum >= 1 && chapterNum <= 15 && AppState.tutorSession !== 'all') {
+  if (chapterNum >= 1 && chapterNum <= 20 && AppState.tutorSession !== 'all') {
     AppState.tutorSession = chapterNum;
     if (typeof renderTutorSessionTabs === 'function') renderTutorSessionTabs();
     if (typeof renderTutorExerciseList === 'function') renderTutorExerciseList();

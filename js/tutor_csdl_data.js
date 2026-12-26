@@ -1526,5 +1526,109 @@ const TUTOR_CSDL_SESSIONS = [
         "prompt": "Viết chương trình C# (.NET 8) giải bài Lab 03 số 16 (Buổi 15: Mảng song song, Rạp 2D, CSV bẩn)."
       }
     ]
+  },
+  {
+    "session": 20,
+    "title": "Ôn tập Tổng hợp Thi Kết thúc Học phần (Câu 1–4)",
+    "subtitle": "Lưu đồ & Mã giả, Điều khiển & Vòng lặp, Array/ArrayList/Stack, Hàm static",
+    "reference": "Đề cương Ôn tập Cuối kỳ | CLO2, CLO3, CLO4, CLO6",
+    "exercises": [
+      {
+        "id": "B20-01",
+        "title": "Bài 01: Luyện thi Cuối kỳ #1",
+        "level": "Cơ bản",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 1 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-02",
+        "title": "Bài 02: Luyện thi Cuối kỳ #2",
+        "level": "Cơ bản",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 2 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-03",
+        "title": "Bài 03: Luyện thi Cuối kỳ #3",
+        "level": "Cơ bản",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 3 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-04",
+        "title": "Bài 04: Luyện thi Cuối kỳ #4",
+        "level": "Cơ bản",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 4 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-05",
+        "title": "Bài 05: Luyện thi Cuối kỳ #5",
+        "level": "Cơ bản",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 5 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-06",
+        "title": "Bài 06: Luyện thi Cuối kỳ #6",
+        "level": "Cơ bản",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 6 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-07",
+        "title": "Bài 07: Luyện thi Cuối kỳ #7",
+        "level": "Trung bình",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 7 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-08",
+        "title": "Bài 08: Luyện thi Cuối kỳ #8",
+        "level": "Trung bình",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 8 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-09",
+        "title": "Bài 09: Luyện thi Cuối kỳ #9",
+        "level": "Trung bình",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 9 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-10",
+        "title": "Bài 10: Luyện thi Cuối kỳ #10",
+        "level": "Trung bình",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 10 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-11",
+        "title": "Bài 11: Luyện thi Cuối kỳ #11",
+        "level": "Trung bình",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 11 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-12",
+        "title": "Bài 12: Luyện thi Cuối kỳ #12",
+        "level": "Trung bình",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 12 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-13",
+        "title": "Bài 13: Luyện thi Cuối kỳ #13",
+        "level": "Nâng cao",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 13 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-14",
+        "title": "Bài 14: Luyện thi Cuối kỳ #14",
+        "level": "Nâng cao",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 14 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-15",
+        "title": "Bài 15: Luyện thi Cuối kỳ #15",
+        "level": "Nâng cao",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 15 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      },
+      {
+        "id": "B20-16",
+        "title": "Bài 16: Luyện thi Cuối kỳ #16",
+        "level": "Nâng cao",
+        "prompt": "Giải bài tập Ôn tập Cuối kỳ số 16 (Buổi 20: Câu 1–4 chuẩn thi Tự luận 75 phút)."
+      }
+    ]
   }
 ];

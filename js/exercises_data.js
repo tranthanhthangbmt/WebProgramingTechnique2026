@@ -1961,3 +1961,103 @@ const EXERCISES_BUOI_15 = [
     "sampleCode": "// Tính tổng doanh thu hợp lệ & Xếp hạng sản phẩm\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Buoi 15 - Bai 12\");\n    }\n}"
   }
 ];
+
+
+const EXERCISES_BUOI_20 = [
+  {
+    "id": "b20-ex1",
+    "title": "Bài 1: Câu 1A: Input/Output, Lưu đồ & Mã giả chia 2 số (kiểm tra b = 0)",
+    "level": "Cơ bản",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 1A: Input/Output, Lưu đồ & Mã giả chia 2 số (kiểm tra b = 0).",
+    "hint": "Dùng hình thoi kiểm tra b == 0 trước khi chia.",
+    "sampleCode": "// Câu 1A: Input/Output, Lưu đồ & Mã giả chia 2 số (kiểm tra b = 0)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 1\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex2",
+    "title": "Bài 2: Câu 1B: Input/Output, Lưu đồ & Mã giả tính tiền phạt / thành tiền",
+    "level": "Cơ bản",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 1B: Input/Output, Lưu đồ & Mã giả tính tiền phạt / thành tiền.",
+    "hint": "Kiểm tra số ngày trễ / số lượng >= 0 trước khi nhân.",
+    "sampleCode": "// Câu 1B: Input/Output, Lưu đồ & Mã giả tính tiền phạt / thành tiền\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 2\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex3",
+    "title": "Bài 3: Câu 1C: Input/Output, Lưu đồ & Mã giả xếp loại học lực (4 mức)",
+    "level": "Cơ bản",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 1C: Input/Output, Lưu đồ & Mã giả xếp loại học lực (4 mức).",
+    "hint": "Xét từ cao xuống thấp: >= 8.0 -> >= 6.5 -> >= 5.0 -> Yếu.",
+    "sampleCode": "// Câu 1C: Input/Output, Lưu đồ & Mã giả xếp loại học lực (4 mức)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 3\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex4",
+    "title": "Bài 4: Câu 2A: Nhập n > 0 (do-while), Chẵn/Lẻ, Chia hết 2 & 3, Tổng 1..n",
+    "level": "Cơ bản",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 2A: Nhập n > 0 (do-while), Chẵn/Lẻ, Chia hết 2 & 3, Tổng 1..n.",
+    "hint": "Nhớ dấu ; sau while (n <= 0); và khởi tạo sum = 0.",
+    "sampleCode": "// Câu 2A: Nhập n > 0 (do-while), Chẵn/Lẻ, Chia hết 2 & 3, Tổng 1..n\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 4\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex5",
+    "title": "Bài 5: Câu 2B: Menu lặp 3 lựa chọn (do-while + switch)",
+    "level": "Trung bình",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 2B: Menu lặp 3 lựa chọn (do-while + switch).",
+    "hint": "Mỗi case có break; và nhánh default báo Lựa chọn không hợp lệ.",
+    "sampleCode": "// Câu 2B: Menu lặp 3 lựa chọn (do-while + switch)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 5\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex6",
+    "title": "Bài 6: Câu 2C: Nhập 5 số nguyên vào mảng, tính tổng & chẵn/lẻ",
+    "level": "Trung bình",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 2C: Nhập 5 số nguyên vào mảng, tính tổng & chẵn/lẻ.",
+    "hint": "Dùng for i = 0..4 đọc và cộng dồn vào sum.",
+    "sampleCode": "// Câu 2C: Nhập 5 số nguyên vào mảng, tính tổng & chẵn/lẻ\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 6\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex7",
+    "title": "Bài 7: Câu 3A: Mảng 1D {5, 8, 3, 9, 6} — Độ dài, Min, Max, Sum",
+    "level": "Trung bình",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 3A: Mảng 1D {5, 8, 3, 9, 6} — Độ dài, Min, Max, Sum.",
+    "hint": "Khởi tạo min = a[0], max = a[0], sum = 0.",
+    "sampleCode": "// Câu 3A: Mảng 1D {5, 8, 3, 9, 6} — Độ dài, Min, Max, Sum\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 7\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex8",
+    "title": "Bài 8: Câu 3B: ArrayList — Add, Hiển thị & Tìm vị trí sinh viên (IndexOf)",
+    "level": "Trung bình",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 3B: ArrayList — Add, Hiển thị & Tìm vị trí sinh viên (IndexOf).",
+    "hint": "Nhớ using System.Collections; và kiểm tra pos >= 0.",
+    "sampleCode": "// Câu 3B: ArrayList — Add, Hiển thị & Tìm vị trí sinh viên (IndexOf)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 8\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex9",
+    "title": "Bài 9: Câu 3C: Stack — Push 3 phần tử, Contains trước khi thêm & Pop",
+    "level": "Khá",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 3C: Stack — Push 3 phần tử, Contains trước khi thêm & Pop.",
+    "hint": "Kiểm tra !st.Contains(x) rồi mới Push, sau đó Pop() khi Count > 0.",
+    "sampleCode": "// Câu 3C: Stack — Push 3 phần tử, Contains trước khi thêm & Pop\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 9\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex10",
+    "title": "Bài 10: Câu 4A: Hàm static Quản lý Điểm sinh viên (Nhập, TB, Đếm >= 5.0)",
+    "level": "Khá",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 4A: Hàm static Quản lý Điểm sinh viên (Nhập, TB, Đếm >= 5.0).",
+    "hint": "Tách 3 hàm static trả về double[], double, int và gọi trong Main.",
+    "sampleCode": "// Câu 4A: Hàm static Quản lý Điểm sinh viên (Nhập, TB, Đếm >= 5.0)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 10\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex11",
+    "title": "Bài 11: Câu 4B: Hàm static Quản lý Doanh thu n ngày (lấy ngày đầu tiên nếu trùng)",
+    "level": "Nâng cao",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 4B: Hàm static Quản lý Doanh thu n ngày (lấy ngày đầu tiên nếu trùng).",
+    "hint": "Dùng dấu > (không dùng >=) khi tìm maxIdx để giữ ngày đầu tiên.",
+    "sampleCode": "// Câu 4B: Hàm static Quản lý Doanh thu n ngày (lấy ngày đầu tiên nếu trùng)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 11\");\n    }\n}"
+  },
+  {
+    "id": "b20-ex12",
+    "title": "Bài 12: Câu 4C: Hàm static Quản lý Danh sách Tên sách (Nhập, Hiển thị, Tìm kiếm -1)",
+    "level": "Nâng cao",
+    "description": "Ôn tập Cuối kỳ (75 phút) — Câu 4C: Hàm static Quản lý Danh sách Tên sách (Nhập, Hiển thị, Tìm kiếm -1).",
+    "hint": "Trả về chỉ số i nếu tìm thấy, hết vòng lặp trả về -1.",
+    "sampleCode": "// Câu 4C: Hàm static Quản lý Danh sách Tên sách (Nhập, Hiển thị, Tìm kiếm -1)\nusing System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"On tap Cuoi ky - Bai 12\");\n    }\n}"
+  }
+];

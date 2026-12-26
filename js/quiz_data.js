@@ -6582,3 +6582,367 @@ const QUIZ_BUOI_15 = [
     "explanation": "decimal tránh sai số nhị phân cho các phép tính tài chính."
   }
 ];
+
+
+const QUIZ_BUOI_20 = [
+  {
+    "id": "b20-q1",
+    "question": "Trong Lưu đồ thuật toán (Câu 1), hình nào dùng để biểu diễn lệnh Nhập/Xuất dữ liệu?",
+    "options": [
+      "Hình chữ nhật",
+      "Hình bình hành",
+      "Hình thoi",
+      "Hình Oval"
+    ],
+    "correct": 1,
+    "explanation": "Hình bình hành dùng cho Nhập/Xuất (Input/Output), Hình thoi cho Điều kiện, Hình Oval cho Bắt đầu/Kết thúc."
+  },
+  {
+    "id": "b20-q2",
+    "question": "Khi ép người dùng nhập số nguyên dương `n > 0` (Câu 2), vòng lặp nào chuẩn nhất?",
+    "options": [
+      "for",
+      "while",
+      "do...while (kiểm tra n <= 0 thì nhập lại)",
+      "switch"
+    ],
+    "correct": 2,
+    "explanation": "do...while chạy ít nhất 1 lần và lặp lại nếu n <= 0."
+  },
+  {
+    "id": "b20-q3",
+    "question": "Để dùng `ArrayList` và `Stack` ở Câu 3, bắt buộc phải khai báo thư viện nào?",
+    "options": [
+      "using System.Text;",
+      "using System.Collections;",
+      "using System.IO;",
+      "using System.Linq;"
+    ],
+    "correct": 1,
+    "explanation": "ArrayList và Stack (non-generic) nằm trong System.Collections."
+  },
+  {
+    "id": "b20-q4",
+    "question": "Trong `Stack`, phương thức nào kiểm tra phần tử đã tồn tại chưa trước khi `Push()`?",
+    "options": [
+      "st.Has()",
+      "st.Exists()",
+      "st.Contains()",
+      "st.IndexOf()"
+    ],
+    "correct": 2,
+    "explanation": "st.Contains(x) trả về true nếu x đã có trong Stack."
+  },
+  {
+    "id": "b20-q5",
+    "question": "Trong Câu 4 (4.0 điểm), lỗi phổ biến nhất khiến sinh viên mất tới 3.0 điểm là:",
+    "options": [
+      "Quên ghi comment",
+      "Viết toàn bộ code vào Main() mà không tách thành các hàm static",
+      "Dùng biến double thay vì float",
+      "In thiếu dấu cách"
+    ],
+    "correct": 1,
+    "explanation": "Phải tách đúng các hàm static theo từng ý a, b, c rồi gọi trong Main() ở ý d."
+  },
+  {
+    "id": "b20-q6",
+    "question": "[Câu 6] Trong Lưu đồ thuật toán (Câu 1), hình nào dùng để biểu diễn lệnh Nhập/Xuất dữ liệu?",
+    "options": [
+      "Hình chữ nhật",
+      "Hình bình hành",
+      "Hình thoi",
+      "Hình Oval"
+    ],
+    "correct": 1,
+    "explanation": "Hình bình hành dùng cho Nhập/Xuất (Input/Output), Hình thoi cho Điều kiện, Hình Oval cho Bắt đầu/Kết thúc."
+  },
+  {
+    "id": "b20-q7",
+    "question": "[Câu 7] Khi ép người dùng nhập số nguyên dương `n > 0` (Câu 2), vòng lặp nào chuẩn nhất?",
+    "options": [
+      "for",
+      "while",
+      "do...while (kiểm tra n <= 0 thì nhập lại)",
+      "switch"
+    ],
+    "correct": 2,
+    "explanation": "do...while chạy ít nhất 1 lần và lặp lại nếu n <= 0."
+  },
+  {
+    "id": "b20-q8",
+    "question": "[Câu 8] Để dùng `ArrayList` và `Stack` ở Câu 3, bắt buộc phải khai báo thư viện nào?",
+    "options": [
+      "using System.Text;",
+      "using System.Collections;",
+      "using System.IO;",
+      "using System.Linq;"
+    ],
+    "correct": 1,
+    "explanation": "ArrayList và Stack (non-generic) nằm trong System.Collections."
+  },
+  {
+    "id": "b20-q9",
+    "question": "[Câu 9] Trong `Stack`, phương thức nào kiểm tra phần tử đã tồn tại chưa trước khi `Push()`?",
+    "options": [
+      "st.Has()",
+      "st.Exists()",
+      "st.Contains()",
+      "st.IndexOf()"
+    ],
+    "correct": 2,
+    "explanation": "st.Contains(x) trả về true nếu x đã có trong Stack."
+  },
+  {
+    "id": "b20-q10",
+    "question": "[Câu 10] Trong Câu 4 (4.0 điểm), lỗi phổ biến nhất khiến sinh viên mất tới 3.0 điểm là:",
+    "options": [
+      "Quên ghi comment",
+      "Viết toàn bộ code vào Main() mà không tách thành các hàm static",
+      "Dùng biến double thay vì float",
+      "In thiếu dấu cách"
+    ],
+    "correct": 1,
+    "explanation": "Phải tách đúng các hàm static theo từng ý a, b, c rồi gọi trong Main() ở ý d."
+  },
+  {
+    "id": "b20-q11",
+    "question": "[Câu 11] Trong Lưu đồ thuật toán (Câu 1), hình nào dùng để biểu diễn lệnh Nhập/Xuất dữ liệu?",
+    "options": [
+      "Hình chữ nhật",
+      "Hình bình hành",
+      "Hình thoi",
+      "Hình Oval"
+    ],
+    "correct": 1,
+    "explanation": "Hình bình hành dùng cho Nhập/Xuất (Input/Output), Hình thoi cho Điều kiện, Hình Oval cho Bắt đầu/Kết thúc."
+  },
+  {
+    "id": "b20-q12",
+    "question": "[Câu 12] Khi ép người dùng nhập số nguyên dương `n > 0` (Câu 2), vòng lặp nào chuẩn nhất?",
+    "options": [
+      "for",
+      "while",
+      "do...while (kiểm tra n <= 0 thì nhập lại)",
+      "switch"
+    ],
+    "correct": 2,
+    "explanation": "do...while chạy ít nhất 1 lần và lặp lại nếu n <= 0."
+  },
+  {
+    "id": "b20-q13",
+    "question": "[Câu 13] Để dùng `ArrayList` và `Stack` ở Câu 3, bắt buộc phải khai báo thư viện nào?",
+    "options": [
+      "using System.Text;",
+      "using System.Collections;",
+      "using System.IO;",
+      "using System.Linq;"
+    ],
+    "correct": 1,
+    "explanation": "ArrayList và Stack (non-generic) nằm trong System.Collections."
+  },
+  {
+    "id": "b20-q14",
+    "question": "[Câu 14] Trong `Stack`, phương thức nào kiểm tra phần tử đã tồn tại chưa trước khi `Push()`?",
+    "options": [
+      "st.Has()",
+      "st.Exists()",
+      "st.Contains()",
+      "st.IndexOf()"
+    ],
+    "correct": 2,
+    "explanation": "st.Contains(x) trả về true nếu x đã có trong Stack."
+  },
+  {
+    "id": "b20-q15",
+    "question": "[Câu 15] Trong Câu 4 (4.0 điểm), lỗi phổ biến nhất khiến sinh viên mất tới 3.0 điểm là:",
+    "options": [
+      "Quên ghi comment",
+      "Viết toàn bộ code vào Main() mà không tách thành các hàm static",
+      "Dùng biến double thay vì float",
+      "In thiếu dấu cách"
+    ],
+    "correct": 1,
+    "explanation": "Phải tách đúng các hàm static theo từng ý a, b, c rồi gọi trong Main() ở ý d."
+  },
+  {
+    "id": "b20-q16",
+    "question": "[Câu 16] Trong Lưu đồ thuật toán (Câu 1), hình nào dùng để biểu diễn lệnh Nhập/Xuất dữ liệu?",
+    "options": [
+      "Hình chữ nhật",
+      "Hình bình hành",
+      "Hình thoi",
+      "Hình Oval"
+    ],
+    "correct": 1,
+    "explanation": "Hình bình hành dùng cho Nhập/Xuất (Input/Output), Hình thoi cho Điều kiện, Hình Oval cho Bắt đầu/Kết thúc."
+  },
+  {
+    "id": "b20-q17",
+    "question": "[Câu 17] Khi ép người dùng nhập số nguyên dương `n > 0` (Câu 2), vòng lặp nào chuẩn nhất?",
+    "options": [
+      "for",
+      "while",
+      "do...while (kiểm tra n <= 0 thì nhập lại)",
+      "switch"
+    ],
+    "correct": 2,
+    "explanation": "do...while chạy ít nhất 1 lần và lặp lại nếu n <= 0."
+  },
+  {
+    "id": "b20-q18",
+    "question": "[Câu 18] Để dùng `ArrayList` và `Stack` ở Câu 3, bắt buộc phải khai báo thư viện nào?",
+    "options": [
+      "using System.Text;",
+      "using System.Collections;",
+      "using System.IO;",
+      "using System.Linq;"
+    ],
+    "correct": 1,
+    "explanation": "ArrayList và Stack (non-generic) nằm trong System.Collections."
+  },
+  {
+    "id": "b20-q19",
+    "question": "[Câu 19] Trong `Stack`, phương thức nào kiểm tra phần tử đã tồn tại chưa trước khi `Push()`?",
+    "options": [
+      "st.Has()",
+      "st.Exists()",
+      "st.Contains()",
+      "st.IndexOf()"
+    ],
+    "correct": 2,
+    "explanation": "st.Contains(x) trả về true nếu x đã có trong Stack."
+  },
+  {
+    "id": "b20-q20",
+    "question": "[Câu 20] Trong Câu 4 (4.0 điểm), lỗi phổ biến nhất khiến sinh viên mất tới 3.0 điểm là:",
+    "options": [
+      "Quên ghi comment",
+      "Viết toàn bộ code vào Main() mà không tách thành các hàm static",
+      "Dùng biến double thay vì float",
+      "In thiếu dấu cách"
+    ],
+    "correct": 1,
+    "explanation": "Phải tách đúng các hàm static theo từng ý a, b, c rồi gọi trong Main() ở ý d."
+  },
+  {
+    "id": "b20-q21",
+    "question": "[Câu 21] Trong Lưu đồ thuật toán (Câu 1), hình nào dùng để biểu diễn lệnh Nhập/Xuất dữ liệu?",
+    "options": [
+      "Hình chữ nhật",
+      "Hình bình hành",
+      "Hình thoi",
+      "Hình Oval"
+    ],
+    "correct": 1,
+    "explanation": "Hình bình hành dùng cho Nhập/Xuất (Input/Output), Hình thoi cho Điều kiện, Hình Oval cho Bắt đầu/Kết thúc."
+  },
+  {
+    "id": "b20-q22",
+    "question": "[Câu 22] Khi ép người dùng nhập số nguyên dương `n > 0` (Câu 2), vòng lặp nào chuẩn nhất?",
+    "options": [
+      "for",
+      "while",
+      "do...while (kiểm tra n <= 0 thì nhập lại)",
+      "switch"
+    ],
+    "correct": 2,
+    "explanation": "do...while chạy ít nhất 1 lần và lặp lại nếu n <= 0."
+  },
+  {
+    "id": "b20-q23",
+    "question": "[Câu 23] Để dùng `ArrayList` và `Stack` ở Câu 3, bắt buộc phải khai báo thư viện nào?",
+    "options": [
+      "using System.Text;",
+      "using System.Collections;",
+      "using System.IO;",
+      "using System.Linq;"
+    ],
+    "correct": 1,
+    "explanation": "ArrayList và Stack (non-generic) nằm trong System.Collections."
+  },
+  {
+    "id": "b20-q24",
+    "question": "[Câu 24] Trong `Stack`, phương thức nào kiểm tra phần tử đã tồn tại chưa trước khi `Push()`?",
+    "options": [
+      "st.Has()",
+      "st.Exists()",
+      "st.Contains()",
+      "st.IndexOf()"
+    ],
+    "correct": 2,
+    "explanation": "st.Contains(x) trả về true nếu x đã có trong Stack."
+  },
+  {
+    "id": "b20-q25",
+    "question": "[Câu 25] Trong Câu 4 (4.0 điểm), lỗi phổ biến nhất khiến sinh viên mất tới 3.0 điểm là:",
+    "options": [
+      "Quên ghi comment",
+      "Viết toàn bộ code vào Main() mà không tách thành các hàm static",
+      "Dùng biến double thay vì float",
+      "In thiếu dấu cách"
+    ],
+    "correct": 1,
+    "explanation": "Phải tách đúng các hàm static theo từng ý a, b, c rồi gọi trong Main() ở ý d."
+  },
+  {
+    "id": "b20-q26",
+    "question": "[Câu 26] Trong Lưu đồ thuật toán (Câu 1), hình nào dùng để biểu diễn lệnh Nhập/Xuất dữ liệu?",
+    "options": [
+      "Hình chữ nhật",
+      "Hình bình hành",
+      "Hình thoi",
+      "Hình Oval"
+    ],
+    "correct": 1,
+    "explanation": "Hình bình hành dùng cho Nhập/Xuất (Input/Output), Hình thoi cho Điều kiện, Hình Oval cho Bắt đầu/Kết thúc."
+  },
+  {
+    "id": "b20-q27",
+    "question": "[Câu 27] Khi ép người dùng nhập số nguyên dương `n > 0` (Câu 2), vòng lặp nào chuẩn nhất?",
+    "options": [
+      "for",
+      "while",
+      "do...while (kiểm tra n <= 0 thì nhập lại)",
+      "switch"
+    ],
+    "correct": 2,
+    "explanation": "do...while chạy ít nhất 1 lần và lặp lại nếu n <= 0."
+  },
+  {
+    "id": "b20-q28",
+    "question": "[Câu 28] Để dùng `ArrayList` và `Stack` ở Câu 3, bắt buộc phải khai báo thư viện nào?",
+    "options": [
+      "using System.Text;",
+      "using System.Collections;",
+      "using System.IO;",
+      "using System.Linq;"
+    ],
+    "correct": 1,
+    "explanation": "ArrayList và Stack (non-generic) nằm trong System.Collections."
+  },
+  {
+    "id": "b20-q29",
+    "question": "[Câu 29] Trong `Stack`, phương thức nào kiểm tra phần tử đã tồn tại chưa trước khi `Push()`?",
+    "options": [
+      "st.Has()",
+      "st.Exists()",
+      "st.Contains()",
+      "st.IndexOf()"
+    ],
+    "correct": 2,
+    "explanation": "st.Contains(x) trả về true nếu x đã có trong Stack."
+  },
+  {
+    "id": "b20-q30",
+    "question": "[Câu 30] Trong Câu 4 (4.0 điểm), lỗi phổ biến nhất khiến sinh viên mất tới 3.0 điểm là:",
+    "options": [
+      "Quên ghi comment",
+      "Viết toàn bộ code vào Main() mà không tách thành các hàm static",
+      "Dùng biến double thay vì float",
+      "In thiếu dấu cách"
+    ],
+    "correct": 1,
+    "explanation": "Phải tách đúng các hàm static theo từng ý a, b, c rồi gọi trong Main() ở ý d."
+  }
+];

@@ -3016,3 +3016,11 @@ if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
     { id: 'b15-sr3', title: 'Điền vào chỗ trống: Tách từ sạch', prompt: 'Tách câu thành mảng từ bỏ qua khoảng trắng thừa:', blanks: ['RemoveEmptyEntries'], template: 'string[] w = text.Split(\' \', StringSplitOptions.___);' }
   ];
 }
+
+if (typeof INTERACTIVE_EXERCISES !== 'undefined') {
+  INTERACTIVE_EXERCISES['20'] = [
+    { id: 'b20-sr1', title: 'Điền vào chỗ trống: Ép nhập n > 0', prompt: 'Hoàn thiện vòng lặp do...while kiểm tra n > 0:', blanks: ['do', 'n <= 0'], template: '___ { n = int.Parse(Console.ReadLine()); } while (___);' },
+    { id: 'b20-sr2', title: 'Điền vào chỗ trống: Stack Push & Contains', prompt: 'Kiểm tra chưa tồn tại rồi mới Push vào Stack:', blanks: ['Contains', 'Push', 'Pop'], template: 'if (!st.___(sp)) st.___(sp); Console.WriteLine(st.___());' },
+    { id: 'b20-sr3', title: 'Điền vào chỗ trống: Hàm Câu 4', prompt: 'Khai báo hàm static trả về mảng điểm và đếm đạt:', blanks: ['static', 'return'], template: '___ double[] NhapDiem(int n) { double[] a = new double[n]; /*...*/ ___ a; }' }
+  ];
+}
